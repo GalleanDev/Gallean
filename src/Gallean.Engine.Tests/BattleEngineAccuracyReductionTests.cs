@@ -49,7 +49,7 @@ public sealed class BattleEngineAccuracyReductionTests
         engine.CheckCommand(new BattleAttackCommand(archmage.Id, new BattleAttackUnitTarget(firstDefender.Id)), [
             new BattleUnitAttackEvent(archmage.Id, new BattleAttackUnitTarget(firstDefender.Id), [new UnitAttackDefinitionId("archmage")]),
             new BattleUnitAttackedEvent(archmage.Id, firstDefender.Id, new UnitAttackDefinitionId("archmage")),
-            new BattleUnitAttackHitEvent(archmage.Id, firstDefender.Id, new UnitAttackDefinitionId("archmage"), 5),
+            new BattleUnitAttackHitEvent(archmage.Id, firstDefender.Id, new UnitAttackDefinitionId("archmage"), 5, 0),
             new BattleUnitAttackedEvent(archmage.Id, secondDefender.Id, new UnitAttackDefinitionId("archmage")),
             new BattleUnitAttackMissedEvent(archmage.Id, secondDefender.Id, new UnitAttackDefinitionId("archmage")),
             new BattleUnitTurnEndingEvent(archmage.Id),
@@ -100,9 +100,9 @@ public sealed class BattleEngineAccuracyReductionTests
         engine.CheckCommand(new BattleAttackCommand(wizard.Id, new BattleAttackUnitTarget(firstDefender.Id)), [
             new BattleUnitAttackEvent(wizard.Id, new BattleAttackUnitTarget(firstDefender.Id), [new UnitAttackDefinitionId("wizard")]),
             new BattleUnitAttackedEvent(wizard.Id, firstDefender.Id, new UnitAttackDefinitionId("wizard")),
-            new BattleUnitAttackHitEvent(wizard.Id, firstDefender.Id, new UnitAttackDefinitionId("wizard"), 5),
+            new BattleUnitAttackHitEvent(wizard.Id, firstDefender.Id, new UnitAttackDefinitionId("wizard"), 5, 0),
             new BattleUnitAttackedEvent(wizard.Id, secondDefender.Id, new UnitAttackDefinitionId("wizard")),
-            new BattleUnitAttackHitEvent(wizard.Id, secondDefender.Id, new UnitAttackDefinitionId("wizard"), 5),
+            new BattleUnitAttackHitEvent(wizard.Id, secondDefender.Id, new UnitAttackDefinitionId("wizard"), 5, 0),
             new BattleUnitTurnEndingEvent(wizard.Id),
             new BattleUnitTurnEndedEvent(wizard.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(firstDefender.Id, BattleUnitTurnType.Normal))
@@ -160,9 +160,9 @@ public sealed class BattleEngineAccuracyReductionTests
         engine.CheckCommand(new BattleAttackCommand(dragon.Id, new BattleAttackUnitTarget(firstDefender.Id)), [
             new BattleUnitAttackEvent(dragon.Id, new BattleAttackUnitTarget(firstDefender.Id), [new UnitAttackDefinitionId("dragon")]),
             new BattleUnitAttackedEvent(dragon.Id, firstDefender.Id, new UnitAttackDefinitionId("dragon")),
-            new BattleUnitAttackHitEvent(dragon.Id, firstDefender.Id, new UnitAttackDefinitionId("dragon"), 5),
+            new BattleUnitAttackHitEvent(dragon.Id, firstDefender.Id, new UnitAttackDefinitionId("dragon"), 5, 0),
             new BattleUnitAttackedEvent(dragon.Id, secondDefender.Id, new UnitAttackDefinitionId("dragon")),
-            new BattleUnitAttackHitEvent(dragon.Id, secondDefender.Id, new UnitAttackDefinitionId("dragon"), 5),
+            new BattleUnitAttackHitEvent(dragon.Id, secondDefender.Id, new UnitAttackDefinitionId("dragon"), 5, 0),
             new BattleUnitTurnEndingEvent(dragon.Id),
             new BattleUnitTurnEndedEvent(dragon.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(firstDefender.Id, BattleUnitTurnType.Normal))
@@ -215,11 +215,11 @@ public sealed class BattleEngineAccuracyReductionTests
         engine.CheckCommand(new BattleAttackCommand(archmage.Id, new BattleAttackUnitTarget(firstDefender.Id)), [
             new BattleUnitAttackEvent(archmage.Id, new BattleAttackUnitTarget(firstDefender.Id), [archmageDefinition.Attack.Id, ringAttack.Id]),
             new BattleUnitAttackedEvent(archmage.Id, firstDefender.Id, archmageDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(archmage.Id, firstDefender.Id, archmageDefinition.Attack.Id, 5),
+            new BattleUnitAttackHitEvent(archmage.Id, firstDefender.Id, archmageDefinition.Attack.Id, 5, 0),
             new BattleUnitAttackedEvent(archmage.Id, secondDefender.Id, archmageDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(archmage.Id, secondDefender.Id, archmageDefinition.Attack.Id, 5),
+            new BattleUnitAttackHitEvent(archmage.Id, secondDefender.Id, archmageDefinition.Attack.Id, 5, 0),
             new BattleUnitAttackedEvent(archmage.Id, firstDefender.Id, ringAttack.Id),
-            new BattleUnitAttackHitEvent(archmage.Id, firstDefender.Id, ringAttack.Id, 3),
+            new BattleUnitAttackHitEvent(archmage.Id, firstDefender.Id, ringAttack.Id, 3, 0),
             new BattleUnitAttackedEvent(archmage.Id, secondDefender.Id, ringAttack.Id),
             new BattleUnitAttackMissedEvent(archmage.Id, secondDefender.Id, ringAttack.Id),
             new BattleUnitTurnEndingEvent(archmage.Id),
@@ -271,7 +271,7 @@ public sealed class BattleEngineAccuracyReductionTests
         engine.CheckCommand(new BattleAttackCommand(archmage.Id, new BattleAttackUnitTarget(firstDefender.Id)), [
             new BattleUnitAttackEvent(archmage.Id, new BattleAttackUnitTarget(firstDefender.Id), [new UnitAttackDefinitionId("archmage")]),
             new BattleUnitAttackedEvent(archmage.Id, secondDefender.Id, new UnitAttackDefinitionId("archmage")),
-            new BattleUnitAttackHitEvent(archmage.Id, secondDefender.Id, new UnitAttackDefinitionId("archmage"), 5),
+            new BattleUnitAttackHitEvent(archmage.Id, secondDefender.Id, new UnitAttackDefinitionId("archmage"), 5, 0),
             new BattleUnitAttackedEvent(archmage.Id, firstDefender.Id, new UnitAttackDefinitionId("archmage")),
             new BattleUnitAttackMissedEvent(archmage.Id, firstDefender.Id, new UnitAttackDefinitionId("archmage")),
             new BattleUnitTurnEndingEvent(archmage.Id),

@@ -40,7 +40,7 @@ public sealed class BattleEngineExperienceTests
         engine.CheckCommand(new BattleAttackCommand(attacker1.Id, new BattleAttackUnitTarget(defender.Id)), [
             new BattleUnitAttackEvent(attacker1.Id, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("attacker")]),
             new BattleUnitAttackedEvent(attacker1.Id, defender.Id, new UnitAttackDefinitionId("attacker")),
-            new BattleUnitAttackHitEvent(attacker1.Id, defender.Id, new UnitAttackDefinitionId("attacker"), 10),
+            new BattleUnitAttackHitEvent(attacker1.Id, defender.Id, new UnitAttackDefinitionId("attacker"), 10, 0),
             new BattleUnitDiedEvent(defender.Id),
             new BattleUnitExperienceGainedEvent(attacker1.Id, 2),
             new BattleUnitExperienceGainedEvent(attacker2.Id, 2),
@@ -107,7 +107,7 @@ public sealed class BattleEngineExperienceTests
         engine.CheckCommand(new BattleAttackCommand(defender.Id, new BattleAttackUnitTarget(doomed.Id)), [
             new BattleUnitAttackEvent(defender.Id, new BattleAttackUnitTarget(doomed.Id), [new UnitAttackDefinitionId("defender")]),
             new BattleUnitAttackedEvent(defender.Id, doomed.Id, new UnitAttackDefinitionId("defender")),
-            new BattleUnitAttackHitEvent(defender.Id, doomed.Id, new UnitAttackDefinitionId("defender"), 10),
+            new BattleUnitAttackHitEvent(defender.Id, doomed.Id, new UnitAttackDefinitionId("defender"), 10, 0),
             new BattleUnitDiedEvent(doomed.Id),
             new BattleUnitTurnEndingEvent(defender.Id),
             new BattleUnitTurnEndedEvent(defender.Id),
@@ -117,7 +117,7 @@ public sealed class BattleEngineExperienceTests
         engine.CheckCommand(new BattleAttackCommand(survivor.Id, new BattleAttackUnitTarget(defender.Id)), [
             new BattleUnitAttackEvent(survivor.Id, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("survivor")]),
             new BattleUnitAttackedEvent(survivor.Id, defender.Id, new UnitAttackDefinitionId("survivor")),
-            new BattleUnitAttackHitEvent(survivor.Id, defender.Id, new UnitAttackDefinitionId("survivor"), 10),
+            new BattleUnitAttackHitEvent(survivor.Id, defender.Id, new UnitAttackDefinitionId("survivor"), 10, 0),
             new BattleUnitDiedEvent(defender.Id),
             new BattleUnitExperienceGainedEvent(survivor.Id, 6),
             new BattleUnitTurnEndingEvent(survivor.Id),
@@ -184,11 +184,11 @@ public sealed class BattleEngineExperienceTests
         engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(firstDefender.Id)), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(firstDefender.Id), [new UnitAttackDefinitionId("attacker")]),
             new BattleUnitAttackedEvent(attacker.Id, secondDefender.Id, new UnitAttackDefinitionId("attacker")),
-            new BattleUnitAttackHitEvent(attacker.Id, secondDefender.Id, new UnitAttackDefinitionId("attacker"), 10),
+            new BattleUnitAttackHitEvent(attacker.Id, secondDefender.Id, new UnitAttackDefinitionId("attacker"), 10, 0),
             new BattleUnitDiedEvent(secondDefender.Id),
             new BattleUnitExperienceGainedEvent(attacker.Id, 3),
             new BattleUnitAttackedEvent(attacker.Id, firstDefender.Id, new UnitAttackDefinitionId("attacker")),
-            new BattleUnitAttackHitEvent(attacker.Id, firstDefender.Id, new UnitAttackDefinitionId("attacker"), 10),
+            new BattleUnitAttackHitEvent(attacker.Id, firstDefender.Id, new UnitAttackDefinitionId("attacker"), 10, 0),
             new BattleUnitDiedEvent(firstDefender.Id),
             new BattleUnitExperienceGainedEvent(attacker.Id, 5),
             new BattleUnitTurnEndingEvent(attacker.Id),
@@ -255,7 +255,7 @@ public sealed class BattleEngineExperienceTests
         engine.CheckCommand(new BattleAttackCommand(summon.Id, new BattleAttackUnitTarget(defender.Id)), [
             new BattleUnitAttackEvent(summon.Id, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("summon")]),
             new BattleUnitAttackedEvent(summon.Id, defender.Id, new UnitAttackDefinitionId("summon")),
-            new BattleUnitAttackHitEvent(summon.Id, defender.Id, new UnitAttackDefinitionId("summon"), 10),
+            new BattleUnitAttackHitEvent(summon.Id, defender.Id, new UnitAttackDefinitionId("summon"), 10, 0),
             new BattleUnitDiedEvent(defender.Id),
             new BattleUnitExperienceGainedEvent(soldier.Id, 3),
             new BattleUnitTurnEndingEvent(summon.Id),
@@ -320,7 +320,7 @@ public sealed class BattleEngineExperienceTests
         engine.CheckCommand(new BattleAttackCommand(slayer.Id, new BattleAttackUnitTarget(impId)), [
             new BattleUnitAttackEvent(slayer.Id, new BattleAttackUnitTarget(impId), [new UnitAttackDefinitionId("slayer")]),
             new BattleUnitAttackedEvent(slayer.Id, impId, new UnitAttackDefinitionId("slayer")),
-            new BattleUnitAttackHitEvent(slayer.Id, impId, new UnitAttackDefinitionId("slayer"), 10),
+            new BattleUnitAttackHitEvent(slayer.Id, impId, new UnitAttackDefinitionId("slayer"), 10, 0),
             new BattleUnitDiedEvent(impId),
             new BattleUnitExperienceGainedEvent(slayer.Id, 6),
             new BattleUnitTurnEndingEvent(slayer.Id),
@@ -377,7 +377,7 @@ public sealed class BattleEngineExperienceTests
         engine.CheckCommand(new BattleAttackCommand(leader.Id, new BattleAttackUnitTarget(defender.Id)), [
             new BattleUnitAttackEvent(leader.Id, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("leader")]),
             new BattleUnitAttackedEvent(leader.Id, defender.Id, new UnitAttackDefinitionId("leader")),
-            new BattleUnitAttackHitEvent(leader.Id, defender.Id, new UnitAttackDefinitionId("leader"), 10),
+            new BattleUnitAttackHitEvent(leader.Id, defender.Id, new UnitAttackDefinitionId("leader"), 10, 0),
             new BattleUnitDiedEvent(defender.Id),
             new BattleUnitExperienceGainedEvent(leader.Id, 10),
             new BattleUnitTurnEndingEvent(leader.Id),
@@ -413,7 +413,7 @@ public sealed class BattleEngineExperienceTests
         engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(defender.Id)), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("attacker")]),
             new BattleUnitAttackedEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker")),
-            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker"), 10),
+            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker"), 10, 0),
             new BattleUnitDiedEvent(defender.Id),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleRoundEndedEvent(),
@@ -456,7 +456,7 @@ public sealed class BattleEngineExperienceTests
         engine.CheckCommand(new BattleAttackCommand(leader.Id, new BattleAttackUnitTarget(defender.Id)), [
             new BattleUnitAttackEvent(leader.Id, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("leader")]),
             new BattleUnitAttackedEvent(leader.Id, defender.Id, new UnitAttackDefinitionId("leader")),
-            new BattleUnitAttackHitEvent(leader.Id, defender.Id, new UnitAttackDefinitionId("leader"), 10),
+            new BattleUnitAttackHitEvent(leader.Id, defender.Id, new UnitAttackDefinitionId("leader"), 10, 0),
             new BattleUnitDiedEvent(defender.Id),
             new BattleUnitExperienceGainedEvent(ally.Id, 5),
             new BattleUnitTurnEndingEvent(leader.Id),
@@ -514,7 +514,7 @@ public sealed class BattleEngineExperienceTests
         engine.CheckCommand(new BattleAttackCommand(thief.Id, new BattleAttackUnitTarget(defender.Id)), [
             new BattleUnitAttackEvent(thief.Id, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("thief")]),
             new BattleUnitAttackedEvent(thief.Id, defender.Id, new UnitAttackDefinitionId("thief")),
-            new BattleUnitAttackHitEvent(thief.Id, defender.Id, new UnitAttackDefinitionId("thief"), 10),
+            new BattleUnitAttackHitEvent(thief.Id, defender.Id, new UnitAttackDefinitionId("thief"), 10, 0),
             new BattleUnitDiedEvent(defender.Id),
             new BattleUnitExperienceGainedEvent(ally.Id, 5),
             new BattleUnitTurnEndingEvent(thief.Id),
@@ -640,7 +640,7 @@ public sealed class BattleEngineExperienceTests
         engine.CheckCommand(new BattleAttackCommand(slayer.Id, new BattleAttackUnitTarget(impId)), [
             new BattleUnitAttackEvent(slayer.Id, new BattleAttackUnitTarget(impId), [new UnitAttackDefinitionId("slayer")]),
             new BattleUnitAttackedEvent(slayer.Id, impId, new UnitAttackDefinitionId("slayer")),
-            new BattleUnitAttackHitEvent(slayer.Id, impId, new UnitAttackDefinitionId("slayer"), 10),
+            new BattleUnitAttackHitEvent(slayer.Id, impId, new UnitAttackDefinitionId("slayer"), 10, 0),
             new BattleUnitDiedEvent(impId),
             new BattleUnitExperienceGainedEvent(slayer.Id, 3),
             new BattleUnitTurnEndingEvent(slayer.Id),
@@ -698,7 +698,7 @@ public sealed class BattleEngineExperienceTests
         engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(defender.Id)), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("attacker")]),
             new BattleUnitAttackedEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker")),
-            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker"), 10),
+            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker"), 10, 0),
             new BattleUnitDiedEvent(defender.Id),
             new BattleUnitExperienceGainedEvent(attacker.Id, 100),
             new BattleUnitTurnEndingEvent(attacker.Id),

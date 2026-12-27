@@ -113,7 +113,7 @@ public sealed class BattleEngineAiActionTests
         engine.CheckCommand(new BattleAiActionCommand(CanUseItems: true), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(defender.Id), [attackerDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(attacker.Id, defender.Id, attackerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, attackerDefinition.Attack.Id, 5),
+            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, attackerDefinition.Attack.Id, 5, 0),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(defender.Id, BattleUnitTurnType.Normal))
@@ -143,7 +143,7 @@ public sealed class BattleEngineAiActionTests
         engine.CheckCommand(new BattleAiActionCommand(CanUseItems: true), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(wounded.Id), [attackerDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(attacker.Id, wounded.Id, attackerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(attacker.Id, wounded.Id, attackerDefinition.Attack.Id, 5),
+            new BattleUnitAttackHitEvent(attacker.Id, wounded.Id, attackerDefinition.Attack.Id, 5, 0),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(defender.Id, BattleUnitTurnType.Normal))
@@ -173,7 +173,7 @@ public sealed class BattleEngineAiActionTests
         engine.CheckCommand(new BattleAiActionCommand(CanUseItems: true), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(target.Id), [attackerDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(attacker.Id, target.Id, attackerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(attacker.Id, target.Id, attackerDefinition.Attack.Id, 5),
+            new BattleUnitAttackHitEvent(attacker.Id, target.Id, attackerDefinition.Attack.Id, 5, 0),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(defending.Id, BattleUnitTurnType.Normal))
@@ -206,7 +206,7 @@ public sealed class BattleEngineAiActionTests
         engine.CheckCommand(new BattleAiActionCommand(CanUseItems: true), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(reachable.Id), [attackerDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(attacker.Id, reachable.Id, attackerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(attacker.Id, reachable.Id, attackerDefinition.Attack.Id, 10),
+            new BattleUnitAttackHitEvent(attacker.Id, reachable.Id, attackerDefinition.Attack.Id, 10, 0),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(unreachable.Id, BattleUnitTurnType.Normal))
@@ -269,7 +269,7 @@ public sealed class BattleEngineAiActionTests
         engine.CheckCommand(new BattleAiActionCommand(CanUseItems: true), [
             new BattleUnitAttackEvent(healer.Id, new BattleAttackUnitTarget(heavilyWounded.Id), [healerDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(healer.Id, heavilyWounded.Id, healerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(healer.Id, heavilyWounded.Id, healerDefinition.Attack.Id, 0),
+            new BattleUnitAttackHitEvent(healer.Id, heavilyWounded.Id, healerDefinition.Attack.Id, 0, 0),
             new BattleUnitHealedEvent(heavilyWounded.Id, 30),
             new BattleUnitTurnEndingEvent(healer.Id),
             new BattleUnitTurnEndedEvent(healer.Id),
@@ -332,7 +332,7 @@ public sealed class BattleEngineAiActionTests
         engine.CheckCommand(new BattleAiActionCommand(CanUseItems: true), [
             new BattleUnitAttackEvent(booster.Id, new BattleAttackUnitTarget(unboosted.Id), [boosterDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(booster.Id, unboosted.Id, boosterDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(booster.Id, unboosted.Id, boosterDefinition.Attack.Id, 0),
+            new BattleUnitAttackHitEvent(booster.Id, unboosted.Id, boosterDefinition.Attack.Id, 0, 0),
             new BattleUnitEffectAppliedEvent(booster.Id, unboosted.Id, new BattleIncreaseDamageStatusEffect(25, false)),
             new BattleUnitTurnEndingEvent(booster.Id),
             new BattleUnitTurnEndedEvent(booster.Id),
@@ -365,7 +365,7 @@ public sealed class BattleEngineAiActionTests
         engine.CheckCommand(new BattleAiActionCommand(CanUseItems: true), [
             new BattleUnitAttackEvent(curer.Id, new BattleAttackUnitTarget(poisoned.Id), [curerDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(curer.Id, poisoned.Id, curerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(curer.Id, poisoned.Id, curerDefinition.Attack.Id, 0),
+            new BattleUnitAttackHitEvent(curer.Id, poisoned.Id, curerDefinition.Attack.Id, 0, 0),
             new BattleUnitCuredEvent(poisoned.Id),
             new BattleUnitTurnEndingEvent(curer.Id),
             new BattleUnitTurnEndedEvent(curer.Id),
@@ -398,7 +398,7 @@ public sealed class BattleEngineAiActionTests
         engine.CheckCommand(new BattleAiActionCommand(CanUseItems: true), [
             new BattleUnitAttackEvent(reviver.Id, new BattleAttackUnitTarget(corpse.Id), [reviverDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(reviver.Id, corpse.Id, reviverDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(reviver.Id, corpse.Id, reviverDefinition.Attack.Id, 0),
+            new BattleUnitAttackHitEvent(reviver.Id, corpse.Id, reviverDefinition.Attack.Id, 0, 0),
             new BattleUnitRevivedEvent(corpse.Id, 15),
             new BattleUnitTurnEndingEvent(reviver.Id),
             new BattleUnitTurnEndedEvent(reviver.Id),
@@ -497,7 +497,7 @@ public sealed class BattleEngineAiActionTests
         engine.CheckCommand(new BattleAiActionCommand(CanUseItems: true), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(defender.Id), [beastDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(attacker.Id, defender.Id, beastDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, beastDefinition.Attack.Id, 9),
+            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, beastDefinition.Attack.Id, 9, 0),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(defender.Id, BattleUnitTurnType.Normal))
@@ -527,7 +527,7 @@ public sealed class BattleEngineAiActionTests
         engine.CheckCommand(new BattleAiActionCommand(CanUseItems: true), [
             new BattleUnitAttackEvent(paralyzer.Id, new BattleAttackUnitTarget(strong.Id), [paralyzerDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(paralyzer.Id, strong.Id, paralyzerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(paralyzer.Id, strong.Id, paralyzerDefinition.Attack.Id, 0),
+            new BattleUnitAttackHitEvent(paralyzer.Id, strong.Id, paralyzerDefinition.Attack.Id, 0, 0),
             new BattleUnitEffectAppliedEvent(paralyzer.Id, strong.Id, new BattleParalyzeStatusEffect(1)),
             new BattleUnitTurnEndingEvent(paralyzer.Id),
             new BattleUnitTurnEndedEvent(paralyzer.Id),
@@ -562,7 +562,7 @@ public sealed class BattleEngineAiActionTests
         engine.CheckCommand(new BattleAiActionCommand(CanUseItems: true), [
             new BattleUnitAttackEvent(paralyzer.Id, new BattleAttackUnitTarget(weak.Id), [paralyzerDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(paralyzer.Id, weak.Id, paralyzerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(paralyzer.Id, weak.Id, paralyzerDefinition.Attack.Id, 0),
+            new BattleUnitAttackHitEvent(paralyzer.Id, weak.Id, paralyzerDefinition.Attack.Id, 0, 0),
             new BattleUnitEffectAppliedEvent(paralyzer.Id, weak.Id, new BattleParalyzeStatusEffect(1)),
             new BattleUnitTurnEndingEvent(paralyzer.Id),
             new BattleUnitTurnEndedEvent(paralyzer.Id),
@@ -603,7 +603,7 @@ public sealed class BattleEngineAiActionTests
         engine.CheckCommand(new BattleAiActionCommand(CanUseItems: true), [
             new BattleUnitAttackEvent(alchemist.Id, new BattleAttackUnitTarget(strong.Id), [alchemistDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(alchemist.Id, strong.Id, alchemistDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(alchemist.Id, strong.Id, alchemistDefinition.Attack.Id, 0),
+            new BattleUnitAttackHitEvent(alchemist.Id, strong.Id, alchemistDefinition.Attack.Id, 0, 0),
             new BattleUnitAttackGrantedEvent(strong.Id),
             new BattleUnitTurnEndingEvent(alchemist.Id),
             new BattleUnitTurnEndedEvent(alchemist.Id),
@@ -637,7 +637,7 @@ public sealed class BattleEngineAiActionTests
         engine.CheckCommand(new BattleAiActionCommand(CanUseItems: true), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(normal.Id), [attackerDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(attacker.Id, normal.Id, attackerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(attacker.Id, normal.Id, attackerDefinition.Attack.Id, 5),
+            new BattleUnitAttackHitEvent(attacker.Id, normal.Id, attackerDefinition.Attack.Id, 5, 0),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(normal.Id, BattleUnitTurnType.Normal))
@@ -670,7 +670,7 @@ public sealed class BattleEngineAiActionTests
         engine.CheckCommand(new BattleAiActionCommand(CanUseItems: true), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(unwarded.Id), [attackerDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(attacker.Id, unwarded.Id, attackerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(attacker.Id, unwarded.Id, attackerDefinition.Attack.Id, 5),
+            new BattleUnitAttackHitEvent(attacker.Id, unwarded.Id, attackerDefinition.Attack.Id, 5, 0),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(unwarded.Id, BattleUnitTurnType.Normal))
@@ -807,7 +807,7 @@ public sealed class BattleEngineAiActionTests
         engine.CheckCommand(new BattleAiActionCommand(CanUseItems: true), [
             new BattleUnitAttackEvent(transformer.Id, new BattleAttackUnitTarget(weak.Id), [transformerDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(transformer.Id, weak.Id, transformerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(transformer.Id, weak.Id, transformerDefinition.Attack.Id, 0),
+            new BattleUnitAttackHitEvent(transformer.Id, weak.Id, transformerDefinition.Attack.Id, 0, 0),
             new BattleUnitTransformAppliedEvent(transformer.Id, weak.Id, BattleTransformType.Transform, beastDefinition.Id, 1, 10, 10, null),
             new BattleUnitTurnEndingEvent(transformer.Id),
             new BattleUnitTurnEndedEvent(transformer.Id),
@@ -845,7 +845,7 @@ public sealed class BattleEngineAiActionTests
         engine.CheckCommand(new BattleAiActionCommand(CanUseItems: true), [
             new BattleUnitAttackEvent(transformer.Id, new BattleAttackUnitTarget(strong.Id), [transformerDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(transformer.Id, strong.Id, transformerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(transformer.Id, strong.Id, transformerDefinition.Attack.Id, 0),
+            new BattleUnitAttackHitEvent(transformer.Id, strong.Id, transformerDefinition.Attack.Id, 0, 0),
             new BattleUnitTransformAppliedEvent(transformer.Id, strong.Id, BattleTransformType.Transform, beastDefinition.Id, 1, 80, 80, null),
             new BattleUnitTurnEndingEvent(transformer.Id),
             new BattleUnitTurnEndedEvent(transformer.Id),
@@ -872,7 +872,7 @@ public sealed class BattleEngineAiActionTests
         engine.CheckCommand(new BattleAiActionCommand(CanUseItems: true), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(armored.Id), [attackerDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(attacker.Id, armored.Id, attackerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(attacker.Id, armored.Id, attackerDefinition.Attack.Id, 1),
+            new BattleUnitAttackHitEvent(attacker.Id, armored.Id, attackerDefinition.Attack.Id, 1, 0),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(armored.Id, BattleUnitTurnType.Normal))
@@ -941,7 +941,7 @@ public sealed class BattleEngineAiActionTests
         engine.CheckCommand(new BattleAiActionCommand(CanUseItems: false), [
             new BattleUnitAttackEvent(leader.Id, new BattleAttackUnitTarget(defender.Id), [leaderDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(leader.Id, defender.Id, leaderDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(leader.Id, defender.Id, leaderDefinition.Attack.Id, 10),
+            new BattleUnitAttackHitEvent(leader.Id, defender.Id, leaderDefinition.Attack.Id, 10, 0),
             new BattleUnitTurnEndingEvent(leader.Id),
             new BattleUnitTurnEndedEvent(leader.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(defender.Id, BattleUnitTurnType.Normal))
@@ -1008,7 +1008,7 @@ public sealed class BattleEngineAiActionTests
         engine.CheckCommand(new BattleAiActionCommand(CanUseItems: true), [
             new BattleUnitAttackEvent(leader.Id, new BattleAttackUnitTarget(defender.Id), [leaderDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(leader.Id, defender.Id, leaderDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(leader.Id, defender.Id, leaderDefinition.Attack.Id, 10),
+            new BattleUnitAttackHitEvent(leader.Id, defender.Id, leaderDefinition.Attack.Id, 10, 0),
             new BattleUnitTurnEndingEvent(leader.Id),
             new BattleUnitTurnEndedEvent(leader.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(defender.Id, BattleUnitTurnType.Normal))
@@ -1041,7 +1041,7 @@ public sealed class BattleEngineAiActionTests
         engine.CheckCommand(new BattleAiActionCommand(CanUseItems: true), [
             new BattleUnitAttackEvent(leader.Id, new BattleAttackUnitTarget(defender.Id), [leaderDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(leader.Id, defender.Id, leaderDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(leader.Id, defender.Id, leaderDefinition.Attack.Id, 10),
+            new BattleUnitAttackHitEvent(leader.Id, defender.Id, leaderDefinition.Attack.Id, 10, 0),
             new BattleUnitTurnEndingEvent(leader.Id),
             new BattleUnitTurnEndedEvent(leader.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(defender.Id, BattleUnitTurnType.Normal))
@@ -1076,7 +1076,7 @@ public sealed class BattleEngineAiActionTests
         engine.CheckCommand(new BattleAiActionCommand(CanUseItems: true), [
             new BattleUnitAttackEvent(leader.Id, new BattleAttackUnitTarget(defender.Id), [leaderDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(leader.Id, defender.Id, leaderDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(leader.Id, defender.Id, leaderDefinition.Attack.Id, 10),
+            new BattleUnitAttackHitEvent(leader.Id, defender.Id, leaderDefinition.Attack.Id, 10, 0),
             new BattleUnitDiedEvent(defender.Id),
             new BattleUnitTurnEndingEvent(leader.Id),
             new BattleUnitTurnEndedEvent(leader.Id),
@@ -1114,7 +1114,7 @@ public sealed class BattleEngineAiActionTests
         engine.CheckCommand(new BattleAiActionCommand(CanUseItems: true), [
             new BattleUnitAttackEvent(leader.Id, new BattleAttackUnitTarget(dragon.Id), [leaderDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(leader.Id, dragon.Id, leaderDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(leader.Id, dragon.Id, leaderDefinition.Attack.Id, 10),
+            new BattleUnitAttackHitEvent(leader.Id, dragon.Id, leaderDefinition.Attack.Id, 10, 0),
             new BattleUnitTurnEndingEvent(leader.Id),
             new BattleUnitTurnEndedEvent(leader.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(dragon.Id, BattleUnitTurnType.Normal))
@@ -1140,7 +1140,7 @@ public sealed class BattleEngineAiActionTests
         engine.CheckCommand(new BattleAiActionCommand(CanUseItems: true), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(enemy.Id), [attackerDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(attacker.Id, enemy.Id, attackerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(attacker.Id, enemy.Id, attackerDefinition.Attack.Id, 10),
+            new BattleUnitAttackHitEvent(attacker.Id, enemy.Id, attackerDefinition.Attack.Id, 10, 0),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(enemy.Id, BattleUnitTurnType.Normal))
@@ -1235,7 +1235,7 @@ public sealed class BattleEngineAiActionTests
         engine.CheckCommand(new BattleAiActionCommand(CanUseItems: true), [
             new BattleUnitAttackEvent(leader.Id, new BattleAttackUnitTarget(enemy.Id), [leaderDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(leader.Id, enemy.Id, leaderDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(leader.Id, enemy.Id, leaderDefinition.Attack.Id, 10),
+            new BattleUnitAttackHitEvent(leader.Id, enemy.Id, leaderDefinition.Attack.Id, 10, 0),
             new BattleUnitTurnEndingEvent(leader.Id),
             new BattleUnitTurnEndedEvent(leader.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(ally.Id, BattleUnitTurnType.Normal))
@@ -1266,7 +1266,7 @@ public sealed class BattleEngineAiActionTests
         engine.CheckCommand(new BattleAiActionCommand(CanUseItems: true), [
             new BattleUnitAttackEvent(leader.Id, new BattleAttackUnitTarget(enemy.Id), [leaderDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(leader.Id, enemy.Id, leaderDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(leader.Id, enemy.Id, leaderDefinition.Attack.Id, 10),
+            new BattleUnitAttackHitEvent(leader.Id, enemy.Id, leaderDefinition.Attack.Id, 10, 0),
             new BattleUnitTurnEndingEvent(leader.Id),
             new BattleUnitTurnEndedEvent(leader.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(ally.Id, BattleUnitTurnType.Normal))
@@ -1296,7 +1296,7 @@ public sealed class BattleEngineAiActionTests
         engine.CheckCommand(new BattleAiActionCommand(CanUseItems: true), [
             new BattleUnitAttackEvent(leader.Id, new BattleAttackUnitTarget(enemy.Id), [leaderDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(leader.Id, enemy.Id, leaderDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(leader.Id, enemy.Id, leaderDefinition.Attack.Id, 10),
+            new BattleUnitAttackHitEvent(leader.Id, enemy.Id, leaderDefinition.Attack.Id, 10, 0),
             new BattleUnitTurnEndingEvent(leader.Id),
             new BattleUnitTurnEndedEvent(leader.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(ally.Id, BattleUnitTurnType.Normal))
@@ -1326,7 +1326,7 @@ public sealed class BattleEngineAiActionTests
         engine.CheckCommand(new BattleAiActionCommand(CanUseItems: true), [
             new BattleUnitAttackEvent(leader.Id, new BattleAttackUnitTarget(enemy.Id), [leaderDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(leader.Id, enemy.Id, leaderDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(leader.Id, enemy.Id, leaderDefinition.Attack.Id, 1),
+            new BattleUnitAttackHitEvent(leader.Id, enemy.Id, leaderDefinition.Attack.Id, 1, 0),
             new BattleUnitTurnEndingEvent(leader.Id),
             new BattleUnitTurnEndedEvent(leader.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(ally.Id, BattleUnitTurnType.Normal))
@@ -1375,7 +1375,7 @@ public sealed class BattleEngineAiActionTests
         engine.CheckCommand(new BattleAiActionCommand(CanUseItems: true), [
             new BattleUnitAttackEvent(healer.Id, new BattleAttackUnitTarget(ally.Id), [new UnitAttackDefinitionId("healer-ward"), new UnitAttackDefinitionId("healer-heal")]),
             new BattleUnitAttackedEvent(healer.Id, ally.Id, new UnitAttackDefinitionId("healer-heal")),
-            new BattleUnitAttackHitEvent(healer.Id, ally.Id, new UnitAttackDefinitionId("healer-heal"), 0),
+            new BattleUnitAttackHitEvent(healer.Id, ally.Id, new UnitAttackDefinitionId("healer-heal"), 0, 0),
             new BattleUnitHealedEvent(ally.Id, 30),
             new BattleUnitTurnEndingEvent(healer.Id),
             new BattleUnitTurnEndedEvent(healer.Id),
@@ -1419,7 +1419,7 @@ public sealed class BattleEngineAiActionTests
         engine.CheckCommand(new BattleAiActionCommand(CanUseItems: true), [
             new BattleUnitAttackEvent(defender.Id, new BattleAttackUnitTarget(attacker.Id), [defenderDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(defender.Id, attacker.Id, defenderDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(defender.Id, attacker.Id, defenderDefinition.Attack.Id, 5),
+            new BattleUnitAttackHitEvent(defender.Id, attacker.Id, defenderDefinition.Attack.Id, 5, 0),
             new BattleUnitTurnEndingEvent(defender.Id),
             new BattleUnitTurnEndedEvent(defender.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(attacker.Id, BattleUnitTurnType.Resumed))
@@ -1428,7 +1428,7 @@ public sealed class BattleEngineAiActionTests
         engine.CheckCommand(new BattleAiActionCommand(CanUseItems: true), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(defender.Id), [attackerDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(attacker.Id, defender.Id, attackerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, attackerDefinition.Attack.Id, 15),
+            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, attackerDefinition.Attack.Id, 15, 0),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(healer.Id, BattleUnitTurnType.Resumed))
@@ -1437,7 +1437,7 @@ public sealed class BattleEngineAiActionTests
         engine.CheckCommand(new BattleAiActionCommand(CanUseItems: true), [
             new BattleUnitAttackEvent(healer.Id, new BattleAttackUnitTarget(defender.Id), [healerDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(healer.Id, defender.Id, healerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(healer.Id, defender.Id, healerDefinition.Attack.Id, 0),
+            new BattleUnitAttackHitEvent(healer.Id, defender.Id, healerDefinition.Attack.Id, 0, 0),
             new BattleUnitHealedEvent(defender.Id, 20),
             new BattleUnitTurnEndingEvent(healer.Id),
             new BattleUnitTurnEndedEvent(healer.Id),
@@ -1475,7 +1475,7 @@ public sealed class BattleEngineAiActionTests
         engine.CheckCommand(new BattleAiActionCommand(CanUseItems: true), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(defender.Id), [attackerDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(attacker.Id, defender.Id, attackerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, attackerDefinition.Attack.Id, 15),
+            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, attackerDefinition.Attack.Id, 15, 0),
             new BattleUnitDiedEvent(defender.Id),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
@@ -1506,7 +1506,7 @@ public sealed class BattleEngineAiActionTests
         engine.CheckCommand(new BattleAiActionCommand(CanUseItems: true), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(healer.Id), [attackerDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(attacker.Id, healer.Id, attackerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(attacker.Id, healer.Id, attackerDefinition.Attack.Id, 10),
+            new BattleUnitAttackHitEvent(attacker.Id, healer.Id, attackerDefinition.Attack.Id, 10, 0),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(healer.Id, BattleUnitTurnType.Normal))
@@ -1539,7 +1539,7 @@ public sealed class BattleEngineAiActionTests
         engine.CheckCommand(new BattleAiActionCommand(CanUseItems: true), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(defender.Id), [attackerDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(attacker.Id, defender.Id, attackerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, attackerDefinition.Attack.Id, 15),
+            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, attackerDefinition.Attack.Id, 15, 0),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(healer.Id, BattleUnitTurnType.Normal))
@@ -1572,7 +1572,7 @@ public sealed class BattleEngineAiActionTests
         engine.CheckCommand(new BattleAiActionCommand(CanUseItems: true), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(defender.Id), [attackerDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(attacker.Id, defender.Id, attackerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, attackerDefinition.Attack.Id, 15),
+            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, attackerDefinition.Attack.Id, 15, 0),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(healer.Id, BattleUnitTurnType.Normal))
@@ -1605,7 +1605,7 @@ public sealed class BattleEngineAiActionTests
         engine.CheckCommand(new BattleAiActionCommand(CanUseItems: true), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(defender.Id), [attackerDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(attacker.Id, defender.Id, attackerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, attackerDefinition.Attack.Id, 15),
+            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, attackerDefinition.Attack.Id, 15, 0),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(attacker.Id, BattleUnitTurnType.SecondAttack))
@@ -1614,7 +1614,7 @@ public sealed class BattleEngineAiActionTests
         engine.CheckCommand(new BattleAiActionCommand(CanUseItems: true), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(defender.Id), [attackerDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(attacker.Id, defender.Id, attackerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, attackerDefinition.Attack.Id, 15),
+            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, attackerDefinition.Attack.Id, 15, 0),
             new BattleUnitDiedEvent(defender.Id),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
@@ -1648,7 +1648,7 @@ public sealed class BattleEngineAiActionTests
         engine.CheckCommand(new BattleAiActionCommand(CanUseItems: true), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(defender.Id), [attackerDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(attacker.Id, defender.Id, attackerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, attackerDefinition.Attack.Id, 15),
+            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, attackerDefinition.Attack.Id, 15, 0),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(healer.Id, BattleUnitTurnType.Normal))
@@ -1722,7 +1722,7 @@ public sealed class BattleEngineAiActionTests
         engine.CheckCommand(new BattleAiActionCommand(CanUseItems: true), [
             new BattleUnitAttackEvent(ally.Id, new BattleAttackUnitTarget(defender.Id), [allyDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(ally.Id, defender.Id, allyDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(ally.Id, defender.Id, allyDefinition.Attack.Id, 5),
+            new BattleUnitAttackHitEvent(ally.Id, defender.Id, allyDefinition.Attack.Id, 5, 0),
             new BattleUnitTurnEndingEvent(ally.Id),
             new BattleUnitTurnEndedEvent(ally.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(defender.Id, BattleUnitTurnType.Normal))
@@ -1731,7 +1731,7 @@ public sealed class BattleEngineAiActionTests
         engine.CheckCommand(new BattleAiActionCommand(CanUseItems: true), [
             new BattleUnitAttackEvent(defender.Id, new BattleAttackUnitTarget(ally.Id), [defenderDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(defender.Id, ally.Id, defenderDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(defender.Id, ally.Id, defenderDefinition.Attack.Id, 10),
+            new BattleUnitAttackHitEvent(defender.Id, ally.Id, defenderDefinition.Attack.Id, 10, 0),
             new BattleUnitTurnEndingEvent(defender.Id),
             new BattleUnitTurnEndedEvent(defender.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(healer.Id, BattleUnitTurnType.Resumed))
@@ -1740,7 +1740,7 @@ public sealed class BattleEngineAiActionTests
         engine.CheckCommand(new BattleAiActionCommand(CanUseItems: true), [
             new BattleUnitAttackEvent(healer.Id, new BattleAttackUnitTarget(ally.Id), [healerDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(healer.Id, ally.Id, healerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(healer.Id, ally.Id, healerDefinition.Attack.Id, 0),
+            new BattleUnitAttackHitEvent(healer.Id, ally.Id, healerDefinition.Attack.Id, 0, 0),
             new BattleUnitHealedEvent(ally.Id, 25),
             new BattleUnitTurnEndingEvent(healer.Id),
             new BattleUnitTurnEndedEvent(healer.Id),
@@ -1801,7 +1801,7 @@ public sealed class BattleEngineAiActionTests
         engine.CheckCommand(new BattleAiActionCommand(CanUseItems: true), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(summoner.Id), [attackerDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(attacker.Id, summoner.Id, attackerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(attacker.Id, summoner.Id, attackerDefinition.Attack.Id, 5),
+            new BattleUnitAttackHitEvent(attacker.Id, summoner.Id, attackerDefinition.Attack.Id, 5, 0),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(summoner.Id, BattleUnitTurnType.Normal))
@@ -1834,7 +1834,7 @@ public sealed class BattleEngineAiActionTests
         engine.CheckCommand(new BattleAiActionCommand(CanUseItems: true), [
             new BattleUnitAttackEvent(leader.Id, new BattleAttackUnitTarget(defender.Id), [leaderDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(leader.Id, defender.Id, leaderDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(leader.Id, defender.Id, leaderDefinition.Attack.Id, 120),
+            new BattleUnitAttackHitEvent(leader.Id, defender.Id, leaderDefinition.Attack.Id, 120, 0),
             new BattleUnitTurnEndingEvent(leader.Id),
             new BattleUnitTurnEndedEvent(leader.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(defender.Id, BattleUnitTurnType.Normal))
@@ -1871,7 +1871,7 @@ public sealed class BattleEngineAiActionTests
         engine.CheckCommand(new BattleAiActionCommand(CanUseItems: true), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(healer.Id), [attackerDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(attacker.Id, healer.Id, attackerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(attacker.Id, healer.Id, attackerDefinition.Attack.Id, 5),
+            new BattleUnitAttackHitEvent(attacker.Id, healer.Id, attackerDefinition.Attack.Id, 5, 0),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(fighter.Id, BattleUnitTurnType.Normal))
@@ -1946,7 +1946,7 @@ public sealed class BattleEngineAiActionTests
         engine.CheckCommand(new BattleAiActionCommand(CanUseItems: true), [
             new BattleUnitAttackEvent(leader.Id, new BattleAttackUnitTarget(defender.Id), [leaderDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(leader.Id, defender.Id, leaderDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(leader.Id, defender.Id, leaderDefinition.Attack.Id, 10),
+            new BattleUnitAttackHitEvent(leader.Id, defender.Id, leaderDefinition.Attack.Id, 10, 0),
             new BattleUnitTurnEndingEvent(leader.Id),
             new BattleUnitTurnEndedEvent(leader.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(defender.Id, BattleUnitTurnType.Normal))
@@ -1983,7 +1983,7 @@ public sealed class BattleEngineAiActionTests
         engine.CheckCommand(new BattleAiActionCommand(CanUseItems: false), [
             new BattleUnitAttackEvent(leader.Id, new BattleAttackUnitTarget(defender.Id), [leaderDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(leader.Id, defender.Id, leaderDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(leader.Id, defender.Id, leaderDefinition.Attack.Id, 10),
+            new BattleUnitAttackHitEvent(leader.Id, defender.Id, leaderDefinition.Attack.Id, 10, 0),
             new BattleUnitTurnEndingEvent(leader.Id),
             new BattleUnitTurnEndedEvent(leader.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(defender.Id, BattleUnitTurnType.Normal))
@@ -2021,10 +2021,10 @@ public sealed class BattleEngineAiActionTests
         engine.CheckCommand(new BattleAiActionCommand(CanUseItems: true), [
             new BattleItemUsedEvent(BattleSide.Attacker, LeaderEquipmentSlot.Battle1, talisman.Id, leader.Id, new BattleAttackUnitTarget(weak.Id)),
             new BattleUnitAttackedEvent(leader.Id, weak.Id, fireAttack.Id),
-            new BattleUnitAttackHitEvent(leader.Id, weak.Id, fireAttack.Id, 25),
+            new BattleUnitAttackHitEvent(leader.Id, weak.Id, fireAttack.Id, 25, 0),
             new BattleUnitDiedEvent(weak.Id),
             new BattleUnitAttackedEvent(leader.Id, strong.Id, fireAttack.Id),
-            new BattleUnitAttackHitEvent(leader.Id, strong.Id, fireAttack.Id, 25),
+            new BattleUnitAttackHitEvent(leader.Id, strong.Id, fireAttack.Id, 25, 0),
             new BattleUnitTurnEndingEvent(leader.Id),
             new BattleUnitTurnEndedEvent(leader.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(strong.Id, BattleUnitTurnType.Normal))
@@ -2064,7 +2064,7 @@ public sealed class BattleEngineAiActionTests
         engine.CheckCommand(new BattleAiActionCommand(CanUseItems: true), [
             new BattleItemUsedEvent(BattleSide.Attacker, LeaderEquipmentSlot.Battle1, talisman.Id, leader.Id, new BattleAttackUnitTarget(strong.Id)),
             new BattleUnitAttackedEvent(leader.Id, strong.Id, paralyzeAttack.Id),
-            new BattleUnitAttackHitEvent(leader.Id, strong.Id, paralyzeAttack.Id, 0),
+            new BattleUnitAttackHitEvent(leader.Id, strong.Id, paralyzeAttack.Id, 0, 0),
             new BattleUnitEffectAppliedEvent(leader.Id, strong.Id, new BattleParalyzeStatusEffect(1)),
             new BattleUnitTurnEndingEvent(leader.Id),
             new BattleUnitTurnEndedEvent(leader.Id),
@@ -2105,7 +2105,7 @@ public sealed class BattleEngineAiActionTests
         engine.CheckCommand(new BattleAiActionCommand(CanUseItems: true), [
             new BattleUnitAttackEvent(leader.Id, new BattleAttackUnitTarget(weak.Id), [leaderDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(leader.Id, weak.Id, leaderDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(leader.Id, weak.Id, leaderDefinition.Attack.Id, 10),
+            new BattleUnitAttackHitEvent(leader.Id, weak.Id, leaderDefinition.Attack.Id, 10, 0),
             new BattleUnitDiedEvent(weak.Id),
             new BattleUnitTurnEndingEvent(leader.Id),
             new BattleUnitTurnEndedEvent(leader.Id),
@@ -2154,7 +2154,7 @@ public sealed class BattleEngineAiActionTests
         engine.CheckCommand(new BattleAiActionCommand(CanUseItems: true), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(defender.Id), [bite.Id]),
             new BattleUnitAttackedEvent(attacker.Id, defender.Id, bite.Id),
-            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, bite.Id, 9),
+            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, bite.Id, 9, 0),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(defender.Id, BattleUnitTurnType.Normal))
@@ -2303,7 +2303,7 @@ public sealed class BattleEngineAiActionTests
         engine.CheckCommand(new BattleAiActionCommand(CanUseItems: true), [
             new BattleUnitAttackEvent(leader.Id, new BattleAttackUnitTarget(enemy.Id), [leaderDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(leader.Id, enemy.Id, leaderDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(leader.Id, enemy.Id, leaderDefinition.Attack.Id, 0),
+            new BattleUnitAttackHitEvent(leader.Id, enemy.Id, leaderDefinition.Attack.Id, 0, 0),
             new BattleUnitRetreatingEvent(enemy.Id, 1),
             new BattleUnitTurnEndingEvent(leader.Id),
             new BattleUnitTurnEndedEvent(leader.Id),
@@ -2402,7 +2402,7 @@ public sealed class BattleEngineAiActionTests
         engine.CheckCommand(new BattleAiActionCommand(CanUseItems: true), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(fighter.Id), [attackerDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(attacker.Id, fighter.Id, attackerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(attacker.Id, fighter.Id, attackerDefinition.Attack.Id, 4),
+            new BattleUnitAttackHitEvent(attacker.Id, fighter.Id, attackerDefinition.Attack.Id, 4, 0),
             new BattleUnitDiedEvent(fighter.Id),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),

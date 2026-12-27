@@ -1409,6 +1409,8 @@
 
   <SolidColorBrush x:Key="BattleFeedbackDamageOverlayBrush" Color="{x:Static local:Theme+Battle+Feedback.DamageOverlayColor}" />
   <SolidColorBrush x:Key="BattleFeedbackDamageTextBrush" Color="{x:Static local:Theme+Battle+Feedback.DamageTextColor}" />
+  <SolidColorBrush x:Key="BattleFeedbackCriticalDamageOverlayBrush" Color="{x:Static local:Theme+Battle+Feedback.CriticalDamageOverlayColor}" />
+  <SolidColorBrush x:Key="BattleFeedbackCriticalDamageTextBrush" Color="{x:Static local:Theme+Battle+Feedback.CriticalDamageTextColor}" />
   <SolidColorBrush x:Key="BattleFeedbackMissOverlayBrush" Color="{x:Static local:Theme+Battle+Feedback.MissOverlayColor}" />
   <SolidColorBrush x:Key="BattleFeedbackMissTextBrush" Color="{x:Static local:Theme+Battle+Feedback.MissTextColor}" />
   <SolidColorBrush x:Key="BattleFeedbackWardOverlayBrush" Color="{x:Static local:Theme+Battle+Feedback.WardOverlayColor}" />

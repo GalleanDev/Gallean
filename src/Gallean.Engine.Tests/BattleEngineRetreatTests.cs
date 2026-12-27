@@ -243,7 +243,7 @@ public sealed class BattleEngineRetreatTests
         engine.CheckCommand(new BattleAttackCommand(enemy.Id, new BattleAttackUnitTarget(retreating.Id)), [
             new BattleUnitAttackEvent(enemy.Id, new BattleAttackUnitTarget(retreating.Id), [new UnitAttackDefinitionId("enemy")]),
             new BattleUnitAttackedEvent(enemy.Id, retreating.Id, new UnitAttackDefinitionId("enemy")),
-            new BattleUnitAttackHitEvent(enemy.Id, retreating.Id, new UnitAttackDefinitionId("enemy"), 20),
+            new BattleUnitAttackHitEvent(enemy.Id, retreating.Id, new UnitAttackDefinitionId("enemy"), 20, 0),
             new BattleUnitTurnEndingEvent(enemy.Id),
             new BattleUnitTurnEndedEvent(enemy.Id),
             new BattleRoundEndedEvent(),
@@ -289,7 +289,7 @@ public sealed class BattleEngineRetreatTests
         engine.CheckCommand(new BattleAttackCommand(enemy.Id, new BattleAttackUnitTarget(fragile.Id)), [
             new BattleUnitAttackEvent(enemy.Id, new BattleAttackUnitTarget(fragile.Id), [new UnitAttackDefinitionId("enemy")]),
             new BattleUnitAttackedEvent(enemy.Id, fragile.Id, new UnitAttackDefinitionId("enemy")),
-            new BattleUnitAttackHitEvent(enemy.Id, fragile.Id, new UnitAttackDefinitionId("enemy"), 20),
+            new BattleUnitAttackHitEvent(enemy.Id, fragile.Id, new UnitAttackDefinitionId("enemy"), 20, 0),
             new BattleUnitDiedEvent(fragile.Id),
             new BattleUnitTurnEndingEvent(enemy.Id),
             new BattleRoundEndedEvent(),
@@ -454,7 +454,7 @@ public sealed class BattleEngineRetreatTests
         engine.CheckCommand(new BattleAttackCommand(mage.Id, new BattleAttackUnitTarget(staying.Id)), [
             new BattleUnitAttackEvent(mage.Id, new BattleAttackUnitTarget(staying.Id), [new UnitAttackDefinitionId("mage")]),
             new BattleUnitAttackedEvent(mage.Id, staying.Id, new UnitAttackDefinitionId("mage")),
-            new BattleUnitAttackHitEvent(mage.Id, staying.Id, new UnitAttackDefinitionId("mage"), 5),
+            new BattleUnitAttackHitEvent(mage.Id, staying.Id, new UnitAttackDefinitionId("mage"), 5, 0),
             new BattleUnitTurnEndingEvent(mage.Id),
             new BattleUnitTurnEndedEvent(mage.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(staying.Id, BattleUnitTurnType.Normal))

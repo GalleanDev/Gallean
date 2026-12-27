@@ -87,7 +87,7 @@ public sealed class BattleEngineIntimidationTests
         engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(large.Id)), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(large.Id), [new UnitAttackDefinitionId("attacker")]),
             new BattleUnitAttackedEvent(attacker.Id, large.Id, new UnitAttackDefinitionId("attacker")),
-            new BattleUnitAttackHitEvent(attacker.Id, large.Id, new UnitAttackDefinitionId("attacker"), 4),
+            new BattleUnitAttackHitEvent(attacker.Id, large.Id, new UnitAttackDefinitionId("attacker"), 4, 0),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(large.Id, BattleUnitTurnType.Normal))

@@ -291,6 +291,13 @@ internal sealed partial class BattleAnimationStateBuilder(
             }
 
             AddHitpoints(target, attack.Strike, Math.Max(0, target.CurrentHitpoints - ev.Damage));
+            AddFeedback(target, attack.Strike, new Feedback(FeedbackType.Damage, $"-{ev.Damage - ev.CriticalDamage}"));
+
+            if (ev.CriticalDamage > 0)
+            {
+                AddFeedback(target, attack.Strike, new Feedback(FeedbackType.CriticalDamage, Tr("-{0} Crit", ev.CriticalDamage)));
+            }
+
             int soundVariant = random.Next(AssetSoundKey.BattleUnitDamaged.VariantCount);
             int soundRoll = random.Next(ChanceMax);
 

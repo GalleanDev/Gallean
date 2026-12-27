@@ -29,7 +29,7 @@ public sealed class BattleEngineDisableAttackTests
         engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(defender.Id)), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("attacker")]),
             new BattleUnitAttackedEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker")),
-            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker"), 0),
+            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker"), 0, 0),
             new BattleUnitEffectAppliedEvent(attacker.Id, defender.Id, new BattleParalyzeStatusEffect(1)),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
@@ -114,7 +114,7 @@ public sealed class BattleEngineDisableAttackTests
         engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(defender.Id)), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("attacker")]),
             new BattleUnitAttackedEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker")),
-            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker"), 0),
+            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker"), 0, 0),
             new BattleUnitEffectAppliedEvent(attacker.Id, defender.Id, new BattlePetrifyStatusEffect(1)),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
@@ -172,7 +172,7 @@ public sealed class BattleEngineDisableAttackTests
         engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(defender.Id)), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("attacker")]),
             new BattleUnitAttackedEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker")),
-            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker"), 0),
+            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker"), 0, 0),
             new BattleUnitEffectAppliedEvent(attacker.Id, defender.Id, new BattleParalyzeStatusEffect(3)),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
@@ -394,7 +394,7 @@ public sealed class BattleEngineDisableAttackTests
         engine.CheckCommand(new BattleAttackCommand(warrior.Id, new BattleAttackUnitTarget(victim.Id)), [
             new BattleUnitAttackEvent(warrior.Id, new BattleAttackUnitTarget(victim.Id), [new UnitAttackDefinitionId("warrior")]),
             new BattleUnitAttackedEvent(warrior.Id, victim.Id, new UnitAttackDefinitionId("warrior")),
-            new BattleUnitAttackHitEvent(warrior.Id, victim.Id, new UnitAttackDefinitionId("warrior"), 10),
+            new BattleUnitAttackHitEvent(warrior.Id, victim.Id, new UnitAttackDefinitionId("warrior"), 10, 0),
             new BattleUnitDiedEvent(victim.Id),
             new BattleUnitTurnEndingEvent(warrior.Id),
             new BattleRoundEndedEvent(),
@@ -459,7 +459,7 @@ public sealed class BattleEngineDisableAttackTests
         engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(defender.Id)), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("attacker")]),
             new BattleUnitAttackedEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker")),
-            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker"), 0),
+            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker"), 0, 0),
             new BattleUnitEffectAppliedEvent(attacker.Id, defender.Id, new BattleParalyzeStatusEffect(3)),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
@@ -525,10 +525,10 @@ public sealed class BattleEngineDisableAttackTests
         engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(lucky.Id)), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(lucky.Id), [new UnitAttackDefinitionId("attacker")]),
             new BattleUnitAttackedEvent(attacker.Id, unlucky.Id, new UnitAttackDefinitionId("attacker")),
-            new BattleUnitAttackHitEvent(attacker.Id, unlucky.Id, new UnitAttackDefinitionId("attacker"), 0),
+            new BattleUnitAttackHitEvent(attacker.Id, unlucky.Id, new UnitAttackDefinitionId("attacker"), 0, 0),
             new BattleUnitEffectAppliedEvent(attacker.Id, unlucky.Id, new BattleParalyzeStatusEffect(1)),
             new BattleUnitAttackedEvent(attacker.Id, lucky.Id, new UnitAttackDefinitionId("attacker")),
-            new BattleUnitAttackHitEvent(attacker.Id, lucky.Id, new UnitAttackDefinitionId("attacker"), 0),
+            new BattleUnitAttackHitEvent(attacker.Id, lucky.Id, new UnitAttackDefinitionId("attacker"), 0, 0),
             new BattleUnitEffectAppliedEvent(attacker.Id, lucky.Id, new BattleParalyzeStatusEffect(3)),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),

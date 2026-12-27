@@ -126,6 +126,7 @@ internal static class BattleUnitState
     public enum FeedbackType
     {
         Damage,
+        CriticalDamage,
         Miss,
         Ward,
         Heal,

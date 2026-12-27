@@ -33,7 +33,7 @@ public sealed class BattleEngineUnitUpgradeTests
         engine.CheckCommand(new BattleAttackCommand(squire.Id, new BattleAttackUnitTarget(defender.Id)), [
             new BattleUnitAttackEvent(squire.Id, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("squire")]),
             new BattleUnitAttackedEvent(squire.Id, defender.Id, new UnitAttackDefinitionId("squire")),
-            new BattleUnitAttackHitEvent(squire.Id, defender.Id, new UnitAttackDefinitionId("squire"), 10),
+            new BattleUnitAttackHitEvent(squire.Id, defender.Id, new UnitAttackDefinitionId("squire"), 10, 0),
             new BattleUnitDiedEvent(defender.Id),
             new BattleUnitExperienceGainedEvent(squire.Id, 5),
             new BattleUnitTurnEndingEvent(squire.Id),
@@ -66,7 +66,7 @@ public sealed class BattleEngineUnitUpgradeTests
         engine.CheckCommand(new BattleAttackCommand(squire.Id, new BattleAttackUnitTarget(defender.Id)), [
             new BattleUnitAttackEvent(squire.Id, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("squire")]),
             new BattleUnitAttackedEvent(squire.Id, defender.Id, new UnitAttackDefinitionId("squire")),
-            new BattleUnitAttackHitEvent(squire.Id, defender.Id, new UnitAttackDefinitionId("squire"), 10),
+            new BattleUnitAttackHitEvent(squire.Id, defender.Id, new UnitAttackDefinitionId("squire"), 10, 0),
             new BattleUnitDiedEvent(defender.Id),
             new BattleUnitExperienceGainedEvent(squire.Id, 5),
             new BattleUnitTurnEndingEvent(squire.Id),
@@ -104,7 +104,7 @@ public sealed class BattleEngineUnitUpgradeTests
         engine.CheckCommand(new BattleAttackCommand(guard.Id, new BattleAttackUnitTarget(victim.Id)), [
             new BattleUnitAttackEvent(guard.Id, new BattleAttackUnitTarget(victim.Id), [new UnitAttackDefinitionId("guard")]),
             new BattleUnitAttackedEvent(guard.Id, victim.Id, new UnitAttackDefinitionId("guard")),
-            new BattleUnitAttackHitEvent(guard.Id, victim.Id, new UnitAttackDefinitionId("guard"), 10),
+            new BattleUnitAttackHitEvent(guard.Id, victim.Id, new UnitAttackDefinitionId("guard"), 10, 0),
             new BattleUnitDiedEvent(victim.Id),
             new BattleUnitExperienceGainedEvent(guard.Id, 5),
             new BattleUnitTurnEndingEvent(guard.Id),
@@ -137,7 +137,7 @@ public sealed class BattleEngineUnitUpgradeTests
         engine.CheckCommand(new BattleAttackCommand(squire.Id, new BattleAttackUnitTarget(defender.Id)), [
             new BattleUnitAttackEvent(squire.Id, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("squire")]),
             new BattleUnitAttackedEvent(squire.Id, defender.Id, new UnitAttackDefinitionId("squire")),
-            new BattleUnitAttackHitEvent(squire.Id, defender.Id, new UnitAttackDefinitionId("squire"), 10),
+            new BattleUnitAttackHitEvent(squire.Id, defender.Id, new UnitAttackDefinitionId("squire"), 10, 0),
             new BattleUnitDiedEvent(defender.Id),
             new BattleUnitExperienceGainedEvent(squire.Id, 5),
             new BattleUnitTurnEndingEvent(squire.Id),
@@ -169,7 +169,7 @@ public sealed class BattleEngineUnitUpgradeTests
         engine.CheckCommand(new BattleAttackCommand(squire.Id, new BattleAttackUnitTarget(defender.Id)), [
             new BattleUnitAttackEvent(squire.Id, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("squire")]),
             new BattleUnitAttackedEvent(squire.Id, defender.Id, new UnitAttackDefinitionId("squire")),
-            new BattleUnitAttackHitEvent(squire.Id, defender.Id, new UnitAttackDefinitionId("squire"), 10),
+            new BattleUnitAttackHitEvent(squire.Id, defender.Id, new UnitAttackDefinitionId("squire"), 10, 0),
             new BattleUnitDiedEvent(defender.Id),
             new BattleUnitExperienceGainedEvent(squire.Id, 5),
             new BattleUnitTurnEndingEvent(squire.Id),
@@ -200,7 +200,7 @@ public sealed class BattleEngineUnitUpgradeTests
         engine.CheckCommand(new BattleAttackCommand(squire.Id, new BattleAttackUnitTarget(defender.Id)), [
             new BattleUnitAttackEvent(squire.Id, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("squire")]),
             new BattleUnitAttackedEvent(squire.Id, defender.Id, new UnitAttackDefinitionId("squire")),
-            new BattleUnitAttackHitEvent(squire.Id, defender.Id, new UnitAttackDefinitionId("squire"), 10),
+            new BattleUnitAttackHitEvent(squire.Id, defender.Id, new UnitAttackDefinitionId("squire"), 10, 0),
             new BattleUnitDiedEvent(defender.Id),
             new BattleUnitExperienceGainedEvent(squire.Id, 5),
             new BattleUnitTurnEndingEvent(squire.Id),
@@ -276,7 +276,7 @@ public sealed class BattleEngineUnitUpgradeTests
         engine.CheckCommand(new BattleAttackCommand(squire.Id, new BattleAttackUnitTarget(defender.Id)), [
             new BattleUnitAttackEvent(squire.Id, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("squire")]),
             new BattleUnitAttackedEvent(squire.Id, defender.Id, new UnitAttackDefinitionId("squire")),
-            new BattleUnitAttackHitEvent(squire.Id, defender.Id, new UnitAttackDefinitionId("squire"), 10),
+            new BattleUnitAttackHitEvent(squire.Id, defender.Id, new UnitAttackDefinitionId("squire"), 10, 0),
             new BattleUnitDiedEvent(defender.Id),
             new BattleUnitExperienceGainedEvent(squire.Id, 8),
             new BattleUnitTurnEndingEvent(squire.Id),
@@ -366,7 +366,7 @@ public sealed class BattleEngineUnitUpgradeTests
         engine.CheckCommand(new BattleAttackCommand(squire.Id, new BattleAttackUnitTarget(defender.Id)), [
             new BattleUnitAttackEvent(squire.Id, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("squire")]),
             new BattleUnitAttackedEvent(squire.Id, defender.Id, new UnitAttackDefinitionId("squire")),
-            new BattleUnitAttackHitEvent(squire.Id, defender.Id, new UnitAttackDefinitionId("squire"), 10),
+            new BattleUnitAttackHitEvent(squire.Id, defender.Id, new UnitAttackDefinitionId("squire"), 10, 0),
             new BattleUnitDiedEvent(defender.Id),
             new BattleUnitExperienceGainedEvent(squire.Id, 5),
             new BattleUnitTurnEndingEvent(squire.Id),
@@ -408,7 +408,7 @@ public sealed class BattleEngineUnitUpgradeTests
         engine.CheckCommand(new BattleAttackCommand(enemy.Id, new BattleAttackUnitTarget(squire.Id)), [
             new BattleUnitAttackEvent(enemy.Id, new BattleAttackUnitTarget(squire.Id), [new UnitAttackDefinitionId("enemy")]),
             new BattleUnitAttackedEvent(enemy.Id, squire.Id, new UnitAttackDefinitionId("enemy")),
-            new BattleUnitAttackHitEvent(enemy.Id, squire.Id, new UnitAttackDefinitionId("enemy"), 10),
+            new BattleUnitAttackHitEvent(enemy.Id, squire.Id, new UnitAttackDefinitionId("enemy"), 10, 0),
             new BattleUnitDiedEvent(squire.Id),
             new BattleUnitTurnEndingEvent(enemy.Id),
             new BattleRoundEndedEvent(),

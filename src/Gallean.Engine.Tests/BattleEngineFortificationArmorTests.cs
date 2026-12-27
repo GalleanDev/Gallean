@@ -67,7 +67,7 @@ public sealed class BattleEngineFortificationArmorTests
             [
                 new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(defender.Id), [attackerDefinition.Attack.Id]),
                 new BattleUnitAttackedEvent(attacker.Id, defender.Id, attackerDefinition.Attack.Id),
-                new BattleUnitAttackHitEvent(attacker.Id, defender.Id, attackerDefinition.Attack.Id, 90),
+                new BattleUnitAttackHitEvent(attacker.Id, defender.Id, attackerDefinition.Attack.Id, 90, 0),
                 new BattleUnitTurnEndingEvent(attacker.Id),
                 new BattleUnitTurnEndedEvent(attacker.Id),
                 new BattleUnitTurnStartedEvent(new BattleUnitTurn(defender.Id, BattleUnitTurnType.Normal))
@@ -108,7 +108,7 @@ public sealed class BattleEngineFortificationArmorTests
             [
                 new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(defender.Id), [attackerDefinition.Attack.Id]),
                 new BattleUnitAttackedEvent(attacker.Id, defender.Id, attackerDefinition.Attack.Id),
-                new BattleUnitAttackHitEvent(attacker.Id, defender.Id, attackerDefinition.Attack.Id, 70),
+                new BattleUnitAttackHitEvent(attacker.Id, defender.Id, attackerDefinition.Attack.Id, 70, 0),
                 new BattleUnitTurnEndingEvent(attacker.Id),
                 new BattleUnitTurnEndedEvent(attacker.Id),
                 new BattleUnitTurnStartedEvent(new BattleUnitTurn(defender.Id, BattleUnitTurnType.Normal))

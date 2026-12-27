@@ -52,7 +52,7 @@ public sealed class BattleEngineReduceLevelAttackTests
         [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(veteran.Id), [attackerDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(attacker.Id, veteran.Id, attackerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(attacker.Id, veteran.Id, attackerDefinition.Attack.Id, 0),
+            new BattleUnitAttackHitEvent(attacker.Id, veteran.Id, attackerDefinition.Attack.Id, 0, 0),
             new BattleUnitTransformAppliedEvent(attacker.Id, veteran.Id, BattleTransformType.LevelDrain, veteranDefinition.Id, 3, 110, 110, null),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
@@ -82,7 +82,7 @@ public sealed class BattleEngineReduceLevelAttackTests
         [
             new BattleUnitAttackEvent(veteran.Id, new BattleAttackUnitTarget(attacker.Id), [veteranDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(veteran.Id, attacker.Id, veteranDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(veteran.Id, attacker.Id, veteranDefinition.Attack.Id, 15),
+            new BattleUnitAttackHitEvent(veteran.Id, attacker.Id, veteranDefinition.Attack.Id, 15, 0),
             new BattleUnitTurnEndingEvent(veteran.Id),
             new BattleUnitTurnEndedEvent(veteran.Id),
             new BattleRoundEndedEvent(),
@@ -137,7 +137,7 @@ public sealed class BattleEngineReduceLevelAttackTests
         [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(veteran.Id), [attackerDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(attacker.Id, veteran.Id, attackerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(attacker.Id, veteran.Id, attackerDefinition.Attack.Id, 0),
+            new BattleUnitAttackHitEvent(attacker.Id, veteran.Id, attackerDefinition.Attack.Id, 0, 0),
             new BattleUnitTransformAppliedEvent(attacker.Id, veteran.Id, BattleTransformType.LevelDrain, recruitDefinition.Id, 1, 30, 60, null),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
@@ -234,7 +234,7 @@ public sealed class BattleEngineReduceLevelAttackTests
         [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(veteran.Id), [attackerDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(attacker.Id, veteran.Id, attackerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(attacker.Id, veteran.Id, attackerDefinition.Attack.Id, 0),
+            new BattleUnitAttackHitEvent(attacker.Id, veteran.Id, attackerDefinition.Attack.Id, 0, 0),
             new BattleUnitTransformAppliedEvent(attacker.Id, veteran.Id, BattleTransformType.LevelDrain, veteranDefinition.Id, 3, 110, 110, 1),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
@@ -259,7 +259,7 @@ public sealed class BattleEngineReduceLevelAttackTests
         [
             new BattleUnitAttackEvent(veteran.Id, new BattleAttackUnitTarget(attacker.Id), [veteranDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(veteran.Id, attacker.Id, veteranDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(veteran.Id, attacker.Id, veteranDefinition.Attack.Id, 20),
+            new BattleUnitAttackHitEvent(veteran.Id, attacker.Id, veteranDefinition.Attack.Id, 20, 0),
             new BattleUnitTurnEndingEvent(veteran.Id),
             new BattleUnitTurnEndedEvent(veteran.Id),
             new BattleRoundEndedEvent(),
@@ -335,7 +335,7 @@ public sealed class BattleEngineReduceLevelAttackTests
         [
             new BattleUnitAttackEvent(cure.Id, new BattleAttackUnitTarget(reduced.Id), [cureDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(cure.Id, reduced.Id, cureDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(cure.Id, reduced.Id, cureDefinition.Attack.Id, 0),
+            new BattleUnitAttackHitEvent(cure.Id, reduced.Id, cureDefinition.Attack.Id, 0, 0),
             new BattleUnitCuredEvent(reduced.Id),
             new BattleUnitTurnEndingEvent(cure.Id),
             new BattleUnitTurnEndedEvent(cure.Id),
@@ -364,7 +364,7 @@ public sealed class BattleEngineReduceLevelAttackTests
         [
             new BattleUnitAttackEvent(reduced.Id, new BattleAttackUnitTarget(enemy.Id), [veteranDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(reduced.Id, enemy.Id, veteranDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(reduced.Id, enemy.Id, veteranDefinition.Attack.Id, 15),
+            new BattleUnitAttackHitEvent(reduced.Id, enemy.Id, veteranDefinition.Attack.Id, 15, 0),
             new BattleUnitTurnEndingEvent(reduced.Id),
             new BattleUnitTurnEndedEvent(reduced.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(enemy.Id, BattleUnitTurnType.Normal))
@@ -397,7 +397,7 @@ public sealed class BattleEngineReduceLevelAttackTests
         [
             new BattleUnitAttackEvent(veteran.Id, new BattleAttackUnitTarget(attacker.Id), [veteranDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(veteran.Id, attacker.Id, veteranDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(veteran.Id, attacker.Id, veteranDefinition.Attack.Id, 15),
+            new BattleUnitAttackHitEvent(veteran.Id, attacker.Id, veteranDefinition.Attack.Id, 15, 0),
             new BattleUnitDiedEvent(attacker.Id),
             new BattleUnitTurnEndingEvent(veteran.Id),
             new BattleRoundEndedEvent(),
@@ -454,7 +454,7 @@ public sealed class BattleEngineReduceLevelAttackTests
         [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(veteran.Id), [attackerDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(attacker.Id, veteran.Id, attackerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(attacker.Id, veteran.Id, attackerDefinition.Attack.Id, 0),
+            new BattleUnitAttackHitEvent(attacker.Id, veteran.Id, attackerDefinition.Attack.Id, 0, 0),
             new BattleUnitTransformAppliedEvent(attacker.Id, veteran.Id, BattleTransformType.LevelDrain, veteranDefinition.Id, 3, 110, 110, null),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
@@ -570,7 +570,7 @@ public sealed class BattleEngineReduceLevelAttackTests
         [
             new BattleItemUsedEvent(BattleSide.Attacker, LeaderEquipmentSlot.Battle1, orb.Id, leader.Id, new BattleAttackUnitTarget(veteran.Id)),
             new BattleUnitAttackedEvent(leader.Id, veteran.Id, reduceAttack.Id),
-            new BattleUnitAttackHitEvent(leader.Id, veteran.Id, reduceAttack.Id, 0),
+            new BattleUnitAttackHitEvent(leader.Id, veteran.Id, reduceAttack.Id, 0, 0),
             new BattleUnitTransformAppliedEvent(leader.Id, veteran.Id, BattleTransformType.LevelDrain, veteranDefinition.Id, 5, 130, 130, null),
             new BattleUnitTurnEndingEvent(leader.Id),
             new BattleUnitTurnEndedEvent(leader.Id),
@@ -645,7 +645,7 @@ public sealed class BattleEngineReduceLevelAttackTests
         [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(veteran.Id), [attackerDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(attacker.Id, veteran.Id, attackerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(attacker.Id, veteran.Id, attackerDefinition.Attack.Id, 0),
+            new BattleUnitAttackHitEvent(attacker.Id, veteran.Id, attackerDefinition.Attack.Id, 0, 0),
             new BattleUnitTransformAppliedEvent(attacker.Id, veteran.Id, BattleTransformType.LevelDrain, recruitDefinition.Id, 1, 60, 60, null),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
@@ -730,7 +730,7 @@ public sealed class BattleEngineReduceLevelAttackTests
         [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(veteran.Id), [attackerDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(attacker.Id, veteran.Id, attackerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(attacker.Id, veteran.Id, attackerDefinition.Attack.Id, 0),
+            new BattleUnitAttackHitEvent(attacker.Id, veteran.Id, attackerDefinition.Attack.Id, 0, 0),
             new BattleUnitTransformAppliedEvent(attacker.Id, veteran.Id, BattleTransformType.LevelDrain, veteranDefinition.Id, 4, 120, 120, null),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),

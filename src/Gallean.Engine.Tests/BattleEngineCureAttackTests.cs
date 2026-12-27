@@ -31,7 +31,7 @@ public sealed class BattleEngineCureAttackTests
         engine.CheckCommand(new BattleAttackCommand(healer.Id, new BattleAttackUnitTarget(ally.Id)), [
             new BattleUnitAttackEvent(healer.Id, new BattleAttackUnitTarget(ally.Id), [new UnitAttackDefinitionId("healer")]),
             new BattleUnitAttackedEvent(healer.Id, ally.Id, new UnitAttackDefinitionId("healer")),
-            new BattleUnitAttackHitEvent(healer.Id, ally.Id, new UnitAttackDefinitionId("healer"), 0),
+            new BattleUnitAttackHitEvent(healer.Id, ally.Id, new UnitAttackDefinitionId("healer"), 0, 0),
             new BattleUnitCuredEvent(ally.Id),
             new BattleUnitTurnEndingEvent(healer.Id),
             new BattleUnitTurnEndedEvent(healer.Id),
@@ -82,7 +82,7 @@ public sealed class BattleEngineCureAttackTests
         engine.CheckCommand(new BattleAttackCommand(healer.Id, new BattleAttackUnitTarget(ally.Id)), [
             new BattleUnitAttackEvent(healer.Id, new BattleAttackUnitTarget(ally.Id), [new UnitAttackDefinitionId("healer")]),
             new BattleUnitAttackedEvent(healer.Id, ally.Id, new UnitAttackDefinitionId("healer")),
-            new BattleUnitAttackHitEvent(healer.Id, ally.Id, new UnitAttackDefinitionId("healer"), 0),
+            new BattleUnitAttackHitEvent(healer.Id, ally.Id, new UnitAttackDefinitionId("healer"), 0, 0),
             new BattleUnitCuredEvent(ally.Id),
             new BattleUnitTurnEndingEvent(healer.Id),
             new BattleUnitTurnEndedEvent(healer.Id),
@@ -222,7 +222,7 @@ public sealed class BattleEngineCureAttackTests
         engine.CheckCommand(new BattleAttackCommand(healer.Id, new BattleAttackUnitTarget(ally.Id)), [
             new BattleUnitAttackEvent(healer.Id, new BattleAttackUnitTarget(ally.Id), [new UnitAttackDefinitionId("healer")]),
             new BattleUnitAttackedEvent(healer.Id, ally.Id, new UnitAttackDefinitionId("healer")),
-            new BattleUnitAttackHitEvent(healer.Id, ally.Id, new UnitAttackDefinitionId("healer"), 0),
+            new BattleUnitAttackHitEvent(healer.Id, ally.Id, new UnitAttackDefinitionId("healer"), 0, 0),
             new BattleUnitCuredEvent(ally.Id),
             new BattleUnitTurnEndingEvent(healer.Id),
             new BattleUnitTurnEndedEvent(healer.Id),
@@ -273,7 +273,7 @@ public sealed class BattleEngineCureAttackTests
         engine.CheckCommand(new BattleAttackCommand(healer.Id, new BattleAttackUnitTarget(healer.Id)), [
             new BattleUnitAttackEvent(healer.Id, new BattleAttackUnitTarget(healer.Id), [new UnitAttackDefinitionId("healer")]),
             new BattleUnitAttackedEvent(healer.Id, ally.Id, new UnitAttackDefinitionId("healer")),
-            new BattleUnitAttackHitEvent(healer.Id, ally.Id, new UnitAttackDefinitionId("healer"), 0),
+            new BattleUnitAttackHitEvent(healer.Id, ally.Id, new UnitAttackDefinitionId("healer"), 0, 0),
             new BattleUnitCuredEvent(ally.Id),
             new BattleUnitTurnEndingEvent(healer.Id),
             new BattleUnitTurnEndedEvent(healer.Id),
@@ -324,7 +324,7 @@ public sealed class BattleEngineCureAttackTests
         engine.CheckCommand(new BattleAttackCommand(healer.Id, new BattleAttackUnitTarget(ally.Id)), [
             new BattleUnitAttackEvent(healer.Id, new BattleAttackUnitTarget(ally.Id), [new UnitAttackDefinitionId("healer")]),
             new BattleUnitAttackedEvent(healer.Id, ally.Id, new UnitAttackDefinitionId("healer")),
-            new BattleUnitAttackHitEvent(healer.Id, ally.Id, new UnitAttackDefinitionId("healer"), 0),
+            new BattleUnitAttackHitEvent(healer.Id, ally.Id, new UnitAttackDefinitionId("healer"), 0, 0),
             new BattleUnitCuredEvent(ally.Id),
             new BattleUnitTurnEndingEvent(healer.Id),
             new BattleUnitTurnEndedEvent(healer.Id),

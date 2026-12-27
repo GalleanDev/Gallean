@@ -51,7 +51,7 @@ public sealed class BattleEngineRecoveryRoundTests
         engine.CheckCommand(new BattleAttackCommand(warrior.Id, new BattleAttackUnitTarget(defender.Id)), [
             new BattleUnitAttackEvent(warrior.Id, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("warrior")]),
             new BattleUnitAttackedEvent(warrior.Id, defender.Id, new UnitAttackDefinitionId("warrior")),
-            new BattleUnitAttackHitEvent(warrior.Id, defender.Id, new UnitAttackDefinitionId("warrior"), 10),
+            new BattleUnitAttackHitEvent(warrior.Id, defender.Id, new UnitAttackDefinitionId("warrior"), 10, 0),
             new BattleUnitDiedEvent(defender.Id),
             new BattleUnitTurnEndingEvent(warrior.Id),
             new BattleRoundEndedEvent(),
@@ -80,7 +80,7 @@ public sealed class BattleEngineRecoveryRoundTests
         engine.CheckCommand(new BattleAttackCommand(cleric.Id, new BattleAttackUnitTarget(warrior.Id)), [
             new BattleUnitAttackEvent(cleric.Id, new BattleAttackUnitTarget(warrior.Id), [new UnitAttackDefinitionId("cleric")]),
             new BattleUnitAttackedEvent(cleric.Id, warrior.Id, new UnitAttackDefinitionId("cleric")),
-            new BattleUnitAttackHitEvent(cleric.Id, warrior.Id, new UnitAttackDefinitionId("cleric"), 0),
+            new BattleUnitAttackHitEvent(cleric.Id, warrior.Id, new UnitAttackDefinitionId("cleric"), 0, 0),
             new BattleUnitHealedEvent(warrior.Id, 80),
             new BattleUnitTurnEndingEvent(cleric.Id),
             new BattleRoundEndedEvent(),
@@ -130,7 +130,7 @@ public sealed class BattleEngineRecoveryRoundTests
         engine.CheckCommand(new BattleAttackCommand(warrior.Id, new BattleAttackUnitTarget(defender.Id)), [
             new BattleUnitAttackEvent(warrior.Id, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("warrior")]),
             new BattleUnitAttackedEvent(warrior.Id, defender.Id, new UnitAttackDefinitionId("warrior")),
-            new BattleUnitAttackHitEvent(warrior.Id, defender.Id, new UnitAttackDefinitionId("warrior"), 10),
+            new BattleUnitAttackHitEvent(warrior.Id, defender.Id, new UnitAttackDefinitionId("warrior"), 10, 0),
             new BattleUnitDiedEvent(defender.Id),
             new BattleUnitTurnEndingEvent(warrior.Id),
             new BattleRoundEndedEvent(),
@@ -180,7 +180,7 @@ public sealed class BattleEngineRecoveryRoundTests
         engine.CheckCommand(new BattleAttackCommand(warrior.Id, new BattleAttackUnitTarget(defender.Id)), [
             new BattleUnitAttackEvent(warrior.Id, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("warrior")]),
             new BattleUnitAttackedEvent(warrior.Id, defender.Id, new UnitAttackDefinitionId("warrior")),
-            new BattleUnitAttackHitEvent(warrior.Id, defender.Id, new UnitAttackDefinitionId("warrior"), 10),
+            new BattleUnitAttackHitEvent(warrior.Id, defender.Id, new UnitAttackDefinitionId("warrior"), 10, 0),
             new BattleUnitDiedEvent(defender.Id),
             new BattleUnitTurnEndingEvent(warrior.Id),
             new BattleRoundEndedEvent(),
@@ -234,7 +234,7 @@ public sealed class BattleEngineRecoveryRoundTests
         engine.CheckCommand(new BattleAttackCommand(warrior.Id, new BattleAttackUnitTarget(defender.Id)), [
             new BattleUnitAttackEvent(warrior.Id, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("warrior")]),
             new BattleUnitAttackedEvent(warrior.Id, defender.Id, new UnitAttackDefinitionId("warrior")),
-            new BattleUnitAttackHitEvent(warrior.Id, defender.Id, new UnitAttackDefinitionId("warrior"), 10),
+            new BattleUnitAttackHitEvent(warrior.Id, defender.Id, new UnitAttackDefinitionId("warrior"), 10, 0),
             new BattleUnitDiedEvent(defender.Id),
             new BattleUnitTurnEndingEvent(warrior.Id),
             new BattleRoundEndedEvent(),
@@ -246,13 +246,13 @@ public sealed class BattleEngineRecoveryRoundTests
         engine.CheckCommand(new BattleAttackCommand(cleric.Id, new BattleAttackUnitTarget(cleric.Id)), [
             new BattleUnitAttackEvent(cleric.Id, new BattleAttackUnitTarget(cleric.Id), [new UnitAttackDefinitionId("cleric")]),
             new BattleUnitAttackedEvent(cleric.Id, warrior.Id, new UnitAttackDefinitionId("cleric")),
-            new BattleUnitAttackHitEvent(cleric.Id, warrior.Id, new UnitAttackDefinitionId("cleric"), 0),
+            new BattleUnitAttackHitEvent(cleric.Id, warrior.Id, new UnitAttackDefinitionId("cleric"), 0, 0),
             new BattleUnitHealedEvent(warrior.Id, 80),
             new BattleUnitAttackedEvent(cleric.Id, ally.Id, new UnitAttackDefinitionId("cleric")),
-            new BattleUnitAttackHitEvent(cleric.Id, ally.Id, new UnitAttackDefinitionId("cleric"), 0),
+            new BattleUnitAttackHitEvent(cleric.Id, ally.Id, new UnitAttackDefinitionId("cleric"), 0, 0),
             new BattleUnitHealedEvent(ally.Id, 90),
             new BattleUnitAttackedEvent(cleric.Id, cleric.Id, new UnitAttackDefinitionId("cleric")),
-            new BattleUnitAttackHitEvent(cleric.Id, cleric.Id, new UnitAttackDefinitionId("cleric"), 0),
+            new BattleUnitAttackHitEvent(cleric.Id, cleric.Id, new UnitAttackDefinitionId("cleric"), 0, 0),
             new BattleUnitHealedEvent(cleric.Id, 100),
             new BattleUnitTurnEndingEvent(cleric.Id),
             new BattleRoundEndedEvent(),
@@ -304,7 +304,7 @@ public sealed class BattleEngineRecoveryRoundTests
         engine.CheckCommand(new BattleAttackCommand(dwarf.Id, new BattleAttackUnitTarget(attacker.Id)), [
             new BattleUnitAttackEvent(dwarf.Id, new BattleAttackUnitTarget(attacker.Id), [new UnitAttackDefinitionId("dwarf")]),
             new BattleUnitAttackedEvent(dwarf.Id, attacker.Id, new UnitAttackDefinitionId("dwarf")),
-            new BattleUnitAttackHitEvent(dwarf.Id, attacker.Id, new UnitAttackDefinitionId("dwarf"), 10),
+            new BattleUnitAttackHitEvent(dwarf.Id, attacker.Id, new UnitAttackDefinitionId("dwarf"), 10, 0),
             new BattleUnitDiedEvent(attacker.Id),
             new BattleUnitTurnEndingEvent(dwarf.Id),
             new BattleRoundEndedEvent(),
@@ -316,7 +316,7 @@ public sealed class BattleEngineRecoveryRoundTests
         engine.CheckCommand(new BattleAttackCommand(priest.Id, new BattleAttackUnitTarget(dwarf.Id)), [
             new BattleUnitAttackEvent(priest.Id, new BattleAttackUnitTarget(dwarf.Id), [new UnitAttackDefinitionId("priest")]),
             new BattleUnitAttackedEvent(priest.Id, dwarf.Id, new UnitAttackDefinitionId("priest")),
-            new BattleUnitAttackHitEvent(priest.Id, dwarf.Id, new UnitAttackDefinitionId("priest"), 0),
+            new BattleUnitAttackHitEvent(priest.Id, dwarf.Id, new UnitAttackDefinitionId("priest"), 0, 0),
             new BattleUnitHealedEvent(dwarf.Id, 80),
             new BattleUnitTurnEndingEvent(priest.Id),
             new BattleRoundEndedEvent(),
@@ -370,7 +370,7 @@ public sealed class BattleEngineRecoveryRoundTests
         engine.CheckCommand(new BattleAttackCommand(warrior.Id, new BattleAttackUnitTarget(defender.Id)), [
             new BattleUnitAttackEvent(warrior.Id, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("warrior")]),
             new BattleUnitAttackedEvent(warrior.Id, defender.Id, new UnitAttackDefinitionId("warrior")),
-            new BattleUnitAttackHitEvent(warrior.Id, defender.Id, new UnitAttackDefinitionId("warrior"), 10),
+            new BattleUnitAttackHitEvent(warrior.Id, defender.Id, new UnitAttackDefinitionId("warrior"), 10, 0),
             new BattleUnitDiedEvent(defender.Id),
             new BattleUnitTurnEndingEvent(warrior.Id),
             new BattleRoundEndedEvent(),
@@ -382,7 +382,7 @@ public sealed class BattleEngineRecoveryRoundTests
         engine.CheckCommand(new BattleAttackCommand(reviver.Id, new BattleAttackUnitTarget(fallen.Id)), [
             new BattleUnitAttackEvent(reviver.Id, new BattleAttackUnitTarget(fallen.Id), [new UnitAttackDefinitionId("reviver")]),
             new BattleUnitAttackedEvent(reviver.Id, fallen.Id, new UnitAttackDefinitionId("reviver")),
-            new BattleUnitAttackHitEvent(reviver.Id, fallen.Id, new UnitAttackDefinitionId("reviver"), 0),
+            new BattleUnitAttackHitEvent(reviver.Id, fallen.Id, new UnitAttackDefinitionId("reviver"), 0, 0),
             new BattleUnitRevivedEvent(fallen.Id, 50),
             new BattleUnitTurnEndingEvent(reviver.Id),
             new BattleRoundEndedEvent(),
@@ -438,7 +438,7 @@ public sealed class BattleEngineRecoveryRoundTests
         engine.CheckCommand(new BattleAttackCommand(warrior.Id, new BattleAttackUnitTarget(defender.Id)), [
             new BattleUnitAttackEvent(warrior.Id, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("warrior")]),
             new BattleUnitAttackedEvent(warrior.Id, defender.Id, new UnitAttackDefinitionId("warrior")),
-            new BattleUnitAttackHitEvent(warrior.Id, defender.Id, new UnitAttackDefinitionId("warrior"), 10),
+            new BattleUnitAttackHitEvent(warrior.Id, defender.Id, new UnitAttackDefinitionId("warrior"), 10, 0),
             new BattleUnitDiedEvent(defender.Id),
             new BattleUnitTurnEndingEvent(warrior.Id),
             new BattleRoundEndedEvent(),
@@ -450,7 +450,7 @@ public sealed class BattleEngineRecoveryRoundTests
         engine.CheckCommand(new BattleAttackCommand(curer.Id, new BattleAttackUnitTarget(afflicted.Id)), [
             new BattleUnitAttackEvent(curer.Id, new BattleAttackUnitTarget(afflicted.Id), [new UnitAttackDefinitionId("curer")]),
             new BattleUnitAttackedEvent(curer.Id, afflicted.Id, new UnitAttackDefinitionId("curer")),
-            new BattleUnitAttackHitEvent(curer.Id, afflicted.Id, new UnitAttackDefinitionId("curer"), 0),
+            new BattleUnitAttackHitEvent(curer.Id, afflicted.Id, new UnitAttackDefinitionId("curer"), 0, 0),
             new BattleUnitHealedEvent(afflicted.Id, 80),
             new BattleUnitTurnEndingEvent(curer.Id),
             new BattleRoundEndedEvent(),
@@ -506,7 +506,7 @@ public sealed class BattleEngineRecoveryRoundTests
         engine.CheckCommand(new BattleAttackCommand(warrior.Id, new BattleAttackUnitTarget(defender.Id)), [
             new BattleUnitAttackEvent(warrior.Id, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("warrior")]),
             new BattleUnitAttackedEvent(warrior.Id, defender.Id, new UnitAttackDefinitionId("warrior")),
-            new BattleUnitAttackHitEvent(warrior.Id, defender.Id, new UnitAttackDefinitionId("warrior"), 10),
+            new BattleUnitAttackHitEvent(warrior.Id, defender.Id, new UnitAttackDefinitionId("warrior"), 10, 0),
             new BattleUnitDiedEvent(defender.Id),
             new BattleUnitTurnEndingEvent(warrior.Id),
             new BattleRoundEndedEvent(),
@@ -558,7 +558,7 @@ public sealed class BattleEngineRecoveryRoundTests
         engine.CheckCommand(new BattleAttackCommand(warrior.Id, new BattleAttackUnitTarget(defender.Id)), [
             new BattleUnitAttackEvent(warrior.Id, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("warrior")]),
             new BattleUnitAttackedEvent(warrior.Id, defender.Id, new UnitAttackDefinitionId("warrior")),
-            new BattleUnitAttackHitEvent(warrior.Id, defender.Id, new UnitAttackDefinitionId("warrior"), 10),
+            new BattleUnitAttackHitEvent(warrior.Id, defender.Id, new UnitAttackDefinitionId("warrior"), 10, 0),
             new BattleUnitDiedEvent(defender.Id),
             new BattleUnitTurnEndingEvent(warrior.Id),
             new BattleRoundEndedEvent(),
@@ -608,7 +608,7 @@ public sealed class BattleEngineRecoveryRoundTests
         engine.CheckCommand(new BattleAttackCommand(warrior.Id, new BattleAttackUnitTarget(defender.Id)), [
             new BattleUnitAttackEvent(warrior.Id, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("warrior")]),
             new BattleUnitAttackedEvent(warrior.Id, defender.Id, new UnitAttackDefinitionId("warrior")),
-            new BattleUnitAttackHitEvent(warrior.Id, defender.Id, new UnitAttackDefinitionId("warrior"), 10),
+            new BattleUnitAttackHitEvent(warrior.Id, defender.Id, new UnitAttackDefinitionId("warrior"), 10, 0),
             new BattleUnitDiedEvent(defender.Id),
             new BattleUnitTurnEndingEvent(warrior.Id),
             new BattleRoundEndedEvent(),
@@ -658,7 +658,7 @@ public sealed class BattleEngineRecoveryRoundTests
         engine.CheckCommand(new BattleAttackCommand(warrior.Id, new BattleAttackUnitTarget(defender.Id)), [
             new BattleUnitAttackEvent(warrior.Id, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("warrior")]),
             new BattleUnitAttackedEvent(warrior.Id, defender.Id, new UnitAttackDefinitionId("warrior")),
-            new BattleUnitAttackHitEvent(warrior.Id, defender.Id, new UnitAttackDefinitionId("warrior"), 10),
+            new BattleUnitAttackHitEvent(warrior.Id, defender.Id, new UnitAttackDefinitionId("warrior"), 10, 0),
             new BattleUnitDiedEvent(defender.Id),
             new BattleUnitTurnEndingEvent(warrior.Id),
             new BattleRoundEndedEvent(),
@@ -751,7 +751,7 @@ public sealed class BattleEngineRecoveryRoundTests
         engine.CheckCommand(new BattleAttackCommand(warrior.Id, new BattleAttackUnitTarget(defender.Id)), [
             new BattleUnitAttackEvent(warrior.Id, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("warrior")]),
             new BattleUnitAttackedEvent(warrior.Id, defender.Id, new UnitAttackDefinitionId("warrior")),
-            new BattleUnitAttackHitEvent(warrior.Id, defender.Id, new UnitAttackDefinitionId("warrior"), 10),
+            new BattleUnitAttackHitEvent(warrior.Id, defender.Id, new UnitAttackDefinitionId("warrior"), 10, 0),
             new BattleUnitDiedEvent(defender.Id),
             new BattleUnitTurnEndingEvent(warrior.Id),
             new BattleUnitUnsummonedEvent(summonId),
@@ -764,7 +764,7 @@ public sealed class BattleEngineRecoveryRoundTests
         engine.CheckCommand(new BattleAttackCommand(resurrector.Id, new BattleAttackUnitTarget(ally.Id)), [
             new BattleUnitAttackEvent(resurrector.Id, new BattleAttackUnitTarget(ally.Id), [new UnitAttackDefinitionId("resurrector")]),
             new BattleUnitAttackedEvent(resurrector.Id, ally.Id, new UnitAttackDefinitionId("resurrector")),
-            new BattleUnitAttackHitEvent(resurrector.Id, ally.Id, new UnitAttackDefinitionId("resurrector"), 0),
+            new BattleUnitAttackHitEvent(resurrector.Id, ally.Id, new UnitAttackDefinitionId("resurrector"), 0, 0),
             new BattleUnitRevivedEvent(ally.Id, 5),
             new BattleUnitTurnEndingEvent(resurrector.Id),
             new BattleRoundEndedEvent(),
@@ -836,7 +836,7 @@ public sealed class BattleEngineRecoveryRoundTests
         engine.CheckCommand(new BattleAttackCommand(warrior.Id, new BattleAttackUnitTarget(defender.Id)), [
             new BattleUnitAttackEvent(warrior.Id, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("warrior")]),
             new BattleUnitAttackedEvent(warrior.Id, defender.Id, new UnitAttackDefinitionId("warrior")),
-            new BattleUnitAttackHitEvent(warrior.Id, defender.Id, new UnitAttackDefinitionId("warrior"), 10),
+            new BattleUnitAttackHitEvent(warrior.Id, defender.Id, new UnitAttackDefinitionId("warrior"), 10, 0),
             new BattleUnitDiedEvent(defender.Id),
             new BattleUnitTurnEndingEvent(warrior.Id),
             new BattleRoundEndedEvent(),
@@ -922,7 +922,7 @@ public sealed class BattleEngineRecoveryRoundTests
         engine.CheckCommand(new BattleAttackCommand(warrior.Id, new BattleAttackUnitTarget(defender.Id)), [
             new BattleUnitAttackEvent(warrior.Id, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("warrior")]),
             new BattleUnitAttackedEvent(warrior.Id, defender.Id, new UnitAttackDefinitionId("warrior")),
-            new BattleUnitAttackHitEvent(warrior.Id, defender.Id, new UnitAttackDefinitionId("warrior"), 10),
+            new BattleUnitAttackHitEvent(warrior.Id, defender.Id, new UnitAttackDefinitionId("warrior"), 10, 0),
             new BattleUnitDiedEvent(defender.Id),
             new BattleUnitTurnEndingEvent(warrior.Id),
             new BattleRoundEndedEvent(),
@@ -1014,7 +1014,7 @@ public sealed class BattleEngineRecoveryRoundTests
         engine.CheckCommand(new BattleAttackCommand(warrior.Id, new BattleAttackUnitTarget(defender.Id)), [
             new BattleUnitAttackEvent(warrior.Id, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("warrior")]),
             new BattleUnitAttackedEvent(warrior.Id, defender.Id, new UnitAttackDefinitionId("warrior")),
-            new BattleUnitAttackHitEvent(warrior.Id, defender.Id, new UnitAttackDefinitionId("warrior"), 10),
+            new BattleUnitAttackHitEvent(warrior.Id, defender.Id, new UnitAttackDefinitionId("warrior"), 10, 0),
             new BattleUnitDiedEvent(defender.Id),
             new BattleUnitTurnEndingEvent(warrior.Id),
             new BattleRoundEndedEvent(),
@@ -1109,7 +1109,7 @@ public sealed class BattleEngineRecoveryRoundTests
         engine.CheckCommand(new BattleAttackCommand(cleric.Id, new BattleAttackUnitTarget(warrior.Id)), [
             new BattleUnitAttackEvent(cleric.Id, new BattleAttackUnitTarget(warrior.Id), [new UnitAttackDefinitionId("cleric")]),
             new BattleUnitAttackedEvent(cleric.Id, warrior.Id, new UnitAttackDefinitionId("cleric")),
-            new BattleUnitAttackHitEvent(cleric.Id, warrior.Id, new UnitAttackDefinitionId("cleric"), 0),
+            new BattleUnitAttackHitEvent(cleric.Id, warrior.Id, new UnitAttackDefinitionId("cleric"), 0, 0),
             new BattleUnitHealedEvent(warrior.Id, 80),
             new BattleUnitTurnEndingEvent(cleric.Id),
             new BattleUnitUnsummonedEvent(imp.Id),
@@ -1168,7 +1168,7 @@ public sealed class BattleEngineRecoveryRoundTests
         engine.CheckCommand(new BattleAttackCommand(warrior.Id, new BattleAttackUnitTarget(defender.Id)), [
             new BattleUnitAttackEvent(warrior.Id, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("warrior")]),
             new BattleUnitAttackedEvent(warrior.Id, defender.Id, new UnitAttackDefinitionId("warrior")),
-            new BattleUnitAttackHitEvent(warrior.Id, defender.Id, new UnitAttackDefinitionId("warrior"), 10),
+            new BattleUnitAttackHitEvent(warrior.Id, defender.Id, new UnitAttackDefinitionId("warrior"), 10, 0),
             new BattleUnitDiedEvent(defender.Id),
             new BattleUnitTurnEndingEvent(warrior.Id),
             new BattleRoundEndedEvent(),
@@ -1180,7 +1180,7 @@ public sealed class BattleEngineRecoveryRoundTests
         engine.CheckCommand(new BattleAttackCommand(cleric.Id, new BattleAttackUnitTarget(warrior.Id)), [
             new BattleUnitAttackEvent(cleric.Id, new BattleAttackUnitTarget(warrior.Id), [new UnitAttackDefinitionId("cleric")]),
             new BattleUnitAttackedEvent(cleric.Id, warrior.Id, new UnitAttackDefinitionId("cleric")),
-            new BattleUnitAttackHitEvent(cleric.Id, warrior.Id, new UnitAttackDefinitionId("cleric"), 0),
+            new BattleUnitAttackHitEvent(cleric.Id, warrior.Id, new UnitAttackDefinitionId("cleric"), 0, 0),
             new BattleUnitHealedEvent(warrior.Id, 80),
             new BattleUnitTurnEndingEvent(cleric.Id),
             new BattleRoundEndedEvent(),
@@ -1237,7 +1237,7 @@ public sealed class BattleEngineRecoveryRoundTests
         engine.CheckCommand(new BattleAttackCommand(warrior.Id, new BattleAttackUnitTarget(defender.Id)), [
             new BattleUnitAttackEvent(warrior.Id, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("warrior")]),
             new BattleUnitAttackedEvent(warrior.Id, defender.Id, new UnitAttackDefinitionId("warrior")),
-            new BattleUnitAttackHitEvent(warrior.Id, defender.Id, new UnitAttackDefinitionId("warrior"), 10),
+            new BattleUnitAttackHitEvent(warrior.Id, defender.Id, new UnitAttackDefinitionId("warrior"), 10, 0),
             new BattleUnitDiedEvent(defender.Id),
             new BattleUnitTurnEndingEvent(warrior.Id),
             new BattleRoundEndedEvent(),
@@ -1251,7 +1251,7 @@ public sealed class BattleEngineRecoveryRoundTests
         engine.CheckCommand(new BattleAiActionCommand(CanUseItems: true), [
             new BattleUnitAttackEvent(archangel.Id, new BattleAttackUnitTarget(warrior.Id), [new UnitAttackDefinitionId("archangel")]),
             new BattleUnitAttackedEvent(archangel.Id, warrior.Id, new UnitAttackDefinitionId("archangel")),
-            new BattleUnitAttackHitEvent(archangel.Id, warrior.Id, new UnitAttackDefinitionId("archangel"), 0),
+            new BattleUnitAttackHitEvent(archangel.Id, warrior.Id, new UnitAttackDefinitionId("archangel"), 0, 0),
             new BattleUnitHealedEvent(warrior.Id, 90),
             new BattleUnitTurnEndingEvent(archangel.Id),
             new BattleRoundEndedEvent(),
@@ -1284,7 +1284,7 @@ public sealed class BattleEngineRecoveryRoundTests
         engine.CheckCommand(new BattleAttackCommand(warrior.Id, new BattleAttackUnitTarget(defender.Id)), [
             new BattleUnitAttackEvent(warrior.Id, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("warrior")]),
             new BattleUnitAttackedEvent(warrior.Id, defender.Id, new UnitAttackDefinitionId("warrior")),
-            new BattleUnitAttackHitEvent(warrior.Id, defender.Id, new UnitAttackDefinitionId("warrior"), 10),
+            new BattleUnitAttackHitEvent(warrior.Id, defender.Id, new UnitAttackDefinitionId("warrior"), 10, 0),
             new BattleUnitDiedEvent(defender.Id),
             new BattleUnitTurnEndingEvent(warrior.Id),
             new BattleRoundEndedEvent(),
@@ -1296,7 +1296,7 @@ public sealed class BattleEngineRecoveryRoundTests
         engine.CheckCommand(new BattleAttackCommand(warder.Id, new BattleAttackUnitTarget(warrior.Id)), [
             new BattleUnitAttackEvent(warder.Id, new BattleAttackUnitTarget(warrior.Id), [new UnitAttackDefinitionId("warder")]),
             new BattleUnitAttackedEvent(warder.Id, warrior.Id, new UnitAttackDefinitionId("warder")),
-            new BattleUnitAttackHitEvent(warder.Id, warrior.Id, new UnitAttackDefinitionId("warder"), 0),
+            new BattleUnitAttackHitEvent(warder.Id, warrior.Id, new UnitAttackDefinitionId("warder"), 0, 0),
             new BattleUnitHealedEvent(warrior.Id, 80),
             new BattleUnitTurnEndingEvent(warder.Id),
             new BattleRoundEndedEvent(),
@@ -1355,7 +1355,7 @@ public sealed class BattleEngineRecoveryRoundTests
         engine.CheckCommand(new BattleAttackCommand(warrior.Id, new BattleAttackUnitTarget(defender.Id)), [
             new BattleUnitAttackEvent(warrior.Id, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("warrior")]),
             new BattleUnitAttackedEvent(warrior.Id, defender.Id, new UnitAttackDefinitionId("warrior")),
-            new BattleUnitAttackHitEvent(warrior.Id, defender.Id, new UnitAttackDefinitionId("warrior"), 10),
+            new BattleUnitAttackHitEvent(warrior.Id, defender.Id, new UnitAttackDefinitionId("warrior"), 10, 0),
             new BattleUnitDiedEvent(defender.Id),
             new BattleUnitTurnEndingEvent(warrior.Id),
             new BattleRoundEndedEvent(),

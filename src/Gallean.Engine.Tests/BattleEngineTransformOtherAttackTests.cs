@@ -43,7 +43,7 @@ public sealed class BattleEngineTransformOtherAttackTests
         [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(defender.Id), [attackerDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(attacker.Id, defender.Id, attackerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, attackerDefinition.Attack.Id, 0),
+            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, attackerDefinition.Attack.Id, 0, 0),
             new BattleUnitTransformAppliedEvent(attacker.Id, defender.Id, BattleTransformType.Transform, transformedDefinition.Id, 1, 80, 100, 3),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
@@ -111,7 +111,7 @@ public sealed class BattleEngineTransformOtherAttackTests
         [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(defender.Id), [attackerDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(attacker.Id, defender.Id, attackerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, attackerDefinition.Attack.Id, 0),
+            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, attackerDefinition.Attack.Id, 0, 0),
             new BattleUnitTransformAppliedEvent(attacker.Id, defender.Id, BattleTransformType.Transform, transformedDefinition.Id, 1, 80, 100, 2),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
@@ -181,7 +181,7 @@ public sealed class BattleEngineTransformOtherAttackTests
         [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(defender.Id), [attackerDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(attacker.Id, defender.Id, attackerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, attackerDefinition.Attack.Id, 0),
+            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, attackerDefinition.Attack.Id, 0, 0),
             new BattleUnitTransformAppliedEvent(attacker.Id, defender.Id, BattleTransformType.Transform, largeTransformDefinition.Id, 1, 100, 100, null),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
@@ -267,7 +267,7 @@ public sealed class BattleEngineTransformOtherAttackTests
         [
             new BattleUnitAttackEvent(cure.Id, new BattleAttackUnitTarget(transformed.Id), [cureDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(cure.Id, transformed.Id, cureDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(cure.Id, transformed.Id, cureDefinition.Attack.Id, 0),
+            new BattleUnitAttackHitEvent(cure.Id, transformed.Id, cureDefinition.Attack.Id, 0, 0),
             new BattleUnitTransformRestoredEvent(transformed.Id, BattleTransformType.Transform, originalDefinition.Id, 80, 100),
             new BattleUnitCuredEvent(transformed.Id),
             new BattleUnitTurnEndingEvent(cure.Id),
@@ -323,7 +323,7 @@ public sealed class BattleEngineTransformOtherAttackTests
         [
             new BattleUnitAttackEvent(defender.Id, new BattleAttackUnitTarget(attacker.Id), [transformedDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(defender.Id, attacker.Id, transformedDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(defender.Id, attacker.Id, transformedDefinition.Attack.Id, 9),
+            new BattleUnitAttackHitEvent(defender.Id, attacker.Id, transformedDefinition.Attack.Id, 9, 0),
             new BattleUnitTurnEndingEvent(defender.Id),
             new BattleUnitTurnEndedEvent(defender.Id),
             new BattleRoundEndedEvent(),
@@ -404,7 +404,7 @@ public sealed class BattleEngineTransformOtherAttackTests
         [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(target.Id), [attackerDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(attacker.Id, target.Id, attackerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(attacker.Id, target.Id, attackerDefinition.Attack.Id, 0),
+            new BattleUnitAttackHitEvent(attacker.Id, target.Id, attackerDefinition.Attack.Id, 0, 0),
             new BattleUnitTransformAppliedEvent(attacker.Id, target.Id, BattleTransformType.Transform, secondTransformDefinition.Id, 1, 80, 100, 2),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
@@ -508,7 +508,7 @@ public sealed class BattleEngineTransformOtherAttackTests
         [
             new BattleUnitAttackEvent(transformed.Id, new BattleAttackUnitTarget(defender.Id), [transformedDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(transformed.Id, defender.Id, transformedDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(transformed.Id, defender.Id, transformedDefinition.Attack.Id, 10),
+            new BattleUnitAttackHitEvent(transformed.Id, defender.Id, transformedDefinition.Attack.Id, 10, 0),
             new BattleUnitDiedEvent(defender.Id),
             new BattleUnitTurnEndingEvent(transformed.Id),
             new BattleRoundEndedEvent(),
@@ -578,7 +578,7 @@ public sealed class BattleEngineTransformOtherAttackTests
         [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(transformed.Id), [attackerDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(attacker.Id, transformed.Id, attackerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(attacker.Id, transformed.Id, attackerDefinition.Attack.Id, 40),
+            new BattleUnitAttackHitEvent(attacker.Id, transformed.Id, attackerDefinition.Attack.Id, 40, 0),
             new BattleUnitDiedEvent(transformed.Id),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleRoundEndedEvent(),
@@ -670,7 +670,7 @@ public sealed class BattleEngineTransformOtherAttackTests
         [
             new BattleUnitAttackEvent(banshee.Id, new BattleAttackUnitTarget(summoner.Id), [new UnitAttackDefinitionId("banshee")]),
             new BattleUnitAttackedEvent(banshee.Id, summoner.Id, new UnitAttackDefinitionId("banshee")),
-            new BattleUnitAttackHitEvent(banshee.Id, summoner.Id, new UnitAttackDefinitionId("banshee"), 0),
+            new BattleUnitAttackHitEvent(banshee.Id, summoner.Id, new UnitAttackDefinitionId("banshee"), 0, 0),
             new BattleUnitRetreatingEvent(summoner.Id, 1),
             new BattleUnitTurnEndingEvent(banshee.Id),
             new BattleUnitTurnEndedEvent(banshee.Id),
@@ -771,7 +771,7 @@ public sealed class BattleEngineTransformOtherAttackTests
         [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(defender.Id), [attackerDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(attacker.Id, defender.Id, attackerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, attackerDefinition.Attack.Id, 0),
+            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, attackerDefinition.Attack.Id, 0, 0),
             new BattleUnitTransformAppliedEvent(attacker.Id, defender.Id, BattleTransformType.Transform, transformedDefinition.Id, 1, 90, 120, null),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
@@ -834,7 +834,7 @@ public sealed class BattleEngineTransformOtherAttackTests
         [
             new BattleUnitAttackEvent(cleric.Id, new BattleAttackUnitTarget(transformed.Id), [clericDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(cleric.Id, transformed.Id, clericDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(cleric.Id, transformed.Id, clericDefinition.Attack.Id, 0),
+            new BattleUnitAttackHitEvent(cleric.Id, transformed.Id, clericDefinition.Attack.Id, 0, 0),
             new BattleUnitHealedEvent(transformed.Id, 90),
             new BattleUnitTurnEndingEvent(cleric.Id),
             new BattleUnitTurnEndedEvent(cleric.Id),
@@ -926,7 +926,7 @@ public sealed class BattleEngineTransformOtherAttackTests
         [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(defender.Id), [attackerDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(attacker.Id, defender.Id, attackerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, attackerDefinition.Attack.Id, 0),
+            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, attackerDefinition.Attack.Id, 0, 0),
             new BattleUnitTransformAppliedEvent(attacker.Id, defender.Id, BattleTransformType.Transform, transformedDefinition.Id, 1, 80, 120, 2),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
@@ -999,7 +999,7 @@ public sealed class BattleEngineTransformOtherAttackTests
         [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(defender.Id), [attackerDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(attacker.Id, defender.Id, attackerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, attackerDefinition.Attack.Id, 0),
+            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, attackerDefinition.Attack.Id, 0, 0),
             new BattleUnitTransformAppliedEvent(attacker.Id, defender.Id, BattleTransformType.Transform, transformedDefinition.Id, 1, 100, 100, null),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),

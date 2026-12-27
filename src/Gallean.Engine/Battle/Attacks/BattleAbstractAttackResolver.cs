@@ -59,7 +59,7 @@ internal abstract class BattleAbstractAttackResolver : IBattleAttackResolver
             }
             else
             {
-                int damage = GetHitDamage(state, context, attackerId, targetId, attack, attackStats);
+                (int damage, int criticalDamage) = GetHitDamage(state, context, attackerId, targetId, attack, attackStats);
                 int drainedHitpoints = Math.Min(damage, targetUnit.Hitpoints);
                 int attackDrainPercent = GetAttackDrainPercent(context.Globals);
                 int modifierDrainPercent = attackStats.DrainPercent - attackDrainPercent;
@@ -67,7 +67,7 @@ internal abstract class BattleAbstractAttackResolver : IBattleAttackResolver
 
                 UnitAttackStats hitStats = attackStats with { IsInfinite = HitCalculator.RollInfinite(attackStats, context.Random) };
 
-                events.Add(new BattleUnitAttackHitEvent(attackerId, targetId, attack.Id, damage));
+                events.Add(new BattleUnitAttackHitEvent(attackerId, targetId, attack.Id, damage, criticalDamage));
                 events.AddRange(OnHit(state, context, attackerId, targetId, attack, hitStats));
                 events.AddRange(ResolveDrain(state, context, attackerId, drainHeal, DistributesDrainOverflow));
 
@@ -105,7 +105,7 @@ internal abstract class BattleAbstractAttackResolver : IBattleAttackResolver
         return null;
     }
 
-    protected virtual int GetHitDamage(
+    protected virtual (int Damage, int CriticalDamage) GetHitDamage(
         BattleState state,
         IEngineContext context,
         BattleUnitId attackerId,
@@ -113,7 +113,7 @@ internal abstract class BattleAbstractAttackResolver : IBattleAttackResolver
         UnitAttackDefinition attack,
         UnitAttackStats attackStats)
     {
-        return 0;
+        return (0, 0);
     }
 
     protected abstract IReadOnlyList<BattleEvent> OnHit(

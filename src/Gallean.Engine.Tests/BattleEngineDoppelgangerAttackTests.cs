@@ -88,7 +88,7 @@ public sealed class BattleEngineDoppelgangerAttackTests
         [
             new BattleUnitAttackEvent(doppelganger.Id, new BattleAttackUnitTarget(knight.Id), [knightDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(doppelganger.Id, knight.Id, knightDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(doppelganger.Id, knight.Id, knightDefinition.Attack.Id, 25),
+            new BattleUnitAttackHitEvent(doppelganger.Id, knight.Id, knightDefinition.Attack.Id, 25, 0),
             new BattleUnitTurnEndingEvent(doppelganger.Id),
             new BattleUnitTurnEndedEvent(doppelganger.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(knight.Id, BattleUnitTurnType.Normal))
@@ -275,7 +275,7 @@ public sealed class BattleEngineDoppelgangerAttackTests
         [
             new BattleUnitAttackEvent(doppelganger.Id, new BattleAttackUnitTarget(knight.Id), [knightDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(doppelganger.Id, knight.Id, knightDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(doppelganger.Id, knight.Id, knightDefinition.Attack.Id, 25),
+            new BattleUnitAttackHitEvent(doppelganger.Id, knight.Id, knightDefinition.Attack.Id, 25, 0),
             new BattleUnitDiedEvent(knight.Id),
             new BattleUnitExperienceGainedEvent(doppelganger.Id, 400),
             new BattleUnitTurnEndingEvent(doppelganger.Id),
@@ -336,7 +336,7 @@ public sealed class BattleEngineDoppelgangerAttackTests
         [
             new BattleUnitAttackEvent(archer.Id, new BattleAttackUnitTarget(doppelganger.Id), [archerDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(archer.Id, doppelganger.Id, archerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(archer.Id, doppelganger.Id, archerDefinition.Attack.Id, 100),
+            new BattleUnitAttackHitEvent(archer.Id, doppelganger.Id, archerDefinition.Attack.Id, 100, 0),
             new BattleUnitDiedEvent(doppelganger.Id),
             new BattleUnitExperienceGainedEvent(knight.Id, 20),
             new BattleUnitExperienceGainedEvent(archer.Id, 20),
@@ -614,7 +614,7 @@ public sealed class BattleEngineDoppelgangerAttackTests
         [
             new BattleUnitAttackEvent(cure.Id, new BattleAttackUnitTarget(doppelganger.Id), [cureDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(cure.Id, doppelganger.Id, cureDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(cure.Id, doppelganger.Id, cureDefinition.Attack.Id, 0),
+            new BattleUnitAttackHitEvent(cure.Id, doppelganger.Id, cureDefinition.Attack.Id, 0, 0),
             new BattleUnitCuredEvent(doppelganger.Id),
             new BattleUnitTurnEndingEvent(cure.Id),
             new BattleUnitTurnEndedEvent(cure.Id),
@@ -1376,7 +1376,7 @@ public sealed class BattleEngineDoppelgangerAttackTests
         [
             new BattleUnitAttackEvent(shapeshifter.Id, new BattleAttackUnitTarget(knight.Id), [shapeshifterDefinition.Attack.Id, doppelgangerAttack.Id]),
             new BattleUnitAttackedEvent(shapeshifter.Id, knight.Id, shapeshifterDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(shapeshifter.Id, knight.Id, shapeshifterDefinition.Attack.Id, 20),
+            new BattleUnitAttackHitEvent(shapeshifter.Id, knight.Id, shapeshifterDefinition.Attack.Id, 20, 0),
             new BattleUnitTransformAppliedEvent(shapeshifter.Id, shapeshifter.Id, BattleTransformType.Doppelganger, knightDefinition.Id, 2, 60, 120, null),
             new BattleUnitTurnEndingEvent(shapeshifter.Id),
             new BattleUnitTurnEndedEvent(shapeshifter.Id),
@@ -1445,7 +1445,7 @@ public sealed class BattleEngineDoppelgangerAttackTests
         [
             new BattleUnitAttackEvent(baroness.Id, new BattleAttackUnitTarget(squire.Id), [baronessDefinition.Attack.Id, doppelgangerAttack.Id]),
             new BattleUnitAttackedEvent(baroness.Id, squire.Id, baronessDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(baroness.Id, squire.Id, baronessDefinition.Attack.Id, 0),
+            new BattleUnitAttackHitEvent(baroness.Id, squire.Id, baronessDefinition.Attack.Id, 0, 0),
             new BattleUnitRetreatingEvent(squire.Id, 1),
             new BattleUnitTransformAppliedEvent(baroness.Id, baroness.Id, BattleTransformType.Doppelganger, knightDefinition.Id, 2, 120, 120, null),
             new BattleUnitTurnEndingEvent(baroness.Id),
@@ -1493,7 +1493,7 @@ public sealed class BattleEngineDoppelgangerAttackTests
         [
             new BattleUnitAttackEvent(minion.Id, new BattleAttackUnitTarget(knight.Id), [minionDefinition.Attack.Id, doppelgangerAttack.Id]),
             new BattleUnitAttackedEvent(minion.Id, knight.Id, minionDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(minion.Id, knight.Id, minionDefinition.Attack.Id, 0),
+            new BattleUnitAttackHitEvent(minion.Id, knight.Id, minionDefinition.Attack.Id, 0, 0),
             new BattleUnitEffectAppliedEvent(minion.Id, knight.Id, new BattleBlisterStatusEffect(1, 15)),
             new BattleUnitTransformAppliedEvent(minion.Id, minion.Id, BattleTransformType.Doppelganger, knightDefinition.Id, 2, 120, 120, null),
             new BattleUnitTurnEndingEvent(minion.Id),
@@ -1505,7 +1505,7 @@ public sealed class BattleEngineDoppelgangerAttackTests
         [
             new BattleUnitAttackEvent(minion.Id, new BattleAttackUnitTarget(knight.Id), [knightDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(minion.Id, knight.Id, knightDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(minion.Id, knight.Id, knightDefinition.Attack.Id, 25),
+            new BattleUnitAttackHitEvent(minion.Id, knight.Id, knightDefinition.Attack.Id, 25, 0),
             new BattleUnitTurnEndingEvent(minion.Id),
             new BattleUnitTurnEndedEvent(minion.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(knight.Id, BattleUnitTurnType.Normal)),
@@ -1601,7 +1601,7 @@ public sealed class BattleEngineDoppelgangerAttackTests
         [
             new BattleUnitAttackEvent(shapeshifter.Id, new BattleAttackUnitTarget(giant.Id), [shapeshifterDefinition.Attack.Id, doppelgangerAttack.Id]),
             new BattleUnitAttackedEvent(shapeshifter.Id, giant.Id, shapeshifterDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(shapeshifter.Id, giant.Id, shapeshifterDefinition.Attack.Id, 20),
+            new BattleUnitAttackHitEvent(shapeshifter.Id, giant.Id, shapeshifterDefinition.Attack.Id, 20, 0),
             new BattleUnitTurnEndingEvent(shapeshifter.Id),
             new BattleUnitTurnEndedEvent(shapeshifter.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(knight.Id, BattleUnitTurnType.Normal))
@@ -1657,9 +1657,9 @@ public sealed class BattleEngineDoppelgangerAttackTests
         [
             new BattleUnitAttackEvent(shapeshifter.Id, new BattleAttackUnitTarget(giant.Id), [shapeshifterDefinition.Attack.Id, slashAttack.Id]),
             new BattleUnitAttackedEvent(shapeshifter.Id, giant.Id, shapeshifterDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(shapeshifter.Id, giant.Id, shapeshifterDefinition.Attack.Id, 30),
+            new BattleUnitAttackHitEvent(shapeshifter.Id, giant.Id, shapeshifterDefinition.Attack.Id, 30, 0),
             new BattleUnitAttackedEvent(shapeshifter.Id, giant.Id, slashAttack.Id),
-            new BattleUnitAttackHitEvent(shapeshifter.Id, giant.Id, slashAttack.Id, 30),
+            new BattleUnitAttackHitEvent(shapeshifter.Id, giant.Id, slashAttack.Id, 30, 0),
             new BattleUnitTurnEndingEvent(shapeshifter.Id),
             new BattleUnitTurnEndedEvent(shapeshifter.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(giant.Id, BattleUnitTurnType.Normal))
@@ -1701,7 +1701,7 @@ public sealed class BattleEngineDoppelgangerAttackTests
         [
             new BattleUnitAttackEvent(shapeshifter.Id, new BattleAttackUnitTarget(knight.Id), [shapeshifterDefinition.Attack.Id, doppelgangerAttack.Id]),
             new BattleUnitAttackedEvent(shapeshifter.Id, knight.Id, shapeshifterDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(shapeshifter.Id, knight.Id, shapeshifterDefinition.Attack.Id, 20),
+            new BattleUnitAttackHitEvent(shapeshifter.Id, knight.Id, shapeshifterDefinition.Attack.Id, 20, 0),
             new BattleUnitDiedEvent(knight.Id),
             new BattleUnitTurnEndingEvent(shapeshifter.Id),
             new BattleUnitTurnEndedEvent(shapeshifter.Id),
@@ -1750,7 +1750,7 @@ public sealed class BattleEngineDoppelgangerAttackTests
         [
             new BattleUnitAttackEvent(shapeshifter.Id, new BattleAttackUnitTarget(knight.Id), [shapeshifterDefinition.Attack.Id, doppelgangerAttack.Id]),
             new BattleUnitAttackedEvent(shapeshifter.Id, knight.Id, shapeshifterDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(shapeshifter.Id, knight.Id, shapeshifterDefinition.Attack.Id, 20),
+            new BattleUnitAttackHitEvent(shapeshifter.Id, knight.Id, shapeshifterDefinition.Attack.Id, 20, 0),
             new BattleUnitAttackedEvent(shapeshifter.Id, knight.Id, doppelgangerAttack.Id),
             new BattleUnitAttackBlockedEvent(shapeshifter.Id, knight.Id, doppelgangerAttack.Id, ward),
             new BattleUnitWardConsumedEvent(knight.Id, ward),
@@ -1796,7 +1796,7 @@ public sealed class BattleEngineDoppelgangerAttackTests
         [
             new BattleUnitAttackEvent(shapeshifter.Id, new BattleAttackUnitTarget(archer.Id), [mimicDefinition.Attack.Id, doppelgangerAttack.Id]),
             new BattleUnitAttackedEvent(shapeshifter.Id, archer.Id, mimicDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(shapeshifter.Id, archer.Id, mimicDefinition.Attack.Id, 25),
+            new BattleUnitAttackHitEvent(shapeshifter.Id, archer.Id, mimicDefinition.Attack.Id, 25, 0),
             new BattleUnitTransformAppliedEvent(shapeshifter.Id, shapeshifter.Id, BattleTransformType.Doppelganger, archerDefinition.Id, 1, 30, 30, null),
             new BattleUnitTurnEndingEvent(shapeshifter.Id),
             new BattleUnitTurnEndedEvent(shapeshifter.Id),
@@ -1861,7 +1861,7 @@ public sealed class BattleEngineDoppelgangerAttackTests
         [
             new BattleUnitAttackEvent(shapeshifter.Id, new BattleAttackUnitTarget(knight.Id), [knightDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(shapeshifter.Id, knight.Id, knightDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(shapeshifter.Id, knight.Id, knightDefinition.Attack.Id, 25),
+            new BattleUnitAttackHitEvent(shapeshifter.Id, knight.Id, knightDefinition.Attack.Id, 25, 0),
             new BattleUnitDiedEvent(knight.Id),
             new BattleUnitTurnEndingEvent(shapeshifter.Id),
             new BattleRoundEndedEvent(),
@@ -1916,7 +1916,7 @@ public sealed class BattleEngineDoppelgangerAttackTests
         [
             new BattleUnitAttackEvent(shapeshifter.Id, new BattleAttackUnitTarget(knight.Id), [shapeshifterDefinition.Attack.Id, doppelgangerAttack.Id]),
             new BattleUnitAttackedEvent(shapeshifter.Id, knight.Id, shapeshifterDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(shapeshifter.Id, knight.Id, shapeshifterDefinition.Attack.Id, 20),
+            new BattleUnitAttackHitEvent(shapeshifter.Id, knight.Id, shapeshifterDefinition.Attack.Id, 20, 0),
             new BattleUnitTransformAppliedEvent(shapeshifter.Id, shapeshifter.Id, BattleTransformType.Doppelganger, knightDefinition.Id, 2, 120, 120, null),
             new BattleUnitTurnEndingEvent(shapeshifter.Id),
             new BattleUnitTurnEndedEvent(shapeshifter.Id),

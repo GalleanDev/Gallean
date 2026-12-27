@@ -49,7 +49,7 @@ public sealed class BattleEngineTurnTests
             [
                 new BattleUnitAttackEvent(slowWarrior.Id, new BattleAttackUnitTarget(fastScout.Id), [new UnitAttackDefinitionId("slow_warrior")]),
                 new BattleUnitAttackedEvent(slowWarrior.Id, fastScout.Id, new UnitAttackDefinitionId("slow_warrior")),
-                new BattleUnitAttackHitEvent(slowWarrior.Id, fastScout.Id, new UnitAttackDefinitionId("slow_warrior"), 5),
+                new BattleUnitAttackHitEvent(slowWarrior.Id, fastScout.Id, new UnitAttackDefinitionId("slow_warrior"), 5, 0),
                 new BattleUnitTurnEndingEvent(slowWarrior.Id),
                 new BattleUnitTurnEndedEvent(slowWarrior.Id),
                 new BattleRoundEndedEvent(),

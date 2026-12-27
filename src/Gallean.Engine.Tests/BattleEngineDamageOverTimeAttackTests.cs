@@ -79,7 +79,7 @@ public sealed class BattleEngineDamageOverTimeAttackTests
         engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(defender.Id)), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("attacker")]),
             new BattleUnitAttackedEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker")),
-            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker"), 0),
+            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker"), 0, 0),
             new BattleUnitEffectAppliedEvent(attacker.Id, defender.Id, new BattlePoisonStatusEffect(1, 3)),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
@@ -122,7 +122,7 @@ public sealed class BattleEngineDamageOverTimeAttackTests
         engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(defender.Id)), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("attacker")]),
             new BattleUnitAttackedEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker")),
-            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker"), 0),
+            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker"), 0, 0),
             new BattleUnitEffectAppliedEvent(attacker.Id, defender.Id, new BattleFrostbiteStatusEffect(1, 4)),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
@@ -165,7 +165,7 @@ public sealed class BattleEngineDamageOverTimeAttackTests
         engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(defender.Id)), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("attacker")]),
             new BattleUnitAttackedEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker")),
-            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker"), 0),
+            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker"), 0, 0),
             new BattleUnitEffectAppliedEvent(attacker.Id, defender.Id, new BattleBlisterStatusEffect(1, 2)),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
@@ -248,7 +248,7 @@ public sealed class BattleEngineDamageOverTimeAttackTests
         engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(defender.Id)), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("attacker")]),
             new BattleUnitAttackedEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker")),
-            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker"), 0),
+            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker"), 0, 0),
             new BattleUnitEffectAppliedEvent(attacker.Id, defender.Id, new BattlePoisonStatusEffect(3, 2)),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
@@ -422,7 +422,7 @@ public sealed class BattleEngineDamageOverTimeAttackTests
         engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(defender.Id)), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("attacker")]),
             new BattleUnitAttackedEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker")),
-            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker"), 0),
+            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker"), 0, 0),
             new BattleUnitEffectAppliedEvent(attacker.Id, defender.Id, new BattlePoisonStatusEffect(1, 5)),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
@@ -495,7 +495,7 @@ public sealed class BattleEngineDamageOverTimeAttackTests
         engine.CheckCommand(new BattleAttackCommand(defender.Id, new BattleAttackUnitTarget(attacker.Id)), [
             new BattleUnitAttackEvent(defender.Id, new BattleAttackUnitTarget(attacker.Id), [new UnitAttackDefinitionId("defender")]),
             new BattleUnitAttackedEvent(defender.Id, attacker.Id, new UnitAttackDefinitionId("defender")),
-            new BattleUnitAttackHitEvent(defender.Id, attacker.Id, new UnitAttackDefinitionId("defender"), 5),
+            new BattleUnitAttackHitEvent(defender.Id, attacker.Id, new UnitAttackDefinitionId("defender"), 5, 0),
             new BattleUnitTurnEndingEvent(defender.Id),
             new BattleUnitTurnEndedEvent(defender.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(defender.Id, BattleUnitTurnType.SecondAttack))
@@ -525,7 +525,7 @@ public sealed class BattleEngineDamageOverTimeAttackTests
         engine.CheckCommand(new BattleAttackCommand(defender.Id, new BattleAttackUnitTarget(attacker.Id)), [
             new BattleUnitAttackEvent(defender.Id, new BattleAttackUnitTarget(attacker.Id), [new UnitAttackDefinitionId("defender")]),
             new BattleUnitAttackedEvent(defender.Id, attacker.Id, new UnitAttackDefinitionId("defender")),
-            new BattleUnitAttackHitEvent(defender.Id, attacker.Id, new UnitAttackDefinitionId("defender"), 5),
+            new BattleUnitAttackHitEvent(defender.Id, attacker.Id, new UnitAttackDefinitionId("defender"), 5, 0),
             new BattleUnitTurnEndingEvent(defender.Id),
             new BattleUnitTurnEndedEvent(defender.Id),
             new BattleRoundEndedEvent(),
@@ -754,9 +754,9 @@ public sealed class BattleEngineDamageOverTimeAttackTests
         engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(defender.Id)), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("poisoner-blade"), new UnitAttackDefinitionId("poisoner-poison")]),
             new BattleUnitAttackedEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("poisoner-blade")),
-            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("poisoner-blade"), 10),
+            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("poisoner-blade"), 10, 0),
             new BattleUnitAttackedEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("poisoner-poison")),
-            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("poisoner-poison"), 0),
+            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("poisoner-poison"), 0, 0),
             new BattleUnitEffectAppliedEvent(attacker.Id, defender.Id, new BattlePoisonStatusEffect(1, 3)),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
@@ -817,9 +817,9 @@ public sealed class BattleEngineDamageOverTimeAttackTests
         engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(defender.Id)), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("assassin-blade"), new UnitAttackDefinitionId("assassin-poison")]),
             new BattleUnitAttackedEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("assassin-blade")),
-            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("assassin-blade"), 17),
+            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("assassin-blade"), 17, 0),
             new BattleUnitAttackedEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("assassin-poison")),
-            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("assassin-poison"), 0),
+            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("assassin-poison"), 0, 0),
             new BattleUnitEffectAppliedEvent(attacker.Id, defender.Id, new BattlePoisonStatusEffect(1, 32)),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
@@ -887,9 +887,9 @@ public sealed class BattleEngineDamageOverTimeAttackTests
         engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(defender.Id)), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("poisoner-blade"), new UnitAttackDefinitionId("poisoner-poison")]),
             new BattleUnitAttackedEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("poisoner-blade")),
-            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("poisoner-blade"), 5),
+            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("poisoner-blade"), 5, 0),
             new BattleUnitAttackedEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("poisoner-poison")),
-            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("poisoner-poison"), 0),
+            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("poisoner-poison"), 0, 0),
             new BattleUnitEffectAppliedEvent(attacker.Id, defender.Id, new BattlePoisonStatusEffect(1, 6)),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),

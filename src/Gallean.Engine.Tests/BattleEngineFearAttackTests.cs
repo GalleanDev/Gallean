@@ -34,7 +34,7 @@ public sealed class BattleEngineFearAttackTests
         engine.CheckCommand(new BattleAttackCommand(banshee.Id, new BattleAttackUnitTarget(warrior.Id)), [
             new BattleUnitAttackEvent(banshee.Id, new BattleAttackUnitTarget(warrior.Id), [new UnitAttackDefinitionId("banshee")]),
             new BattleUnitAttackedEvent(banshee.Id, warrior.Id, new UnitAttackDefinitionId("banshee")),
-            new BattleUnitAttackHitEvent(banshee.Id, warrior.Id, new UnitAttackDefinitionId("banshee"), 0),
+            new BattleUnitAttackHitEvent(banshee.Id, warrior.Id, new UnitAttackDefinitionId("banshee"), 0, 0),
             new BattleUnitRetreatingEvent(warrior.Id, 1),
             new BattleUnitTurnEndingEvent(banshee.Id),
             new BattleUnitTurnEndedEvent(banshee.Id),
@@ -80,7 +80,7 @@ public sealed class BattleEngineFearAttackTests
         engine.CheckCommand(new BattleAttackCommand(dreadlord.Id, new BattleAttackUnitTarget(golem.Id)), [
             new BattleUnitAttackEvent(dreadlord.Id, new BattleAttackUnitTarget(golem.Id), [new UnitAttackDefinitionId("dreadlord")]),
             new BattleUnitAttackedEvent(dreadlord.Id, golem.Id, new UnitAttackDefinitionId("dreadlord")),
-            new BattleUnitAttackHitEvent(dreadlord.Id, golem.Id, new UnitAttackDefinitionId("dreadlord"), 0),
+            new BattleUnitAttackHitEvent(dreadlord.Id, golem.Id, new UnitAttackDefinitionId("dreadlord"), 0, 0),
             new BattleUnitRetreatingEvent(golem.Id, 1),
             new BattleUnitTurnEndingEvent(dreadlord.Id),
             new BattleUnitTurnEndedEvent(dreadlord.Id),
@@ -127,7 +127,7 @@ public sealed class BattleEngineFearAttackTests
         engine.CheckCommand(new BattleAttackCommand(dreadlord.Id, new BattleAttackUnitTarget(golem.Id)), [
             new BattleUnitAttackEvent(dreadlord.Id, new BattleAttackUnitTarget(golem.Id), [new UnitAttackDefinitionId("dreadlord")]),
             new BattleUnitAttackedEvent(dreadlord.Id, golem.Id, new UnitAttackDefinitionId("dreadlord")),
-            new BattleUnitAttackHitEvent(dreadlord.Id, golem.Id, new UnitAttackDefinitionId("dreadlord"), 0),
+            new BattleUnitAttackHitEvent(dreadlord.Id, golem.Id, new UnitAttackDefinitionId("dreadlord"), 0, 0),
             new BattleUnitEffectAppliedEvent(dreadlord.Id, golem.Id, new BattleParalyzeStatusEffect(1)),
             new BattleUnitTurnEndingEvent(dreadlord.Id),
             new BattleUnitTurnEndedEvent(dreadlord.Id),
@@ -211,7 +211,7 @@ public sealed class BattleEngineFearAttackTests
         engine.CheckCommand(new BattleAttackCommand(banshee.Id, new BattleAttackUnitTarget(summonId)), [
             new BattleUnitAttackEvent(banshee.Id, new BattleAttackUnitTarget(summonId), [new UnitAttackDefinitionId("banshee")]),
             new BattleUnitAttackedEvent(banshee.Id, summonId, new UnitAttackDefinitionId("banshee")),
-            new BattleUnitAttackHitEvent(banshee.Id, summonId, new UnitAttackDefinitionId("banshee"), 0),
+            new BattleUnitAttackHitEvent(banshee.Id, summonId, new UnitAttackDefinitionId("banshee"), 0, 0),
             new BattleUnitRetreatingEvent(summonId, 1),
             new BattleUnitTurnEndingEvent(banshee.Id),
             new BattleUnitTurnEndedEvent(banshee.Id),
@@ -296,7 +296,7 @@ public sealed class BattleEngineFearAttackTests
         engine.CheckCommand(new BattleAttackCommand(killer.Id, new BattleAttackUnitTarget(summoner.Id)), [
             new BattleUnitAttackEvent(killer.Id, new BattleAttackUnitTarget(summoner.Id), [new UnitAttackDefinitionId("killer")]),
             new BattleUnitAttackedEvent(killer.Id, summoner.Id, new UnitAttackDefinitionId("killer")),
-            new BattleUnitAttackHitEvent(killer.Id, summoner.Id, new UnitAttackDefinitionId("killer"), 30),
+            new BattleUnitAttackHitEvent(killer.Id, summoner.Id, new UnitAttackDefinitionId("killer"), 30, 0),
             new BattleUnitDiedEvent(summoner.Id),
             new BattleUnitTurnEndingEvent(killer.Id),
             new BattleUnitUnsummonedEvent(summonId),

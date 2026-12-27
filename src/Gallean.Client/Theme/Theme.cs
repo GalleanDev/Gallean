@@ -901,6 +901,8 @@ internal static class Theme
         {
             public static Color DamageOverlayColor { get; } = Color.FromArgb(80, 224, 74, 66);
             public static Color DamageTextColor { get; } = Color.FromRgb(244, 122, 112);
+            public static Color CriticalDamageOverlayColor { get; } = Color.FromArgb(80, 224, 74, 66);
+            public static Color CriticalDamageTextColor { get; } = Color.FromRgb(244, 122, 112);
             public static Color MissOverlayColor { get; } = Color.FromArgb(72, 236, 198, 74);
             public static Color MissTextColor { get; } = Color.FromRgb(250, 224, 96);
             public static Color WardOverlayColor { get; } = Color.FromArgb(80, 90, 150, 230);

@@ -419,7 +419,7 @@ public sealed class BattleAnimationStateBuilderTests
             baseState,
             [
                 new BattleUnitAttackedEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("ATK")),
-                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("ATK"), 10),
+                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("ATK"), 10, 0),
                 new BattleUnitTurnStartedEvent(new BattleUnitTurn(new BattleUnitId(2), BattleUnitTurnType.Normal))
             ]);
         Assert.That(FormatAnimation(Assert.NotNull(animation)), Is.EqualTo([
@@ -504,7 +504,7 @@ public sealed class BattleAnimationStateBuilderTests
             baseState,
             [
                 new BattleUnitAttackedEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("ATK")),
-                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("ATK"), 10),
+                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("ATK"), 10, 0),
                 new BattleUnitTurnStartedEvent(new BattleUnitTurn(new BattleUnitId(2), BattleUnitTurnType.Normal))
             ]);
         Assert.That(FormatAnimation(Assert.NotNull(animation)), Is.EqualTo([
@@ -589,7 +589,7 @@ public sealed class BattleAnimationStateBuilderTests
             baseState,
             [
                 new BattleUnitAttackedEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("ATK")),
-                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("ATK"), 10),
+                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("ATK"), 10, 0),
                 new BattleUnitTurnStartedEvent(new BattleUnitTurn(new BattleUnitId(2), BattleUnitTurnType.Normal))
             ]);
         Assert.That(FormatAnimation(Assert.NotNull(animation)), Is.EqualTo([
@@ -676,7 +676,7 @@ public sealed class BattleAnimationStateBuilderTests
             baseState,
             [
                 new BattleUnitAttackedEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("ATK")),
-                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("ATK"), 10),
+                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("ATK"), 10, 0),
                 new BattleUnitTurnStartedEvent(new BattleUnitTurn(new BattleUnitId(2), BattleUnitTurnType.Normal))
             ]);
         Assert.That(FormatAnimation(Assert.NotNull(animation)), Is.EqualTo([
@@ -762,7 +762,7 @@ public sealed class BattleAnimationStateBuilderTests
             baseState,
             [
                 new BattleUnitAttackedEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("ATK")),
-                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("ATK"), 10),
+                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("ATK"), 10, 0),
                 new BattleUnitTurnStartedEvent(new BattleUnitTurn(new BattleUnitId(2), BattleUnitTurnType.Normal))
             ]);
         Assert.That(FormatAnimation(Assert.NotNull(animation)), Is.EqualTo([
@@ -848,7 +848,7 @@ public sealed class BattleAnimationStateBuilderTests
             baseState,
             [
                 new BattleUnitAttackedEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("ATK")),
-                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("ATK"), 10),
+                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("ATK"), 10, 0),
                 new BattleUnitTurnStartedEvent(new BattleUnitTurn(new BattleUnitId(2), BattleUnitTurnType.Normal))
             ]);
         Assert.That(FormatAnimation(Assert.NotNull(animation)), Is.EqualTo([
@@ -932,7 +932,7 @@ public sealed class BattleAnimationStateBuilderTests
                 baseState,
                 [
                     new BattleUnitAttackedEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("ATK")),
-                    new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("ATK"), 10)
+                    new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("ATK"), 10, 0)
                 ]),
             Throws.InvalidOperationException);
     }
@@ -1005,7 +1005,7 @@ public sealed class BattleAnimationStateBuilderTests
                 baseState,
                 [
                     new BattleUnitAttackedEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("ATK")),
-                    new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("ATK"), 10)
+                    new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("ATK"), 10, 0)
                 ]),
             Throws.InvalidOperationException);
     }
@@ -1078,7 +1078,7 @@ public sealed class BattleAnimationStateBuilderTests
             baseState,
             [
                 new BattleUnitAttackedEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("ATK")),
-                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("ATK"), 10),
+                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("ATK"), 10, 0),
                 new BattleUnitTurnStartedEvent(new BattleUnitTurn(new BattleUnitId(2), BattleUnitTurnType.Normal))
             ]);
         Assert.That(FormatAnimation(Assert.NotNull(animation)), Is.EqualTo([
@@ -1087,6 +1087,91 @@ public sealed class BattleAnimationStateBuilderTests
             "@0 sound battle-unit-attack/atk/4",
             "@7 unit 2 body Hit Alive for 9 frames",
             "@7 unit 2 feedback +15 Damage -10",
+            "@7 unit 2 hitpoints 40 -> 30 over 12 frames Decelerate",
+            "@7 sound battle-unit-touch/atk/4",
+            "@16 unit 1 body Idle Alive",
+            "@16 unit 2 body Idle Alive"
+        ]));
+    }
+
+    [Test]
+    public void CriticalAttackTest()
+    {
+        BattleRenderState.Unit attacker = new(
+            Id: new BattleUnitId(1),
+            DefinitionId: new UnitDefinitionId("ATK"),
+            Race: WorldRace.Human,
+            DeathAnimation: UnitDeathAnimation.Human,
+            Footprint: new BattleGridFootprint(BattlePosition.Left, GridPosition.FrontCenter, IsLarge: false),
+            Facing: BattleSide.Attacker,
+            IdleOffset: TimeSpan.Zero,
+            CorpseVariant: 1,
+            Hitpoints: 60,
+            MaxHitpoints: 60,
+            Presence: BattleUnitState.Presence.Alive,
+            Marker: null,
+            Highlight: null,
+            Auras: BattleUnitState.Auras.None,
+            Frozen: false);
+
+        BattleRenderState.Unit defender = new(
+            Id: new BattleUnitId(2),
+            DefinitionId: new UnitDefinitionId("DEF"),
+            Race: WorldRace.Human,
+            DeathAnimation: UnitDeathAnimation.Human,
+            Footprint: new BattleGridFootprint(BattlePosition.Right, GridPosition.FrontCenter, IsLarge: false),
+            Facing: BattleSide.Defender,
+            IdleOffset: TimeSpan.Zero,
+            CorpseVariant: 0,
+            Hitpoints: 40,
+            MaxHitpoints: 40,
+            Presence: BattleUnitState.Presence.Alive,
+            Marker: null,
+            Highlight: null,
+            Auras: BattleUnitState.Auras.None,
+            Frozen: false);
+
+        BattleRenderState baseState = new(
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
+            new BattleMarkerConfiguration(0.5, 0.5),
+            [attacker, defender],
+            Placeholders: [],
+            HitTargets: [],
+            BattleLightConfiguration.MakeMidday([]),
+            FluidConfigurations: [],
+            RainConfiguration: null,
+            SnowConfiguration: null,
+            AnimationRate.Sprites);
+
+        IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
+            .WithAnimation(
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
+                new AssetAnimationMetadata(FrameCount: 16, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 7, SecondTriggerFrame: 0))
+            .WithAnimation(
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender) { ModId = null },
+                new AssetAnimationMetadata(FrameCount: 9, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
+            .Build();
+
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
+            .AddAttack(Attack("ATK", UnitAttackType.Damage, UnitAttackReach.Any))
+            .Build();
+
+        BattleAnimationStateBuilder builder = new(assets, definitions, new RandomProvider(0), BattleViewerSide.Defender, new BattlePositions(Attacker: BattlePosition.Left, Defender: BattlePosition.Right), 1);
+        BattleAnimationState? animation = builder.Build(
+            baseState,
+            [
+                new BattleUnitAttackedEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("ATK")),
+                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("ATK"), 10, 2),
+                new BattleUnitTurnStartedEvent(new BattleUnitTurn(new BattleUnitId(2), BattleUnitTurnType.Normal))
+            ]);
+        Assert.That(FormatAnimation(Assert.NotNull(animation)), Is.EqualTo([
+            "sequence 26 frames",
+            "@0 unit 1 body Attack Alive for 16 frames",
+            "@0 sound battle-unit-attack/atk/4",
+            "@7 unit 2 body Hit Alive for 9 frames",
+            "@7 unit 2 feedback +15 Damage -8",
+            "@7 unit 2 feedback +15 CriticalDamage -2 Crit",
             "@7 unit 2 hitpoints 40 -> 30 over 12 frames Decelerate",
             "@7 sound battle-unit-touch/atk/4",
             "@16 unit 1 body Idle Alive",
@@ -1165,7 +1250,7 @@ public sealed class BattleAnimationStateBuilderTests
             baseState,
             [
                 new BattleUnitAttackedEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("ATK")),
-                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("ATK"), 40),
+                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("ATK"), 40, 0),
                 new BattleUnitDiedEvent(new BattleUnitId(2)),
                 new BattleUnitTurnStartedEvent(new BattleUnitTurn(new BattleUnitId(1), BattleUnitTurnType.Normal))
             ]);
@@ -1257,7 +1342,7 @@ public sealed class BattleAnimationStateBuilderTests
             baseState,
             [
                 new BattleUnitAttackedEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("ATK")),
-                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("ATK"), 40),
+                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("ATK"), 40, 0),
                 new BattleUnitDiedEvent(new BattleUnitId(2)),
                 new BattleUnitTurnStartedEvent(new BattleUnitTurn(new BattleUnitId(1), BattleUnitTurnType.Normal))
             ]);
@@ -2696,9 +2781,9 @@ public sealed class BattleAnimationStateBuilderTests
                     new BattleAttackUnitTarget(new BattleUnitId(2)),
                     [new UnitAttackDefinitionId("DMG"), new UnitAttackDefinitionId("PSN")]),
                 new BattleUnitAttackedEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("DMG")),
-                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("DMG"), 10),
+                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("DMG"), 10, 0),
                 new BattleUnitAttackedEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("PSN")),
-                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("PSN"), 0),
+                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("PSN"), 0, 0),
                 new BattleUnitEffectAppliedEvent(
                     new BattleUnitId(1),
                     new BattleUnitId(2),
@@ -2796,7 +2881,7 @@ public sealed class BattleAnimationStateBuilderTests
                     new BattleAttackUnitTarget(new BattleUnitId(2)),
                     [new UnitAttackDefinitionId("DMG"), new UnitAttackDefinitionId("DOP")]),
                 new BattleUnitAttackedEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("DMG")),
-                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("DMG"), 10),
+                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("DMG"), 10, 0),
                 new BattleUnitTransformAppliedEvent(
                     new BattleUnitId(1),
                     new BattleUnitId(1),
@@ -2899,9 +2984,9 @@ public sealed class BattleAnimationStateBuilderTests
                     new BattleAttackUnitTarget(new BattleUnitId(2)),
                     [new UnitAttackDefinitionId("DMG"), new UnitAttackDefinitionId("EQP")]),
                 new BattleUnitAttackedEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("DMG")),
-                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("DMG"), 10),
+                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("DMG"), 10, 0),
                 new BattleUnitAttackedEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("EQP")),
-                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("EQP"), 4),
+                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("EQP"), 4, 0),
                 new BattleUnitTurnStartedEvent(new BattleUnitTurn(new BattleUnitId(2), BattleUnitTurnType.Normal))
             ]);
         Assert.That(FormatAnimation(Assert.NotNull(animation)), Is.EqualTo([
@@ -2994,7 +3079,7 @@ public sealed class BattleAnimationStateBuilderTests
                     new BattleAttackUnitTarget(new BattleUnitId(2)),
                     [new UnitAttackDefinitionId("DMG"), new UnitAttackDefinitionId("PSN")]),
                 new BattleUnitAttackedEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("DMG")),
-                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("DMG"), 10),
+                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("DMG"), 10, 0),
                 new BattleUnitAttackedEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("PSN")),
                 new BattleUnitAttackMissedEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("PSN")),
                 new BattleUnitTurnStartedEvent(new BattleUnitTurn(new BattleUnitId(2), BattleUnitTurnType.Normal))
@@ -3166,7 +3251,7 @@ public sealed class BattleAnimationStateBuilderTests
                     new BattleAttackUnitTarget(new BattleUnitId(2)),
                     [new UnitAttackDefinitionId("DRAIN")]),
                 new BattleUnitAttackedEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("DRAIN")),
-                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("DRAIN"), 20),
+                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("DRAIN"), 20, 0),
                 new BattleUnitHealedEvent(new BattleUnitId(1), HitpointsAfter: 60),
                 new BattleUnitTurnStartedEvent(new BattleUnitTurn(new BattleUnitId(2), BattleUnitTurnType.Normal))
             ]);
@@ -3844,7 +3929,7 @@ public sealed class BattleAnimationStateBuilderTests
                     new BattleUnitId(1),
                     new BattleAttackUnitTarget(new BattleUnitId(2))),
                 new BattleUnitAttackStepEvent(new BattleUnitId(1), [new UnitAttackDefinitionId("ORB")], [new BattleUnitId(2)], TargetIndex: 0, [], AccuracyReduction: 0),
-                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("ORB"), 20),
+                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("ORB"), 20, 0),
                 new BattleUnitTurnEndingEvent(new BattleUnitId(1)),
                 new BattleUnitTurnStartedEvent(new BattleUnitTurn(new BattleUnitId(2), BattleUnitTurnType.Normal))
             ]);
@@ -4532,7 +4617,7 @@ public sealed class BattleAnimationStateBuilderTests
             baseState,
             [
                 new BattleUnitAttackedEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("REVIVE")),
-                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("REVIVE"), 40),
+                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("REVIVE"), 40, 0),
                 new BattleUnitDiedEvent(new BattleUnitId(2)),
                 new BattleRoundEndedEvent(),
                 new BattleEndedEvent(BattleSide.Attacker)
@@ -4625,7 +4710,7 @@ public sealed class BattleAnimationStateBuilderTests
             baseState,
             [
                 new BattleUnitAttackedEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("REVIVE")),
-                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("REVIVE"), 40),
+                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("REVIVE"), 40, 0),
                 new BattleUnitDiedEvent(new BattleUnitId(2)),
                 new BattleUnitExperienceGainedEvent(new BattleUnitId(1), ExperienceGained: 25),
                 new BattleRoundEndedEvent(),
@@ -4724,7 +4809,7 @@ public sealed class BattleAnimationStateBuilderTests
             baseState,
             [
                 new BattleUnitAttackedEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("REVIVE")),
-                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("REVIVE"), 40),
+                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("REVIVE"), 40, 0),
                 new BattleUnitDiedEvent(new BattleUnitId(2)),
                 new BattleRoundEndedEvent(),
                 new BattleUnitTransformRestoredEvent(new BattleUnitId(1), BattleTransformType.Transform, new UnitDefinitionId("HERO"), 120, 120),
@@ -4903,7 +4988,7 @@ public sealed class BattleAnimationStateBuilderTests
             baseState,
             [
                 new BattleUnitAttackedEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("REVIVE")),
-                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("REVIVE"), 10),
+                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("REVIVE"), 10, 0),
                 new BattleUnitTurnStartedEvent(new BattleUnitTurn(new BattleUnitId(2), BattleUnitTurnType.Normal)),
                 new BattleUnitDamagedByEffectEvent(
                     new BattleUnitId(2),
@@ -5009,7 +5094,7 @@ public sealed class BattleAnimationStateBuilderTests
             baseState,
             [
                 new BattleUnitAttackedEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("REVIVE")),
-                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("REVIVE"), 40),
+                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("REVIVE"), 40, 0),
                 new BattleUnitDiedEvent(new BattleUnitId(2))
             ]);
         Assert.That(FormatAnimation(Assert.NotNull(animation)), Is.EqualTo([
@@ -5371,7 +5456,7 @@ public sealed class BattleAnimationStateBuilderTests
             baseState,
             [
                 new BattleUnitAttackedEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("PAR")),
-                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("PAR"), 10),
+                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("PAR"), 10, 0),
                 new BattleUnitTurnEndingEvent(new BattleUnitId(1)),
                 new BattleUnitTurnEndedEvent(new BattleUnitId(1))
             ]);
@@ -5509,7 +5594,7 @@ public sealed class BattleAnimationStateBuilderTests
             baseState,
             [
                 new BattleUnitAttackedEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("PAR")),
-                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("PAR"), 10),
+                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("PAR"), 10, 0),
                 new BattleUnitTurnEndingEvent(new BattleUnitId(1)),
                 new BattleUnitTurnEndedEvent(new BattleUnitId(1))
             ]);
@@ -5605,7 +5690,7 @@ public sealed class BattleAnimationStateBuilderTests
             baseState,
             [
                 new BattleUnitAttackedEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("PAR")),
-                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("PAR"), 10),
+                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("PAR"), 10, 0),
                 new BattleUnitTurnEndingEvent(new BattleUnitId(1)),
                 new BattleUnitTurnEndedEvent(new BattleUnitId(1))
             ]);
@@ -5716,7 +5801,7 @@ public sealed class BattleAnimationStateBuilderTests
             baseState,
             [
                 new BattleUnitAttackedEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("PAR")),
-                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("PAR"), 10),
+                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("PAR"), 10, 0),
                 new BattleUnitTurnEndingEvent(new BattleUnitId(1)),
                 new BattleUnitTurnEndedEvent(new BattleUnitId(1))
             ]);
@@ -5979,7 +6064,7 @@ public sealed class BattleAnimationStateBuilderTests
             baseState,
             [
                 new BattleUnitAttackedEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("TRA")),
-                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("TRA"), 60),
+                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("TRA"), 60, 0),
                 new BattleUnitDiedEvent(new BattleUnitId(2)),
                 new BattleUnitUnsummonedEvent(new BattleUnitId(2))
             ]);
@@ -6145,9 +6230,9 @@ public sealed class BattleAnimationStateBuilderTests
             baseState,
             [
                 new BattleUnitAttackedEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("TRA")),
-                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("TRA"), 10),
+                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("TRA"), 10, 0),
                 new BattleUnitAttackedEvent(new BattleUnitId(1), new BattleUnitId(3), new UnitAttackDefinitionId("TRA")),
-                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(3), new UnitAttackDefinitionId("TRA"), 10),
+                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(3), new UnitAttackDefinitionId("TRA"), 10, 0),
                 new BattleUnitTurnEndingEvent(new BattleUnitId(1)),
                 new BattleUnitTurnEndedEvent(new BattleUnitId(1))
             ]);
@@ -6271,9 +6356,9 @@ public sealed class BattleAnimationStateBuilderTests
             baseState,
             [
                 new BattleUnitAttackedEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("TRA")),
-                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("TRA"), 10),
+                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("TRA"), 10, 0),
                 new BattleUnitAttackedEvent(new BattleUnitId(1), new BattleUnitId(3), new UnitAttackDefinitionId("TRA")),
-                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(3), new UnitAttackDefinitionId("TRA"), 10),
+                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(3), new UnitAttackDefinitionId("TRA"), 10, 0),
                 new BattleUnitTurnEndingEvent(new BattleUnitId(1)),
                 new BattleUnitTurnEndedEvent(new BattleUnitId(1))
             ]);
@@ -6533,7 +6618,7 @@ public sealed class BattleAnimationStateBuilderTests
                     new BattleAttackUnitTarget(new BattleUnitId(2)),
                     [new UnitAttackDefinitionId("MELEE")]),
                 new BattleUnitAttackedEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("MELEE")),
-                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("MELEE"), 10),
+                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("MELEE"), 10, 0),
                 new BattleUnitTurnStartedEvent(new BattleUnitTurn(new BattleUnitId(2), BattleUnitTurnType.Normal))
             ]);
         BattleAnimationState resolved = Assert.NotNull(animation);
@@ -6620,7 +6705,7 @@ public sealed class BattleAnimationStateBuilderTests
                     new BattleAttackUnitTarget(new BattleUnitId(2)),
                     [new UnitAttackDefinitionId("MELEE")]),
                 new BattleUnitAttackedEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("MELEE")),
-                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("MELEE"), 40),
+                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("MELEE"), 40, 0),
                 new BattleUnitDiedEvent(new BattleUnitId(2)),
                 new BattleUnitTurnStartedEvent(new BattleUnitTurn(new BattleUnitId(1), BattleUnitTurnType.Normal))
             ]);
@@ -6701,7 +6786,7 @@ public sealed class BattleAnimationStateBuilderTests
                     new BattleAttackUnitTarget(new BattleUnitId(2)),
                     [new UnitAttackDefinitionId("MELEE")]),
                 new BattleUnitAttackedEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("MELEE")),
-                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("MELEE"), 20),
+                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("MELEE"), 20, 0),
                 new BattleUnitTurnStartedEvent(new BattleUnitTurn(new BattleUnitId(2), BattleUnitTurnType.Normal))
             ]);
         Assert.That(FormatPauses(Assert.NotNull(animation)), Is.EqualTo([
@@ -6782,7 +6867,7 @@ public sealed class BattleAnimationStateBuilderTests
                     new BattleAttackUnitTarget(new BattleUnitId(2)),
                     [new UnitAttackDefinitionId("MELEE")]),
                 new BattleUnitAttackedEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("MELEE")),
-                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("MELEE"), 10),
+                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("MELEE"), 10, 0),
                 new BattleUnitTurnStartedEvent(new BattleUnitTurn(new BattleUnitId(2), BattleUnitTurnType.Normal))
             ]);
         Assert.That(FormatImpact(Assert.NotNull(animation)), Is.EqualTo([
@@ -6863,7 +6948,7 @@ public sealed class BattleAnimationStateBuilderTests
                     new BattleAttackUnitTarget(new BattleUnitId(2)),
                     [new UnitAttackDefinitionId("MELEE")]),
                 new BattleUnitAttackedEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("MELEE")),
-                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("MELEE"), 10),
+                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("MELEE"), 10, 0),
                 new BattleUnitTurnStartedEvent(new BattleUnitTurn(new BattleUnitId(2), BattleUnitTurnType.Normal))
             ]);
         Assert.That(FormatImpact(Assert.NotNull(animation)), Is.EqualTo([
@@ -6945,7 +7030,7 @@ public sealed class BattleAnimationStateBuilderTests
                     new BattleAttackUnitTarget(new BattleUnitId(2)),
                     [new UnitAttackDefinitionId("MELEE")]),
                 new BattleUnitAttackedEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("MELEE")),
-                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("MELEE"), 10),
+                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("MELEE"), 10, 0),
                 new BattleUnitTurnStartedEvent(new BattleUnitTurn(new BattleUnitId(2), BattleUnitTurnType.Normal))
             ]);
         BattleAnimationState resolved = Assert.NotNull(animation);
@@ -7032,7 +7117,7 @@ public sealed class BattleAnimationStateBuilderTests
                     new BattleAttackUnitTarget(new BattleUnitId(2)),
                     [new UnitAttackDefinitionId("MELEE")]),
                 new BattleUnitAttackedEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("MELEE")),
-                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("MELEE"), 30),
+                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("MELEE"), 30, 0),
                 new BattleUnitTurnStartedEvent(new BattleUnitTurn(new BattleUnitId(2), BattleUnitTurnType.Normal))
             ]);
         Assert.That(FormatImpact(Assert.NotNull(animation)), Is.EqualTo([
@@ -7113,7 +7198,7 @@ public sealed class BattleAnimationStateBuilderTests
                     new BattleAttackUnitTarget(new BattleUnitId(2)),
                     [new UnitAttackDefinitionId("MELEE")]),
                 new BattleUnitAttackedEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("MELEE")),
-                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("MELEE"), 30),
+                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("MELEE"), 30, 0),
                 new BattleUnitTurnStartedEvent(new BattleUnitTurn(new BattleUnitId(2), BattleUnitTurnType.Normal))
             ]);
         Assert.That(FormatImpact(Assert.NotNull(animation)), Is.EqualTo([
@@ -7190,7 +7275,7 @@ public sealed class BattleAnimationStateBuilderTests
             [
                 new BattleUnitAttackEvent(new BattleUnitId(1), new BattleAttackUnitTarget(new BattleUnitId(2)), [new UnitAttackDefinitionId("BOW")]),
                 new BattleUnitAttackedEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("BOW")),
-                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("BOW"), 10),
+                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("BOW"), 10, 0),
                 new BattleUnitTurnStartedEvent(new BattleUnitTurn(new BattleUnitId(2), BattleUnitTurnType.Normal))
             ]);
         BattleAnimationState resolved = Assert.NotNull(animation);
@@ -7271,7 +7356,7 @@ public sealed class BattleAnimationStateBuilderTests
                     new BattleAttackTileTarget(BattleSide.Defender, GridPosition.FrontCenter),
                     [new UnitAttackDefinitionId("BOLT")]),
                 new BattleUnitAttackedEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("BOLT")),
-                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("BOLT"), 10),
+                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("BOLT"), 10, 0),
                 new BattleUnitTurnStartedEvent(new BattleUnitTurn(new BattleUnitId(2), BattleUnitTurnType.Normal))
             ]);
         BattleAnimationState resolved = Assert.NotNull(animation);
@@ -7417,7 +7502,7 @@ public sealed class BattleAnimationStateBuilderTests
         IReadOnlyList<BattleEvent> events =
         [
             new BattleUnitAttackedEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("PAR")),
-            new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("PAR"), 10),
+            new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("PAR"), 10, 0),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(new BattleUnitId(2), BattleUnitTurnType.Normal))
         ];
 
@@ -7546,17 +7631,17 @@ public sealed class BattleAnimationStateBuilderTests
                     new BattleAttackUnitTarget(new BattleUnitId(2)),
                     [new UnitAttackDefinitionId("DMG"), new UnitAttackDefinitionId("PSN")]),
                 new BattleUnitAttackedEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("DMG")),
-                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("DMG"), 10),
+                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("DMG"), 10, 0),
                 new BattleUnitAttackedEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("PSN")),
-                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("PSN"), 0),
+                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("PSN"), 0, 0),
                 new BattleUnitEffectAppliedEvent(
                     new BattleUnitId(1),
                     new BattleUnitId(2),
                     new BattlePoisonStatusEffect(RemainingTurns: 2, Damage: 5)),
                 new BattleUnitAttackedEvent(new BattleUnitId(1), new BattleUnitId(3), new UnitAttackDefinitionId("DMG")),
-                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(3), new UnitAttackDefinitionId("DMG"), 10),
+                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(3), new UnitAttackDefinitionId("DMG"), 10, 0),
                 new BattleUnitAttackedEvent(new BattleUnitId(1), new BattleUnitId(3), new UnitAttackDefinitionId("PSN")),
-                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(3), new UnitAttackDefinitionId("PSN"), 0),
+                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(3), new UnitAttackDefinitionId("PSN"), 0, 0),
                 new BattleUnitEffectAppliedEvent(
                     new BattleUnitId(1),
                     new BattleUnitId(3),
@@ -7655,7 +7740,7 @@ public sealed class BattleAnimationStateBuilderTests
                     new BattleAttackUnitTarget(new BattleUnitId(2)),
                     [new UnitAttackDefinitionId("MELEE")]),
                 new BattleUnitAttackedEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("MELEE")),
-                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("MELEE"), 30),
+                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("MELEE"), 30, 0),
                 new BattleUnitTurnStartedEvent(new BattleUnitTurn(new BattleUnitId(2), BattleUnitTurnType.Normal))
             ]);
         Assert.That(FormatImpact(Assert.NotNull(animation)), Is.EqualTo([
@@ -7735,7 +7820,7 @@ public sealed class BattleAnimationStateBuilderTests
                     new BattleAttackUnitTarget(new BattleUnitId(2)),
                     [new UnitAttackDefinitionId("MELEE")]),
                 new BattleUnitAttackedEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("MELEE")),
-                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("MELEE"), 30),
+                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("MELEE"), 30, 0),
                 new BattleUnitTurnStartedEvent(new BattleUnitTurn(new BattleUnitId(2), BattleUnitTurnType.Normal))
             ]);
         Assert.That(FormatImpact(Assert.NotNull(animation)), Is.Empty);
@@ -7905,9 +7990,9 @@ public sealed class BattleAnimationStateBuilderTests
                     new BattleAttackUnitTarget(new BattleUnitId(2)),
                     [new UnitAttackDefinitionId("DMG"), new UnitAttackDefinitionId("PAR")]),
                 new BattleUnitAttackedEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("DMG")),
-                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("DMG"), 10),
+                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("DMG"), 10, 0),
                 new BattleUnitAttackedEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("PAR")),
-                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("PAR"), 0),
+                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("PAR"), 0, 0),
                 new BattleUnitEffectAppliedEvent(
                     new BattleUnitId(1),
                     new BattleUnitId(2),
@@ -8021,10 +8106,10 @@ public sealed class BattleAnimationStateBuilderTests
                     new BattleAttackUnitTarget(new BattleUnitId(2)),
                     [new UnitAttackDefinitionId("DRAIN")]),
                 new BattleUnitAttackedEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("DRAIN")),
-                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("DRAIN"), 20),
+                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("DRAIN"), 20, 0),
                 new BattleUnitHealedEvent(new BattleUnitId(1), HitpointsAfter: 50),
                 new BattleUnitAttackedEvent(new BattleUnitId(1), new BattleUnitId(3), new UnitAttackDefinitionId("DRAIN")),
-                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(3), new UnitAttackDefinitionId("DRAIN"), 20),
+                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(3), new UnitAttackDefinitionId("DRAIN"), 20, 0),
                 new BattleUnitHealedEvent(new BattleUnitId(1), HitpointsAfter: 60),
                 new BattleUnitTurnStartedEvent(new BattleUnitTurn(new BattleUnitId(2), BattleUnitTurnType.Normal))
             ]);
@@ -8377,7 +8462,7 @@ public sealed class BattleAnimationStateBuilderTests
                     new BattleAttackUnitTarget(new BattleUnitId(2)),
                     [new UnitAttackDefinitionId("HIT")]),
                 new BattleUnitAttackedEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("HIT")),
-                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("HIT"), 20),
+                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("HIT"), 20, 0),
                 new BattleUnitHealedEvent(new BattleUnitId(1), HitpointsAfter: 60),
                 new BattleUnitTurnStartedEvent(new BattleUnitTurn(new BattleUnitId(2), BattleUnitTurnType.Normal))
             ]);

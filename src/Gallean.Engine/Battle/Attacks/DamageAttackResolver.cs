@@ -4,7 +4,7 @@ namespace Gallean.Engine;
 
 internal sealed class DamageAttackResolver : BattleAbstractAttackResolver, IStaticInstance<DamageAttackResolver>
 {
-    protected override int GetHitDamage(
+    protected override (int Damage, int CriticalDamage) GetHitDamage(
         BattleState state,
         IEngineContext context,
         BattleUnitId attackerId,

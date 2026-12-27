@@ -384,7 +384,7 @@ public sealed class BattleEngineWardTests
             [
                 new BattleUnitAttackEvent(new BattleUnitId(0), new BattleAttackUnitTarget(new BattleUnitId(1)), [new UnitAttackDefinitionId("fire")]),
                 new BattleUnitAttackedEvent(new BattleUnitId(0), new BattleUnitId(1), new UnitAttackDefinitionId("fire")),
-                new BattleUnitAttackHitEvent(new BattleUnitId(0), new BattleUnitId(1), new UnitAttackDefinitionId("fire"), 5),
+                new BattleUnitAttackHitEvent(new BattleUnitId(0), new BattleUnitId(1), new UnitAttackDefinitionId("fire"), 5, 0),
                 new BattleUnitTurnEndingEvent(new BattleUnitId(0)),
                 new BattleUnitTurnEndedEvent(new BattleUnitId(0)),
                 new BattleUnitTurnStartedEvent(new BattleUnitTurn(new BattleUnitId(1), BattleUnitTurnType.Normal))
@@ -466,7 +466,7 @@ public sealed class BattleEngineWardTests
             [
                 new BattleUnitAttackEvent(new BattleUnitId(0), new BattleAttackUnitTarget(new BattleUnitId(1)), [new UnitAttackDefinitionId("fire")]),
                 new BattleUnitAttackedEvent(new BattleUnitId(0), new BattleUnitId(1), new UnitAttackDefinitionId("fire")),
-                new BattleUnitAttackHitEvent(new BattleUnitId(0), new BattleUnitId(1), new UnitAttackDefinitionId("fire"), 5),
+                new BattleUnitAttackHitEvent(new BattleUnitId(0), new BattleUnitId(1), new UnitAttackDefinitionId("fire"), 5, 0),
                 new BattleUnitTurnEndingEvent(new BattleUnitId(0)),
                 new BattleUnitTurnEndedEvent(new BattleUnitId(0)),
                 new BattleUnitTurnStartedEvent(new BattleUnitTurn(new BattleUnitId(1), BattleUnitTurnType.Normal))
@@ -591,7 +591,7 @@ public sealed class BattleEngineWardTests
             [
                 new BattleUnitAttackEvent(new BattleUnitId(0), new BattleAttackUnitTarget(new BattleUnitId(1)), [new UnitAttackDefinitionId("fire")]),
                 new BattleUnitAttackedEvent(new BattleUnitId(0), new BattleUnitId(1), new UnitAttackDefinitionId("fire")),
-                new BattleUnitAttackHitEvent(new BattleUnitId(0), new BattleUnitId(1), new UnitAttackDefinitionId("fire"), 5),
+                new BattleUnitAttackHitEvent(new BattleUnitId(0), new BattleUnitId(1), new UnitAttackDefinitionId("fire"), 5, 0),
                 new BattleUnitTurnEndingEvent(new BattleUnitId(0)),
                 new BattleUnitTurnEndedEvent(new BattleUnitId(0)),
                 new BattleUnitTurnStartedEvent(new BattleUnitTurn(new BattleUnitId(1), BattleUnitTurnType.Normal))
@@ -716,7 +716,7 @@ public sealed class BattleEngineWardTests
             [
                 new BattleUnitAttackEvent(new BattleUnitId(0), new BattleAttackUnitTarget(new BattleUnitId(1)), [new UnitAttackDefinitionId("fire")]),
                 new BattleUnitAttackedEvent(new BattleUnitId(0), new BattleUnitId(1), new UnitAttackDefinitionId("fire")),
-                new BattleUnitAttackHitEvent(new BattleUnitId(0), new BattleUnitId(1), new UnitAttackDefinitionId("fire"), 5),
+                new BattleUnitAttackHitEvent(new BattleUnitId(0), new BattleUnitId(1), new UnitAttackDefinitionId("fire"), 5, 0),
                 new BattleUnitTurnEndingEvent(new BattleUnitId(0)),
                 new BattleUnitTurnEndedEvent(new BattleUnitId(0)),
                 new BattleUnitTurnStartedEvent(new BattleUnitTurn(new BattleUnitId(1), BattleUnitTurnType.Normal))

@@ -50,7 +50,7 @@ public sealed class BattleEngineAttackProtectionTests
         engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(back.Id)), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(back.Id), [new UnitAttackDefinitionId("attacker")]),
             new BattleUnitAttackedEvent(attacker.Id, front.Id, new UnitAttackDefinitionId("attacker")),
-            new BattleUnitAttackHitEvent(attacker.Id, front.Id, new UnitAttackDefinitionId("attacker"), 4),
+            new BattleUnitAttackHitEvent(attacker.Id, front.Id, new UnitAttackDefinitionId("attacker"), 4, 0),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(front.Id, BattleUnitTurnType.Normal))
@@ -122,7 +122,7 @@ public sealed class BattleEngineAttackProtectionTests
         engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(back.Id)), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(back.Id), [new UnitAttackDefinitionId("attacker")]),
             new BattleUnitAttackedEvent(attacker.Id, back.Id, new UnitAttackDefinitionId("attacker")),
-            new BattleUnitAttackHitEvent(attacker.Id, back.Id, new UnitAttackDefinitionId("attacker"), 4),
+            new BattleUnitAttackHitEvent(attacker.Id, back.Id, new UnitAttackDefinitionId("attacker"), 4, 0),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(front.Id, BattleUnitTurnType.Normal))
@@ -194,7 +194,7 @@ public sealed class BattleEngineAttackProtectionTests
         engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(back.Id)), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(back.Id), [new UnitAttackDefinitionId("attacker")]),
             new BattleUnitAttackedEvent(attacker.Id, back.Id, new UnitAttackDefinitionId("attacker")),
-            new BattleUnitAttackHitEvent(attacker.Id, back.Id, new UnitAttackDefinitionId("attacker"), 4),
+            new BattleUnitAttackHitEvent(attacker.Id, back.Id, new UnitAttackDefinitionId("attacker"), 4, 0),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(front.Id, BattleUnitTurnType.Normal))
@@ -266,7 +266,7 @@ public sealed class BattleEngineAttackProtectionTests
         engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(back.Id)), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(back.Id), [new UnitAttackDefinitionId("attacker")]),
             new BattleUnitAttackedEvent(attacker.Id, back.Id, new UnitAttackDefinitionId("attacker")),
-            new BattleUnitAttackHitEvent(attacker.Id, back.Id, new UnitAttackDefinitionId("attacker"), 4),
+            new BattleUnitAttackHitEvent(attacker.Id, back.Id, new UnitAttackDefinitionId("attacker"), 4, 0),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(front.Id, BattleUnitTurnType.Normal))

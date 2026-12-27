@@ -900,7 +900,7 @@ public sealed class BattleEngineUseItemTests
         engine.CheckCommand(new BattleAttackCommand(summonId, new BattleAttackUnitTarget(defender.Id)), [
             new BattleUnitAttackEvent(summonId, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("imp")]),
             new BattleUnitAttackedEvent(summonId, defender.Id, new UnitAttackDefinitionId("imp")),
-            new BattleUnitAttackHitEvent(summonId, defender.Id, new UnitAttackDefinitionId("imp"), 8),
+            new BattleUnitAttackHitEvent(summonId, defender.Id, new UnitAttackDefinitionId("imp"), 8, 0),
             new BattleUnitTurnEndingEvent(summonId),
             new BattleUnitTurnEndedEvent(summonId),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(leader.Id, BattleUnitTurnType.Normal))
@@ -1254,7 +1254,7 @@ public sealed class BattleEngineUseItemTests
         engine.CheckCommand(new BattleUseItemCommand(leader.Id, LeaderEquipmentSlot.Battle1, new BattleAttackUnitTarget(ally.Id)), [
             new BattleItemUsedEvent(BattleSide.Attacker, LeaderEquipmentSlot.Battle1, orb.Id, leader.Id, new BattleAttackUnitTarget(ally.Id)),
             new BattleUnitAttackedEvent(leader.Id, ally.Id, new UnitAttackDefinitionId("heal")),
-            new BattleUnitAttackHitEvent(leader.Id, ally.Id, new UnitAttackDefinitionId("heal"), 0),
+            new BattleUnitAttackHitEvent(leader.Id, ally.Id, new UnitAttackDefinitionId("heal"), 0, 0),
             new BattleUnitHealedEvent(ally.Id, 100),
             new BattleUnitTurnEndingEvent(leader.Id),
             new BattleUnitTurnEndedEvent(leader.Id),
@@ -1319,7 +1319,7 @@ public sealed class BattleEngineUseItemTests
         engine.CheckCommand(new BattleUseItemCommand(leader.Id, LeaderEquipmentSlot.Battle1, new BattleAttackUnitTarget(defender.Id)), [
             new BattleItemUsedEvent(BattleSide.Attacker, LeaderEquipmentSlot.Battle1, talisman.Id, leader.Id, new BattleAttackUnitTarget(defender.Id)),
             new BattleUnitAttackedEvent(leader.Id, defender.Id, fireAttack.Id),
-            new BattleUnitAttackHitEvent(leader.Id, defender.Id, fireAttack.Id, 25),
+            new BattleUnitAttackHitEvent(leader.Id, defender.Id, fireAttack.Id, 25, 0),
             new BattleUnitTurnEndingEvent(leader.Id),
             new BattleUnitTurnEndedEvent(leader.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(defender.Id, BattleUnitTurnType.Normal))
@@ -1384,9 +1384,9 @@ public sealed class BattleEngineUseItemTests
         engine.CheckCommand(new BattleUseItemCommand(leader.Id, LeaderEquipmentSlot.Battle1, new BattleAttackUnitTarget(defender.Id)), [
             new BattleItemUsedEvent(BattleSide.Attacker, LeaderEquipmentSlot.Battle1, talisman.Id, leader.Id, new BattleAttackUnitTarget(defender.Id)),
             new BattleUnitAttackedEvent(leader.Id, secondDefender.Id, frostAttack.Id),
-            new BattleUnitAttackHitEvent(leader.Id, secondDefender.Id, frostAttack.Id, 10),
+            new BattleUnitAttackHitEvent(leader.Id, secondDefender.Id, frostAttack.Id, 10, 0),
             new BattleUnitAttackedEvent(leader.Id, defender.Id, frostAttack.Id),
-            new BattleUnitAttackHitEvent(leader.Id, defender.Id, frostAttack.Id, 10),
+            new BattleUnitAttackHitEvent(leader.Id, defender.Id, frostAttack.Id, 10, 0),
             new BattleUnitTurnEndingEvent(leader.Id),
             new BattleUnitTurnEndedEvent(leader.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(defender.Id, BattleUnitTurnType.Normal))
@@ -1463,7 +1463,7 @@ public sealed class BattleEngineUseItemTests
         engine.CheckCommand(new BattleUseItemCommand(leader.Id, LeaderEquipmentSlot.Battle1, new BattleAttackUnitTarget(backDefender.Id)), [
             new BattleItemUsedEvent(BattleSide.Attacker, LeaderEquipmentSlot.Battle1, orb.Id, leader.Id, new BattleAttackUnitTarget(backDefender.Id)),
             new BattleUnitAttackedEvent(leader.Id, backDefender.Id, fireAttack.Id),
-            new BattleUnitAttackHitEvent(leader.Id, backDefender.Id, fireAttack.Id, 25),
+            new BattleUnitAttackHitEvent(leader.Id, backDefender.Id, fireAttack.Id, 25, 0),
             new BattleUnitTurnEndingEvent(leader.Id),
             new BattleUnitTurnEndedEvent(leader.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(defender.Id, BattleUnitTurnType.Normal))
@@ -1544,7 +1544,7 @@ public sealed class BattleEngineUseItemTests
         engine.CheckCommand(new BattleUseItemCommand(leader.Id, LeaderEquipmentSlot.Battle1, new BattleAttackUnitTarget(defender.Id)), [
             new BattleItemUsedEvent(BattleSide.Attacker, LeaderEquipmentSlot.Battle1, talisman.Id, leader.Id, new BattleAttackUnitTarget(defender.Id)),
             new BattleUnitAttackedEvent(leader.Id, defender.Id, fireAttack.Id),
-            new BattleUnitAttackHitEvent(leader.Id, defender.Id, fireAttack.Id, 25),
+            new BattleUnitAttackHitEvent(leader.Id, defender.Id, fireAttack.Id, 25, 0),
             new BattleUnitTurnEndingEvent(leader.Id),
             new BattleUnitTurnEndedEvent(leader.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(defender.Id, BattleUnitTurnType.Normal))
@@ -1605,7 +1605,7 @@ public sealed class BattleEngineUseItemTests
         engine.CheckCommand(new BattleUseItemCommand(leader.Id, LeaderEquipmentSlot.Battle1, new BattleAttackUnitTarget(defender.Id)), [
             new BattleItemUsedEvent(BattleSide.Attacker, LeaderEquipmentSlot.Battle1, talisman.Id, leader.Id, new BattleAttackUnitTarget(defender.Id)),
             new BattleUnitAttackedEvent(leader.Id, defender.Id, fireAttack.Id),
-            new BattleUnitAttackHitEvent(leader.Id, defender.Id, fireAttack.Id, 25),
+            new BattleUnitAttackHitEvent(leader.Id, defender.Id, fireAttack.Id, 25, 0),
             new BattleUnitTurnEndingEvent(leader.Id),
             new BattleUnitTurnEndedEvent(leader.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(defender.Id, BattleUnitTurnType.Normal))
@@ -2100,7 +2100,7 @@ public sealed class BattleEngineUseItemTests
         engine.CheckCommand(new BattleUseItemCommand(leader.Id, LeaderEquipmentSlot.Battle1, new BattleAttackUnitTarget(ally.Id)), [
             new BattleItemUsedEvent(BattleSide.Attacker, LeaderEquipmentSlot.Battle1, orb.Id, leader.Id, new BattleAttackUnitTarget(ally.Id)),
             new BattleUnitAttackedEvent(leader.Id, ally.Id, new UnitAttackDefinitionId("heal")),
-            new BattleUnitAttackHitEvent(leader.Id, ally.Id, new UnitAttackDefinitionId("heal"), 0),
+            new BattleUnitAttackHitEvent(leader.Id, ally.Id, new UnitAttackDefinitionId("heal"), 0, 0),
             new BattleUnitHealedEvent(ally.Id, 100),
             new BattleUnitTurnEndingEvent(leader.Id),
             new BattleUnitTurnEndedEvent(leader.Id),

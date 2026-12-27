@@ -267,7 +267,7 @@ public sealed class BattleEngineSummonAttackTests
         engine.CheckCommand(new BattleAttackCommand(defender.Id, new BattleAttackUnitTarget(summonId)), [
             new BattleUnitAttackEvent(defender.Id, new BattleAttackUnitTarget(summonId), [new UnitAttackDefinitionId("defender")]),
             new BattleUnitAttackedEvent(defender.Id, summonId, new UnitAttackDefinitionId("defender")),
-            new BattleUnitAttackHitEvent(defender.Id, summonId, new UnitAttackDefinitionId("defender"), 30),
+            new BattleUnitAttackHitEvent(defender.Id, summonId, new UnitAttackDefinitionId("defender"), 30, 0),
             new BattleUnitDiedEvent(summonId),
             new BattleUnitTurnEndingEvent(defender.Id),
             new BattleUnitUnsummonedEvent(summonId),
@@ -344,7 +344,7 @@ public sealed class BattleEngineSummonAttackTests
         engine.CheckCommand(new BattleAttackCommand(defender.Id, new BattleAttackUnitTarget(summonId)), [
             new BattleUnitAttackEvent(defender.Id, new BattleAttackUnitTarget(summonId), [new UnitAttackDefinitionId("defender")]),
             new BattleUnitAttackedEvent(defender.Id, summonId, new UnitAttackDefinitionId("defender")),
-            new BattleUnitAttackHitEvent(defender.Id, summonId, new UnitAttackDefinitionId("defender"), 30),
+            new BattleUnitAttackHitEvent(defender.Id, summonId, new UnitAttackDefinitionId("defender"), 30, 0),
             new BattleUnitDiedEvent(summonId),
             new BattleUnitTurnEndingEvent(defender.Id),
             new BattleUnitUnsummonedEvent(summonId),
@@ -651,10 +651,10 @@ public sealed class BattleEngineSummonAttackTests
         engine.CheckCommand(new BattleAttackCommand(defender.Id, new BattleAttackUnitTarget(summonId)), [
             new BattleUnitAttackEvent(defender.Id, new BattleAttackUnitTarget(summonId), [new UnitAttackDefinitionId("defender")]),
             new BattleUnitAttackedEvent(defender.Id, summoner.Id, new UnitAttackDefinitionId("defender")),
-            new BattleUnitAttackHitEvent(defender.Id, summoner.Id, new UnitAttackDefinitionId("defender"), 30),
+            new BattleUnitAttackHitEvent(defender.Id, summoner.Id, new UnitAttackDefinitionId("defender"), 30, 0),
             new BattleUnitDiedEvent(summoner.Id),
             new BattleUnitAttackedEvent(defender.Id, summonId, new UnitAttackDefinitionId("defender")),
-            new BattleUnitAttackHitEvent(defender.Id, summonId, new UnitAttackDefinitionId("defender"), 30),
+            new BattleUnitAttackHitEvent(defender.Id, summonId, new UnitAttackDefinitionId("defender"), 30, 0),
             new BattleUnitDiedEvent(summonId),
             new BattleUnitTurnEndingEvent(defender.Id),
             new BattleUnitUnsummonedEvent(summonId),
@@ -733,7 +733,7 @@ public sealed class BattleEngineSummonAttackTests
         engine.CheckCommand(new BattleAttackCommand(defender.Id, new BattleAttackUnitTarget(firstSummonId)), [
             new BattleUnitAttackEvent(defender.Id, new BattleAttackUnitTarget(firstSummonId), [new UnitAttackDefinitionId("defender")]),
             new BattleUnitAttackedEvent(defender.Id, firstSummonId, new UnitAttackDefinitionId("defender")),
-            new BattleUnitAttackHitEvent(defender.Id, firstSummonId, new UnitAttackDefinitionId("defender"), 30),
+            new BattleUnitAttackHitEvent(defender.Id, firstSummonId, new UnitAttackDefinitionId("defender"), 30, 0),
             new BattleUnitDiedEvent(firstSummonId),
             new BattleUnitTurnEndingEvent(defender.Id),
             new BattleUnitUnsummonedEvent(firstSummonId),
@@ -754,7 +754,7 @@ public sealed class BattleEngineSummonAttackTests
         engine.CheckCommand(new BattleAttackCommand(defender.Id, new BattleAttackUnitTarget(secondSummonId)), [
             new BattleUnitAttackEvent(defender.Id, new BattleAttackUnitTarget(secondSummonId), [new UnitAttackDefinitionId("defender")]),
             new BattleUnitAttackedEvent(defender.Id, secondSummonId, new UnitAttackDefinitionId("defender")),
-            new BattleUnitAttackHitEvent(defender.Id, secondSummonId, new UnitAttackDefinitionId("defender"), 30),
+            new BattleUnitAttackHitEvent(defender.Id, secondSummonId, new UnitAttackDefinitionId("defender"), 30, 0),
             new BattleUnitDiedEvent(secondSummonId),
             new BattleUnitTurnEndingEvent(defender.Id),
             new BattleUnitUnsummonedEvent(secondSummonId),
@@ -1100,7 +1100,7 @@ public sealed class BattleEngineSummonAttackTests
         engine.CheckCommand(new BattleAttackCommand(killer.Id, new BattleAttackUnitTarget(ally.Id)), [
             new BattleUnitAttackEvent(killer.Id, new BattleAttackUnitTarget(ally.Id), [new UnitAttackDefinitionId("killer")]),
             new BattleUnitAttackedEvent(killer.Id, ally.Id, new UnitAttackDefinitionId("killer")),
-            new BattleUnitAttackHitEvent(killer.Id, ally.Id, new UnitAttackDefinitionId("killer"), 10),
+            new BattleUnitAttackHitEvent(killer.Id, ally.Id, new UnitAttackDefinitionId("killer"), 10, 0),
             new BattleUnitDiedEvent(ally.Id),
             new BattleUnitTurnEndingEvent(killer.Id),
             new BattleUnitTurnEndedEvent(killer.Id),
@@ -1186,7 +1186,7 @@ public sealed class BattleEngineSummonAttackTests
         engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(summonId)), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(summonId), [new UnitAttackDefinitionId("attacker"), new UnitAttackDefinitionId("attacker-paralyze")]),
             new BattleUnitAttackedEvent(attacker.Id, summonId, new UnitAttackDefinitionId("attacker")),
-            new BattleUnitAttackHitEvent(attacker.Id, summonId, new UnitAttackDefinitionId("attacker"), 30),
+            new BattleUnitAttackHitEvent(attacker.Id, summonId, new UnitAttackDefinitionId("attacker"), 30, 0),
             new BattleUnitDiedEvent(summonId),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitUnsummonedEvent(summonId),
@@ -1346,7 +1346,7 @@ public sealed class BattleEngineSummonAttackTests
         engine.CheckCommand(new BattleAttackCommand(killer.Id, new BattleAttackUnitTarget(summoner.Id)), [
             new BattleUnitAttackEvent(killer.Id, new BattleAttackUnitTarget(summoner.Id), [new UnitAttackDefinitionId("killer")]),
             new BattleUnitAttackedEvent(killer.Id, summoner.Id, new UnitAttackDefinitionId("killer")),
-            new BattleUnitAttackHitEvent(killer.Id, summoner.Id, new UnitAttackDefinitionId("killer"), 30),
+            new BattleUnitAttackHitEvent(killer.Id, summoner.Id, new UnitAttackDefinitionId("killer"), 30, 0),
             new BattleUnitDiedEvent(summoner.Id),
             new BattleUnitTurnEndingEvent(killer.Id),
             new BattleUnitUnsummonedEvent(summonId),
@@ -1409,10 +1409,10 @@ public sealed class BattleEngineSummonAttackTests
         engine.CheckCommand(new BattleAttackCommand(mage.Id, new BattleAttackUnitTarget(summoner.Id)), [
             new BattleUnitAttackEvent(mage.Id, new BattleAttackUnitTarget(summoner.Id), [new UnitAttackDefinitionId("mage")]),
             new BattleUnitAttackedEvent(mage.Id, summoner.Id, new UnitAttackDefinitionId("mage")),
-            new BattleUnitAttackHitEvent(mage.Id, summoner.Id, new UnitAttackDefinitionId("mage"), 15),
+            new BattleUnitAttackHitEvent(mage.Id, summoner.Id, new UnitAttackDefinitionId("mage"), 15, 0),
             new BattleUnitDiedEvent(summoner.Id),
             new BattleUnitAttackedEvent(mage.Id, summonId, new UnitAttackDefinitionId("mage")),
-            new BattleUnitAttackHitEvent(mage.Id, summonId, new UnitAttackDefinitionId("mage"), 15),
+            new BattleUnitAttackHitEvent(mage.Id, summonId, new UnitAttackDefinitionId("mage"), 15, 0),
             new BattleUnitTurnEndingEvent(mage.Id),
             new BattleUnitUnsummonedEvent(summonId),
             new BattleRoundEndedEvent(),
@@ -1544,7 +1544,7 @@ public sealed class BattleEngineSummonAttackTests
         engine.CheckCommand(new BattleAttackCommand(summonId, new BattleAttackUnitTarget(victim.Id)), [
             new BattleUnitAttackEvent(summonId, new BattleAttackUnitTarget(victim.Id), [new UnitAttackDefinitionId("imp")]),
             new BattleUnitAttackedEvent(summonId, victim.Id, new UnitAttackDefinitionId("imp")),
-            new BattleUnitAttackHitEvent(summonId, victim.Id, new UnitAttackDefinitionId("imp"), 25),
+            new BattleUnitAttackHitEvent(summonId, victim.Id, new UnitAttackDefinitionId("imp"), 25, 0),
             new BattleUnitDiedEvent(victim.Id),
             new BattleUnitTurnEndingEvent(summonId),
             new BattleUnitUnsummonedEvent(summonId),
@@ -1605,7 +1605,7 @@ public sealed class BattleEngineSummonAttackTests
         engine.CheckCommand(new BattleAttackCommand(killer.Id, new BattleAttackUnitTarget(summoner.Id)), [
             new BattleUnitAttackEvent(killer.Id, new BattleAttackUnitTarget(summoner.Id), [new UnitAttackDefinitionId("killer")]),
             new BattleUnitAttackedEvent(killer.Id, summoner.Id, new UnitAttackDefinitionId("killer")),
-            new BattleUnitAttackHitEvent(killer.Id, summoner.Id, new UnitAttackDefinitionId("killer"), 30),
+            new BattleUnitAttackHitEvent(killer.Id, summoner.Id, new UnitAttackDefinitionId("killer"), 30, 0),
             new BattleUnitDiedEvent(summoner.Id),
             new BattleUnitTurnEndingEvent(killer.Id),
             new BattleUnitUnsummonedEvent(summonId),
@@ -1666,7 +1666,7 @@ public sealed class BattleEngineSummonAttackTests
         engine.CheckCommand(new BattleAttackCommand(killer.Id, new BattleAttackUnitTarget(summoner.Id)), [
             new BattleUnitAttackEvent(killer.Id, new BattleAttackUnitTarget(summoner.Id), [new UnitAttackDefinitionId("killer")]),
             new BattleUnitAttackedEvent(killer.Id, summoner.Id, new UnitAttackDefinitionId("killer")),
-            new BattleUnitAttackHitEvent(killer.Id, summoner.Id, new UnitAttackDefinitionId("killer"), 30),
+            new BattleUnitAttackHitEvent(killer.Id, summoner.Id, new UnitAttackDefinitionId("killer"), 30, 0),
             new BattleUnitDiedEvent(summoner.Id),
             new BattleUnitTurnEndingEvent(killer.Id),
             new BattleUnitUnsummonedEvent(summonId),
@@ -1739,7 +1739,7 @@ public sealed class BattleEngineSummonAttackTests
         engine.CheckCommand(new BattleAttackCommand(killer.Id, new BattleAttackUnitTarget(summoner.Id)), [
             new BattleUnitAttackEvent(killer.Id, new BattleAttackUnitTarget(summoner.Id), [new UnitAttackDefinitionId("killer")]),
             new BattleUnitAttackedEvent(killer.Id, summoner.Id, new UnitAttackDefinitionId("killer")),
-            new BattleUnitAttackHitEvent(killer.Id, summoner.Id, new UnitAttackDefinitionId("killer"), 30),
+            new BattleUnitAttackHitEvent(killer.Id, summoner.Id, new UnitAttackDefinitionId("killer"), 30, 0),
             new BattleUnitDiedEvent(summoner.Id),
             new BattleUnitTurnEndingEvent(killer.Id),
             new BattleUnitUnsummonedEvent(summonId),

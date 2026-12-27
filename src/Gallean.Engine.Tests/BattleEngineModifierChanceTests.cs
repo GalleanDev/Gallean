@@ -34,7 +34,7 @@ public sealed class BattleEngineModifierChanceTests
         engine.CheckCommand(new BattleAttackCommand(scout.Id, new BattleAttackUnitTarget(berserker.Id)), [
             new BattleUnitAttackEvent(scout.Id, new BattleAttackUnitTarget(berserker.Id), [new UnitAttackDefinitionId("scout")]),
             new BattleUnitAttackedEvent(scout.Id, berserker.Id, new UnitAttackDefinitionId("scout")),
-            new BattleUnitAttackHitEvent(scout.Id, berserker.Id, new UnitAttackDefinitionId("scout"), 1),
+            new BattleUnitAttackHitEvent(scout.Id, berserker.Id, new UnitAttackDefinitionId("scout"), 1, 0),
             new BattleUnitTurnEndingEvent(scout.Id),
             new BattleUnitTurnEndedEvent(scout.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(berserker.Id, BattleUnitTurnType.Normal)),
@@ -57,7 +57,7 @@ public sealed class BattleEngineModifierChanceTests
         engine.CheckCommand(new BattleAttackCommand(berserker.Id, new BattleAttackUnitTarget(scout.Id)), [
             new BattleUnitAttackEvent(berserker.Id, new BattleAttackUnitTarget(scout.Id), [new UnitAttackDefinitionId("berserker")]),
             new BattleUnitAttackedEvent(berserker.Id, scout.Id, new UnitAttackDefinitionId("berserker")),
-            new BattleUnitAttackHitEvent(berserker.Id, scout.Id, new UnitAttackDefinitionId("berserker"), 4),
+            new BattleUnitAttackHitEvent(berserker.Id, scout.Id, new UnitAttackDefinitionId("berserker"), 4, 0),
             new BattleUnitTurnEndingEvent(berserker.Id),
             new BattleUnitTurnEndedEvent(berserker.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(berserker.Id, BattleUnitTurnType.SecondAttack)),
@@ -67,7 +67,7 @@ public sealed class BattleEngineModifierChanceTests
         engine.CheckCommand(new BattleAttackCommand(berserker.Id, new BattleAttackUnitTarget(scout.Id)), [
             new BattleUnitAttackEvent(berserker.Id, new BattleAttackUnitTarget(scout.Id), [new UnitAttackDefinitionId("berserker")]),
             new BattleUnitAttackedEvent(berserker.Id, scout.Id, new UnitAttackDefinitionId("berserker")),
-            new BattleUnitAttackHitEvent(berserker.Id, scout.Id, new UnitAttackDefinitionId("berserker"), 4),
+            new BattleUnitAttackHitEvent(berserker.Id, scout.Id, new UnitAttackDefinitionId("berserker"), 4, 0),
             new BattleUnitTurnEndingEvent(berserker.Id),
             new BattleUnitTurnEndedEvent(berserker.Id),
             new BattleRoundEndedEvent(),
@@ -130,7 +130,7 @@ public sealed class BattleEngineModifierChanceTests
         engine.CheckCommand(new BattleAttackCommand(scout.Id, new BattleAttackUnitTarget(berserker.Id)), [
             new BattleUnitAttackEvent(scout.Id, new BattleAttackUnitTarget(berserker.Id), [new UnitAttackDefinitionId("scout")]),
             new BattleUnitAttackedEvent(scout.Id, berserker.Id, new UnitAttackDefinitionId("scout")),
-            new BattleUnitAttackHitEvent(scout.Id, berserker.Id, new UnitAttackDefinitionId("scout"), 1),
+            new BattleUnitAttackHitEvent(scout.Id, berserker.Id, new UnitAttackDefinitionId("scout"), 1, 0),
             new BattleUnitTurnEndingEvent(scout.Id),
             new BattleUnitTurnEndedEvent(scout.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(berserker.Id, BattleUnitTurnType.Normal))
@@ -139,7 +139,7 @@ public sealed class BattleEngineModifierChanceTests
         engine.CheckCommand(new BattleAttackCommand(berserker.Id, new BattleAttackUnitTarget(scout.Id)), [
             new BattleUnitAttackEvent(berserker.Id, new BattleAttackUnitTarget(scout.Id), [new UnitAttackDefinitionId("berserker")]),
             new BattleUnitAttackedEvent(berserker.Id, scout.Id, new UnitAttackDefinitionId("berserker")),
-            new BattleUnitAttackHitEvent(berserker.Id, scout.Id, new UnitAttackDefinitionId("berserker"), 4),
+            new BattleUnitAttackHitEvent(berserker.Id, scout.Id, new UnitAttackDefinitionId("berserker"), 4, 0),
             new BattleUnitTurnEndingEvent(berserker.Id),
             new BattleUnitTurnEndedEvent(berserker.Id),
             new BattleRoundEndedEvent(),
@@ -150,7 +150,7 @@ public sealed class BattleEngineModifierChanceTests
         engine.CheckCommand(new BattleAttackCommand(scout.Id, new BattleAttackUnitTarget(berserker.Id)), [
             new BattleUnitAttackEvent(scout.Id, new BattleAttackUnitTarget(berserker.Id), [new UnitAttackDefinitionId("scout")]),
             new BattleUnitAttackedEvent(scout.Id, berserker.Id, new UnitAttackDefinitionId("scout")),
-            new BattleUnitAttackHitEvent(scout.Id, berserker.Id, new UnitAttackDefinitionId("scout"), 1),
+            new BattleUnitAttackHitEvent(scout.Id, berserker.Id, new UnitAttackDefinitionId("scout"), 1, 0),
             new BattleUnitTurnEndingEvent(scout.Id),
             new BattleUnitTurnEndedEvent(scout.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(berserker.Id, BattleUnitTurnType.Normal)),
@@ -203,7 +203,7 @@ public sealed class BattleEngineModifierChanceTests
         engine.CheckCommand(new BattleAttackCommand(scout.Id, new BattleAttackUnitTarget(berserker.Id)), [
             new BattleUnitAttackEvent(scout.Id, new BattleAttackUnitTarget(berserker.Id), [new UnitAttackDefinitionId("scout")]),
             new BattleUnitAttackedEvent(scout.Id, berserker.Id, new UnitAttackDefinitionId("scout")),
-            new BattleUnitAttackHitEvent(scout.Id, berserker.Id, new UnitAttackDefinitionId("scout"), 1),
+            new BattleUnitAttackHitEvent(scout.Id, berserker.Id, new UnitAttackDefinitionId("scout"), 1, 0),
             new BattleUnitTurnEndingEvent(scout.Id),
             new BattleUnitTurnEndedEvent(scout.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(berserker.Id, BattleUnitTurnType.Normal)),
@@ -213,7 +213,7 @@ public sealed class BattleEngineModifierChanceTests
         engine.CheckCommand(new BattleAttackCommand(berserker.Id, new BattleAttackUnitTarget(scout.Id)), [
             new BattleUnitAttackEvent(berserker.Id, new BattleAttackUnitTarget(scout.Id), [new UnitAttackDefinitionId("berserker")]),
             new BattleUnitAttackedEvent(berserker.Id, scout.Id, new UnitAttackDefinitionId("berserker")),
-            new BattleUnitAttackHitEvent(berserker.Id, scout.Id, new UnitAttackDefinitionId("berserker"), 4),
+            new BattleUnitAttackHitEvent(berserker.Id, scout.Id, new UnitAttackDefinitionId("berserker"), 4, 0),
             new BattleUnitDiedEvent(scout.Id),
             new BattleUnitTurnEndingEvent(berserker.Id),
             new BattleRoundEndedEvent(),

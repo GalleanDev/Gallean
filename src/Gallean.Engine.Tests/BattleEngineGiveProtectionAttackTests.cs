@@ -49,7 +49,7 @@ public sealed class BattleEngineGiveProtectionAttackTests
         engine.CheckCommand(new BattleAttackCommand(protector.Id, new BattleAttackUnitTarget(ally.Id)), [
             new BattleUnitAttackEvent(protector.Id, new BattleAttackUnitTarget(ally.Id), [new UnitAttackDefinitionId("protector")]),
             new BattleUnitAttackedEvent(protector.Id, ally.Id, new UnitAttackDefinitionId("protector")),
-            new BattleUnitAttackHitEvent(protector.Id, ally.Id, new UnitAttackDefinitionId("protector"), 0),
+            new BattleUnitAttackHitEvent(protector.Id, ally.Id, new UnitAttackDefinitionId("protector"), 0, 0),
             new BattleUnitWardGrantedEvent(ally.Id, new BattleUnitWardModifier(protector.Id, fireWardModifier.Id, FireWard)),
             new BattleUnitTurnEndingEvent(protector.Id),
             new BattleUnitTurnEndedEvent(protector.Id),
@@ -159,7 +159,7 @@ public sealed class BattleEngineGiveProtectionAttackTests
         engine.CheckCommand(new BattleAttackCommand(protector.Id, new BattleAttackUnitTarget(ally.Id)), [
             new BattleUnitAttackEvent(protector.Id, new BattleAttackUnitTarget(ally.Id), [new UnitAttackDefinitionId("protector")]),
             new BattleUnitAttackedEvent(protector.Id, ally.Id, new UnitAttackDefinitionId("protector")),
-            new BattleUnitAttackHitEvent(protector.Id, ally.Id, new UnitAttackDefinitionId("protector"), 0),
+            new BattleUnitAttackHitEvent(protector.Id, ally.Id, new UnitAttackDefinitionId("protector"), 0, 0),
             new BattleUnitWardGrantedEvent(ally.Id, new BattleUnitWardModifier(protector.Id, airWardModifier.Id, AirWard)),
             new BattleUnitTurnEndingEvent(protector.Id),
             new BattleUnitTurnEndedEvent(protector.Id),
@@ -202,7 +202,7 @@ public sealed class BattleEngineGiveProtectionAttackTests
         engine.CheckCommand(new BattleAttackCommand(protector.Id, new BattleAttackUnitTarget(protector.Id)), [
             new BattleUnitAttackEvent(protector.Id, new BattleAttackUnitTarget(protector.Id), [new UnitAttackDefinitionId("protector")]),
             new BattleUnitAttackedEvent(protector.Id, protector.Id, new UnitAttackDefinitionId("protector")),
-            new BattleUnitAttackHitEvent(protector.Id, protector.Id, new UnitAttackDefinitionId("protector"), 0),
+            new BattleUnitAttackHitEvent(protector.Id, protector.Id, new UnitAttackDefinitionId("protector"), 0, 0),
             new BattleUnitWardGrantedEvent(protector.Id, new BattleUnitWardModifier(protector.Id, fireWardModifier.Id, FireWard)),
             new BattleUnitTurnEndingEvent(protector.Id),
             new BattleUnitTurnEndedEvent(protector.Id),
@@ -249,10 +249,10 @@ public sealed class BattleEngineGiveProtectionAttackTests
         engine.CheckCommand(new BattleAttackCommand(protector.Id, new BattleAttackUnitTarget(ally.Id)), [
             new BattleUnitAttackEvent(protector.Id, new BattleAttackUnitTarget(ally.Id), [new UnitAttackDefinitionId("protector")]),
             new BattleUnitAttackedEvent(protector.Id, ally.Id, new UnitAttackDefinitionId("protector")),
-            new BattleUnitAttackHitEvent(protector.Id, ally.Id, new UnitAttackDefinitionId("protector"), 0),
+            new BattleUnitAttackHitEvent(protector.Id, ally.Id, new UnitAttackDefinitionId("protector"), 0, 0),
             new BattleUnitWardGrantedEvent(ally.Id, new BattleUnitWardModifier(protector.Id, fireWardModifier.Id, FireWard)),
             new BattleUnitAttackedEvent(protector.Id, protector.Id, new UnitAttackDefinitionId("protector")),
-            new BattleUnitAttackHitEvent(protector.Id, protector.Id, new UnitAttackDefinitionId("protector"), 0),
+            new BattleUnitAttackHitEvent(protector.Id, protector.Id, new UnitAttackDefinitionId("protector"), 0, 0),
             new BattleUnitWardGrantedEvent(protector.Id, new BattleUnitWardModifier(protector.Id, fireWardModifier.Id, FireWard)),
             new BattleUnitTurnEndingEvent(protector.Id),
             new BattleUnitTurnEndedEvent(protector.Id),
@@ -387,7 +387,7 @@ public sealed class BattleEngineGiveProtectionAttackTests
         engine.CheckCommand(new BattleAttackCommand(ally.Id, new BattleAttackUnitTarget(enemy.Id)), [
             new BattleUnitAttackEvent(ally.Id, new BattleAttackUnitTarget(enemy.Id), [new UnitAttackDefinitionId("ally")]),
             new BattleUnitAttackedEvent(ally.Id, enemy.Id, new UnitAttackDefinitionId("ally")),
-            new BattleUnitAttackHitEvent(ally.Id, enemy.Id, new UnitAttackDefinitionId("ally"), 5),
+            new BattleUnitAttackHitEvent(ally.Id, enemy.Id, new UnitAttackDefinitionId("ally"), 5, 0),
             new BattleUnitTurnEndingEvent(ally.Id),
             new BattleUnitTurnEndedEvent(ally.Id),
             new BattleRoundEndedEvent(),
@@ -444,7 +444,7 @@ public sealed class BattleEngineGiveProtectionAttackTests
         engine.CheckCommand(new BattleAttackCommand(ally.Id, new BattleAttackUnitTarget(enemy.Id)), [
             new BattleUnitAttackEvent(ally.Id, new BattleAttackUnitTarget(enemy.Id), [new UnitAttackDefinitionId("ally")]),
             new BattleUnitAttackedEvent(ally.Id, enemy.Id, new UnitAttackDefinitionId("ally")),
-            new BattleUnitAttackHitEvent(ally.Id, enemy.Id, new UnitAttackDefinitionId("ally"), 5),
+            new BattleUnitAttackHitEvent(ally.Id, enemy.Id, new UnitAttackDefinitionId("ally"), 5, 0),
             new BattleUnitTurnEndingEvent(ally.Id),
             new BattleUnitTurnEndedEvent(ally.Id),
             new BattleRoundEndedEvent(),
@@ -495,7 +495,7 @@ public sealed class BattleEngineGiveProtectionAttackTests
         engine.CheckCommand(new BattleAttackCommand(protector.Id, new BattleAttackUnitTarget(ally.Id)), [
             new BattleUnitAttackEvent(protector.Id, new BattleAttackUnitTarget(ally.Id), [new UnitAttackDefinitionId("protector")]),
             new BattleUnitAttackedEvent(protector.Id, ally.Id, new UnitAttackDefinitionId("protector")),
-            new BattleUnitAttackHitEvent(protector.Id, ally.Id, new UnitAttackDefinitionId("protector"), 0),
+            new BattleUnitAttackHitEvent(protector.Id, ally.Id, new UnitAttackDefinitionId("protector"), 0, 0),
             new BattleUnitWardGrantedEvent(ally.Id, new BattleUnitWardModifier(protector.Id, fireWardModifier.Id, FireWard)),
             new BattleUnitTurnEndingEvent(protector.Id),
             new BattleUnitTurnEndedEvent(protector.Id),
@@ -590,7 +590,7 @@ public sealed class BattleEngineGiveProtectionAttackTests
         engine.CheckCommand(new BattleAttackCommand(alchemist.Id, new BattleAttackUnitTarget(protector.Id)), [
             new BattleUnitAttackEvent(alchemist.Id, new BattleAttackUnitTarget(protector.Id), [new UnitAttackDefinitionId("alchemist")]),
             new BattleUnitAttackedEvent(alchemist.Id, protector.Id, new UnitAttackDefinitionId("alchemist")),
-            new BattleUnitAttackHitEvent(alchemist.Id, protector.Id, new UnitAttackDefinitionId("alchemist"), 0),
+            new BattleUnitAttackHitEvent(alchemist.Id, protector.Id, new UnitAttackDefinitionId("alchemist"), 0, 0),
             new BattleUnitAttackGrantedEvent(protector.Id),
             new BattleUnitTurnEndingEvent(alchemist.Id),
             new BattleUnitTurnEndedEvent(alchemist.Id),
@@ -650,7 +650,7 @@ public sealed class BattleEngineGiveProtectionAttackTests
         engine.CheckCommand(new BattleAttackCommand(protector.Id, new BattleAttackUnitTarget(ally.Id)), [
             new BattleUnitAttackEvent(protector.Id, new BattleAttackUnitTarget(ally.Id), [new UnitAttackDefinitionId("protector")]),
             new BattleUnitAttackedEvent(protector.Id, ally.Id, new UnitAttackDefinitionId("protector")),
-            new BattleUnitAttackHitEvent(protector.Id, ally.Id, new UnitAttackDefinitionId("protector"), 0),
+            new BattleUnitAttackHitEvent(protector.Id, ally.Id, new UnitAttackDefinitionId("protector"), 0, 0),
             new BattleUnitWardGrantedEvent(ally.Id, new BattleUnitWardModifier(protector.Id, fireWardModifier.Id, FireWard)),
             new BattleUnitTurnEndingEvent(protector.Id),
             new BattleUnitTurnEndedEvent(protector.Id),
@@ -815,7 +815,7 @@ public sealed class BattleEngineGiveProtectionAttackTests
         engine.CheckCommand(new BattleAttackCommand(protector.Id, new BattleAttackUnitTarget(ally.Id)), [
             new BattleUnitAttackEvent(protector.Id, new BattleAttackUnitTarget(ally.Id), [new UnitAttackDefinitionId("protector")]),
             new BattleUnitAttackedEvent(protector.Id, ally.Id, new UnitAttackDefinitionId("protector")),
-            new BattleUnitAttackHitEvent(protector.Id, ally.Id, new UnitAttackDefinitionId("protector"), 0),
+            new BattleUnitAttackHitEvent(protector.Id, ally.Id, new UnitAttackDefinitionId("protector"), 0, 0),
             new BattleUnitWardGrantedEvent(ally.Id, new BattleUnitWardModifier(protector.Id, fireWardModifier.Id, FireWard)),
             new BattleUnitTurnEndingEvent(protector.Id),
             new BattleUnitTurnEndedEvent(protector.Id),
@@ -916,7 +916,7 @@ public sealed class BattleEngineGiveProtectionAttackTests
         engine.CheckCommand(new BattleAttackCommand(protector.Id, new BattleAttackUnitTarget(ally.Id)), [
             new BattleUnitAttackEvent(protector.Id, new BattleAttackUnitTarget(ally.Id), [new UnitAttackDefinitionId("protector")]),
             new BattleUnitAttackedEvent(protector.Id, ally.Id, new UnitAttackDefinitionId("protector")),
-            new BattleUnitAttackHitEvent(protector.Id, ally.Id, new UnitAttackDefinitionId("protector"), 0),
+            new BattleUnitAttackHitEvent(protector.Id, ally.Id, new UnitAttackDefinitionId("protector"), 0, 0),
             new BattleUnitWardGrantedEvent(ally.Id, new BattleUnitWardModifier(protector.Id, fireWardModifier.Id, FireWard)),
             new BattleUnitTurnEndingEvent(protector.Id),
             new BattleUnitTurnEndedEvent(protector.Id),
@@ -976,7 +976,7 @@ public sealed class BattleEngineGiveProtectionAttackTests
         engine.CheckCommand(new BattleAttackCommand(protector.Id, new BattleAttackUnitTarget(ally.Id)), [
             new BattleUnitAttackEvent(protector.Id, new BattleAttackUnitTarget(ally.Id), [new UnitAttackDefinitionId("protector"), new UnitAttackDefinitionId("protector-heal")]),
             new BattleUnitAttackedEvent(protector.Id, ally.Id, new UnitAttackDefinitionId("protector-heal")),
-            new BattleUnitAttackHitEvent(protector.Id, ally.Id, new UnitAttackDefinitionId("protector-heal"), 0),
+            new BattleUnitAttackHitEvent(protector.Id, ally.Id, new UnitAttackDefinitionId("protector-heal"), 0, 0),
             new BattleUnitHealedEvent(ally.Id, 80),
             new BattleUnitTurnEndingEvent(protector.Id),
             new BattleUnitTurnEndedEvent(protector.Id),
@@ -1037,7 +1037,7 @@ public sealed class BattleEngineGiveProtectionAttackTests
         engine.CheckCommand(new BattleAttackCommand(protector.Id, new BattleAttackUnitTarget(ally.Id)), [
             new BattleUnitAttackEvent(protector.Id, new BattleAttackUnitTarget(ally.Id), [new UnitAttackDefinitionId("protector")]),
             new BattleUnitAttackedEvent(protector.Id, ally.Id, new UnitAttackDefinitionId("protector")),
-            new BattleUnitAttackHitEvent(protector.Id, ally.Id, new UnitAttackDefinitionId("protector"), 0),
+            new BattleUnitAttackHitEvent(protector.Id, ally.Id, new UnitAttackDefinitionId("protector"), 0, 0),
             new BattleUnitWardGrantedEvent(ally.Id, new BattleUnitWardModifier(protector.Id, hitpointsModifier.Id, null)),
             new BattleUnitTurnEndingEvent(protector.Id),
             new BattleUnitTurnEndedEvent(protector.Id),
@@ -1047,7 +1047,7 @@ public sealed class BattleEngineGiveProtectionAttackTests
         engine.CheckCommand(new BattleAttackCommand(healer.Id, new BattleAttackUnitTarget(ally.Id)), [
             new BattleUnitAttackEvent(healer.Id, new BattleAttackUnitTarget(ally.Id), [new UnitAttackDefinitionId("healer")]),
             new BattleUnitAttackedEvent(healer.Id, ally.Id, new UnitAttackDefinitionId("healer")),
-            new BattleUnitAttackHitEvent(healer.Id, ally.Id, new UnitAttackDefinitionId("healer"), 0),
+            new BattleUnitAttackHitEvent(healer.Id, ally.Id, new UnitAttackDefinitionId("healer"), 0, 0),
             new BattleUnitHealedEvent(ally.Id, 130),
             new BattleUnitTurnEndingEvent(healer.Id),
             new BattleUnitTurnEndedEvent(healer.Id),
@@ -1059,7 +1059,7 @@ public sealed class BattleEngineGiveProtectionAttackTests
         engine.CheckCommand(new BattleAttackCommand(ally.Id, new BattleAttackUnitTarget(enemy.Id)), [
             new BattleUnitAttackEvent(ally.Id, new BattleAttackUnitTarget(enemy.Id), [new UnitAttackDefinitionId("ally")]),
             new BattleUnitAttackedEvent(ally.Id, enemy.Id, new UnitAttackDefinitionId("ally")),
-            new BattleUnitAttackHitEvent(ally.Id, enemy.Id, new UnitAttackDefinitionId("ally"), 5),
+            new BattleUnitAttackHitEvent(ally.Id, enemy.Id, new UnitAttackDefinitionId("ally"), 5, 0),
             new BattleUnitTurnEndingEvent(ally.Id),
             new BattleUnitTurnEndedEvent(ally.Id),
             new BattleRoundEndedEvent(),
@@ -1252,7 +1252,7 @@ public sealed class BattleEngineGiveProtectionAttackTests
         engine.CheckCommand(new BattleAttackCommand(protector.Id, new BattleAttackUnitTarget(ally.Id)), [
             new BattleUnitAttackEvent(protector.Id, new BattleAttackUnitTarget(ally.Id), [new UnitAttackDefinitionId("protector")]),
             new BattleUnitAttackedEvent(protector.Id, ally.Id, new UnitAttackDefinitionId("protector")),
-            new BattleUnitAttackHitEvent(protector.Id, ally.Id, new UnitAttackDefinitionId("protector"), 0),
+            new BattleUnitAttackHitEvent(protector.Id, ally.Id, new UnitAttackDefinitionId("protector"), 0, 0),
             new BattleUnitWardGrantedEvent(ally.Id, new BattleUnitWardModifier(protector.Id, fireWardModifier.Id, FireWard)),
             new BattleUnitTurnEndingEvent(protector.Id),
             new BattleUnitTurnEndedEvent(protector.Id),
@@ -1334,7 +1334,7 @@ public sealed class BattleEngineGiveProtectionAttackTests
         engine.CheckCommand(new BattleAttackCommand(protector.Id, new BattleAttackUnitTarget(ally.Id)), [
             new BattleUnitAttackEvent(protector.Id, new BattleAttackUnitTarget(ally.Id), [new UnitAttackDefinitionId("protector")]),
             new BattleUnitAttackedEvent(protector.Id, ally.Id, new UnitAttackDefinitionId("protector")),
-            new BattleUnitAttackHitEvent(protector.Id, ally.Id, new UnitAttackDefinitionId("protector"), 0),
+            new BattleUnitAttackHitEvent(protector.Id, ally.Id, new UnitAttackDefinitionId("protector"), 0, 0),
             new BattleUnitHealedEvent(ally.Id, 80),
             new BattleUnitWardGrantedEvent(ally.Id, new BattleUnitWardModifier(protector.Id, fireWardModifier.Id, FireWard)),
             new BattleUnitTurnEndingEvent(protector.Id),
@@ -1387,7 +1387,7 @@ public sealed class BattleEngineGiveProtectionAttackTests
         engine.CheckCommand(new BattleAttackCommand(protector.Id, new BattleAttackUnitTarget(ally.Id)), [
             new BattleUnitAttackEvent(protector.Id, new BattleAttackUnitTarget(ally.Id), [new UnitAttackDefinitionId("protector")]),
             new BattleUnitAttackedEvent(protector.Id, ally.Id, new UnitAttackDefinitionId("protector")),
-            new BattleUnitAttackHitEvent(protector.Id, ally.Id, new UnitAttackDefinitionId("protector"), 0),
+            new BattleUnitAttackHitEvent(protector.Id, ally.Id, new UnitAttackDefinitionId("protector"), 0, 0),
             new BattleUnitHealedEvent(ally.Id, 80),
             new BattleUnitTurnEndingEvent(protector.Id),
             new BattleUnitTurnEndedEvent(protector.Id),
@@ -1443,7 +1443,7 @@ public sealed class BattleEngineGiveProtectionAttackTests
         engine.CheckCommand(new BattleAttackCommand(protector.Id, new BattleAttackUnitTarget(ally.Id)), [
             new BattleUnitAttackEvent(protector.Id, new BattleAttackUnitTarget(ally.Id), [new UnitAttackDefinitionId("protector")]),
             new BattleUnitAttackedEvent(protector.Id, ally.Id, new UnitAttackDefinitionId("protector")),
-            new BattleUnitAttackHitEvent(protector.Id, ally.Id, new UnitAttackDefinitionId("protector"), 0),
+            new BattleUnitAttackHitEvent(protector.Id, ally.Id, new UnitAttackDefinitionId("protector"), 0, 0),
             new BattleUnitWardGrantedEvent(ally.Id, new BattleUnitWardModifier(protector.Id, fireWardModifier.Id, FireWard)),
             new BattleUnitWardGrantedEvent(ally.Id, new BattleUnitWardModifier(protector.Id, airWardModifier.Id, AirWard)),
             new BattleUnitTurnEndingEvent(protector.Id),
@@ -1543,7 +1543,7 @@ public sealed class BattleEngineGiveProtectionAttackTests
         engine.CheckCommand(new BattleAttackCommand(protector.Id, new BattleAttackUnitTarget(ally.Id)), [
             new BattleUnitAttackEvent(protector.Id, new BattleAttackUnitTarget(ally.Id), [new UnitAttackDefinitionId("protector")]),
             new BattleUnitAttackedEvent(protector.Id, ally.Id, new UnitAttackDefinitionId("protector")),
-            new BattleUnitAttackHitEvent(protector.Id, ally.Id, new UnitAttackDefinitionId("protector"), 0),
+            new BattleUnitAttackHitEvent(protector.Id, ally.Id, new UnitAttackDefinitionId("protector"), 0, 0),
             new BattleUnitWardGrantedEvent(ally.Id, new BattleUnitWardModifier(protector.Id, immunityModifier.Id, FireWard)),
             new BattleUnitTurnEndingEvent(protector.Id),
             new BattleUnitTurnEndedEvent(protector.Id),

@@ -36,7 +36,7 @@ public sealed class BattleLogFormatterTests
         BattleLogFormatter formatter = new(definitions, TestGameTextProvider.Instance);
 
         Assert.That(formatter.Format(
-                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("warrior"), 7),
+                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("warrior"), 7, 0),
                 state),
             Is.EqualTo(new BattleLogEventEntry(new TextSpans(
             [
@@ -238,7 +238,7 @@ public sealed class BattleLogFormatterTests
             ]))));
 
         Assert.That(formatter.Format(
-                new BattleUnitAttackHitEvent(new BattleUnitId(2), new BattleUnitId(1), new UnitAttackDefinitionId("imp"), 4),
+                new BattleUnitAttackHitEvent(new BattleUnitId(2), new BattleUnitId(1), new UnitAttackDefinitionId("imp"), 4, 0),
                 stateAfterSummon),
             Is.EqualTo(new BattleLogEventEntry(new TextSpans(
             [

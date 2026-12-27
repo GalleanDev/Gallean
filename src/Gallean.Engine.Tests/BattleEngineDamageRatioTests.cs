@@ -45,11 +45,11 @@ public sealed class BattleEngineDamageRatioTests
         engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(selected.Id)), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(selected.Id), [attackerDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(attacker.Id, selected.Id, attackerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(attacker.Id, selected.Id, attackerDefinition.Attack.Id, 100),
+            new BattleUnitAttackHitEvent(attacker.Id, selected.Id, attackerDefinition.Attack.Id, 100, 0),
             new BattleUnitAttackedEvent(attacker.Id, center.Id, attackerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(attacker.Id, center.Id, attackerDefinition.Attack.Id, 50),
+            new BattleUnitAttackHitEvent(attacker.Id, center.Id, attackerDefinition.Attack.Id, 50, 0),
             new BattleUnitAttackedEvent(attacker.Id, top.Id, attackerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(attacker.Id, top.Id, attackerDefinition.Attack.Id, 50),
+            new BattleUnitAttackHitEvent(attacker.Id, top.Id, attackerDefinition.Attack.Id, 50, 0),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(selected.Id, BattleUnitTurnType.Normal))
@@ -117,11 +117,11 @@ public sealed class BattleEngineDamageRatioTests
         engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(selected.Id)), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(selected.Id), [attackerDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(attacker.Id, selected.Id, attackerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(attacker.Id, selected.Id, attackerDefinition.Attack.Id, 100),
+            new BattleUnitAttackHitEvent(attacker.Id, selected.Id, attackerDefinition.Attack.Id, 100, 0),
             new BattleUnitAttackedEvent(attacker.Id, center.Id, attackerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(attacker.Id, center.Id, attackerDefinition.Attack.Id, 50),
+            new BattleUnitAttackHitEvent(attacker.Id, center.Id, attackerDefinition.Attack.Id, 50, 0),
             new BattleUnitAttackedEvent(attacker.Id, top.Id, attackerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(attacker.Id, top.Id, attackerDefinition.Attack.Id, 25),
+            new BattleUnitAttackHitEvent(attacker.Id, top.Id, attackerDefinition.Attack.Id, 25, 0),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(selected.Id, BattleUnitTurnType.Normal))
@@ -180,9 +180,9 @@ public sealed class BattleEngineDamageRatioTests
         engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(first.Id)), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(first.Id), [attackerDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(attacker.Id, second.Id, attackerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(attacker.Id, second.Id, attackerDefinition.Attack.Id, 100),
+            new BattleUnitAttackHitEvent(attacker.Id, second.Id, attackerDefinition.Attack.Id, 100, 0),
             new BattleUnitAttackedEvent(attacker.Id, first.Id, attackerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(attacker.Id, first.Id, attackerDefinition.Attack.Id, 25),
+            new BattleUnitAttackHitEvent(attacker.Id, first.Id, attackerDefinition.Attack.Id, 25, 0),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(first.Id, BattleUnitTurnType.Normal))
@@ -246,9 +246,9 @@ public sealed class BattleEngineDamageRatioTests
         engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(front.Id)), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(front.Id), [attackerDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(attacker.Id, front.Id, attackerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(attacker.Id, front.Id, attackerDefinition.Attack.Id, 31),
+            new BattleUnitAttackHitEvent(attacker.Id, front.Id, attackerDefinition.Attack.Id, 31, 1),
             new BattleUnitAttackedEvent(attacker.Id, back.Id, attackerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(attacker.Id, back.Id, attackerDefinition.Attack.Id, 9),
+            new BattleUnitAttackHitEvent(attacker.Id, back.Id, attackerDefinition.Attack.Id, 9, 1),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(front.Id, BattleUnitTurnType.Normal))
@@ -312,10 +312,10 @@ public sealed class BattleEngineDamageRatioTests
         engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(front.Id)), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(front.Id), [attackerDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(attacker.Id, front.Id, attackerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(attacker.Id, front.Id, attackerDefinition.Attack.Id, 40),
+            new BattleUnitAttackHitEvent(attacker.Id, front.Id, attackerDefinition.Attack.Id, 40, 0),
             new BattleUnitHealedEvent(attacker.Id, 70),
             new BattleUnitAttackedEvent(attacker.Id, back.Id, attackerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(attacker.Id, back.Id, attackerDefinition.Attack.Id, 20),
+            new BattleUnitAttackHitEvent(attacker.Id, back.Id, attackerDefinition.Attack.Id, 20, 0),
             new BattleUnitHealedEvent(attacker.Id, 80),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
@@ -380,13 +380,13 @@ public sealed class BattleEngineDamageRatioTests
         engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(front.Id)), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(front.Id), [attackerDefinition.Attack.Id, new UnitAttackDefinitionId("attacker-secondary")]),
             new BattleUnitAttackedEvent(attacker.Id, front.Id, attackerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(attacker.Id, front.Id, attackerDefinition.Attack.Id, 100),
+            new BattleUnitAttackHitEvent(attacker.Id, front.Id, attackerDefinition.Attack.Id, 100, 0),
             new BattleUnitAttackedEvent(attacker.Id, back.Id, attackerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(attacker.Id, back.Id, attackerDefinition.Attack.Id, 100),
+            new BattleUnitAttackHitEvent(attacker.Id, back.Id, attackerDefinition.Attack.Id, 100, 0),
             new BattleUnitAttackedEvent(attacker.Id, front.Id, new UnitAttackDefinitionId("attacker-secondary")),
-            new BattleUnitAttackHitEvent(attacker.Id, front.Id, new UnitAttackDefinitionId("attacker-secondary"), 20),
+            new BattleUnitAttackHitEvent(attacker.Id, front.Id, new UnitAttackDefinitionId("attacker-secondary"), 20, 0),
             new BattleUnitAttackedEvent(attacker.Id, back.Id, new UnitAttackDefinitionId("attacker-secondary")),
-            new BattleUnitAttackHitEvent(attacker.Id, back.Id, new UnitAttackDefinitionId("attacker-secondary"), 10),
+            new BattleUnitAttackHitEvent(attacker.Id, back.Id, new UnitAttackDefinitionId("attacker-secondary"), 10, 0),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(front.Id, BattleUnitTurnType.Normal))
@@ -453,11 +453,11 @@ public sealed class BattleEngineDamageRatioTests
         engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(selected.Id)), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(selected.Id), [attackerDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(attacker.Id, selected.Id, attackerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(attacker.Id, selected.Id, attackerDefinition.Attack.Id, 33),
+            new BattleUnitAttackHitEvent(attacker.Id, selected.Id, attackerDefinition.Attack.Id, 33, 0),
             new BattleUnitAttackedEvent(attacker.Id, center.Id, attackerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(attacker.Id, center.Id, attackerDefinition.Attack.Id, 33),
+            new BattleUnitAttackHitEvent(attacker.Id, center.Id, attackerDefinition.Attack.Id, 33, 0),
             new BattleUnitAttackedEvent(attacker.Id, top.Id, attackerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(attacker.Id, top.Id, attackerDefinition.Attack.Id, 33),
+            new BattleUnitAttackHitEvent(attacker.Id, top.Id, attackerDefinition.Attack.Id, 33, 0),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(selected.Id, BattleUnitTurnType.Normal))
@@ -526,11 +526,11 @@ public sealed class BattleEngineDamageRatioTests
         engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(selected.Id)), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(selected.Id), [attackerDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(attacker.Id, selected.Id, attackerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(attacker.Id, selected.Id, attackerDefinition.Attack.Id, 67),
+            new BattleUnitAttackHitEvent(attacker.Id, selected.Id, attackerDefinition.Attack.Id, 67, 0),
             new BattleUnitAttackedEvent(attacker.Id, center.Id, attackerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(attacker.Id, center.Id, attackerDefinition.Attack.Id, 67),
+            new BattleUnitAttackHitEvent(attacker.Id, center.Id, attackerDefinition.Attack.Id, 67, 0),
             new BattleUnitAttackedEvent(attacker.Id, top.Id, attackerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(attacker.Id, top.Id, attackerDefinition.Attack.Id, 67),
+            new BattleUnitAttackHitEvent(attacker.Id, top.Id, attackerDefinition.Attack.Id, 67, 0),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(selected.Id, BattleUnitTurnType.Normal))
@@ -602,11 +602,11 @@ public sealed class BattleEngineDamageRatioTests
         engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(selected.Id)), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(selected.Id), [attackerDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(attacker.Id, selected.Id, attackerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(attacker.Id, selected.Id, attackerDefinition.Attack.Id, 100),
+            new BattleUnitAttackHitEvent(attacker.Id, selected.Id, attackerDefinition.Attack.Id, 100, 0),
             new BattleUnitAttackedEvent(attacker.Id, center.Id, attackerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(attacker.Id, center.Id, attackerDefinition.Attack.Id, 50),
+            new BattleUnitAttackHitEvent(attacker.Id, center.Id, attackerDefinition.Attack.Id, 50, 0),
             new BattleUnitAttackedEvent(attacker.Id, top.Id, attackerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(attacker.Id, top.Id, attackerDefinition.Attack.Id, 50),
+            new BattleUnitAttackHitEvent(attacker.Id, top.Id, attackerDefinition.Attack.Id, 50, 0),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(selected.Id, BattleUnitTurnType.Normal))
@@ -685,11 +685,11 @@ public sealed class BattleEngineDamageRatioTests
         engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(selected.Id)), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(selected.Id), [attackerDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(attacker.Id, selected.Id, attackerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(attacker.Id, selected.Id, attackerDefinition.Attack.Id, 100),
+            new BattleUnitAttackHitEvent(attacker.Id, selected.Id, attackerDefinition.Attack.Id, 100, 0),
             new BattleUnitAttackedEvent(attacker.Id, center.Id, attackerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(attacker.Id, center.Id, attackerDefinition.Attack.Id, 75),
+            new BattleUnitAttackHitEvent(attacker.Id, center.Id, attackerDefinition.Attack.Id, 75, 0),
             new BattleUnitAttackedEvent(attacker.Id, top.Id, attackerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(attacker.Id, top.Id, attackerDefinition.Attack.Id, 75),
+            new BattleUnitAttackHitEvent(attacker.Id, top.Id, attackerDefinition.Attack.Id, 75, 0),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(selected.Id, BattleUnitTurnType.Normal))
@@ -768,11 +768,11 @@ public sealed class BattleEngineDamageRatioTests
         engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(selected.Id)), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(selected.Id), [attackerDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(attacker.Id, selected.Id, attackerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(attacker.Id, selected.Id, attackerDefinition.Attack.Id, 100),
+            new BattleUnitAttackHitEvent(attacker.Id, selected.Id, attackerDefinition.Attack.Id, 100, 0),
             new BattleUnitAttackedEvent(attacker.Id, center.Id, attackerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(attacker.Id, center.Id, attackerDefinition.Attack.Id, 50),
+            new BattleUnitAttackHitEvent(attacker.Id, center.Id, attackerDefinition.Attack.Id, 50, 0),
             new BattleUnitAttackedEvent(attacker.Id, top.Id, attackerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(attacker.Id, top.Id, attackerDefinition.Attack.Id, 25),
+            new BattleUnitAttackHitEvent(attacker.Id, top.Id, attackerDefinition.Attack.Id, 25, 0),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(selected.Id, BattleUnitTurnType.Normal))
@@ -849,13 +849,13 @@ public sealed class BattleEngineDamageRatioTests
         engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(front.Id)), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(front.Id), [attackerDefinition.Attack.Id, new UnitAttackDefinitionId("attacker-secondary")]),
             new BattleUnitAttackedEvent(attacker.Id, front.Id, attackerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(attacker.Id, front.Id, attackerDefinition.Attack.Id, 100),
+            new BattleUnitAttackHitEvent(attacker.Id, front.Id, attackerDefinition.Attack.Id, 100, 0),
             new BattleUnitAttackedEvent(attacker.Id, back.Id, attackerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(attacker.Id, back.Id, attackerDefinition.Attack.Id, 100),
+            new BattleUnitAttackHitEvent(attacker.Id, back.Id, attackerDefinition.Attack.Id, 100, 0),
             new BattleUnitAttackedEvent(attacker.Id, front.Id, new UnitAttackDefinitionId("attacker-secondary")),
-            new BattleUnitAttackHitEvent(attacker.Id, front.Id, new UnitAttackDefinitionId("attacker-secondary"), 20),
+            new BattleUnitAttackHitEvent(attacker.Id, front.Id, new UnitAttackDefinitionId("attacker-secondary"), 20, 0),
             new BattleUnitAttackedEvent(attacker.Id, back.Id, new UnitAttackDefinitionId("attacker-secondary")),
-            new BattleUnitAttackHitEvent(attacker.Id, back.Id, new UnitAttackDefinitionId("attacker-secondary"), 10),
+            new BattleUnitAttackHitEvent(attacker.Id, back.Id, new UnitAttackDefinitionId("attacker-secondary"), 10, 0),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(front.Id, BattleUnitTurnType.Normal))

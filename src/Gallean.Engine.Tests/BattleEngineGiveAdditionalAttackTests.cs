@@ -36,7 +36,7 @@ public sealed class BattleEngineGiveAdditionalAttackTests
         engine.CheckCommand(new BattleAttackCommand(alchemist.Id, new BattleAttackUnitTarget(ally.Id)), [
             new BattleUnitAttackEvent(alchemist.Id, new BattleAttackUnitTarget(ally.Id), [new UnitAttackDefinitionId("alchemist")]),
             new BattleUnitAttackedEvent(alchemist.Id, ally.Id, new UnitAttackDefinitionId("alchemist")),
-            new BattleUnitAttackHitEvent(alchemist.Id, ally.Id, new UnitAttackDefinitionId("alchemist"), 0),
+            new BattleUnitAttackHitEvent(alchemist.Id, ally.Id, new UnitAttackDefinitionId("alchemist"), 0, 0),
             new BattleUnitAttackGrantedEvent(ally.Id),
             new BattleUnitTurnEndingEvent(alchemist.Id),
             new BattleUnitTurnEndedEvent(alchemist.Id),
@@ -138,7 +138,7 @@ public sealed class BattleEngineGiveAdditionalAttackTests
         engine.CheckCommand(new BattleAttackCommand(alchemist.Id, new BattleAttackUnitTarget(ally.Id)), [
             new BattleUnitAttackEvent(alchemist.Id, new BattleAttackUnitTarget(ally.Id), [new UnitAttackDefinitionId("alchemist")]),
             new BattleUnitAttackedEvent(alchemist.Id, ally.Id, new UnitAttackDefinitionId("alchemist")),
-            new BattleUnitAttackHitEvent(alchemist.Id, ally.Id, new UnitAttackDefinitionId("alchemist"), 0),
+            new BattleUnitAttackHitEvent(alchemist.Id, ally.Id, new UnitAttackDefinitionId("alchemist"), 0, 0),
             new BattleUnitAttackGrantedEvent(ally.Id),
             new BattleUnitTurnEndingEvent(alchemist.Id),
             new BattleUnitTurnEndedEvent(alchemist.Id),
@@ -287,7 +287,7 @@ public sealed class BattleEngineGiveAdditionalAttackTests
         engine.CheckCommand(new BattleAttackCommand(alchemist.Id, new BattleAttackUnitTarget(ally.Id)), [
             new BattleUnitAttackEvent(alchemist.Id, new BattleAttackUnitTarget(ally.Id), [new UnitAttackDefinitionId("alchemist")]),
             new BattleUnitAttackedEvent(alchemist.Id, ally.Id, new UnitAttackDefinitionId("alchemist")),
-            new BattleUnitAttackHitEvent(alchemist.Id, ally.Id, new UnitAttackDefinitionId("alchemist"), 0),
+            new BattleUnitAttackHitEvent(alchemist.Id, ally.Id, new UnitAttackDefinitionId("alchemist"), 0, 0),
             new BattleUnitAttackGrantedEvent(ally.Id),
             new BattleUnitTurnEndingEvent(alchemist.Id),
             new BattleUnitTurnEndedEvent(alchemist.Id),
@@ -328,7 +328,7 @@ public sealed class BattleEngineGiveAdditionalAttackTests
         engine.CheckCommand(new BattleAttackCommand(alchemist.Id, new BattleAttackUnitTarget(ally.Id)), [
             new BattleUnitAttackEvent(alchemist.Id, new BattleAttackUnitTarget(ally.Id), [new UnitAttackDefinitionId("alchemist")]),
             new BattleUnitAttackedEvent(alchemist.Id, ally.Id, new UnitAttackDefinitionId("alchemist")),
-            new BattleUnitAttackHitEvent(alchemist.Id, ally.Id, new UnitAttackDefinitionId("alchemist"), 0),
+            new BattleUnitAttackHitEvent(alchemist.Id, ally.Id, new UnitAttackDefinitionId("alchemist"), 0, 0),
             new BattleUnitAttackGrantedEvent(ally.Id),
             new BattleUnitTurnEndingEvent(alchemist.Id),
             new BattleUnitTurnEndedEvent(alchemist.Id),
@@ -391,7 +391,7 @@ public sealed class BattleEngineGiveAdditionalAttackTests
         engine.CheckCommand(new BattleAttackCommand(ally.Id, new BattleAttackUnitTarget(enemy.Id)), [
             new BattleUnitAttackEvent(ally.Id, new BattleAttackUnitTarget(enemy.Id), [new UnitAttackDefinitionId("ally")]),
             new BattleUnitAttackedEvent(ally.Id, enemy.Id, new UnitAttackDefinitionId("ally")),
-            new BattleUnitAttackHitEvent(ally.Id, enemy.Id, new UnitAttackDefinitionId("ally"), 5),
+            new BattleUnitAttackHitEvent(ally.Id, enemy.Id, new UnitAttackDefinitionId("ally"), 5, 0),
             new BattleUnitTurnEndingEvent(ally.Id),
             new BattleUnitTurnEndedEvent(ally.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(ally.Id, BattleUnitTurnType.SecondAttack))
@@ -400,7 +400,7 @@ public sealed class BattleEngineGiveAdditionalAttackTests
         engine.CheckCommand(new BattleAttackCommand(ally.Id, new BattleAttackUnitTarget(enemy.Id)), [
             new BattleUnitAttackEvent(ally.Id, new BattleAttackUnitTarget(enemy.Id), [new UnitAttackDefinitionId("ally")]),
             new BattleUnitAttackedEvent(ally.Id, enemy.Id, new UnitAttackDefinitionId("ally")),
-            new BattleUnitAttackHitEvent(ally.Id, enemy.Id, new UnitAttackDefinitionId("ally"), 5),
+            new BattleUnitAttackHitEvent(ally.Id, enemy.Id, new UnitAttackDefinitionId("ally"), 5, 0),
             new BattleUnitTurnEndingEvent(ally.Id),
             new BattleUnitTurnEndedEvent(ally.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(enemy.Id, BattleUnitTurnType.Normal))
@@ -442,7 +442,7 @@ public sealed class BattleEngineGiveAdditionalAttackTests
         engine.CheckCommand(new BattleAttackCommand(alchemist.Id, new BattleAttackUnitTarget(ally.Id)), [
             new BattleUnitAttackEvent(alchemist.Id, new BattleAttackUnitTarget(ally.Id), [new UnitAttackDefinitionId("alchemist")]),
             new BattleUnitAttackedEvent(alchemist.Id, ally.Id, new UnitAttackDefinitionId("alchemist")),
-            new BattleUnitAttackHitEvent(alchemist.Id, ally.Id, new UnitAttackDefinitionId("alchemist"), 0),
+            new BattleUnitAttackHitEvent(alchemist.Id, ally.Id, new UnitAttackDefinitionId("alchemist"), 0, 0),
             new BattleUnitAttackGrantedEvent(ally.Id),
             new BattleUnitTurnEndingEvent(alchemist.Id),
             new BattleUnitTurnEndedEvent(alchemist.Id),

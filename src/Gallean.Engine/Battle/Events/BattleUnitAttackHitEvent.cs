@@ -4,7 +4,8 @@ public sealed record BattleUnitAttackHitEvent(
     BattleUnitId AttackerId,
     BattleUnitId TargetId,
     UnitAttackDefinitionId AttackId,
-    int Damage) : BattleEvent
+    int Damage,
+    int CriticalDamage) : BattleEvent
 {
     public override TResult Accept<TContext, TResult>(IBattleEventVisitor<TContext, TResult> visitor, TContext context)
     {

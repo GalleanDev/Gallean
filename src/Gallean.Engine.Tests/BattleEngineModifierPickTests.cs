@@ -53,7 +53,7 @@ public sealed class BattleEngineModifierPickTests
         engine.CheckCommand(new BattleAttackCommand(scout.Id, new BattleAttackUnitTarget(guard.Id)), [
             new BattleUnitAttackEvent(scout.Id, new BattleAttackUnitTarget(guard.Id), [new UnitAttackDefinitionId("scout")]),
             new BattleUnitAttackedEvent(scout.Id, guard.Id, new UnitAttackDefinitionId("scout")),
-            new BattleUnitAttackHitEvent(scout.Id, guard.Id, new UnitAttackDefinitionId("scout"), 1),
+            new BattleUnitAttackHitEvent(scout.Id, guard.Id, new UnitAttackDefinitionId("scout"), 1, 0),
             new BattleUnitTurnEndingEvent(scout.Id),
             new BattleUnitTurnEndedEvent(scout.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(guard.Id, BattleUnitTurnType.Normal))
@@ -62,7 +62,7 @@ public sealed class BattleEngineModifierPickTests
         engine.CheckCommand(new BattleAttackCommand(guard.Id, new BattleAttackUnitTarget(scout.Id)), [
             new BattleUnitAttackEvent(guard.Id, new BattleAttackUnitTarget(scout.Id), [new UnitAttackDefinitionId("guard")]),
             new BattleUnitAttackedEvent(guard.Id, scout.Id, new UnitAttackDefinitionId("guard")),
-            new BattleUnitAttackHitEvent(guard.Id, scout.Id, new UnitAttackDefinitionId("guard"), 6),
+            new BattleUnitAttackHitEvent(guard.Id, scout.Id, new UnitAttackDefinitionId("guard"), 6, 0),
             new BattleUnitTurnEndingEvent(guard.Id),
             new BattleUnitTurnEndedEvent(guard.Id),
             new BattleRoundEndedEvent(),
@@ -87,7 +87,7 @@ public sealed class BattleEngineModifierPickTests
         engine.CheckCommand(new BattleAttackCommand(scout.Id, new BattleAttackUnitTarget(guard.Id)), [
             new BattleUnitAttackEvent(scout.Id, new BattleAttackUnitTarget(guard.Id), [new UnitAttackDefinitionId("scout")]),
             new BattleUnitAttackedEvent(scout.Id, guard.Id, new UnitAttackDefinitionId("scout")),
-            new BattleUnitAttackHitEvent(scout.Id, guard.Id, new UnitAttackDefinitionId("scout"), 1),
+            new BattleUnitAttackHitEvent(scout.Id, guard.Id, new UnitAttackDefinitionId("scout"), 1, 0),
             new BattleUnitTurnEndingEvent(scout.Id),
             new BattleUnitTurnEndedEvent(scout.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(guard.Id, BattleUnitTurnType.Normal))
@@ -96,7 +96,7 @@ public sealed class BattleEngineModifierPickTests
         engine.CheckCommand(new BattleAttackCommand(guard.Id, new BattleAttackUnitTarget(scout.Id)), [
             new BattleUnitAttackEvent(guard.Id, new BattleAttackUnitTarget(scout.Id), [new UnitAttackDefinitionId("guard")]),
             new BattleUnitAttackedEvent(guard.Id, scout.Id, new UnitAttackDefinitionId("guard")),
-            new BattleUnitAttackHitEvent(guard.Id, scout.Id, new UnitAttackDefinitionId("guard"), 4),
+            new BattleUnitAttackHitEvent(guard.Id, scout.Id, new UnitAttackDefinitionId("guard"), 4, 0),
             new BattleUnitTurnEndingEvent(guard.Id),
             new BattleUnitTurnEndedEvent(guard.Id),
             new BattleRoundEndedEvent(),

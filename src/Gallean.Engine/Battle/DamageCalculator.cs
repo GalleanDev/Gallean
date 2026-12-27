@@ -4,7 +4,7 @@ namespace Gallean.Engine;
 
 internal static class DamageCalculator
 {
-    public static int GetAttackDamage(
+    public static (int Damage, int CriticalDamage) GetAttackDamage(
         BattleState state,
         IEngineContext context,
         BattleUnitId attackerId,
@@ -16,10 +16,16 @@ internal static class DamageCalculator
         BattleSideModifiers attackerModifiers = state.Modifiers.GetModifiers(attacker.Side);
         int damageVariance = context.Globals.BattleDamageVariance + attackerModifiers.RandomDamageBonus;
         int rawDamage = Math.Min(RollDamage(attackStats.Damage, damageVariance, context.Random), attackStats.MaxDamage);
-        int damage = ApplyArmor(rawDamage, targetStats.Armor, context.Globals.MaxArmor, context.Globals.MinAttackDamage);
-        int criticalDamage = RollCriticalDamage(rawDamage, attackStats, context);
 
-        return ApplyDamageShare(damage, attackStats.DamageShare) + ApplyDamageShare(criticalDamage, attackStats.DamageShare);
+        int damage = ApplyDamageShare(
+            ApplyArmor(rawDamage, targetStats.Armor, context.Globals.MaxArmor, context.Globals.MinAttackDamage),
+            attackStats.DamageShare);
+
+        int criticalDamage = ApplyDamageShare(
+            RollCriticalDamage(rawDamage, attackStats, context),
+            attackStats.DamageShare);
+
+        return (damage + criticalDamage, criticalDamage);
     }
 
     private static int RollDamage(int baseDamage, int damageBonus, IRandomProvider random)

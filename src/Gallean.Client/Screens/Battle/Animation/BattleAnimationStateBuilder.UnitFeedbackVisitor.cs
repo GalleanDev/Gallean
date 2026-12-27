@@ -35,14 +35,7 @@ internal sealed partial class BattleAnimationStateBuilder
 
         public (BattleUnitId Unit, Feedback Feedback)? Visit(BattleUnitAttackHitEvent ev, Empty context)
         {
-            if (ev.Damage > 0)
-            {
-                return (ev.TargetId, new Feedback(FeedbackType.Damage, $"-{ev.Damage}"));
-            }
-            else
-            {
-                return null;
-            }
+            return null;
         }
 
         public (BattleUnitId Unit, Feedback Feedback)? Visit(BattleUnitAttackStepEvent ev, Empty context)

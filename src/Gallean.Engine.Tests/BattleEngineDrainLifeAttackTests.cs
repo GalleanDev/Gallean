@@ -27,7 +27,7 @@ public sealed class BattleEngineDrainLifeAttackTests
         engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(defender.Id)), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("attacker")]),
             new BattleUnitAttackedEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker")),
-            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker"), 20),
+            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker"), 20, 0),
             new BattleUnitHealedEvent(attacker.Id, 60),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
@@ -77,7 +77,7 @@ public sealed class BattleEngineDrainLifeAttackTests
         engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(defender.Id)), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("attacker")]),
             new BattleUnitAttackedEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker")),
-            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker"), 20),
+            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker"), 20, 0),
             new BattleUnitHealedEvent(attacker.Id, 100),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
@@ -124,7 +124,7 @@ public sealed class BattleEngineDrainLifeAttackTests
         engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(defender.Id)), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("attacker")]),
             new BattleUnitAttackedEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker")),
-            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker"), 20),
+            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker"), 20, 0),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(defender.Id, BattleUnitTurnType.Normal))
@@ -218,7 +218,7 @@ public sealed class BattleEngineDrainLifeAttackTests
         engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(target.Id)), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(target.Id), [new UnitAttackDefinitionId("attacker")]),
             new BattleUnitAttackedEvent(attacker.Id, target.Id, new UnitAttackDefinitionId("attacker")),
-            new BattleUnitAttackHitEvent(attacker.Id, target.Id, new UnitAttackDefinitionId("attacker"), 20),
+            new BattleUnitAttackHitEvent(attacker.Id, target.Id, new UnitAttackDefinitionId("attacker"), 20, 0),
             new BattleUnitDiedEvent(target.Id),
             new BattleUnitHealedEvent(attacker.Id, 55),
             new BattleUnitTurnEndingEvent(attacker.Id),
@@ -272,7 +272,7 @@ public sealed class BattleEngineDrainLifeAttackTests
         engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(defender.Id)), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("attacker")]),
             new BattleUnitAttackedEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker")),
-            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker"), 100),
+            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker"), 100, 0),
             new BattleUnitHealedEvent(attacker.Id, 100),
             new BattleUnitHealedEvent(ally2.Id, 100),
             new BattleUnitHealedEvent(ally1.Id, 70),
@@ -328,7 +328,7 @@ public sealed class BattleEngineDrainLifeAttackTests
         engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(defender.Id)), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("attacker")]),
             new BattleUnitAttackedEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker")),
-            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker"), 10),
+            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker"), 10, 0),
             new BattleUnitHealedEvent(allyA.Id, 4),
             new BattleUnitHealedEvent(allyB.Id, 7),
             new BattleUnitTurnEndingEvent(attacker.Id),
@@ -385,7 +385,7 @@ public sealed class BattleEngineDrainLifeAttackTests
         engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(defender.Id)), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("attacker")]),
             new BattleUnitAttackedEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker")),
-            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker"), 40),
+            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker"), 40, 0),
             new BattleUnitHealedEvent(woundedAlly.Id, 70),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
@@ -440,7 +440,7 @@ public sealed class BattleEngineDrainLifeAttackTests
         engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(defender.Id)), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("attacker")]),
             new BattleUnitAttackedEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker")),
-            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker"), 40),
+            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker"), 40, 0),
             new BattleUnitHealedEvent(heavilyWoundedAlly.Id, 69),
             new BattleUnitHealedEvent(barelyWoundedAlly.Id, 100),
             new BattleUnitTurnEndingEvent(attacker.Id),
@@ -512,7 +512,7 @@ public sealed class BattleEngineDrainLifeAttackTests
         engine.CheckCommand(new BattleAttackCommand(defender.Id, new BattleAttackUnitTarget(summonId)), [
             new BattleUnitAttackEvent(defender.Id, new BattleAttackUnitTarget(summonId), [new UnitAttackDefinitionId("defender")]),
             new BattleUnitAttackedEvent(defender.Id, summonId, new UnitAttackDefinitionId("defender")),
-            new BattleUnitAttackHitEvent(defender.Id, summonId, new UnitAttackDefinitionId("defender"), 8),
+            new BattleUnitAttackHitEvent(defender.Id, summonId, new UnitAttackDefinitionId("defender"), 8, 0),
             new BattleUnitTurnEndingEvent(defender.Id),
             new BattleUnitTurnEndedEvent(defender.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(attacker.Id, BattleUnitTurnType.Normal))
@@ -521,7 +521,7 @@ public sealed class BattleEngineDrainLifeAttackTests
         engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(defender.Id)), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("attacker")]),
             new BattleUnitAttackedEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker")),
-            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker"), 20),
+            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker"), 20, 0),
             new BattleUnitDiedEvent(defender.Id),
             new BattleUnitHealedEvent(summonId, 17),
             new BattleUnitTurnEndingEvent(attacker.Id),
@@ -594,7 +594,7 @@ public sealed class BattleEngineDrainLifeAttackTests
         engine.CheckCommand(new BattleAttackCommand(victim.Id, new BattleAttackUnitTarget(summonId)), [
             new BattleUnitAttackEvent(victim.Id, new BattleAttackUnitTarget(summonId), [new UnitAttackDefinitionId("victim")]),
             new BattleUnitAttackedEvent(victim.Id, summonId, new UnitAttackDefinitionId("victim")),
-            new BattleUnitAttackHitEvent(victim.Id, summonId, new UnitAttackDefinitionId("victim"), 8),
+            new BattleUnitAttackHitEvent(victim.Id, summonId, new UnitAttackDefinitionId("victim"), 8, 0),
             new BattleUnitTurnEndingEvent(victim.Id),
             new BattleUnitTurnEndedEvent(victim.Id),
             new BattleRoundEndedEvent(),
@@ -609,7 +609,7 @@ public sealed class BattleEngineDrainLifeAttackTests
         engine.CheckCommand(new BattleAttackCommand(summonId, new BattleAttackUnitTarget(victim.Id)), [
             new BattleUnitAttackEvent(summonId, new BattleAttackUnitTarget(victim.Id), [new UnitAttackDefinitionId("imp")]),
             new BattleUnitAttackedEvent(summonId, victim.Id, new UnitAttackDefinitionId("imp")),
-            new BattleUnitAttackHitEvent(summonId, victim.Id, new UnitAttackDefinitionId("imp"), 20),
+            new BattleUnitAttackHitEvent(summonId, victim.Id, new UnitAttackDefinitionId("imp"), 20, 0),
             new BattleUnitDiedEvent(victim.Id),
             new BattleUnitHealedEvent(summonId, 17),
             new BattleUnitTurnEndingEvent(summonId),
@@ -663,7 +663,7 @@ public sealed class BattleEngineDrainLifeAttackTests
         engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(defender.Id)), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("attacker")]),
             new BattleUnitAttackedEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker")),
-            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker"), 20),
+            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker"), 20, 0),
             new BattleUnitHealedEvent(attacker.Id, 60),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),

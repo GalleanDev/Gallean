@@ -186,6 +186,7 @@
                 <local:AnimatedOpacity Animation="{Binding Animation}">
                   <Border Classes="feedback"
                           Classes.damage="{Binding Type, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static local:BattleUnitState+FeedbackType.Damage}}"
+                          Classes.critical-damage="{Binding Type, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static local:BattleUnitState+FeedbackType.CriticalDamage}}"
                           Classes.miss="{Binding Type, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static local:BattleUnitState+FeedbackType.Miss}}"
                           Classes.ward="{Binding Type, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static local:BattleUnitState+FeedbackType.Ward}}"
                           Classes.heal="{Binding Type, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static local:BattleUnitState+FeedbackType.Heal}}"

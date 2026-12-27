@@ -70,7 +70,7 @@ public sealed class BattleEngineAlternativeAttackTests
         [
             new BattleUnitAttackEvent(doppelganger.Id, new BattleAttackUnitTarget(guardian.Id), [new UnitAttackDefinitionId("slash")]),
             new BattleUnitAttackedEvent(doppelganger.Id, guardian.Id, new UnitAttackDefinitionId("slash")),
-            new BattleUnitAttackHitEvent(doppelganger.Id, guardian.Id, new UnitAttackDefinitionId("slash"), 30),
+            new BattleUnitAttackHitEvent(doppelganger.Id, guardian.Id, new UnitAttackDefinitionId("slash"), 30, 0),
             new BattleUnitTurnEndingEvent(doppelganger.Id),
             new BattleUnitTurnEndedEvent(doppelganger.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(guardian.Id, BattleUnitTurnType.Normal))
@@ -263,7 +263,7 @@ public sealed class BattleEngineAlternativeAttackTests
         [
             new BattleUnitAttackEvent(doppelganger.Id, new BattleAttackUnitTarget(guardian.Id), [new UnitAttackDefinitionId("slash")]),
             new BattleUnitAttackedEvent(doppelganger.Id, guardian.Id, new UnitAttackDefinitionId("slash")),
-            new BattleUnitAttackHitEvent(doppelganger.Id, guardian.Id, new UnitAttackDefinitionId("slash"), 30),
+            new BattleUnitAttackHitEvent(doppelganger.Id, guardian.Id, new UnitAttackDefinitionId("slash"), 30, 0),
             new BattleUnitTurnEndingEvent(doppelganger.Id),
             new BattleUnitTurnEndedEvent(doppelganger.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(guardian.Id, BattleUnitTurnType.Normal))
@@ -333,7 +333,7 @@ public sealed class BattleEngineAlternativeAttackTests
         [
             new BattleUnitAttackEvent(doppelganger.Id, new BattleAttackUnitTarget(guardian.Id), [new UnitAttackDefinitionId("slash")]),
             new BattleUnitAttackedEvent(doppelganger.Id, guardian.Id, new UnitAttackDefinitionId("slash")),
-            new BattleUnitAttackHitEvent(doppelganger.Id, guardian.Id, new UnitAttackDefinitionId("slash"), 30),
+            new BattleUnitAttackHitEvent(doppelganger.Id, guardian.Id, new UnitAttackDefinitionId("slash"), 30, 0),
             new BattleUnitTurnEndingEvent(doppelganger.Id),
             new BattleUnitTurnEndedEvent(doppelganger.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(guardian.Id, BattleUnitTurnType.Normal))
@@ -373,7 +373,7 @@ public sealed class BattleEngineAlternativeAttackTests
         [
             new BattleUnitAttackEvent(doppelganger.Id, new BattleAttackUnitTarget(guardian.Id), [new UnitAttackDefinitionId("slash")]),
             new BattleUnitAttackedEvent(doppelganger.Id, guardian.Id, new UnitAttackDefinitionId("slash")),
-            new BattleUnitAttackHitEvent(doppelganger.Id, guardian.Id, new UnitAttackDefinitionId("slash"), 45),
+            new BattleUnitAttackHitEvent(doppelganger.Id, guardian.Id, new UnitAttackDefinitionId("slash"), 45, 0),
             new BattleUnitTurnEndingEvent(doppelganger.Id),
             new BattleUnitTurnEndedEvent(doppelganger.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(guardian.Id, BattleUnitTurnType.Normal))

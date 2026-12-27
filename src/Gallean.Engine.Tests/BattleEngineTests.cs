@@ -36,7 +36,7 @@ public sealed class BattleEngineTests
             [
                 new BattleUnitAttackEvent(new BattleUnitId(1), new BattleAttackUnitTarget(new BattleUnitId(2)), [new UnitAttackDefinitionId("attacker")]),
                 new BattleUnitAttackedEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("attacker")),
-                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("attacker"), 20),
+                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("attacker"), 20, 0),
                 new BattleUnitTurnEndingEvent(new BattleUnitId(1)),
                 new BattleUnitTurnEndedEvent(new BattleUnitId(1)),
                 new BattleUnitTurnStartedEvent(new BattleUnitTurn(new BattleUnitId(2), BattleUnitTurnType.Normal))
@@ -157,7 +157,7 @@ public sealed class BattleEngineTests
             [
                 new BattleUnitAttackEvent(new BattleUnitId(1), new BattleAttackUnitTarget(new BattleUnitId(2)), [new UnitAttackDefinitionId("attacker")]),
                 new BattleUnitAttackedEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("attacker")),
-                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("attacker"), 20),
+                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("attacker"), 20, 0),
                 new BattleUnitTurnEndingEvent(new BattleUnitId(1)),
                 new BattleUnitTurnEndedEvent(new BattleUnitId(1)),
                 new BattleUnitTurnStartedEvent(new BattleUnitTurn(new BattleUnitId(2), BattleUnitTurnType.Normal))
@@ -223,7 +223,7 @@ public sealed class BattleEngineTests
             [
                 new BattleUnitAttackEvent(warrior.Id, new BattleAttackUnitTarget(scout.Id), [new UnitAttackDefinitionId("warrior")]),
                 new BattleUnitAttackedEvent(warrior.Id, scout.Id, new UnitAttackDefinitionId("warrior")),
-                new BattleUnitAttackHitEvent(warrior.Id, scout.Id, new UnitAttackDefinitionId("warrior"), 50),
+                new BattleUnitAttackHitEvent(warrior.Id, scout.Id, new UnitAttackDefinitionId("warrior"), 50, 0),
                 new BattleUnitDiedEvent(scout.Id),
                 new BattleUnitTurnEndingEvent(warrior.Id),
                 new BattleUnitTurnEndedEvent(warrior.Id),
@@ -276,7 +276,7 @@ public sealed class BattleEngineTests
             [
                 new BattleUnitAttackEvent(warrior.Id, new BattleAttackUnitTarget(healer.Id), [new UnitAttackDefinitionId("warrior")]),
                 new BattleUnitAttackedEvent(warrior.Id, healer.Id, new UnitAttackDefinitionId("warrior")),
-                new BattleUnitAttackHitEvent(warrior.Id, healer.Id, new UnitAttackDefinitionId("warrior"), 10),
+                new BattleUnitAttackHitEvent(warrior.Id, healer.Id, new UnitAttackDefinitionId("warrior"), 10, 0),
                 new BattleUnitDiedEvent(healer.Id),
                 new BattleUnitTurnEndingEvent(warrior.Id),
                 new BattleUnitTurnEndedEvent(warrior.Id),
@@ -325,7 +325,7 @@ public sealed class BattleEngineTests
             [
                 new BattleUnitAttackEvent(warrior.Id, new BattleAttackUnitTarget(healer.Id), [new UnitAttackDefinitionId("warrior")]),
                 new BattleUnitAttackedEvent(warrior.Id, healer.Id, new UnitAttackDefinitionId("warrior")),
-                new BattleUnitAttackHitEvent(warrior.Id, healer.Id, new UnitAttackDefinitionId("warrior"), 10),
+                new BattleUnitAttackHitEvent(warrior.Id, healer.Id, new UnitAttackDefinitionId("warrior"), 10, 0),
                 new BattleUnitDiedEvent(healer.Id),
                 new BattleUnitTurnEndingEvent(warrior.Id),
                 new BattleUnitTurnEndedEvent(warrior.Id),
@@ -371,7 +371,7 @@ public sealed class BattleEngineTests
             [
                 new BattleUnitAttackEvent(warrior.Id, new BattleAttackUnitTarget(healer.Id), [new UnitAttackDefinitionId("warrior")]),
                 new BattleUnitAttackedEvent(warrior.Id, healer.Id, new UnitAttackDefinitionId("warrior")),
-                new BattleUnitAttackHitEvent(warrior.Id, healer.Id, new UnitAttackDefinitionId("warrior"), 10),
+                new BattleUnitAttackHitEvent(warrior.Id, healer.Id, new UnitAttackDefinitionId("warrior"), 10, 0),
                 new BattleUnitDiedEvent(healer.Id),
                 new BattleUnitTurnEndingEvent(warrior.Id),
                 new BattleUnitTurnEndedEvent(warrior.Id),
@@ -389,7 +389,7 @@ public sealed class BattleEngineTests
             [
                 new BattleUnitAttackEvent(mage.Id, new BattleAttackTileTarget(BattleSide.Defender, GridPosition.FrontBottom), [new UnitAttackDefinitionId("mage")]),
                 new BattleUnitAttackedEvent(mage.Id, defenderWarrior.Id, new UnitAttackDefinitionId("mage")),
-                new BattleUnitAttackHitEvent(mage.Id, defenderWarrior.Id, new UnitAttackDefinitionId("mage"), 5),
+                new BattleUnitAttackHitEvent(mage.Id, defenderWarrior.Id, new UnitAttackDefinitionId("mage"), 5, 0),
                 new BattleUnitTurnEndingEvent(mage.Id),
                 new BattleUnitTurnEndedEvent(mage.Id),
                 new BattleUnitTurnStartedEvent(new BattleUnitTurn(defenderWarrior.Id, BattleUnitTurnType.Normal))
@@ -419,7 +419,7 @@ public sealed class BattleEngineTests
             [
                 new BattleUnitAttackEvent(warrior.Id, new BattleAttackUnitTarget(scout.Id), [new UnitAttackDefinitionId("warrior")]),
                 new BattleUnitAttackedEvent(warrior.Id, scout.Id, new UnitAttackDefinitionId("warrior")),
-                new BattleUnitAttackHitEvent(warrior.Id, scout.Id, new UnitAttackDefinitionId("warrior"), 25),
+                new BattleUnitAttackHitEvent(warrior.Id, scout.Id, new UnitAttackDefinitionId("warrior"), 25, 0),
                 new BattleUnitDiedEvent(scout.Id),
                 new BattleUnitTurnEndingEvent(warrior.Id),
                 new BattleRoundEndedEvent(),
@@ -456,7 +456,7 @@ public sealed class BattleEngineTests
             [
                 new BattleUnitAttackEvent(warrior.Id, new BattleAttackUnitTarget(scout.Id), [new UnitAttackDefinitionId("warrior")]),
                 new BattleUnitAttackedEvent(warrior.Id, scout.Id, new UnitAttackDefinitionId("warrior")),
-                new BattleUnitAttackHitEvent(warrior.Id, scout.Id, new UnitAttackDefinitionId("warrior"), 25),
+                new BattleUnitAttackHitEvent(warrior.Id, scout.Id, new UnitAttackDefinitionId("warrior"), 25, 0),
                 new BattleUnitDiedEvent(scout.Id),
                 new BattleUnitTurnEndingEvent(warrior.Id),
                 new BattleRoundEndedEvent(),
@@ -513,7 +513,7 @@ public sealed class BattleEngineTests
             [
                 new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("attacker")]),
                 new BattleUnitAttackedEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker")),
-                new BattleUnitAttackHitEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker"), 20),
+                new BattleUnitAttackHitEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker"), 20, 0),
                 new BattleUnitTurnEndingEvent(attacker.Id),
                 new BattleUnitTurnEndedEvent(attacker.Id),
                 new BattleUnitTurnStartedEvent(new BattleUnitTurn(defender.Id, BattleUnitTurnType.Normal))
@@ -526,7 +526,7 @@ public sealed class BattleEngineTests
             [
                 new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("attacker")]),
                 new BattleUnitAttackedEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker")),
-                new BattleUnitAttackHitEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker"), 20),
+                new BattleUnitAttackHitEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker"), 20, 0),
                 new BattleUnitTurnEndingEvent(attacker.Id),
                 new BattleUnitTurnEndedEvent(attacker.Id),
                 new BattleUnitTurnStartedEvent(new BattleUnitTurn(defender.Id, BattleUnitTurnType.Normal))
@@ -545,7 +545,7 @@ public sealed class BattleEngineTests
         [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("attacker")]),
             new BattleUnitAttackedEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker")),
-            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker"), 20),
+            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker"), 20, 0),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(defender.Id, BattleUnitTurnType.Normal))

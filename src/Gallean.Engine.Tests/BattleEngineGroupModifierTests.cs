@@ -40,7 +40,7 @@ public sealed class BattleEngineGroupModifierTests
         engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(giant.Id)), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(giant.Id), [new UnitAttackDefinitionId("attacker")]),
             new BattleUnitAttackedEvent(attacker.Id, giant.Id, new UnitAttackDefinitionId("attacker")),
-            new BattleUnitAttackHitEvent(attacker.Id, giant.Id, new UnitAttackDefinitionId("attacker"), 18),
+            new BattleUnitAttackHitEvent(attacker.Id, giant.Id, new UnitAttackDefinitionId("attacker"), 18, 0),
             new BattleUnitDiedEvent(giant.Id),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
@@ -173,7 +173,7 @@ public sealed class BattleEngineGroupModifierTests
         engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(giant.Id)), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(giant.Id), [new UnitAttackDefinitionId("attacker")]),
             new BattleUnitAttackedEvent(attacker.Id, giant.Id, new UnitAttackDefinitionId("attacker")),
-            new BattleUnitAttackHitEvent(attacker.Id, giant.Id, new UnitAttackDefinitionId("attacker"), 20),
+            new BattleUnitAttackHitEvent(attacker.Id, giant.Id, new UnitAttackDefinitionId("attacker"), 20, 0),
             new BattleUnitDiedEvent(giant.Id),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
@@ -224,7 +224,7 @@ public sealed class BattleEngineGroupModifierTests
         engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(giant.Id)), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(giant.Id), [new UnitAttackDefinitionId("attacker")]),
             new BattleUnitAttackedEvent(attacker.Id, giant.Id, new UnitAttackDefinitionId("attacker")),
-            new BattleUnitAttackHitEvent(attacker.Id, giant.Id, new UnitAttackDefinitionId("attacker"), 18),
+            new BattleUnitAttackHitEvent(attacker.Id, giant.Id, new UnitAttackDefinitionId("attacker"), 18, 0),
             new BattleUnitDiedEvent(giant.Id),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
@@ -288,7 +288,7 @@ public sealed class BattleEngineGroupModifierTests
         engine.CheckCommand(new BattleAttackCommand(bard.Id, new BattleAttackUnitTarget(defender.Id)), [
             new BattleUnitAttackEvent(bard.Id, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("bard")]),
             new BattleUnitAttackedEvent(bard.Id, defender.Id, new UnitAttackDefinitionId("bard")),
-            new BattleUnitAttackHitEvent(bard.Id, defender.Id, new UnitAttackDefinitionId("bard"), 20),
+            new BattleUnitAttackHitEvent(bard.Id, defender.Id, new UnitAttackDefinitionId("bard"), 20, 0),
             new BattleUnitDiedEvent(defender.Id),
             new BattleUnitExperienceGainedEvent(bard.Id, 5),
             new BattleUnitExperienceGainedEvent(guard.Id, 5),
@@ -367,7 +367,7 @@ public sealed class BattleEngineGroupModifierTests
         engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(bard.Id)), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(bard.Id), [new UnitAttackDefinitionId("attacker")]),
             new BattleUnitAttackedEvent(attacker.Id, bard.Id, new UnitAttackDefinitionId("attacker")),
-            new BattleUnitAttackHitEvent(attacker.Id, bard.Id, new UnitAttackDefinitionId("attacker"), 0),
+            new BattleUnitAttackHitEvent(attacker.Id, bard.Id, new UnitAttackDefinitionId("attacker"), 0, 0),
             new BattleUnitTransformAppliedEvent(attacker.Id, bard.Id, BattleTransformType.LevelDrain, bardDefinition.Id, 4, 50, 50, null),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
@@ -480,7 +480,7 @@ public sealed class BattleEngineGroupModifierTests
         engine.CheckCommand(new BattleAttackCommand(ogre.Id, new BattleAttackUnitTarget(guard.Id)), [
             new BattleUnitAttackEvent(ogre.Id, new BattleAttackUnitTarget(guard.Id), [new UnitAttackDefinitionId("ogre")]),
             new BattleUnitAttackedEvent(ogre.Id, guard.Id, new UnitAttackDefinitionId("ogre")),
-            new BattleUnitAttackHitEvent(ogre.Id, guard.Id, new UnitAttackDefinitionId("ogre"), 20),
+            new BattleUnitAttackHitEvent(ogre.Id, guard.Id, new UnitAttackDefinitionId("ogre"), 20, 0),
             new BattleUnitDiedEvent(guard.Id),
             new BattleUnitTurnEndingEvent(ogre.Id),
             new BattleUnitTurnEndedEvent(ogre.Id),
@@ -496,7 +496,7 @@ public sealed class BattleEngineGroupModifierTests
         engine.CheckCommand(new BattleAttackCommand(archer.Id, new BattleAttackUnitTarget(ogre.Id)), [
             new BattleUnitAttackEvent(archer.Id, new BattleAttackUnitTarget(ogre.Id), [new UnitAttackDefinitionId("archer")]),
             new BattleUnitAttackedEvent(archer.Id, ogre.Id, new UnitAttackDefinitionId("archer")),
-            new BattleUnitAttackHitEvent(archer.Id, ogre.Id, new UnitAttackDefinitionId("archer"), 50),
+            new BattleUnitAttackHitEvent(archer.Id, ogre.Id, new UnitAttackDefinitionId("archer"), 50, 0),
             new BattleUnitTurnEndingEvent(archer.Id),
             new BattleUnitTurnEndedEvent(archer.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(priest.Id, BattleUnitTurnType.Normal))
@@ -505,7 +505,7 @@ public sealed class BattleEngineGroupModifierTests
         engine.CheckCommand(new BattleAttackCommand(priest.Id, new BattleAttackUnitTarget(guard.Id)), [
             new BattleUnitAttackEvent(priest.Id, new BattleAttackUnitTarget(guard.Id), [new UnitAttackDefinitionId("priest")]),
             new BattleUnitAttackedEvent(priest.Id, guard.Id, new UnitAttackDefinitionId("priest")),
-            new BattleUnitAttackHitEvent(priest.Id, guard.Id, new UnitAttackDefinitionId("priest"), 0),
+            new BattleUnitAttackHitEvent(priest.Id, guard.Id, new UnitAttackDefinitionId("priest"), 0, 0),
             new BattleUnitRevivedEvent(guard.Id, 10),
             new BattleUnitTurnEndingEvent(priest.Id),
             new BattleUnitTurnEndedEvent(priest.Id),
@@ -530,7 +530,7 @@ public sealed class BattleEngineGroupModifierTests
         engine.CheckCommand(new BattleAttackCommand(archer.Id, new BattleAttackUnitTarget(ogre.Id)), [
             new BattleUnitAttackEvent(archer.Id, new BattleAttackUnitTarget(ogre.Id), [new UnitAttackDefinitionId("archer")]),
             new BattleUnitAttackedEvent(archer.Id, ogre.Id, new UnitAttackDefinitionId("archer")),
-            new BattleUnitAttackHitEvent(archer.Id, ogre.Id, new UnitAttackDefinitionId("archer"), 25),
+            new BattleUnitAttackHitEvent(archer.Id, ogre.Id, new UnitAttackDefinitionId("archer"), 25, 0),
             new BattleUnitTurnEndingEvent(archer.Id),
             new BattleUnitTurnEndedEvent(archer.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(priest.Id, BattleUnitTurnType.Normal))
@@ -587,7 +587,7 @@ public sealed class BattleEngineGroupModifierTests
         engine.CheckCommand(new BattleAttackCommand(backCleric.Id, new BattleAttackUnitTarget(guard.Id)), [
             new BattleUnitAttackEvent(backCleric.Id, new BattleAttackUnitTarget(guard.Id), [new UnitAttackDefinitionId("cleric")]),
             new BattleUnitAttackedEvent(backCleric.Id, guard.Id, new UnitAttackDefinitionId("cleric")),
-            new BattleUnitAttackHitEvent(backCleric.Id, guard.Id, new UnitAttackDefinitionId("cleric"), 0),
+            new BattleUnitAttackHitEvent(backCleric.Id, guard.Id, new UnitAttackDefinitionId("cleric"), 0, 0),
             new BattleUnitHealedEvent(guard.Id, 35),
             new BattleUnitTurnEndingEvent(backCleric.Id),
             new BattleUnitTurnEndedEvent(backCleric.Id),
@@ -597,7 +597,7 @@ public sealed class BattleEngineGroupModifierTests
         engine.CheckCommand(new BattleAttackCommand(frontCleric.Id, new BattleAttackUnitTarget(guard.Id)), [
             new BattleUnitAttackEvent(frontCleric.Id, new BattleAttackUnitTarget(guard.Id), [new UnitAttackDefinitionId("cleric")]),
             new BattleUnitAttackedEvent(frontCleric.Id, guard.Id, new UnitAttackDefinitionId("cleric")),
-            new BattleUnitAttackHitEvent(frontCleric.Id, guard.Id, new UnitAttackDefinitionId("cleric"), 0),
+            new BattleUnitAttackHitEvent(frontCleric.Id, guard.Id, new UnitAttackDefinitionId("cleric"), 0, 0),
             new BattleUnitHealedEvent(guard.Id, 85),
             new BattleUnitTurnEndingEvent(frontCleric.Id),
             new BattleUnitTurnEndedEvent(frontCleric.Id),
@@ -686,7 +686,7 @@ public sealed class BattleEngineGroupModifierTests
         engine.CheckCommand(new BattleAttackCommand(knight.Id, new BattleAttackUnitTarget(guard.Id)), [
             new BattleUnitAttackEvent(knight.Id, new BattleAttackUnitTarget(guard.Id), [new UnitAttackDefinitionId("knight")]),
             new BattleUnitAttackedEvent(knight.Id, guard.Id, new UnitAttackDefinitionId("knight")),
-            new BattleUnitAttackHitEvent(knight.Id, guard.Id, new UnitAttackDefinitionId("knight"), 25),
+            new BattleUnitAttackHitEvent(knight.Id, guard.Id, new UnitAttackDefinitionId("knight"), 25, 0),
             new BattleUnitDiedEvent(guard.Id),
             new BattleUnitTurnEndingEvent(knight.Id),
             new BattleUnitTurnEndedEvent(knight.Id),
@@ -701,7 +701,7 @@ public sealed class BattleEngineGroupModifierTests
         engine.CheckCommand(new BattleAttackCommand(doppelganger.Id, new BattleAttackUnitTarget(knight.Id)), [
             new BattleUnitAttackEvent(doppelganger.Id, new BattleAttackUnitTarget(knight.Id), [new UnitAttackDefinitionId("knight")]),
             new BattleUnitAttackedEvent(doppelganger.Id, knight.Id, new UnitAttackDefinitionId("knight")),
-            new BattleUnitAttackHitEvent(doppelganger.Id, knight.Id, new UnitAttackDefinitionId("knight"), 25),
+            new BattleUnitAttackHitEvent(doppelganger.Id, knight.Id, new UnitAttackDefinitionId("knight"), 25, 0),
             new BattleUnitTurnEndingEvent(doppelganger.Id),
             new BattleUnitTurnEndedEvent(doppelganger.Id),
             new BattleRoundEndedEvent(),

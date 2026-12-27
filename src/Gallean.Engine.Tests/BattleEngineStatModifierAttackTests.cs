@@ -61,7 +61,7 @@ public sealed class BattleEngineStatModifierAttackTests
         engine.CheckCommand(new BattleAttackCommand(booster.Id, new BattleAttackUnitTarget(warrior.Id)), [
             new BattleUnitAttackEvent(booster.Id, new BattleAttackUnitTarget(warrior.Id), [new UnitAttackDefinitionId("booster")]),
             new BattleUnitAttackedEvent(booster.Id, warrior.Id, new UnitAttackDefinitionId("booster")),
-            new BattleUnitAttackHitEvent(booster.Id, warrior.Id, new UnitAttackDefinitionId("booster"), 0),
+            new BattleUnitAttackHitEvent(booster.Id, warrior.Id, new UnitAttackDefinitionId("booster"), 0, 0),
             new BattleUnitEffectAppliedEvent(booster.Id, warrior.Id, new BattleIncreaseDamageStatusEffect(50, false)),
             new BattleUnitTurnEndingEvent(booster.Id),
             new BattleUnitTurnEndedEvent(booster.Id),
@@ -85,7 +85,7 @@ public sealed class BattleEngineStatModifierAttackTests
         engine.CheckCommand(new BattleAttackCommand(warrior.Id, new BattleAttackUnitTarget(golem.Id)), [
             new BattleUnitAttackEvent(warrior.Id, new BattleAttackUnitTarget(golem.Id), [new UnitAttackDefinitionId("warrior")]),
             new BattleUnitAttackedEvent(warrior.Id, golem.Id, new UnitAttackDefinitionId("warrior")),
-            new BattleUnitAttackHitEvent(warrior.Id, golem.Id, new UnitAttackDefinitionId("warrior"), 15),
+            new BattleUnitAttackHitEvent(warrior.Id, golem.Id, new UnitAttackDefinitionId("warrior"), 15, 0),
             new BattleUnitTurnEndingEvent(warrior.Id),
             new BattleUnitTurnEndedEvent(warrior.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(golem.Id, BattleUnitTurnType.Normal))
@@ -129,7 +129,7 @@ public sealed class BattleEngineStatModifierAttackTests
         engine.CheckCommand(new BattleAttackCommand(booster.Id, new BattleAttackUnitTarget(warrior.Id)), [
             new BattleUnitAttackEvent(booster.Id, new BattleAttackUnitTarget(warrior.Id), [new UnitAttackDefinitionId("booster")]),
             new BattleUnitAttackedEvent(booster.Id, warrior.Id, new UnitAttackDefinitionId("booster")),
-            new BattleUnitAttackHitEvent(booster.Id, warrior.Id, new UnitAttackDefinitionId("booster"), 0),
+            new BattleUnitAttackHitEvent(booster.Id, warrior.Id, new UnitAttackDefinitionId("booster"), 0, 0),
             new BattleUnitEffectAppliedEvent(booster.Id, warrior.Id, new BattleIncreaseDamageStatusEffect(100, true)),
             new BattleUnitTurnEndingEvent(booster.Id),
             new BattleUnitTurnEndedEvent(booster.Id),
@@ -139,7 +139,7 @@ public sealed class BattleEngineStatModifierAttackTests
         engine.CheckCommand(new BattleAttackCommand(warrior.Id, new BattleAttackUnitTarget(golem.Id)), [
             new BattleUnitAttackEvent(warrior.Id, new BattleAttackUnitTarget(golem.Id), [new UnitAttackDefinitionId("warrior")]),
             new BattleUnitAttackedEvent(warrior.Id, golem.Id, new UnitAttackDefinitionId("warrior")),
-            new BattleUnitAttackHitEvent(warrior.Id, golem.Id, new UnitAttackDefinitionId("warrior"), 20),
+            new BattleUnitAttackHitEvent(warrior.Id, golem.Id, new UnitAttackDefinitionId("warrior"), 20, 0),
             new BattleUnitTurnEndingEvent(warrior.Id),
             new BattleUnitTurnEndedEvent(warrior.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(golem.Id, BattleUnitTurnType.Normal))
@@ -183,7 +183,7 @@ public sealed class BattleEngineStatModifierAttackTests
         engine.CheckCommand(new BattleAttackCommand(booster.Id, new BattleAttackUnitTarget(warrior.Id)), [
             new BattleUnitAttackEvent(booster.Id, new BattleAttackUnitTarget(warrior.Id), [new UnitAttackDefinitionId("booster")]),
             new BattleUnitAttackedEvent(booster.Id, warrior.Id, new UnitAttackDefinitionId("booster")),
-            new BattleUnitAttackHitEvent(booster.Id, warrior.Id, new UnitAttackDefinitionId("booster"), 0),
+            new BattleUnitAttackHitEvent(booster.Id, warrior.Id, new UnitAttackDefinitionId("booster"), 0, 0),
             new BattleUnitEffectAppliedEvent(booster.Id, warrior.Id, new BattleIncreaseDamageStatusEffect(25, false)),
             new BattleUnitTurnEndingEvent(booster.Id),
             new BattleUnitTurnEndedEvent(booster.Id),
@@ -230,7 +230,7 @@ public sealed class BattleEngineStatModifierAttackTests
         engine.CheckCommand(new BattleAttackCommand(warrior.Id, new BattleAttackUnitTarget(golem.Id)), [
             new BattleUnitAttackEvent(warrior.Id, new BattleAttackUnitTarget(golem.Id), [new UnitAttackDefinitionId("warrior")]),
             new BattleUnitAttackedEvent(warrior.Id, golem.Id, new UnitAttackDefinitionId("warrior")),
-            new BattleUnitAttackHitEvent(warrior.Id, golem.Id, new UnitAttackDefinitionId("warrior"), 15),
+            new BattleUnitAttackHitEvent(warrior.Id, golem.Id, new UnitAttackDefinitionId("warrior"), 15, 0),
             new BattleUnitDiedEvent(golem.Id),
             new BattleUnitTurnEndingEvent(warrior.Id),
             new BattleRoundEndedEvent(),
@@ -425,7 +425,7 @@ public sealed class BattleEngineStatModifierAttackTests
         engine.CheckCommand(new BattleAttackCommand(booster.Id, new BattleAttackUnitTarget(vampire.Id)), [
             new BattleUnitAttackEvent(booster.Id, new BattleAttackUnitTarget(vampire.Id), [new UnitAttackDefinitionId("booster")]),
             new BattleUnitAttackedEvent(booster.Id, vampire.Id, new UnitAttackDefinitionId("booster")),
-            new BattleUnitAttackHitEvent(booster.Id, vampire.Id, new UnitAttackDefinitionId("booster"), 0),
+            new BattleUnitAttackHitEvent(booster.Id, vampire.Id, new UnitAttackDefinitionId("booster"), 0, 0),
             new BattleUnitEffectAppliedEvent(booster.Id, vampire.Id, new BattleIncreaseDamageStatusEffect(25, false)),
             new BattleUnitTurnEndingEvent(booster.Id),
             new BattleUnitTurnEndedEvent(booster.Id),
@@ -483,7 +483,7 @@ public sealed class BattleEngineStatModifierAttackTests
         engine.CheckCommand(new BattleAttackCommand(booster.Id, new BattleAttackUnitTarget(wolf.Id)), [
             new BattleUnitAttackEvent(booster.Id, new BattleAttackUnitTarget(wolf.Id), [new UnitAttackDefinitionId("booster")]),
             new BattleUnitAttackedEvent(booster.Id, wolf.Id, new UnitAttackDefinitionId("booster")),
-            new BattleUnitAttackHitEvent(booster.Id, wolf.Id, new UnitAttackDefinitionId("booster"), 0),
+            new BattleUnitAttackHitEvent(booster.Id, wolf.Id, new UnitAttackDefinitionId("booster"), 0, 0),
             new BattleUnitEffectAppliedEvent(booster.Id, wolf.Id, new BattleIncreaseDamageStatusEffect(25, true)),
             new BattleUnitTurnEndingEvent(booster.Id),
             new BattleUnitTurnEndedEvent(booster.Id),
@@ -495,7 +495,7 @@ public sealed class BattleEngineStatModifierAttackTests
         engine.CheckCommand(new BattleAttackCommand(wolf.Id, new BattleAttackUnitTarget(golem.Id)), [
             new BattleUnitAttackEvent(wolf.Id, new BattleAttackUnitTarget(golem.Id), [new UnitAttackDefinitionId("beast")]),
             new BattleUnitAttackedEvent(wolf.Id, golem.Id, new UnitAttackDefinitionId("beast")),
-            new BattleUnitAttackHitEvent(wolf.Id, golem.Id, new UnitAttackDefinitionId("beast"), 10),
+            new BattleUnitAttackHitEvent(wolf.Id, golem.Id, new UnitAttackDefinitionId("beast"), 10, 0),
             new BattleUnitTurnEndingEvent(wolf.Id),
             new BattleUnitTurnEndedEvent(wolf.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(golem.Id, BattleUnitTurnType.Normal))
@@ -582,7 +582,7 @@ public sealed class BattleEngineStatModifierAttackTests
         engine.CheckCommand(new BattleAttackCommand(strongBooster.Id, new BattleAttackUnitTarget(warrior.Id)), [
             new BattleUnitAttackEvent(strongBooster.Id, new BattleAttackUnitTarget(warrior.Id), [new UnitAttackDefinitionId("strong")]),
             new BattleUnitAttackedEvent(strongBooster.Id, warrior.Id, new UnitAttackDefinitionId("strong")),
-            new BattleUnitAttackHitEvent(strongBooster.Id, warrior.Id, new UnitAttackDefinitionId("strong"), 0),
+            new BattleUnitAttackHitEvent(strongBooster.Id, warrior.Id, new UnitAttackDefinitionId("strong"), 0, 0),
             new BattleUnitEffectAppliedEvent(strongBooster.Id, warrior.Id, new BattleIncreaseDamageStatusEffect(50, false)),
             new BattleUnitTurnEndingEvent(strongBooster.Id),
             new BattleUnitTurnEndedEvent(strongBooster.Id),
@@ -598,7 +598,7 @@ public sealed class BattleEngineStatModifierAttackTests
         engine.CheckCommand(new BattleAttackCommand(warrior.Id, new BattleAttackUnitTarget(golem.Id)), [
             new BattleUnitAttackEvent(warrior.Id, new BattleAttackUnitTarget(golem.Id), [new UnitAttackDefinitionId("warrior")]),
             new BattleUnitAttackedEvent(warrior.Id, golem.Id, new UnitAttackDefinitionId("warrior")),
-            new BattleUnitAttackHitEvent(warrior.Id, golem.Id, new UnitAttackDefinitionId("warrior"), 15),
+            new BattleUnitAttackHitEvent(warrior.Id, golem.Id, new UnitAttackDefinitionId("warrior"), 15, 0),
             new BattleUnitTurnEndingEvent(warrior.Id),
             new BattleUnitTurnEndedEvent(warrior.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(golem.Id, BattleUnitTurnType.Normal))
@@ -639,7 +639,7 @@ public sealed class BattleEngineStatModifierAttackTests
         engine.CheckCommand(new BattleAttackCommand(witch.Id, new BattleAttackUnitTarget(warrior.Id)), [
             new BattleUnitAttackEvent(witch.Id, new BattleAttackUnitTarget(warrior.Id), [new UnitAttackDefinitionId("witch")]),
             new BattleUnitAttackedEvent(witch.Id, warrior.Id, new UnitAttackDefinitionId("witch")),
-            new BattleUnitAttackHitEvent(witch.Id, warrior.Id, new UnitAttackDefinitionId("witch"), 0),
+            new BattleUnitAttackHitEvent(witch.Id, warrior.Id, new UnitAttackDefinitionId("witch"), 0, 0),
             new BattleUnitEffectAppliedEvent(witch.Id, warrior.Id, new BattleReduceDamageStatusEffect(50, false)),
             new BattleUnitTurnEndingEvent(witch.Id),
             new BattleUnitTurnEndedEvent(witch.Id),
@@ -649,7 +649,7 @@ public sealed class BattleEngineStatModifierAttackTests
         engine.CheckCommand(new BattleAttackCommand(warrior.Id, new BattleAttackUnitTarget(witch.Id)), [
             new BattleUnitAttackEvent(warrior.Id, new BattleAttackUnitTarget(witch.Id), [new UnitAttackDefinitionId("warrior")]),
             new BattleUnitAttackedEvent(warrior.Id, witch.Id, new UnitAttackDefinitionId("warrior")),
-            new BattleUnitAttackHitEvent(warrior.Id, witch.Id, new UnitAttackDefinitionId("warrior"), 5),
+            new BattleUnitAttackHitEvent(warrior.Id, witch.Id, new UnitAttackDefinitionId("warrior"), 5, 0),
             new BattleUnitTurnEndingEvent(warrior.Id),
             new BattleUnitTurnEndedEvent(warrior.Id),
             new BattleRoundEndedEvent(),
@@ -690,7 +690,7 @@ public sealed class BattleEngineStatModifierAttackTests
         engine.CheckCommand(new BattleAttackCommand(witch.Id, new BattleAttackUnitTarget(warrior.Id)), [
             new BattleUnitAttackEvent(witch.Id, new BattleAttackUnitTarget(warrior.Id), [new UnitAttackDefinitionId("witch")]),
             new BattleUnitAttackedEvent(witch.Id, warrior.Id, new UnitAttackDefinitionId("witch")),
-            new BattleUnitAttackHitEvent(witch.Id, warrior.Id, new UnitAttackDefinitionId("witch"), 0),
+            new BattleUnitAttackHitEvent(witch.Id, warrior.Id, new UnitAttackDefinitionId("witch"), 0, 0),
             new BattleUnitEffectAppliedEvent(witch.Id, warrior.Id, new BattleReduceDamageStatusEffect(33, false)),
             new BattleUnitTurnEndingEvent(witch.Id),
             new BattleUnitTurnEndedEvent(witch.Id),
@@ -700,7 +700,7 @@ public sealed class BattleEngineStatModifierAttackTests
         engine.CheckCommand(new BattleAttackCommand(warrior.Id, new BattleAttackUnitTarget(witch.Id)), [
             new BattleUnitAttackEvent(warrior.Id, new BattleAttackUnitTarget(witch.Id), [new UnitAttackDefinitionId("warrior")]),
             new BattleUnitAttackedEvent(warrior.Id, witch.Id, new UnitAttackDefinitionId("warrior")),
-            new BattleUnitAttackHitEvent(warrior.Id, witch.Id, new UnitAttackDefinitionId("warrior"), 7),
+            new BattleUnitAttackHitEvent(warrior.Id, witch.Id, new UnitAttackDefinitionId("warrior"), 7, 0),
             new BattleUnitTurnEndingEvent(warrior.Id),
             new BattleUnitTurnEndedEvent(warrior.Id),
             new BattleRoundEndedEvent(),
@@ -745,7 +745,7 @@ public sealed class BattleEngineStatModifierAttackTests
         engine.CheckCommand(new BattleAttackCommand(warrior.Id, new BattleAttackUnitTarget(witch.Id)), [
             new BattleUnitAttackEvent(warrior.Id, new BattleAttackUnitTarget(witch.Id), [new UnitAttackDefinitionId("warrior")]),
             new BattleUnitAttackedEvent(warrior.Id, witch.Id, new UnitAttackDefinitionId("warrior")),
-            new BattleUnitAttackHitEvent(warrior.Id, witch.Id, new UnitAttackDefinitionId("warrior"), 1),
+            new BattleUnitAttackHitEvent(warrior.Id, witch.Id, new UnitAttackDefinitionId("warrior"), 1, 0),
             new BattleUnitTurnEndingEvent(warrior.Id),
             new BattleUnitTurnEndedEvent(warrior.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(witch.Id, BattleUnitTurnType.Normal))
@@ -754,7 +754,7 @@ public sealed class BattleEngineStatModifierAttackTests
         engine.CheckCommand(new BattleAttackCommand(witch.Id, new BattleAttackUnitTarget(warrior.Id)), [
             new BattleUnitAttackEvent(witch.Id, new BattleAttackUnitTarget(warrior.Id), [new UnitAttackDefinitionId("witch")]),
             new BattleUnitAttackedEvent(witch.Id, warrior.Id, new UnitAttackDefinitionId("witch")),
-            new BattleUnitAttackHitEvent(witch.Id, warrior.Id, new UnitAttackDefinitionId("witch"), 0),
+            new BattleUnitAttackHitEvent(witch.Id, warrior.Id, new UnitAttackDefinitionId("witch"), 0, 0),
             new BattleUnitEffectAppliedEvent(witch.Id, warrior.Id, new BattleReduceInitiativeStatusEffect(50, false)),
             new BattleUnitTurnEndingEvent(witch.Id),
             new BattleUnitTurnEndedEvent(witch.Id),
@@ -764,7 +764,7 @@ public sealed class BattleEngineStatModifierAttackTests
         engine.CheckCommand(new BattleAttackCommand(scout.Id, new BattleAttackUnitTarget(witch.Id)), [
             new BattleUnitAttackEvent(scout.Id, new BattleAttackUnitTarget(witch.Id), [new UnitAttackDefinitionId("scout")]),
             new BattleUnitAttackedEvent(scout.Id, witch.Id, new UnitAttackDefinitionId("scout")),
-            new BattleUnitAttackHitEvent(scout.Id, witch.Id, new UnitAttackDefinitionId("scout"), 1),
+            new BattleUnitAttackHitEvent(scout.Id, witch.Id, new UnitAttackDefinitionId("scout"), 1, 0),
             new BattleUnitTurnEndingEvent(scout.Id),
             new BattleUnitTurnEndedEvent(scout.Id),
             new BattleRoundEndedEvent(),
@@ -814,7 +814,7 @@ public sealed class BattleEngineStatModifierAttackTests
         engine.CheckCommand(new BattleAttackCommand(witch.Id, new BattleAttackUnitTarget(warrior.Id)), [
             new BattleUnitAttackEvent(witch.Id, new BattleAttackUnitTarget(warrior.Id), [new UnitAttackDefinitionId("witch")]),
             new BattleUnitAttackedEvent(witch.Id, warrior.Id, new UnitAttackDefinitionId("witch")),
-            new BattleUnitAttackHitEvent(witch.Id, warrior.Id, new UnitAttackDefinitionId("witch"), 0),
+            new BattleUnitAttackHitEvent(witch.Id, warrior.Id, new UnitAttackDefinitionId("witch"), 0, 0),
             new BattleUnitEffectAppliedEvent(witch.Id, warrior.Id, new BattleReduceInitiativeStatusEffect(50, false)),
             new BattleUnitTurnEndingEvent(witch.Id),
             new BattleUnitTurnEndedEvent(witch.Id),
@@ -911,7 +911,7 @@ public sealed class BattleEngineStatModifierAttackTests
         engine.CheckCommand(new BattleAttackCommand(booster.Id, new BattleAttackUnitTarget(warrior.Id)), [
             new BattleUnitAttackEvent(booster.Id, new BattleAttackUnitTarget(warrior.Id), [new UnitAttackDefinitionId("booster"), new UnitAttackDefinitionId("booster-cure")]),
             new BattleUnitAttackedEvent(booster.Id, warrior.Id, new UnitAttackDefinitionId("booster-cure")),
-            new BattleUnitAttackHitEvent(booster.Id, warrior.Id, new UnitAttackDefinitionId("booster-cure"), 0),
+            new BattleUnitAttackHitEvent(booster.Id, warrior.Id, new UnitAttackDefinitionId("booster-cure"), 0, 0),
             new BattleUnitCuredEvent(warrior.Id),
             new BattleUnitTurnEndingEvent(booster.Id),
             new BattleUnitTurnEndedEvent(booster.Id),
@@ -966,10 +966,10 @@ public sealed class BattleEngineStatModifierAttackTests
         engine.CheckCommand(new BattleAttackCommand(booster.Id, new BattleAttackUnitTarget(warrior.Id)), [
             new BattleUnitAttackEvent(booster.Id, new BattleAttackUnitTarget(warrior.Id), [new UnitAttackDefinitionId("booster"), new UnitAttackDefinitionId("booster-cure")]),
             new BattleUnitAttackedEvent(booster.Id, warrior.Id, new UnitAttackDefinitionId("booster")),
-            new BattleUnitAttackHitEvent(booster.Id, warrior.Id, new UnitAttackDefinitionId("booster"), 0),
+            new BattleUnitAttackHitEvent(booster.Id, warrior.Id, new UnitAttackDefinitionId("booster"), 0, 0),
             new BattleUnitEffectAppliedEvent(booster.Id, warrior.Id, new BattleIncreaseDamageStatusEffect(50, true)),
             new BattleUnitAttackedEvent(booster.Id, warrior.Id, new UnitAttackDefinitionId("booster-cure")),
-            new BattleUnitAttackHitEvent(booster.Id, warrior.Id, new UnitAttackDefinitionId("booster-cure"), 0),
+            new BattleUnitAttackHitEvent(booster.Id, warrior.Id, new UnitAttackDefinitionId("booster-cure"), 0, 0),
             new BattleUnitCuredEvent(warrior.Id),
             new BattleUnitTurnEndingEvent(booster.Id),
             new BattleUnitTurnEndedEvent(booster.Id),
@@ -1026,7 +1026,7 @@ public sealed class BattleEngineStatModifierAttackTests
         engine.CheckCommand(new BattleAttackCommand(witch.Id, new BattleAttackUnitTarget(warrior.Id)), [
             new BattleUnitAttackEvent(witch.Id, new BattleAttackUnitTarget(warrior.Id), [new UnitAttackDefinitionId("witch")]),
             new BattleUnitAttackedEvent(witch.Id, warrior.Id, new UnitAttackDefinitionId("witch")),
-            new BattleUnitAttackHitEvent(witch.Id, warrior.Id, new UnitAttackDefinitionId("witch"), 0),
+            new BattleUnitAttackHitEvent(witch.Id, warrior.Id, new UnitAttackDefinitionId("witch"), 0, 0),
             new BattleUnitEffectAppliedEvent(witch.Id, warrior.Id, new BattleReduceInitiativeStatusEffect(50, false)),
             new BattleUnitTurnEndingEvent(witch.Id),
             new BattleUnitTurnEndedEvent(witch.Id),
@@ -1066,7 +1066,7 @@ public sealed class BattleEngineStatModifierAttackTests
         engine.CheckCommand(new BattleAttackCommand(witch.Id, new BattleAttackUnitTarget(wolf.Id)), [
             new BattleUnitAttackEvent(witch.Id, new BattleAttackUnitTarget(wolf.Id), [new UnitAttackDefinitionId("witch")]),
             new BattleUnitAttackedEvent(witch.Id, wolf.Id, new UnitAttackDefinitionId("witch")),
-            new BattleUnitAttackHitEvent(witch.Id, wolf.Id, new UnitAttackDefinitionId("witch"), 0),
+            new BattleUnitAttackHitEvent(witch.Id, wolf.Id, new UnitAttackDefinitionId("witch"), 0, 0),
             new BattleUnitEffectAppliedEvent(witch.Id, wolf.Id, new BattleReduceDamageStatusEffect(50, false)),
             new BattleUnitTurnEndingEvent(witch.Id),
             new BattleUnitTurnEndedEvent(witch.Id),
@@ -1114,7 +1114,7 @@ public sealed class BattleEngineStatModifierAttackTests
         engine.CheckCommand(new BattleAttackCommand(witch.Id, new BattleAttackUnitTarget(warrior.Id)), [
             new BattleUnitAttackEvent(witch.Id, new BattleAttackUnitTarget(warrior.Id), [new UnitAttackDefinitionId("witch")]),
             new BattleUnitAttackedEvent(witch.Id, warrior.Id, new UnitAttackDefinitionId("witch")),
-            new BattleUnitAttackHitEvent(witch.Id, warrior.Id, new UnitAttackDefinitionId("witch"), 0),
+            new BattleUnitAttackHitEvent(witch.Id, warrior.Id, new UnitAttackDefinitionId("witch"), 0, 0),
             new BattleUnitEffectAppliedEvent(witch.Id, warrior.Id, new BattleReduceDamageStatusEffect(33, false)),
             new BattleUnitTurnEndingEvent(witch.Id),
             new BattleUnitTurnEndedEvent(witch.Id),
@@ -1124,7 +1124,7 @@ public sealed class BattleEngineStatModifierAttackTests
         engine.CheckCommand(new BattleAttackCommand(warrior.Id, new BattleAttackUnitTarget(witch.Id)), [
             new BattleUnitAttackEvent(warrior.Id, new BattleAttackUnitTarget(witch.Id), [new UnitAttackDefinitionId("warrior")]),
             new BattleUnitAttackedEvent(warrior.Id, witch.Id, new UnitAttackDefinitionId("warrior")),
-            new BattleUnitAttackHitEvent(warrior.Id, witch.Id, new UnitAttackDefinitionId("warrior"), 7),
+            new BattleUnitAttackHitEvent(warrior.Id, witch.Id, new UnitAttackDefinitionId("warrior"), 7, 0),
             new BattleUnitTurnEndingEvent(warrior.Id),
             new BattleUnitTurnEndedEvent(warrior.Id),
             new BattleRoundEndedEvent(),

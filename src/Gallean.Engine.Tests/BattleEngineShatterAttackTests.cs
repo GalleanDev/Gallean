@@ -65,7 +65,7 @@ public sealed class BattleEngineShatterAttackTests
         engine.CheckCommand(new BattleAttackCommand(shatterer.Id, new BattleAttackUnitTarget(golem.Id)), [
             new BattleUnitAttackEvent(shatterer.Id, new BattleAttackUnitTarget(golem.Id), [new UnitAttackDefinitionId("shatterer")]),
             new BattleUnitAttackedEvent(shatterer.Id, golem.Id, new UnitAttackDefinitionId("shatterer")),
-            new BattleUnitAttackHitEvent(shatterer.Id, golem.Id, new UnitAttackDefinitionId("shatterer"), 0),
+            new BattleUnitAttackHitEvent(shatterer.Id, golem.Id, new UnitAttackDefinitionId("shatterer"), 0, 0),
             new BattleUnitEffectAppliedEvent(shatterer.Id, golem.Id, new BattleShatterArmorStatusEffect(20)),
             new BattleUnitTurnEndingEvent(shatterer.Id),
             new BattleUnitTurnEndedEvent(shatterer.Id),
@@ -75,7 +75,7 @@ public sealed class BattleEngineShatterAttackTests
         engine.CheckCommand(new BattleAttackCommand(warrior.Id, new BattleAttackUnitTarget(golem.Id)), [
             new BattleUnitAttackEvent(warrior.Id, new BattleAttackUnitTarget(golem.Id), [new UnitAttackDefinitionId("warrior")]),
             new BattleUnitAttackedEvent(warrior.Id, golem.Id, new UnitAttackDefinitionId("warrior")),
-            new BattleUnitAttackHitEvent(warrior.Id, golem.Id, new UnitAttackDefinitionId("warrior"), 7),
+            new BattleUnitAttackHitEvent(warrior.Id, golem.Id, new UnitAttackDefinitionId("warrior"), 7, 0),
             new BattleUnitTurnEndingEvent(warrior.Id),
             new BattleUnitTurnEndedEvent(warrior.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(golem.Id, BattleUnitTurnType.Normal))
@@ -118,7 +118,7 @@ public sealed class BattleEngineShatterAttackTests
         engine.CheckCommand(new BattleAttackCommand(shatterer.Id, new BattleAttackUnitTarget(golem.Id)), [
             new BattleUnitAttackEvent(shatterer.Id, new BattleAttackUnitTarget(golem.Id), [new UnitAttackDefinitionId("shatterer")]),
             new BattleUnitAttackedEvent(shatterer.Id, golem.Id, new UnitAttackDefinitionId("shatterer")),
-            new BattleUnitAttackHitEvent(shatterer.Id, golem.Id, new UnitAttackDefinitionId("shatterer"), 0),
+            new BattleUnitAttackHitEvent(shatterer.Id, golem.Id, new UnitAttackDefinitionId("shatterer"), 0, 0),
             new BattleUnitEffectAppliedEvent(shatterer.Id, golem.Id, new BattleShatterArmorStatusEffect(50)),
             new BattleUnitTurnEndingEvent(shatterer.Id),
             new BattleUnitTurnEndedEvent(shatterer.Id),
@@ -128,7 +128,7 @@ public sealed class BattleEngineShatterAttackTests
         engine.CheckCommand(new BattleAttackCommand(golem.Id, new BattleAttackUnitTarget(shatterer.Id)), [
             new BattleUnitAttackEvent(golem.Id, new BattleAttackUnitTarget(shatterer.Id), [new UnitAttackDefinitionId("golem")]),
             new BattleUnitAttackedEvent(golem.Id, shatterer.Id, new UnitAttackDefinitionId("golem")),
-            new BattleUnitAttackHitEvent(golem.Id, shatterer.Id, new UnitAttackDefinitionId("golem"), 2),
+            new BattleUnitAttackHitEvent(golem.Id, shatterer.Id, new UnitAttackDefinitionId("golem"), 2, 0),
             new BattleUnitTurnEndingEvent(golem.Id),
             new BattleUnitTurnEndedEvent(golem.Id),
             new BattleRoundEndedEvent(),
@@ -177,7 +177,7 @@ public sealed class BattleEngineShatterAttackTests
         engine.CheckCommand(new BattleAttackCommand(shatterer.Id, new BattleAttackUnitTarget(golem.Id)), [
             new BattleUnitAttackEvent(shatterer.Id, new BattleAttackUnitTarget(golem.Id), [new UnitAttackDefinitionId("shatterer")]),
             new BattleUnitAttackedEvent(shatterer.Id, golem.Id, new UnitAttackDefinitionId("shatterer")),
-            new BattleUnitAttackHitEvent(shatterer.Id, golem.Id, new UnitAttackDefinitionId("shatterer"), 0),
+            new BattleUnitAttackHitEvent(shatterer.Id, golem.Id, new UnitAttackDefinitionId("shatterer"), 0, 0),
             new BattleUnitEffectAppliedEvent(shatterer.Id, golem.Id, new BattleShatterArmorStatusEffect(40)),
             new BattleUnitTurnEndingEvent(shatterer.Id),
             new BattleUnitTurnEndedEvent(shatterer.Id),
@@ -187,7 +187,7 @@ public sealed class BattleEngineShatterAttackTests
         engine.CheckCommand(new BattleAttackCommand(golem.Id, new BattleAttackUnitTarget(shatterer.Id)), [
             new BattleUnitAttackEvent(golem.Id, new BattleAttackUnitTarget(shatterer.Id), [new UnitAttackDefinitionId("golem")]),
             new BattleUnitAttackedEvent(golem.Id, shatterer.Id, new UnitAttackDefinitionId("golem")),
-            new BattleUnitAttackHitEvent(golem.Id, shatterer.Id, new UnitAttackDefinitionId("golem"), 2),
+            new BattleUnitAttackHitEvent(golem.Id, shatterer.Id, new UnitAttackDefinitionId("golem"), 2, 0),
             new BattleUnitTurnEndingEvent(golem.Id),
             new BattleUnitTurnEndedEvent(golem.Id),
             new BattleRoundEndedEvent(),
@@ -198,7 +198,7 @@ public sealed class BattleEngineShatterAttackTests
         engine.CheckCommand(new BattleAttackCommand(shatterer.Id, new BattleAttackUnitTarget(golem.Id)), [
             new BattleUnitAttackEvent(shatterer.Id, new BattleAttackUnitTarget(golem.Id), [new UnitAttackDefinitionId("shatterer")]),
             new BattleUnitAttackedEvent(shatterer.Id, golem.Id, new UnitAttackDefinitionId("shatterer")),
-            new BattleUnitAttackHitEvent(shatterer.Id, golem.Id, new UnitAttackDefinitionId("shatterer"), 0),
+            new BattleUnitAttackHitEvent(shatterer.Id, golem.Id, new UnitAttackDefinitionId("shatterer"), 0, 0),
             new BattleUnitEffectAppliedEvent(shatterer.Id, golem.Id, new BattleShatterArmorStatusEffect(20)),
             new BattleUnitTurnEndingEvent(shatterer.Id),
             new BattleUnitTurnEndedEvent(shatterer.Id),
@@ -242,7 +242,7 @@ public sealed class BattleEngineShatterAttackTests
         engine.CheckCommand(new BattleAttackCommand(shatterer.Id, new BattleAttackUnitTarget(golem.Id)), [
             new BattleUnitAttackEvent(shatterer.Id, new BattleAttackUnitTarget(golem.Id), [new UnitAttackDefinitionId("shatterer")]),
             new BattleUnitAttackedEvent(shatterer.Id, golem.Id, new UnitAttackDefinitionId("shatterer")),
-            new BattleUnitAttackHitEvent(shatterer.Id, golem.Id, new UnitAttackDefinitionId("shatterer"), 0),
+            new BattleUnitAttackHitEvent(shatterer.Id, golem.Id, new UnitAttackDefinitionId("shatterer"), 0, 0),
             new BattleUnitEffectAppliedEvent(shatterer.Id, golem.Id, new BattleShatterArmorStatusEffect(50)),
             new BattleUnitTurnEndingEvent(shatterer.Id),
             new BattleUnitTurnEndedEvent(shatterer.Id),
@@ -289,7 +289,7 @@ public sealed class BattleEngineShatterAttackTests
         engine.CheckCommand(new BattleAttackCommand(shatterer.Id, new BattleAttackUnitTarget(golem.Id)), [
             new BattleUnitAttackEvent(shatterer.Id, new BattleAttackUnitTarget(golem.Id), [new UnitAttackDefinitionId("shatterer")]),
             new BattleUnitAttackedEvent(shatterer.Id, golem.Id, new UnitAttackDefinitionId("shatterer")),
-            new BattleUnitAttackHitEvent(shatterer.Id, golem.Id, new UnitAttackDefinitionId("shatterer"), 0),
+            new BattleUnitAttackHitEvent(shatterer.Id, golem.Id, new UnitAttackDefinitionId("shatterer"), 0, 0),
             new BattleUnitEffectAppliedEvent(shatterer.Id, golem.Id, new BattleShatterArmorStatusEffect(-30)),
             new BattleUnitTurnEndingEvent(shatterer.Id),
             new BattleUnitTurnEndedEvent(shatterer.Id),
@@ -299,7 +299,7 @@ public sealed class BattleEngineShatterAttackTests
         engine.CheckCommand(new BattleAttackCommand(warrior.Id, new BattleAttackUnitTarget(golem.Id)), [
             new BattleUnitAttackEvent(warrior.Id, new BattleAttackUnitTarget(golem.Id), [new UnitAttackDefinitionId("warrior")]),
             new BattleUnitAttackedEvent(warrior.Id, golem.Id, new UnitAttackDefinitionId("warrior")),
-            new BattleUnitAttackHitEvent(warrior.Id, golem.Id, new UnitAttackDefinitionId("warrior"), 2),
+            new BattleUnitAttackHitEvent(warrior.Id, golem.Id, new UnitAttackDefinitionId("warrior"), 2, 0),
             new BattleUnitTurnEndingEvent(warrior.Id),
             new BattleUnitTurnEndedEvent(warrior.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(golem.Id, BattleUnitTurnType.Normal))
@@ -343,7 +343,7 @@ public sealed class BattleEngineShatterAttackTests
         engine.CheckCommand(new BattleAttackCommand(shatterer.Id, new BattleAttackUnitTarget(golem.Id)), [
             new BattleUnitAttackEvent(shatterer.Id, new BattleAttackUnitTarget(golem.Id), [new UnitAttackDefinitionId("shatterer")]),
             new BattleUnitAttackedEvent(shatterer.Id, golem.Id, new UnitAttackDefinitionId("shatterer")),
-            new BattleUnitAttackHitEvent(shatterer.Id, golem.Id, new UnitAttackDefinitionId("shatterer"), 0),
+            new BattleUnitAttackHitEvent(shatterer.Id, golem.Id, new UnitAttackDefinitionId("shatterer"), 0, 0),
             new BattleUnitEffectAppliedEvent(shatterer.Id, golem.Id, new BattleShatterArmorStatusEffect(20)),
             new BattleUnitTurnEndingEvent(shatterer.Id),
             new BattleUnitTurnEndedEvent(shatterer.Id),
@@ -393,7 +393,7 @@ public sealed class BattleEngineShatterAttackTests
         engine.CheckCommand(new BattleAttackCommand(shatterer.Id, new BattleAttackUnitTarget(golem.Id)), [
             new BattleUnitAttackEvent(shatterer.Id, new BattleAttackUnitTarget(golem.Id), [new UnitAttackDefinitionId("shatterer")]),
             new BattleUnitAttackedEvent(shatterer.Id, golem.Id, new UnitAttackDefinitionId("shatterer")),
-            new BattleUnitAttackHitEvent(shatterer.Id, golem.Id, new UnitAttackDefinitionId("shatterer"), 0),
+            new BattleUnitAttackHitEvent(shatterer.Id, golem.Id, new UnitAttackDefinitionId("shatterer"), 0, 0),
             new BattleUnitEffectAppliedEvent(shatterer.Id, golem.Id, new BattleShatterArmorStatusEffect(20)),
             new BattleUnitTurnEndingEvent(shatterer.Id),
             new BattleUnitTurnEndedEvent(shatterer.Id),
@@ -442,7 +442,7 @@ public sealed class BattleEngineShatterAttackTests
         engine.CheckCommand(new BattleAttackCommand(shatterer.Id, new BattleAttackUnitTarget(golem.Id)), [
             new BattleUnitAttackEvent(shatterer.Id, new BattleAttackUnitTarget(golem.Id), [new UnitAttackDefinitionId("shatterer")]),
             new BattleUnitAttackedEvent(shatterer.Id, golem.Id, new UnitAttackDefinitionId("shatterer")),
-            new BattleUnitAttackHitEvent(shatterer.Id, golem.Id, new UnitAttackDefinitionId("shatterer"), 0),
+            new BattleUnitAttackHitEvent(shatterer.Id, golem.Id, new UnitAttackDefinitionId("shatterer"), 0, 0),
             new BattleUnitEffectAppliedEvent(shatterer.Id, golem.Id, new BattleShatterArmorStatusEffect(30)),
             new BattleUnitTurnEndingEvent(shatterer.Id),
             new BattleUnitTurnEndedEvent(shatterer.Id),
@@ -524,7 +524,7 @@ public sealed class BattleEngineShatterAttackTests
         engine.CheckCommand(new BattleAttackCommand(shatterer.Id, new BattleAttackUnitTarget(golem.Id)), [
             new BattleUnitAttackEvent(shatterer.Id, new BattleAttackUnitTarget(golem.Id), [new UnitAttackDefinitionId("shatterer")]),
             new BattleUnitAttackedEvent(shatterer.Id, golem.Id, new UnitAttackDefinitionId("shatterer")),
-            new BattleUnitAttackHitEvent(shatterer.Id, golem.Id, new UnitAttackDefinitionId("shatterer"), 0),
+            new BattleUnitAttackHitEvent(shatterer.Id, golem.Id, new UnitAttackDefinitionId("shatterer"), 0, 0),
             new BattleUnitEffectAppliedEvent(shatterer.Id, golem.Id, new BattleShatterArmorStatusEffect(20)),
             new BattleUnitTurnEndingEvent(shatterer.Id),
             new BattleUnitTurnEndedEvent(shatterer.Id),
@@ -626,7 +626,7 @@ public sealed class BattleEngineShatterAttackTests
         engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(golem.Id)), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(golem.Id), [new UnitAttackDefinitionId("crusher-blow"), new UnitAttackDefinitionId("crusher-shatter")]),
             new BattleUnitAttackedEvent(attacker.Id, golem.Id, new UnitAttackDefinitionId("crusher-blow")),
-            new BattleUnitAttackHitEvent(attacker.Id, golem.Id, new UnitAttackDefinitionId("crusher-blow"), 5),
+            new BattleUnitAttackHitEvent(attacker.Id, golem.Id, new UnitAttackDefinitionId("crusher-blow"), 5, 0),
             new BattleUnitAttackedEvent(attacker.Id, golem.Id, new UnitAttackDefinitionId("crusher-shatter")),
             new BattleUnitAttackMissedEvent(attacker.Id, golem.Id, new UnitAttackDefinitionId("crusher-shatter")),
             new BattleUnitTurnEndingEvent(attacker.Id),
@@ -677,7 +677,7 @@ public sealed class BattleEngineShatterAttackTests
         engine.CheckCommand(new BattleAttackCommand(shatterer.Id, new BattleAttackUnitTarget(golem.Id)), [
             new BattleUnitAttackEvent(shatterer.Id, new BattleAttackUnitTarget(golem.Id), [new UnitAttackDefinitionId("shatterer")]),
             new BattleUnitAttackedEvent(shatterer.Id, golem.Id, new UnitAttackDefinitionId("shatterer")),
-            new BattleUnitAttackHitEvent(shatterer.Id, golem.Id, new UnitAttackDefinitionId("shatterer"), 0),
+            new BattleUnitAttackHitEvent(shatterer.Id, golem.Id, new UnitAttackDefinitionId("shatterer"), 0, 0),
             new BattleUnitEffectAppliedEvent(shatterer.Id, golem.Id, new BattleShatterArmorStatusEffect(23)),
             new BattleUnitTurnEndingEvent(shatterer.Id),
             new BattleUnitTurnEndedEvent(shatterer.Id),
