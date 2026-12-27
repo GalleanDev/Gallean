@@ -1,0 +1,838 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140UN0072",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mořská panna",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140UN0084",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kraken",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140UN0085",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mořský had",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140UN0087",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Thorne",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140UN0088",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Císařský vrah",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140FT0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Edras",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140FT0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Bantherovo tržiště",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140FT0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Šadyino železářství",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140FT0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ďáblovo doupě",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140FT0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lemminnes",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140UN0094",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kopiník",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140UN00ce",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kopiník",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140UN00d7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lupič",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140UN00d9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kopiník",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140UN00dd",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140UN00eb",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Titán",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140UN010f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mistrovský lupič",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140TM0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Thom Dřevák",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140TM0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Četa východního obchodu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140TM0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Četa východního obchodu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140TM0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Četa východního obchodu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140TM0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Stráž jižního obchodu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140TM0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Stráž jižního obchodu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140TM0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Stráž jižního obchodu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140TM0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Stráž severního obchodu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140TM0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Stráž severního obchodu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140TM0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Stráž severního obchodu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140TM000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Stráž flotily",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140TM000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Stráž flotily",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140RU0001",
+      "ID_STRING": "TITLE",
+      "TEXT": "Zřícený chrám",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140RU0002",
+      "ID_STRING": "TITLE",
+      "TEXT": "Rozpadající se věž",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140RU0003",
+      "ID_STRING": "TITLE",
+      "TEXT": "Perthin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140RU0004",
+      "ID_STRING": "TITLE",
+      "TEXT": "Ollus",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140LO0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "THOM-spawn",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140LO0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "EMPIRE - SPAWN2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140LO0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "EMPIRE - SPAWN1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140LO0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "EMPIRE - SPWAN3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140LO0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "EMP-SPAWN3 - DEST",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140LO0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "EMP-SPAWN1 - DEST",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140LO0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "EMP-SPAWN2 - DEST",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140LO0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "TENDER_Defense",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140LO0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "TENDER - help1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140LO0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "TENDER - help2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140LO000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "TENDER_MEETING",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140MM0001",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutrální obydlí",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140MM0004",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutrální obydlí",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140MM0005",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutrální obydlí",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140MM0006",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutrální obydlí",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140MM0007",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutrální obydlí",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140MM0008",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elfí dům",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140MM000b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plošina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140MM000c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutrální obydlí",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140MM000d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Císařská socha",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140SI0000",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Yggarův obchod",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140SI0000",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Ty nejlepší kousky v celé říši.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140SI0002",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Tom Otrokář",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140SI0002",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Mladí a vytrénovaní! K choutkám dle přání, podle ceny! Peníze NEVRACÍME....",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140PL0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Neutrální",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140PL0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Bez popisu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140PL0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Isuel",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140PL0001",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Když byla mladá, tato mocná paní stála proti pekelné armádě a jednou rukou je porazila uzamčením plivající brány. Následně se stala panovnicí nad touto zemí.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140PL0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Cillen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140PL0002",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Veteránka v boji o elfskou slávu, nikdo nevstoupí do lesa bez jejího vědomí.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140UN0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Virgile",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "- INTRO",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Serphis \n\"Střídmá Tvrz leží přímo před námi, ale jestli máme proniknout do fardalských zemí, musíme si nejdříve upevnit postavení na Obchodním moři, připravit se na vypořádání se s Říší na jejich vlastní půdě.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Serphis \n\"Zatím se nám podařilo vybojovat všechna vítězství, zajisté je to důkaz boží milosti. Vím, že nejste námořníci, ale Gallean nás tímto úkolem provede.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Kentauří kopiník \"A ty tu máš vést kentaury? Pochybuju...\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Serphis \"Proč musíš nestále zpochybňovat každý náš krok?\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Odhodlaný kentaur \"Co to snad není už jasný? Neřídíme se rozkazy 'urozených'! Proč bysme se ti měli zpovídat?\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Odhodlaný kentaur \"Odmítl jsi dát poslední sbohem za Geintela. Jako by ti na jeho smrti ani nezáleželo!\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Serphis \n\"Nezáleželo??? Geintelova smrt nás zasáhla všechny, to tě ujišťuji! Jenže teď prostě nemáme čas pro obřady za jednoho padlého bratra, když jich denně umírá tolik! Uctíme všechny naše padlé až dokončíme náš úkol.\"",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Odhodlaný kentaur \"Jak můžeš očekávat naší poslušnost, když odmítáš uctít zemřelé po tvém boku? Kdo za nás mluví?\"",
+      "SEQ_NUM": 7
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Serphis \n\"Rozkazy nepocházejí ode mě; ale od Galleana! Zapomněli jste snad, proč tu jsme? Musíme se ihned zaměřit na zničení císařské obchodní cesty! Jsou zde tři přístavy - obsaďte je. A chci hlavy jejich loďařů!\"",
+      "SEQ_NUM": 8
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "CAPTURED DEVILS DEN",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Thom Dřevák \n\"Co? Noví majitelé?  Na tom mi ani za mák nezáleží, dokuď mám kde prodávat. Plaťte mi to samý a nebudu remcat.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Co nabízíš?",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Thom Dřevák \n\"Haha, máte zájem? No, chcete-li, nabízím několik...službiček. Dodáme vám zboží, informace a můžem i nechat někoho zmizet, díky tadyhle našemu přítelíčkovi!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Greiss \n\"...\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Kacíř! Poslouchá vás???",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Thom Dřevák  \n\"Nu, máme s nim jistou dohodu. On poslouchá a já ho krmím. A myslím, že si i to masakrování docela užívá.\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "CAPTURED - BANTHER",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Banther \n\"Cooo...hele...ELFOVÉ!! Dlooouho jsme tu žádný obyvatele lesa neviděli...co vás přivádí k Bantherovi? Hmmm...zboží? Ólalááá Banther má všecičko!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ne, obchod tu přebíráme my, člověče!!",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Banther \n\"PŘEBÍRÁTE??? Jaaak...och...Aha!! Jako že vystřídáte Říši...DOBRÝ! Tihle hajzlíci jsou špatný...jen berou a berou a pak...no tak to je, jen berou! S nima neni potěšení obchodovat.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Banther \n\"Óch...Jo! Buďte si Bantherem jistí, že vás podpoří; vidí ve vás jen to dobré, vlastně...hele! Tohle je na mě! No nejsem skvělej!? Jó to tedy jsem!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "CAPTURED - SHADYA",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Brambor \n\"Tak je to pravda! Yataa' Halli musí být mrtvá! Škoda, vskutku, dědička královské rodové linie. Ale trpaslíci tady v okolí ji moc nemuseli. Uzavřeme to tak. To nebylo podle Wotana!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ano...tedy, přebíráme velení nad touto obchodní trasou. S čím tu obchoduješ?",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Brambor \"Suroviny! Všechny druhy nerostů, železa, kamenů a tak! A to ze všech částí Nevendaaru, ne jen z trpasličích dolů. Všecko vytěžený bude pro vás! A za dobrou cenu!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Uspokojivé, ale i přesto tu s tebou nechám někoho z našich, probrat podrobnosti. Věřím, že nemáte nic proti obchodování s elfy?",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Brambor \n\"Zlato je můj jediný přítel. Všechno ostatní jsou jen...podrobnosti, jak říkáš. Pokud vy nemáte problém se mnou jako s trpaslíkem, myslím, že by to mohlo fungovat!\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140UN002d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mořská panna",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Z - PLAYER WINS",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Zvěd \n\"Konečně jsme zničili císařskou flotilu a ovládli jsme všechny obchodní přístavy. Informujte Serphise, že můžeme připravit naše loďstvo a napadnout Fardale.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "ENC - EMP ALERT",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV000f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Gealia \n\"Máme informaci, že Říše už o nás ví. Určitě se budou snažit získat zpět zbylé přístavy!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV000f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Serphis \n\"To nesmíme dopustit! Jestli přístavy opět ovládne Říše, už se s nimi nevypořádáme. Jejich obrana by byla příliš silná. Pospěšme si - obsaďte přístavy a ubraňte je!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "SPAWN1 - EMP FSkřetES",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "SPAWN2 - EMP FSkřetES",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "SPAWN3 - EMP GUARD",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "EMPIRE - STARTS",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "ENC - ONE PORT CAPTURED",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "ENC - GUARD GO AGRO",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140UN0038",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kopiník",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "DEAD TENDER",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0017",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "SPAWN1 - defend",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "SPAWN2 - defend",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "SPAWN3 - defend",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140UN003d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mořská panna",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV001a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Z - Player LOSSES",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Serphis \n\"Ztratili jsme kontrolu nad mořem, Říše se ubránila. Selhali jsme.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV001b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "ENC - TENDER MEET",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV001b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Tohle je císařské loďstvo! Až se s ním vypořádáme, bude jen otázka času, než Říše ztratí svůj obchod!",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV001b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Admirál  \n\"Musíte být šílení, když chcete narušit obchodní cestu. Uvědomujete si, jak je to beznadějné? Elfové nejsou námořníci, vraťte se do svých lesů!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140UN0053",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kraken",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140UN0054",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mořský had",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0000",
+      "ID_STRING": "OBJECT_TXT",
+      "TEXT": "Obsaď všechny tři obchodní přístavy a znič císařské loďstvo.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV000f",
+      "ID_STRING": "OBJECT_TXT",
+      "TEXT": "Ovládni všechny obchodní přístavy a ubraň je před Říší. \n \nPoraž císařskou flotilu.\n \nNedovol, aby Říše všechny přístavy znovu ovládla.",
+      "SEQ_NUM": 0
+    }
+  ]
+}

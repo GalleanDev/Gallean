@@ -1,0 +1,2840 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129PL0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Neutralni",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129PL0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Brak opisu rasy",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129PL0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Witeric",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129PL0001",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Najwyższy z władców krasnoludów, znany jest ze swej zaciętości w bitwie i odwagi w obliczu niesprzyjających okoliczności. Kiedyś przez siedem dni i nocy walczył z wielkim smokiem ARFURUZONEM, by wreszcie go pokonać.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129PL0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zagamon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129PL0002",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Jego imieniem straszy się dzieci. Ten pan piekieł słynie ze swej krwiożerczości. Mówi się, że kiedyś, w czasie bankietu wdanego przez Bethrezena z okazji zwycięstwa nad królestwem światłości, pożarł tysiąc niewolników.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129PL0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ophaal",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129PL0003",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Znana w swoich czasach jako najpotężniejsza mistrzyni mrocznej sztuki, władczyni ta zabita została przez inkwizytora Vorgela, który położył kres jej bezeceństwom. Teraz została wskrzeszona jako nieumarła i pragnie władać wszystkimi śmiertelnikami.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dzień 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Królowa Yataa'Halli\n\"Przyjaciele krasnoludy! Prawdziwy to zaszczyt przemawiać do was w tym dniu, chociaż czekają nas teraz długie noce. Wielki Żmij Nhiddog zmierzył się z nami i uległ. Góry zatrzęsły się w posadach, lecz teraz stoją już spokojnie...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Królowa Yataa'Halli\n\"Ogłaszam ten dzień dniem pamięci! Dniem triumfu i dniem poświęcenia. Posłańcy roznoszą wieści o tym, że niebezpieczeństwo przeminęło - Żmij poległ! Nevendaar znów jest bezpieczne!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mędrzec Flinthide\n\"Wotan przyniósł nam pokój! Jego walkirie stoczyły podniebny bój i odparły te same siły, które spustoszyły nasze królestwo!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mędrzec Flinthide \n\"Dwunastu Starszych Mędrców musi przybyć na zgromadzenie, by zapisać, co ujrzeliśmy. Niewiele było równie doniosłych chwil w naszej historii! Całe pokolenia krasnoludów będą dziwować się i płakać, słuchając opowieści o Ragnarok!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mędrzec Flinthide \n\"Musimy jak najprędzej dotrzeć do Fortu i odszukać Mędrca Ironhilla, albowiem on jest wśród nas najważniejszy. Ruszajmy na południe!\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "I Atak nieumarłych 1A",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "I Atak nieumarłych 1B",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Czcigodny wojownik\n\"Przygotujcie się! Nadchodzą potwory!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Virimos\n\"Aachh, krasnoludy. Jesteście mniej pożywni niż ludzie... mam nadzieję, że jest was w środku na tyle, bym się najadł.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wilk\n\"Nie martwcie się, żarliwi wyznawcsssy, Wotan wasss chroni.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "I Atak nieumarłych 1C",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Strażnik królewski\n\"Widziałem to na własne oczy! Duchy Wotana przechadzające się wśród nas! Nie zasłużyłem na taki zaszczyt! Czemuż to nas odwiedzacie, o wielkie wilki?\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wilk\n\"Nasz pan wysssyła nasss z tą wiadomością... weź to, przyjacielu! Przeczytaj uważnie! O wszyssstkim już zdecsssydowano - Wotan objawi się ssswemu ludowi, jeżeli possstąpisz zgodnie z tym, cssso napisssano.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mędrzec\n\"Zwój mówi o obrzędzie! Muszę to koniecznie przekazać mym współbraciom...\"",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "I Przywołaj smoki 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "I Przywołaj smoki 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "I Przywołaj smoki 3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Win Fort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Krasnolud\n\"Oto i on - fort Ironhill. Pewny byłem, że jego fundamenty wytrzymają trzęsienie ziemi podczas Ragnarok.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mistrz runów\n\"Straże! Można bez obaw podnieść bramę. Demon zabity!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Orfil Ironhill\n\"Dzięki, bracia! Nie opuszczaliśmy warowni od wielu dni! Ten wulkan wydaje się być bramą do królestwa Bethrezena! Stawiliśmy czoła pomniejszym demonom, które powstały z lawy, ale gargulec okazał się zbyt silny dla naszych słabnących sił.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Czcigodny wojownik\n\"Brama musi zostać zapieczętowana! Niegdyś Mędrzec Ironhill uwięził Bethrezena w skałach przy pomocy runicznej pieczęci... Mędrzec Ironhill wie, jak to zrobić!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Orfil Ironhill\n\"Mędrzec Ironhill zmarł. Rany, które odniósł podczas wstrząsów, okazały się zbyt poważne!\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Czcigodny wojownik\n\"Przykro nam z powodu twojej straty. To był wspaniały krasnolud i doskonały nauczyciel. Poślemy po Mędrca Sevenduska. Demony zostaną uwięzione.\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mędrzec Flinthide\n\"Zapewne będziemy musieli znaleźć następców dla Thunderhammera, Darkstone'a i Ironhilla... ale kto będzie odpowiedni?\"",
+      "SEQ_NUM": 8
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "I Przywołaj pająki 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "I Przywołaj pająki 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "I Przywołaj potwora morskiego",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "I Monolog Mędrca",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wojownik\n\"Wotan chce do nas przemówić!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Arcydruidka\n\"Próbowano takiego błogosławieństwa na długo przed Pierwszą Wielką Wojną...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Arcydruidka\n\"Tamten pomysł wywołał kontrowersje. Według pierwotnych zasad Zakonu Mędrcom nie wolno było zwracać się do bogów.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wojownik\n\"Jak brzmiała tamta wiadomość od Wotana?\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Arcydruidka\n\"Obrzędy nie miały miejsca, gdyż do zamknięcia świętego kręgu potrzebni byli wszyscy Mędrcy. A mimo to nadszedł czas Wielkich Wojen...\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Posiadanie Grellarska",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Kusznik\n\"Miasto naprawdę mocno odczuło wstrząsy. Mury wciąż się kruszą przy najlżejszym nawet dotyku.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Posiadanie Frakket",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV000f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nowicjusz\n\"Zielonoskórzy nie byli w stanie pojąć znaczenia tego zwoju. To dla nas prawdziwe szczęście!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dzień 7",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0011",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Czempion krasnoludów\n\"Nie wypuszczajcie się zbyt daleko na południe, gdyż stamtąd nadciągają nieumarli. Sługi Mortis podeszły zbyt blisko naszej granicy!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0011",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Krasnolud\n\"Miejcie baczenie! Przed nami czają się niezwykłe istoty! Sieci olbrzymich pająków rozciągają się miedzy górskimi łańcuchami.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0011",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nowicjusz\n\"A potworne smoki zabijają wszystko i wszystkich swym śmiertelnym tchnieniem!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "I Przywołaj potwora morskiego 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Posiadanie Sevendusk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nowicjusz\n\"Dziękuję wam za waszą krasnoludzką gościnność, Klanie Sevendusk!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0017",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Posiadanie Vaingold",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Posiadanie Zamku Granthead",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Akolita\n\"Zostało przepowiedziane, że hrabia Crowley zwycięży. Najpierw Inkwizycja oczyści Imperium, a następnie rozprawi się z krasnoludami.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Posiadanie Aphody",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0019",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Barbarzyńca\n\"Ha! Ostrzegę moich towarzyszy w Allengarbie przed tobą i tobie podobnymi...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV001a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Posiadanie Cloverhorn",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nowicjusz\n\"Na południu nieumarli, na wschodzie Legiony. Dziękujmy Starszym, że nasza droga biegnie pomiędzy tymi niebezpieczeństwami!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV001b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Posiadanie Drawgorde",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV001b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Druidka\n\"Zakon Mędrców niecierpliwie oczekuje Mędrca Ironhilla. Rozkazano nam go odnaleźć, więc zrobić to musimy!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV001c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Arthurians subquest",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV001c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Tytan\n\"Każdego dnia pojawia się coraz więcej smoków. Czy dotarły już do waszej krainy?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV001c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nowicjusz\n\"Nie, nie widzieliśmy żadnych na naszym terytorium... a skąd to przybyły?\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV001c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "\"Najpierw zawsze widzimy ich sylwetki na tle południowego nieba. Szukamy ich kryjówek, ale nie potrafimy ich znaleźć.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV001c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nowicjusz\n\"Dziękuję za ostrzeżenie. Będziemy pilnie czuwać, zwłaszcza od strony południa. Miłego dnia!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV001d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "I Góry Pajęcze",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV001d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Czcigodny wojownik\n\"Ach! Więc to są Pajęcze Góry. Ojciec opowiadał mi o nich, gdy byłem dzieckiem. Można spotkać tam pająki większe od krasnoluda!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV001f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Arthurians sub fullfill",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV001f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Tytan\n\"Zwiadowcy mówią mi, że pozbyliście się potwora zamieszkującego te ziemie. Często napadał na wioski, pozbawiając nas jedzenia. Nie mamy jak się wam odwdzięczyć, ale dziękujemy za wasze męstwo!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV001f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Tytan\n\"Widzę, że niektórzy z twych ludzi są ranni. Proszę, przyjmij choć ten balsam...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0020",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "I Legowisko smoka",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0020",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Krasnolud\n\"To musi być gniazdo smoka! Szybko, zasypmy je ziemią, by żadna z tych bestii tu więcej nie zamieszkała!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0020",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Czcigodny wojownik\n\"Czekaj! Najpierw musimy zajrzeć do środka. Przestań kopać, głupcze!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0020",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Krasnolud\n\"Na brodę Wotana! Dobrze, żeś nas zatrzymał. Zawsze myślałem, że smocze skarby to bajeczki dla grzecznych dzieci!\"",
+      "SEQ_NUM": 9
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0021",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "I Krasnolud Cloudkeeper",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0021",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Deskin Cloudkeeper \n\"Królowo Yataa'Halli! Mam wieści! Katastrofa, trzęsienia ziemi, powodzie, pożary...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0021",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Królowa Yataa'Halli\n\"Nie trwóż się, dobry Beskurze! Groźba przeminęła... zaiste, Ragnarok schwycił Nevendaar za gardło, lecz Wotan utrzymał ład w niebiosach.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0021",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Królowa Yataa'Halli\n\"Posłałam ci ludzi, gdybyś potrzebował wsparcia w odbudowie...\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0021",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Deskin Cloudkeeper \n\"Dzięki Ci, królowo Yataa'Halli! Już w czasach, gdy byłaś naszą księżniczką, wiedzieliśmy, że Twa mądrość uczyni Cię wspaniałą władczynią. Przysparzasz chwały swemu rodzajowi. Chwała królowej Yataa'Halli z Klanu Cloudkeeper!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129SI0000",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Sklep Wagronka",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129SI0000",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Dla dzielnego ludu królowej Yataa'Halli? Jestem zaszczycony!",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0022",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "I Krasnolud Darkstone",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0022",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Gorvus Darkstone \n\"Przybywam z daleka... mam wieści... dla królowej...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0022",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Królowa Yataa'Halli\n\"Błagam! Powiedzcie mi... jak Klan Darkstone radzi sobie po wojnie?\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0022",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Gorvus Darkstone \n\"Mamy zbyt wielu rannych. Lawiny runęły na nasze domostwa.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0022",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Gorvus Darkstone \n\"W całym tym zamieszaniu Mędrzec Gorvus Darkstone odniósł poważne obrażenia. Cierpiał przez parę dni, po czym odszedł z tego świata. Teraz zapewne siedzi u stóp Wotana.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0022",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Królowa Yataa'Halli\n\"Niechaj dusza jego spoczywa w pokoju. Śmierć Starszego Mędrca jest olbrzymią stratą dla naszego ludu. Nie bójcie się, natychmiast wyślemy pomoc do waszych miast.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129SI0001",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Sklep Bandoura",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129SI0001",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Niech Wotan pobłogosławi mężny górski lud. Żmij został pokonany!",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0023",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "I Krasnolud Flinthide",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0023",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ferrok Flinthide\n\"Królowo Yataa'Halli! Do czego ten świat zmierza? Trzęsienia ziemi zdziesiątkowały ludność zachodniej część miasta.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0023",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Królowa Yataa'Halli\n\"Ragnarok, wojna bogów, sprowadził na świat przedziwne wydarzenia. A gdy już nie było żadnej nadziei, wielki Wotan stoczył w swym królestwie bój za naszą przyszłość i odniósł zwycięstwo!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0023",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ferrok Flinthide\n\"Ależ królowo, zło wciąż grasuje na tych ziemiach! Widziałem bezcielesne wojska Mortis na południu - oni również przetrwali Ragnarok!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0023",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Królowa Yataa'Halli\n\"Tak, w królestwie śmiertelników problem wciąż pozostaje. Wotan nie jest w stanie walczyć za nas! To są próby naszej odwagi i musimy je przetrwać. Jestem pewna, że legendy będą opiewały Klan Flinthide przez całe wieki!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129SI0002",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Obóz Zolliana",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129SI0002",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Wejdźcie, a uczynię z waszych słabych żołnierzy zacnych wojowników.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0024",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "I Krasnolud Fogfell",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0024",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Maurus Fogfell \n\"Przybywam do was, bracia krasnoludy...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0024",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mędrzec Flinthide\n\"Maurusie, stary druhu! Posłaliśmy gońca do twego Klanu! Nastały ciężkie czasy, lecz wierzymy, że zebrawszy Starszych, damy radę przywrócić pokój po Ragnarok.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0024",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Maurus Fogfell \n\"Jakże można mówić o pokoju, skoro Ragnarok nie wyplenił całego zła z tego świata?\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0024",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Maurus Fogfell \n\"Imperialni możnowładcy naruszają nasze granice. Nie respektują paktów, które nasza królowa zawarła z nieżyjącym już królem Demosthene'em... czy na tym świecie nikt już nam nie sprzyja?\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0024",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mędrzec Flinthide\n\"Ludzie są podzieleni. Panuje bezhołowie, wielu walczy o tron. Ci, którzy przysparzają ci zmartwień, nie mogą świadczyć o całym Imperium. Zapewniam, że wciąż mamy wśród nich sojuszników.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0025",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "I Krasnolud Greyhelm",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0025",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Królowa Yataa'Halli\n\"Witaj krasnoludzie Greyhelm!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0025",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Chod Greyhelm\n\"Twoi posłańcy przybyli do nas... nie lękaj się, o Wspaniała, nic nam nie grozi. Ubolewam jednak, że pozostałe Klany nie są w tak dobrej sytuacji.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0025",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Chod Greyhelm\n\"Przybył do nas krasnolud z Ironhill... bez wątpienia czai się tam niebezpieczeństwo, królowo! Ów krasnolud ni słowa nie wydusił z przerażenia!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0025",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Księżniczka Yataa'Halli\n\"To zaiste złe wieści. Ledwie co posłałam drużynę do Ironhill. Muszę koniecznie ich przestrzec.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129SI0004",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Wieża Erika",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129SI0004",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Mam kilka nowych, potężnych czarów, które mogą cię zainteresować.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0026",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "I Krasnolud Thunderhammer",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0026",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Królowa Yataa'Halli\n\"Jakie wieści od Klanu Thunderhammer?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0026",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Tugli Thunderhammer \n\"Co za nieszczęście! Moja królowo... śmierć, samotność i brak nadziei\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0026",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Tugli Thunderhammer \n\"Mędrzec Thunderhammer zaginął podczas lawiny, która zniszczyła naszą salę zebrań.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0026",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Królowa Yataa'Halli\n\"Taka tragedia! Mędrzec Thunderhammer był mądrym krasnoludem. Trzeba czekać latami, by ktoś mógł stać się prawdziwym Mędrcem, a my straciliśmy już drugiego.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0026",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mędrzec Flinthide\n\"Spróbujemy znaleźć jakieś rozwiązanie. Pozostali Mędrcy opłakują śmierć Thunderhammera i Darkstone'a... wciąż żadnych wieści od Ironhilla i jego Klanu...\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129SI0005",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Sklep Qya'ana",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129SI0005",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Co? Krasnoludy na ziemiach Mortis? Jeśli tylko zdołam, pomogę wam się ukryć...",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0027",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "I Atak nieumarłych 2A",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129SI0006",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Sklep Lergema",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129SI0006",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Sprzedam wszystko, co posiadam.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0028",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "I Atak nieumarłych 2B",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0028",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Czcigodny wojownik\n\"Przygotujcie się! Nadchodzą potwory!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0028",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Virimos\n\"Aachh, krasnoludy. Jesteście mniej pożywni niż ludzie... mam nadzieję, że jest was w środku na tyle, bym się najadł.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0028",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wilk\n\"Nie martwcie się, żarliwi wyznawcsssy, Wotan wasss chroni.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129SI0007",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Obóz Aenika",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129SI0007",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "W mojej armii jest wiele rodzajów wojowników.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV002b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "I Atak nieumarłych 2C",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV002b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Strażnik królewski\n\"Widziałem to na własne oczy! Duchy Wotana przechadzające się wśród nas! Nie zasłużyłem na taki zaszczyt! Czemuż to nas odwiedzacie, o wielkie wilki?\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV002b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wilk\n\"Nasz pan wysssyła nasss z tą wiadomością... weź to, przyjacielu! Przeczytaj uważnie! O wszyssstkim już zdecsssydowano - Wotan objawi się ssswemu ludowi, jeżeli possstąpisz zgodnie z tym, cssso napisssano.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV002b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mędrzec\n\"Zwój mówi o obrzędzie! Muszę to koniecznie przekazać mym współbraciom...\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Góra",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV002d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "I Atak nieumarłych 4A",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV002e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "I Atak nieumarłych 4B",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV002e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Czcigodny wojownik\n\"Przygotujcie się! Nadchodzą potwory!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV002e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Virimos\n\"Aachh, krasnoludy. Jesteście mniej pożywni niż ludzie... mam nadzieję, że jest was w środku na tyle, bym się najadł.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV002e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wilk\n\"Nie martwcie się, żarliwi wyznawcsssy, Wotan wasss chroni.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV002f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "I Atak nieumarłych 4C",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV002f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Strażnik królewski\n\"Widziałem to na własne oczy! Duchy Wotana przechadzające się wśród nas! Nie zasłużyłem na taki zaszczyt! Czemuż to nas odwiedzacie, o wielkie wilki?\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV002f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wilk\n\"Nasz pan wysssyła nasss z tą wiadomością... weź to, przyjacielu! Przeczytaj uważnie! O wszyssstkim już zdecsssydowano - Wotan objawi się ssswemu ludowi, jeżeli possstąpisz zgodnie z tym, cssso napisssano.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV002f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mędrzec\n\"Zwój mówi o obrzędzie! Muszę to koniecznie przekazać mym współbraciom...\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0030",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "I Atak nieumarłych 5A",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0031",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "I Atak nieumarłych 5B",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0031",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Czcigodny wojownik\n\"Przygotujcie się! Nadchodzą potwory!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0031",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Virimos\n\"Aachh, krasnoludy. Jesteście mniej pożywni niż ludzie... mam nadzieję, że jest was w środku na tyle, bym się najadł.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0031",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wilk\n\"Nie martwcie się, żarliwi wyznawcsssy, Wotan wasss chroni.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0032",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "I Atak nieumarłych 5C",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0032",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Strażnik królewski\n\"Widziałem to na własne oczy! Duchy Wotana przechadzające się wśród nas! Nie zasłużyłem na taki zaszczyt! Czemuż to nas odwiedzacie, o wielkie wilki?\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0032",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wilk\n\"Nasz pan wysssyła nasss z tą wiadomością... weź to, przyjacielu! Przeczytaj uważnie! O wszyssstkim już zdecsssydowano - Wotan objawi się ssswemu ludowi, jeżeli possstąpisz zgodnie z tym, cssso napisssano.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0032",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mędrzec\n\"Zwój mówi o obrzędzie! Muszę to koniecznie przekazać mym współbraciom...\"",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0006",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Fort Ironhill",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM000d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Fontanna",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV003b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Splądruj zrujnowaną wieżę",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV003b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Miotacz toporów\n\"Te stwory zaatakowały nas bez powodu i walczyły z niespotykaną zaciekłością... czyste zło.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV003b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Arcydruidka\n\"Dopóki istnieje dobro, będzie istniało też zło. Jeżeli mu się nie oprzemy, Ragnarok zapanuje nad nami. I dlatego Mędrcy muszą przekazywać Słowo Wotana z pokolenia na pokolenie.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV003c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Splądruj warownię Frelana",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV003c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Góral\n\"Nie przypuszczałem, że ktokolwiek może mieszkać tak daleko na północy.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV003c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Tenderfoot \n\"Zaatakowali, jak tylko nas zobaczyli!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV003c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mistrz runów\n\"Imperium nie ma jednego władcy. Demony zamordowały króla, a obecnie wiele stronnictw rości sobie prawo do tronu. Czasy ciężkie nastały i wielu woli opuścić dom rodzinny, niż żyć w jarzmie bezwzględnych panów.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV003d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Splądruj zrujnowane sanktuarium",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV003d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Weteran\n\"Ten kielich splamiony jest krwią!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV003d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nowicjusz\n\"Ci okultyści pragną połączyć się z nieczystym, a my możemy stać się ich kolejną ofiarą ku czci Pana Ciemności!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV003e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Splądruj zaginioną świątynię",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV003e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Krasnolud\n\"Czy my właśnie nie przemierzamy krainy Mortis? Może rozsądniej byłoby unikać dalszego kontaktu z nieumarłymi?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV003e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mistrz runów\n\"Nie będziemy zbaczać z drogi przy każdej oznace zagrożenia. Wotan nas prowadzi!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV003f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "splądruj Nawiedzony Dwór",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV003f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mistrz runów\n\"Coraz więcej mieszkańców Imperium jest zmuszonych udać się na wygnanie. Nikomu nie ufają. Ciężko patrzeć na naszych starych sprzymierzeńców w takim stanie... teraz oni muszą widzieć w nas wrogów.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0013",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Cmentarz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0040",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Splądruj wieżyczkę",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0040",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wojownik\n\"To najokazalsze ruiny, jakie kiedykolwiek widziałem!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0014",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Krzyż",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0041",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wyłącz posiadanie Frakket",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0015",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Krzyż",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0042",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wyłącz posiadanie Vaingold",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0043",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wyłącz posiadanie Granthead",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0017",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Krajobraz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0044",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wyłącz posiadanie Aphody",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0045",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wyłącz złupienie Frelana",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0046",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wyłącz złupienie Zrujnowanego Sanktuarium",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM001a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Krajobraz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0047",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wyłącz złupienie Nawiedzonego Dworu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM001b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Krajobraz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM001c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Krajobraz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0049",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "I Znajdź Cloverhorna",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0049",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Hurden Cloverhorn\n\"Jak leci, krasnoludy? Ufam, że Ragnarok nie złamał hartu waszego ducha!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0049",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Hurden Cloverhorn\n\"Pozwólcie, że zapewnimy wam wszelkie wygody na czas waszej wizyty. Nalegamy, byście dali odpocząć strudzonym nogom i oddali się rozrywkom przygotowanym przez Cloverhorna! Co bardziej świątobliwych zapraszam do świątyni Riggi.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0049",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Hurden Cloverhorn\n\"Co mniej świątobliwych zapraszam na szklanicę piwa do Tawerny Brewynny!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0049",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Weteran\n\"Dziękujemy Klanowi Cloverhorn za okazaną nam dobroć. Niestety, nie możemy tu zostać. Szukamy Fortu Ironhill. Nasz kartograf nie powinien był opuszczać tej twierdzy! Być może wiecie, jak tam trafić?\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0049",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Hurden Cloverhorn\n\"Ach, Fort Fort Ironhill! Aby tam dotrzeć, musicie nadal podążać na południe, ale pamiętajcie - zawsze możecie wrócić po pomoc... albo mocny trunek!\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM001d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutralny krajobraz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV004a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "I Znajdź Sevenduska",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV004a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Gurwen Sevendusk \n\"Miło was widzieć, chłopaki! Trochę już czasu minęło, odkąd królowa Yataa'Halli wysłała nam wieści.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV004a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mistrz runów\n\"Jak sytuacja Klanu Sevendusk? Wasze miasto wygląda na nienaruszone! Czy nie widzieliście burz? Czy nie czuliście grzmotów pod powierzchnią?\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV004a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Gurwen Sevendusk \n\"Uniknęliśmy tego, co najgorsze z Ragnarok. Przeszło kilka burz, ale nie wyrządziły żadnych szkód. Boję się jednak, że Klan Ironhill nie miał tyle szczęścia, co my...\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV004a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mistrz runów\n\"Klan Ironhill? Jeśli potrzebne im wsparcie, to jesteśmy już w drodze.\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV004a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Gurwen Sevendusk \n\"Z całą pewnością będzie im potrzebne! Ironhill jest kawałek dalej na południe. Daliśmy im tylu żołnierzy, ile tylko mogliśmy, ale żaden z nich nie wrócił!\"",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM001e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutralny krajobraz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV004b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "I Kaplica Riggi",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV004b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Arcydruidka\n\"To jest kaplica Riggi - starożytnego wojownika krasnoludów!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV004b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Arcydruidka\n\"Boski podarunek. Święty Riggo, jesteśmy zaszczyceni! Twa walka z czarnymi smokami natchnie nas do mężnych czynów.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM001f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutralny krajobraz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV004c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "I Demon Ironhill",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV004c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mistrz runów\n\"To demony z armii Bethrezena! Spójrzcie!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV004c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Weteran\n\"A za nimi Fort Ironhill! Ironhill jest oblężone!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0020",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutralny krajobraz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV004d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "I Zabij gargulca",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0021",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutralny krajobraz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV004e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "I Grupa nieumarłych pojawia się",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV004f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "I Stwórz legiony",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0023",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutralny krajobraz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0024",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutralny krajobraz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0025",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutralny krajobraz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0026",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutralny krajobraz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0027",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutralny krajobraz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0028",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutralny krajobraz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0029",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutralny krajobraz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM002a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutralny krajobraz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM002b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutralny krajobraz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM002c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutralny krajobraz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM002d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutralny krajobraz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM002e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutralny krajobraz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM002f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutralny krajobraz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0030",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutralny krajobraz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0031",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutralny krajobraz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0032",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutralny krajobraz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0033",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutralny krajobraz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0034",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutralny krajobraz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0035",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutralny krajobraz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0037",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Domena nieumarłych",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0038",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Domena nieumarłych",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM003a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Domena nieumarłych",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM003d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutralny krajobraz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM003f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutralny krajobraz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0040",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Krajobraz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0042",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Szkielet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0043",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Posąg Imperium",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0045",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Krajobraz Legionów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0046",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Krajobraz Legionów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0047",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Krajobraz Legionów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0048",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Krajobraz Legionów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0049",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Krajobraz Legionów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM004a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Krajobraz Legionów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM004b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Krajobraz Legionów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM004d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Obelisk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM004e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Obelisk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0053",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Siedziba Klanów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0054",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Siedziba Klanów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0056",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Siedziba Klanów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0057",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Legowisko pająka",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0058",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Posąg Imperium",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM005d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Studnia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM005e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Studnia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM005f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutralny krajobraz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0060",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutralny krajobraz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0061",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutralny krajobraz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0062",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Legowisko pająka",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0063",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Szkielet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0064",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Szkielet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0065",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Szkielet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0066",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wodospad",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0067",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Góra",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0068",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Góra",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM006e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Obelisk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM006f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Obelisk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0070",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Osada Imperium",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0071",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Osada Imperium",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0072",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Osada Imperium",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0073",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Osada Imperium",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0074",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Fontanna",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0075",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Domena nieumarłych",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0077",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Domena nieumarłych",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0079",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Krajobraz Legionów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM007b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Szkielet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM007d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wieża",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM007e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wieża",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM007f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Szkielet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0080",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Szkielet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0081",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Szkielet na palu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0082",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Szkielet na palu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0083",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Szkielet na palu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0084",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Szkielet na palu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0085",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Szkielet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0086",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Szkielet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0089",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutralny krajobraz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0090",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Jama",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0091",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Legowisko pająka",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0092",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Posąg Klanów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129UN0358",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Maurezen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM00bc",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Szkielet na palu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129UN035c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Aurangzeb",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM00bd",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wodospad",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM00be",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Równina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM00bf",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Równina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM00c1",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wodospad",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM00c2",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Równina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM00c3",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Równina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM00c9",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Góra",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129UN0369",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Begrezen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM00ca",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Równina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129UN036a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zythaar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM00cb",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Równina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM00cc",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Równina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM00ce",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Równina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM00d0",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Jama z lawą",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM00d1",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Jama z lawą",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM00d2",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Świątynia Riggi",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM00d3",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wulkan",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM00d4",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Osada Imperium",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM00d5",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Osada Imperium",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM00d6",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Osada Imperium",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM00d7",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Osada Imperium",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129UN0417",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zythaar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129UN0425",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dagar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129UN0430",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gerbert",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129UN0436",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Weroc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129UN0455",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Savary",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129UN0461",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Konrad",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129UN0470",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Godefroy",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129UN0472",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Justin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Undead Attack 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Undead Spawn 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Undead Spawn 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wolf Spawn 1a",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wolf Spawn 1b",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wolf Spawn 1c",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Fort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wir",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Potwór Wiru 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Potwór Wiru 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Potwór Wiru 3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spawn Spiders 1S",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spawn Spiders 2N",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spawn Monster",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Arturianie",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129RU0000",
+      "ID_STRING": "TITLE",
+      "TEXT": "Górskie gniazdo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Nadejście Artura",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129RU0001",
+      "ID_STRING": "TITLE",
+      "TEXT": "Wieża Asana",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO0017",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Undead Event 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129RU0002",
+      "ID_STRING": "TITLE",
+      "TEXT": "Zrujnowane sanktuarium",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Góry Pajęcze",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129RU0003",
+      "ID_STRING": "TITLE",
+      "TEXT": "Warownia Frelana",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Krasnolud w forcie 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129RU0004",
+      "ID_STRING": "TITLE",
+      "TEXT": "Cupola",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO001a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Krasnolud w forcie 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129RU0005",
+      "ID_STRING": "TITLE",
+      "TEXT": "Ogwyla",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO001b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Krasnolud Darkstone",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129RU0006",
+      "ID_STRING": "TITLE",
+      "TEXT": "Nawiedzony Dwór",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO001c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Krasnolud Thunderhammer",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129RU0007",
+      "ID_STRING": "TITLE",
+      "TEXT": "Zaginiona świątynia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO001d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Krasnolud Cloudkeeper",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129RU0008",
+      "ID_STRING": "TITLE",
+      "TEXT": "Shamas",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO001e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Krasnoludzki Mędrzec Fogfell",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129RU0009",
+      "ID_STRING": "TITLE",
+      "TEXT": "Wieża Kranber",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO001f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Krasnolud Greyhelm",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO0020",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Przywołaj wilka",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO0021",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Cel krasnoluda",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO0023",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Undead Event 4",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO0024",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Undead Attack 5",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO0025",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wolf Spawn 2a",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO0026",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wolf Spawn 2b",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO0027",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "wolf Spawn 2c",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO002b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wolf Spawn 4a",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO002c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wolf Spawn 4b",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO002d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wolf Spawn 4c",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO002e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wolf Spawn 5a",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO002f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wolf Spawn 5b",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO0030",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wolf Spawn 5c",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO0031",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Sevendusk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO0032",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Cloverhorn",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO0033",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Nadciąga krasnolud Cloverhorn",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO0034",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Krasnolud Sevendusk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO0035",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Demon Ironhill",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO0036",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kaplica Riggi",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO0037",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wywołanie legionów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129FT0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Trent",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129FT0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Primera",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129FT0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kenoshann",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129FT0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Grellarsk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129FT0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Magog",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129FT0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Aphode",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129FT0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Cloverhorn",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129FT0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Frakket",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129FT0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vaingold",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129FT000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Allengarb",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129FT000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Rrognord",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129FT000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Starolas",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129FT000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Drawgord",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129FT000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zamek Granthead",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129FT000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Sevendusk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129FT0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skalny zamek",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129SR000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Imperium",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129SR000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Klan Cloverhorn",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129SR000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Klan Ironhill",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129SR000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Klan Sevendusk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129TM0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zythaar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129TM0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wilk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129TM0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Smok śmierci",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129TM0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Olbrzymi pająk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129TM000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kraken",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129TM0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Krasnolud Sevendusk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129TM001a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Krasnolud Cloverhorn",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129TM001b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gangren",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129TM001c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ekrezem",
+      "SEQ_NUM": 0
+    }
+  ]
+}

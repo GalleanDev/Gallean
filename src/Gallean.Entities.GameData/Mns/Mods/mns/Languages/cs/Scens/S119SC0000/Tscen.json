@@ -1,0 +1,1076 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0170",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lupič",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0172",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0173",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0176",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0179",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Císařský vrah",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN017b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mistrovský lupič",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN017e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN017f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0181",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0183",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "den 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Kmenová rada\n\"Jsme vám k dispozici, Vaše Výsosti. Coby Demosthenovi rádci jsme přišli, abychom zjistili, jak řídíte chod vaší říše...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Yataa' Halli\n\"Dobře. Nezapomeňte však, že jsem již dříve byla silnou zákulisní vládkyní. A nyní jsem zcela samostatná. Vím, že je nás málo a ani Wotan nás už asi nechrání, protože jeho runy byly ztraceny za Velkých válek.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mudrc\n\"Runy jsou nejen ztraceny, ale jejich moc zeslábla! Nevíme, proč tomu tak je. Musíme najít ostatní runy našich předků! A potése spojit s naším bohem - je to on, kdo na nás od dob Velkých válek zapomněl!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Yataa' Halli\n\"Dokončím to, co můj otec nedovršil! O kmenovém městě zvaném Nečasín jsme už od válek neslyšeli. Spojte se s ním nyní, ať můžeme rozšířit své panství! Chci shromáždit všechny runy, abychom mohli opět uctívat našeho boha Wotana.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Yataa' Halli\n\"A ještě něco... musíme zabránit té válce s Říší lidí. Je založena na pouhých podezřeních a nedůvěře, ne na skutečnostech. Už jsem k nim vyslala mírové poselstvo. Na rozdíl od svého otce se s nimi hodlám spojit...\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "e vstup do Nečasína",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Průzkumník\n\"Konečně pomoc! Od Velkých válek se nám nepodařilo spojit s králem - údolí totiž přehradila lavina. Všichni, kdo se pokusili dostat do hlavního města, byli ztraceni. Léta jsme se snažili prorazit cestu, ale vy jste k nám dorazili dřív.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Trpaslík\n\"Co se to tu děje? Slyším zvuky... boje!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Průzkumník\n\"Ano, musíte nám pomoci - naše vojska už těm zloduchům nemohou dlouho odolávat! Nevíme, kdo to je - zaútočili na nás mocnými kouzly. Našim armádám velíš ty, protože nemáme nikoho, kdo by nás vedl!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vítězství ve scénáři",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Yataa' Halli\n\"Lide všech kmenů, naše národy jsou opět spojeny. Už je to deset let, co byla naposled svolána rada všech velkých kmenů. Znamená to konec jedné kapitoly naší historie a začátek další - šťastnější!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mudrc\n\"A k tomu mají naše kmeny ještě všech dvanáct run - musíme proto Wotana uctít příslušným obřadem. V minulých zmatených dobách jsme poněkud zanedbávali bohoslužbu.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Yataa' Halli\n\"Napravíme to! Začněme ho oslavovat!\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "e zpráva z Nečasína",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Alchymista\n\"Odkud vane ten zlý vítr?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mudrc\n\"Hochu, to není pouhý vítr! To jsou naše vlastní kmenová kouzla! Kdo je jen mohl seslat?\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "e proč Nečasín",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Královská garda\n\"Proč vás napadli? Neublížili jste jim nějak?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Průzkumník\n\"Nemáme zdání, proč jsme obklíčeni, neměli jsme vůbec možnost vyjednávat. Před třemi dny za soumraku vyšli ze zřícenin na severu první nepřátelé a od té doby nepřestali útočit - rozhodli se nás prostě zničit!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "e 3. zpráva pro Nečasín",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mudrc\n\"Kdo na nás seslal tuhle bouři? Kdo si osedlal vítr pomocí našich vlastních kmenových kouzel?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vlastník Nečasína",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0011",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Trpaslík\n\"Bojovníci pravili, že ta runa by měla být uchovávána na nějakém kamenném oltáři.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vyloupení Likosu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Královská garda\n\"Toto je Sedmišeří, bývalé kmenové město - nyní však jen kupa sutin. Vypadá to, že se tu nedávno usídlili válečníci.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mudrc\n\"Podívej, Braggova bojová runa tu stále ještě je. Soudě z těchto pergamenů to vypadá, že naši předchůdci se pokoušeli rozluštit smysl těchto nápisů. Naštěstí se však nedostali dál než přes pár základních kouzel.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Alchymista\n\"Takže teď máme Braggovu bojovou runu! V Elevilu jsme se také setkali s lidskými mágy, kteří hledali runovou moudrost. Je pro nás tedy opravdu požehnáním, že konečně máme k dispozici všechny runy!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Královská garda\n\"Yataa' Halli bude mít velkou radost. Tak vroucně věřila ve spojení všech run! Průzkumníku, dones tuto zprávu do hlavního města a sděl tu dobrou novinu Yataa' Halli! My půjdeme za tebou - až pomůžeme občanům Nečasína znovu vybudovat město...\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Královská garda\n\"Ale kdo jsou ti muži? Že by měl Morok s tím císařstvím pravdu?\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "e poblíž Likosu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Čaroděj\n\"Ještě jsme tu nedokončili svou práci! Musíte počkat! Nemůžete se vyhnout tak mocným kouzlům, trpaslíci!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vlastník Asmary",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Trpaslík\n\"Hmmm, ti ničemové po desetiletí rabovali celé okolí. Bylo jen otázkou času, kdy je někdo zastaví.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0017",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "e nebezpečné vody",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Průzkumník\n\"Pozor, můj pane! V těchto vodách leží kosti daleko větších obětí, než jsme my!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Trpaslík\n\"To sice ano, ale také je tu spousta cenností! Dá se tu najít náklad mnoha velkých lodí.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vyloupení zlodějského úkrytu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Královská garda\n\"To je ale bohatství! Tihle muži přepadli už mnohé poutníky.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vyloupení Bellie",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0019",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mudrc\n\"Ach! Záhadný chránič z dračí lebky! Po straně se dá rozpoznat nějaký nápis. Ať už jej nosil kdokoliv, skýtal mu ochranu.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV001a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vyloupení Aragnoku",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Trpaslík\n\"Pchá! Na tomhle plesnivém místě se nedá dýchat! Ideální pro zeleňáky, ale moc toho tady neměli. Kromě tohoto svitku - zajímalo by mne, zda se může k něčemu hodit? To písmo vypadá velmi zle!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV001d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "e seslání Nečasín3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV001e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "čaroděj mrtev",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119SI0000",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Vidalova věž",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119SI0000",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Domnívám se, že ti má magická knihovna může být užitečná.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119SI0002",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Furrenův obchod",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119SI0002",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Čím posloužím, cizinče?",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119LO0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Nečasín1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119LO0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Nečasín2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119LO0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "vstup do Nečasína",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119LO0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "vstup do Nečasína2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119LO0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "poblíž čaroděje likosu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119LO0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "v likosu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119LO0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "nebezpečné vody",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119LO000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "objevení Nečasína",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119LO000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Yataa' Halli",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119LO000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "kápě 3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119LO000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "čaroděj ustupuje",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119LO000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Nečasín 3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119RU0000",
+      "ID_STRING": "TITLE",
+      "TEXT": "Aragnok",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119RU0001",
+      "ID_STRING": "TITLE",
+      "TEXT": "Bellia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119RU0004",
+      "ID_STRING": "TITLE",
+      "TEXT": "Zlodějský úkryt",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119RU0005",
+      "ID_STRING": "TITLE",
+      "TEXT": "Sedmišeří",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119FT0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kamenný Hrádek",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119FT0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Izmiřina Tvrz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119FT0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Chazanův Týn",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119FT0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Asmara",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119FT0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Nečasín",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119SR000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Likos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119TM0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Calderik",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119TM0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Marileif",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119TM0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Segerik",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119TM0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Brodulf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119TM0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Princezna Yataa' Halli",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Athalok",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dragog",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kopiník",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kopiník",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119PL0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Neutrální",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119PL0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Žádný popis",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kopiník",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN001b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kopiník",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119PL0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Golgah",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119PL0009",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Tento nejvyšší z trpasličích pánů si získal věhlas díky nesmírné síle v boji a odvaze tváří v tvář nesmírné přesile. Jednou po celých sedm dní a nocí bojoval s mocným rudým drakem Arfuruzonem, než nad ním konečně zvítězil.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119PL000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ekrezem",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119PL000a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Každé dítě se třese, zaslechne-li toto neblahé jméno - tento vládce pekel totiž proslul nezřízenou krvežíznivostí. Na jedné hostině, pořádané na počest Bethrezena a jeho vítězství nad královstvím světla, prý pozřel 1000 otroků.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0029",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Čaroděj",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN002a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lupič",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN002c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lupič",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN002f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lupič",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN003b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lupič",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN003c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lupič",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN003d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lupič",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0054",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Barbarský náčelník",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0059",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Titán",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN005c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mistrovský lupič",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0064",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kraken",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0065",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kraken",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0067",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kraken",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0068",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kraken",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0069",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Trol",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN006e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kopiník",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0073",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0076",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Velký skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0077",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN007d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Trol",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN007e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0083",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zlobr",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0084",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kraken",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0092",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lupič",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0099",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zelený drak",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN009a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zelený drak",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN009b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Alderik",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN009e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Segerik",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN00a2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Erarik",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN00a8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Balderik",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN00c0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Barbarský náčelník",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN00c3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Barbarský náčelník",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN00ce",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mistrovský lupič",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN00d8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mistrovský lupič",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN00df",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lupič",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN00e4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lupič",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN00e6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lupič",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN00f1",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kopiník",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN00f7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Císařský vrah",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN00fd",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kopiník",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0102",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Velký skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0108",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN010d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0113",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zlobr",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0114",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Velký skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0118",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN011c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN011e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0120",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Velký skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0122",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Trol",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0125",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0128",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mistrovský lupič",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN013a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lupič",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN013e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lupič",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0006",
+      "ID_STRING": "OBJECT_TXT",
+      "TEXT": "Zříceniny Nečasína na severu vyčistit od nepřátel.",
+      "SEQ_NUM": 0
+    }
+  ]
+}

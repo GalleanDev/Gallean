@@ -1,0 +1,1125 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0170",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Thug",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0172",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0173",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0176",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0179",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Imperial Assassin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN017b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Master Thug",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN017e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN017f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0181",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0183",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0191",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Guard",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN01af",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Guard",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN01c0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Guard",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN01c6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Guard",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN01e5",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Guard",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "day 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Clan Council\r\"We are at your disposal, your highness. As counselors to Demosthene we have come to know how the realm is run...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Yataa'Halli\r\"That is true, but I have also been a potent force behind the throne. And now, I am sovereign. I know that our numbers are few, and we haven't even the protection of Wotan - the runes have been lost with the loss of life in the Great Wars.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Loremaster \n\"The runes are not only lost, but they are also weakened! We do not know why this is so... We must Find the rest of the ancestral runes! And then, commune with our God - he who we have forgotten since the great wars!",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Yataa' Halli\r\"I will finish what my Father has left undone! The Clan city called Greyhelm has not been heard from since the wars... Contact them once more so we may expand our realm! I wish to unite the runes so we can worship our God Wotan once more.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Yataa'Halli\r\"And furthermore... We must stop this war with the Empire. It is based upon suspicions and distrust, not fact. I have sent a messenger to ask for peace with their Nation. I plan to be an ally of the Empire, unlike my Father...\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "e enter greyhelm",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Engineer\r\"Help at last! We have not been able to contact the King since the great wars... an avalanche blocked the valley. Men were lost trying to pass over the mountains to the capital. We toiled for years to clear the way, but you reached us first!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Dwarf\r\"What is happening here? I hear the sounds of... war!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Engineer\r\"Yes! You must help, our armies cannot hold out against the fiends much longer! We do not know who these men are... they attack with very powerful spells. Our armies are yours to command, for we have no one to lead us!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Win Scenario",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Yataa'Halli\r\"Clansmen, our Nation is united once more. It has been 10 long years since the Clan council has been attended by all the Great Clans. This marks the end of a chapter in our history, and the beginning of another, happier one!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Loremaster\r\"And furthermore, now that the Clans have all 12 runes, we must honor Wotan with a ceremony. We have neglected our duty to our God in the past years confusion...\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Yataa'Halli\r\"We shall right this wrong! Let us celebrate!\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "e cast greyhelm mess",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Alchemist \n\"From whence does this evil wind blow?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Loremaster \n\"This is not merely a wind, boy! It is the magic of Clan spells! Who casts these?\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "e why greyhelm",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "King's Guard\r\"Why have you been attacked? Did you threaten them somehow?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Engineer\r\"We know not the reason for this siege... There was no opportunity for diplomacy. Three days ago at dawn, the first enemies came from the ruins to the North. They have not ceased their attacks since - they are determined to destroy us!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "e cast greyhelm 3 mess",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Loremaster \n\"Who draws this storm to us? Who controls the winds with the spells of the Clans?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "own greyhelm",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0011",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Dwarf\r\"The warriors told us that we could find the Rune enshrined on a stone altar...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "loot likos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "King's Guard\r\"This is Sevendusk, once a Clan city - now just a pile of rubble. It appears the warriors recently moved into this dwelling.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Loremaster\r\"Look, Braggi's Battle Rune is still here. Judging by these parchments it seems our adversaries were trying to unravel the meanings of the runic lettering. Thankfully, they did not get beyond a few basic spells.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Alchemist\r\"Well, we now have Braggi's Battle Rune! At Elevil also we encountered Human mages seeking runic wisdom. It is a blessing indeed that the Clans at last possess all the runes!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "King's Guard \n\"Yataa'Halli will be overjoyed. She so fervently believed in the uniting of the Runes! Engineer, report to the capital and tell Yataa'Halli of the joyous news! We will follow - after helping the citizens of Greyhelm rebuild their city...\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "King's Guard \n\"But who are these men? Perhaps Morok was right about the Empire?\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "e close to likos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wizard\r\"We are not yet done our work here. You must wait! You cannot evade spells this powerful, Dwarves!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "own asmara",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Dwarf\r\"Hum! These scoundrels have pillaged the surrounding countryside for decades. It was about time they were stopped!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0017",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "e dangerous waters",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Engineer\r\"Caution Milordl! The bones of much larger prey than we litter these waters!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Dwarf \n\"Yes, but these waters are also rich in treasure! The cargo of many a great ship has been deposited here...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "loot theives hideout",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "King's Guard\r\"What riches! These men have waylaid many a traveler...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "loot Bellia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0019",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Loremaster\r\"Ah! The mystic Skull Bracer of the  Dragons! I recognize the skull insignia on its side... Whomever wears it will gain its protection.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV001a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "loot Aragnok",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Dwarf\r\"Bah! It is impossible to breathe in this dank place! Perfect for Greenskins... They haven't much in the way of property. Although this scroll... I wonder if it may be of any use? The writing on this scroll is evil-looking!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV001d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "e cast greyhelm3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV001e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "wizard dead",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119SI0000",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Vidal's Tower",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119SI0000",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "I think my magical library can be of some help to you.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119SI0002",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Furren's Shop",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119SI0002",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "How may I help you stranger?",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119LO0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "greyhelm1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119LO0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "greyhelm2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119LO0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "enter greyhelm",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119LO0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "enter greyhelm2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119LO0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "near wizard likos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119LO0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "in likos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119LO0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "dangerous waters",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119LO000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "unfog greyhelm",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119LO000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Yataa'Halli",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119LO000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "cap 3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119LO000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "wizard retreats",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119LO000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "greyhelm 3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119RU0000",
+      "ID_STRING": "TITLE",
+      "TEXT": "Aragnoc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119RU0001",
+      "ID_STRING": "TITLE",
+      "TEXT": "Bellia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119RU0004",
+      "ID_STRING": "TITLE",
+      "TEXT": "Thieves Hideout",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119RU0005",
+      "ID_STRING": "TITLE",
+      "TEXT": "Sevendusk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119FT0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Rock Castle",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119FT0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Izmira Keep",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119FT0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Khazan Keep",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119FT0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Asmara",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119FT0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Greyhelm",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119SR000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Likos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119TM0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Calderic",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119TM0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Marileif",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119TM0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Segeric",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119TM0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Brodulf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119TM0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Princess Yataa' Halli",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Athaloc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dragog",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spearman",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spearman",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119PL0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Neutrals",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119PL0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "No race description",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spearman",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN001b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spearman",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119PL0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Golgah",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119PL0009",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Highest lord of the dwarf lords, she is known for her intensity in battle and her courage in the face of overwhelming odds. She once fought seven days and nights against the mighty red dragon ARFURUZON to finally defeat him.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119PL000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ekrezem",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119PL000a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Every child trembles at the hearing of this most infamous name. This lord of hell is known for his blood thirsts. It is said that he once ate 1000 slaves at a banquet given by Bethrezen for a victory against the kingdom of light.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0029",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wizard",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN002a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Thug",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN002c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Thug",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN002f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Thug",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN003b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Thug",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN003c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Thug",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN003d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Thug",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0054",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Barbarian Chieftain",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0059",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Titan",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN005c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Master Thug",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0064",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kraken",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0065",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kraken",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0067",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kraken",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0068",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kraken",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0069",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Troll",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN006e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spearman",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0073",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0076",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc Champion",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0077",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN007d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Troll",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN007e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0083",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ogre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0084",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kraken",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0092",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Thug",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0099",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Green Dragon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN009a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Green Dragon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN009b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Alderic",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN009e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Segeric",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN00a2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Eraric",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN00a8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Balderic",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN00c0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Barbarian Chieftain",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN00c3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Barbarian Chieftain",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN00ce",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Master Thug",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN00d8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Master Thug",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN00df",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Thug",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN00e4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Thug",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN00e6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Thug",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN00f1",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spearman",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN00f7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Imperial Assassin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN00fd",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spearman",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0102",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc Champion",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0108",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN010d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0112",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Guard",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0113",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ogre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0114",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc Champion",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0118",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN011c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN011e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0120",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc Champion",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0122",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Troll",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0125",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0128",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Master Thug",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN013a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Thug",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN013e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Thug",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0153",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Copper Dragon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0006",
+      "ID_STRING": "OBJECT_TXT",
+      "TEXT": "Purge the enemies from the ruins north of Greyhelm.",
+      "SEQ_NUM": 0
+    }
+  ]
+}

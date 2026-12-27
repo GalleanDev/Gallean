@@ -1,0 +1,1678 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120LO0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Capitale",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120LO0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Terres méridionales des Légions",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120LO0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Terres septentrionales des Légions",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120LO0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Enchanteur",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120LO0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Parchemin de Wotan",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120LO0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "messager",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120LO0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Entrer dans la ville en feu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120LO0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Secourir le château de Kirran",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120LO0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "apparition loups se",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120LO000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "apparition loups sw",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120LO000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "apparition loups nw",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120LO000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "apparition loups ne",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120LO000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "messager2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120LO000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "apparition près des mort-vivants",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120LO000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "apparition près des Légions",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120LO0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "apparition vers sud",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120LO0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "apparition araignée",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120RU0000",
+      "ID_STRING": "TITLE",
+      "TEXT": "Vieille tour",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120RU0001",
+      "ID_STRING": "TITLE",
+      "TEXT": "Rigoste",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120RU0002",
+      "ID_STRING": "TITLE",
+      "TEXT": "Vieille maison",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120RU0003",
+      "ID_STRING": "TITLE",
+      "TEXT": "Odil",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120RU0004",
+      "ID_STRING": "TITLE",
+      "TEXT": "Gyzar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120RU0005",
+      "ID_STRING": "TITLE",
+      "TEXT": "Temple antique",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120RU0006",
+      "ID_STRING": "TITLE",
+      "TEXT": "Chapelle en ruines",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120RU0007",
+      "ID_STRING": "TITLE",
+      "TEXT": "Rygelle",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120FT0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Runia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120FT0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Han'kuris",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120FT0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Castel Rock",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120FT0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ghatt",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120FT0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zigur",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120FT0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gardor",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120FT0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Baccur",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120FT0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Adzurat",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120FT0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Fort Freiden",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120FT000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Whitby",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120FT000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Xraelle",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120FT000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Castel Kiran",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120FT000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Grech",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120SR000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Résistance",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120TM0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Enchanteur",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120TM0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Eclaireur",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120TM0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "apparition loup",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120TM0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Fulrad",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120TM0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Araignée géante",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120TM0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loup",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120TM0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loup",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120TM0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loup",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120TM0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Barbares",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120TM0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Chef barbare",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120TM000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Chef barbare",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120TM000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Champion Orque",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120TM000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Champion Orque",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120TM000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Champion Orque3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Brodulf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Begrezen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dhagoth",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0017",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zaorish",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0021",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Araignée géante",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0033",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lancier",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0035",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lancier",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0037",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ecuyer",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0038",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Enchanteur",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0044",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Brigand",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN005c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Défenseur de la foi",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0071",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ecuyer",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120PL0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Neutres",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120PL0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Aucune description de la race",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120PL0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Calderic",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120PL0009",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Grand seigneur des Nains, il est connu pour sa férocité au combat et son courage face à des rapports de force très défavorables. Il combattit une fois sept jours et nuits d'affilée contre le puissant dragon rouge Arfuruzon, pour enfin le vaincre.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120PL000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Maurezen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120PL000a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Chaque enfant tremble à la simple mention de son nom. Ce seigneur des Enfers est connu pour son appétit sanguinaire et insatiable. Il aurait englouti 1000 esclaves à un banquet donné par Bethrezen.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120PL000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zygreal",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120PL000b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "L'un des plus puissants adeptes de la magie noire de son temps, il fut tué par l'inquisiteur Vogel. Il foule à nouveau le sol des vivants, bien décidé à soumettre à sa volonté toute créature qui croiserait son chemin.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00aa",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Troll",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00ac",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ogre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00ae",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gobelin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00b5",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Champion Orque",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00b7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Sirène",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00b9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Champion Orque",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00ba",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00be",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ogre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00c0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gobelin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00c4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Troll",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00c8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gobelin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00cd",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Chef de bande",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00d1",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loup",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00d3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loup",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00d8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Chef de bande",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00d9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Brigand",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00dd",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Chef barbare",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00df",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loup",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00e2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lancier",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00e7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Chef barbare",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00ea",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gobelin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00ef",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Champion Orque",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00f3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Chef barbare",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00f9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Chef de bande",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00fc",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Brigand",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0100",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loup",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0101",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loup",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0103",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Chef de bande",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0108",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Homme-Lézard",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN010b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Homme-Lézard",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN010e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loup",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0111",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loup",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0112",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Brigand",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0115",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Homme-Lézard",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0116",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Homme-Lézard",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0117",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lancier",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN011d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lancier",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0122",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lancier",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0129",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Homme-Lézard",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN013f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loup",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0146",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0148",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loup",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0149",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loup",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0150",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loup",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0157",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN015c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loup",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN015e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loup",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0160",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loup",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0163",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loup",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0165",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gobelin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN016e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gobelin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0170",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gobelin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0175",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0178",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN017f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ogre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0181",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Seigneur elfe",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0185",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Brigand",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN018a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Champion Orque",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN018e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Chef de bande",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0191",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Chef de bande",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0195",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lancier",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0199",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kraken",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN019b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Homme-Lézard",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "e présage découverte du parchemin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Maître-Sage\n\"Un parchemin... C'est un message écrit par Wotan en personne !\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Maître-Sage \n\"C'est une encre faite d'or ! Et voici ce que ces merveilleuses lettres disent : 'Wotan ne peut régner si personne n'écoute ses ordres. Ecoutez le présage qui luit dans la nuit '. Un présage ? C'est pourtant écrit...\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "\"Quand les Nains n'honorent plus les runes... et que la Bête jouit de bénédictions ancestrales, les impies envahissent les terres, morts et démons regagnent notre monde ! Dieu est sans recours. Impuissant, Wotan observe l'approche du Ragnarok.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Maître-Sage\n\"Quel est le sens de tout ceci ? Un dieu qui ne pourrait plus agir... Wotan dans le néant... Le Ragnarok... Le Crépuscule des Dieux ! Nous devons convaincre notre reine de nos obligations spirituelles, c'est évident ! Je vais lui en parler.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Jour 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Yataa'Halli\n\"Nos éclaireurs font état de la présence d'une armée démoniaque au sud et de mort-vivants au nord. Ah, pris entre le marteau et l'enclume ! Mais ne craignons rien ! L'art de la forge nous a été enseigné par Wotan en personne !\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Garde royal\n\"Ces montagnes sont infestées de loups enragés. Attention... Une meute est même capable de venir à bout d'un groupe aussi puissant que le nôtre...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "jour 5",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nain\n\"La dernière fois que Mortis a réveillé les morts, ce fut pour venir tuer notre roi Stumir. Elle cherchait à venger la mort de son amant, Gallean, tué par Wotan. Mais maintenant ? Quelle haine surnaturelle peut bien consumer son esprit aliéné ?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "e message légions sud",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Arbalétrier\n\"Gymner, frère de notre belle reine, est mort pour empêcher l'armée infernale de parvenir jusqu'à nous... Malheureusement, la montagne qui retenait Bethrezen prisonnier a été éventrée !\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Alchimiste\n\"Yataa'Halli a hérité de la même bravoure que son frère Gymner !\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "e message légions nord",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Arbalétrier\n\"Gymner, frère de notre belle reine, est mort pour empêcher l'armée infernale de parvenir jusqu'à nous... Malheureusement, la montagne qui retenait Bethrezen prisonnier a été éventrée !\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Alchimiste\n\"Yataa'Halli a hérité de la même bravoure que son frère Gymner !\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "jour 3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Maître-Sage\n\"Reine Yataa'Halli. Nous implorons votre indulgence. Nous devons nous préparer à honorer Wotan et effacer dix années de négligence ! Ce ne sont pas les combats mais les prières qui vous permettront de conserver votre couronne.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Yataa'Halli\n\"Ce sont les troubles de la terre qui nous préoccupent, Maîtres-Sages. Toute expédition vers les terres sacrées nous mènerait dans la gueule du loup... Il faut d'abord maîtriser ces forces... Je n'y enverrai pas mes sujets pour l'instant...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Maître-Sage\n\"Comme vous le désirez.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "posséder Zigur",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Paysan\n\"Mille mercis pour nous avoir débarrassés de ces créatures surnaturelles... Nous ne survivions qu'en vivant reclus !\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "posséder Adzurat",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0008",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ecuyer\n\"Ma ville a été pillée ! Mes gens sont morts... La plupart se sont enfuis, les couards ! Dieu merci, Mortis n'éprouve aucune attirance pour la culture humaine. Mes tapisseries et mes tableaux de pays lointains n'ont pas été touchés !\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0008",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ecuyer \n\"Prenez ceci... Pour soigner ceux qui en ont besoin.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "posséder castel kiran",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Guerrier\n\"Cette ville est bien protégée et en sécurité... Mais je ne peux m'empêcher de me demander si ses habitants n'auraient pas pu nous aider. Ils ont eu eux aussi à souffrir de la colère de Mortis !\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "posséder fort freiden",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV000a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Lanceur de haches\n\"Cette ville est immense ! Imaginez ce que nous pourrions faire d'une forteresse aussi vaste !\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "posséder baccur",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Novice\n\"Plus âme qui vive ! Pas même un chien errant... L'endroit a été brûlé jusqu'aux fondations. Regardez, de la fumée s'élève encore du sol de pierre !\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "posséder Xraelle",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Enchanteur\n\"Aidez-moi, libérez-moi ! Je suis prisonnier ! Ah, merci mes frères ! Aucun de mes compagnons n'a survécu. Aucun n'était aussi discret que moi. Sans ma magie, j'étais condamné.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Enchanteur\n\"Je vous remercie à nouveau. Laissez-moi vous aider.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "e messager",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Hérault\n\"J'ai dû fuir. J'entendais le claquement de sabots sur les pavés... Une vision... La venue de la Valkyrie...\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Garde royal\n\"Que dites-vous ? Parlez plus clairement ! Vous tremblez de la tête aux pieds. Qu'est-ce qui a bien pu vous effrayer à ce point ?\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Hérault\n\"Je me suis enfui... Partez vers le sud, par pitié ! Et à la statue d'Ymir... Une vision m'est apparue, j'ai eu peur. Je ne peux pas y retourner. Non, je ne peux pas ! Mais le don de la Valkyrie... Je l'ai ici !\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "e aide castel kirran",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV000f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Lancier\n\"Nains, aidez-nous ! Les mort-vivants ont ramené à la vie des araignées géantes. Elles menacent notre cité ! Et les vôtres !\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "e trahison 1 kirran",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "e trahison 3 kirran",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "e trahison 2 kirran",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "e transformation 20",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0019",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Yataa'Halli\n\"Nous progressons et les démons commencent à voir quelle peut être la force des Nains. Poursuivons pour que nous puissions rendre hommage à Wotan... Hélas, les dangers mortels ne s'effacent que pour laisser place aux périls spirituels...\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV001a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "e confrontation maître-sage",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Maître-Sage\n\"Yataa'Halli, je détiens ici un parchemin écrit de la main même de Wotan. Le Ragnarok est proche. Wotan le confirme par son présage. Il a besoin de notre force !\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Yataa'Halli\n\"Comment des mortels pourraient-ils aider les dieux ? Ils sont la source de notre force, ils nous ont donné la vie !\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Maître-Sage\n\"Je vois que notre relation avec Wotan n'est pas aussi simple qu'il y parait. J'ai de nombreuses questions, mais une chose est claire... Nous devons, comme le déclare le présage, honorer les anciennes runes. Wotan s'affaiblit !\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV001b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "e transformation 30",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV001b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Garde royal\n\"Et une victoire de plus pour nous ! Menons notre offensive contre les forces maléfiques et plus rien ne pourra arrêter les Clans ! Pour Wotan !\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV001c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "e transformation 40",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV001c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Yataa'Halli\n\"Gardons espoir, Nains ! Pénétrons au coeur du territoire de ces démons !\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV001d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Victoire scénario",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV001d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Yataa'Halli\n\"Clans ! Nous avons réussi ! Nous avons foudroyé nos adversaires, du moins pour l'instant... Je vous félicite... Mais il nous faudra redoubler de vigilance à l'avenir et toujours tenir nos éclaireurs en alerte.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0021",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Piller Odil",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0021",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Arbalétrier\n\"Les serviteurs de Mortis se sont installés ici. Repoussons-les dans l'instant, avant qu'ils ne pénètrent plus avant dans les territoires nains.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0022",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Piller la vieille maison",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0022",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nain\n\"Quelle rencontre ! Dans ma jeunesse, j'avais entendu parler des vampires... Je n'aurais jamais imaginé qu'ils existaient réellement avant de leur faire face, quand les armées de Mortis attaquèrent, au cours des Premières Grandes Guerres.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0023",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Piller la chapelle en ruines",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0023",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Maître-Sage\n\"Je vois... Cette châsse est dédiée au culte d'un dieu oublié. Cela serait-il le sort qui est réservé à la civilisation naine ?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0024",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Piller rigoste",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0024",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nain\n\"Attention au verre brisé... Bouteilles et fioles qui ont dû contenir des élixirs démoniaques ! Ah ! En voilà une qui a résisté aux Peau-vertes !\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0025",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Piller Rygelle",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0025",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Alchimiste\n\"Ugh, les Peaux-Vertes vivent dans des conditions exécrables ! J'ai trouvé ceci à l'entrée ! Une vieillerie, qui peut néanmoins s'avérer de grande valeur !\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0026",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Piller temple antique",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0026",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nain\n\"Maître-Sage, regardez cet objet.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0026",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Maître-Sage\n\"Oui, avec l'aide de cet objet, nous pourrons retourner la magie des démons contre eux... Ah, douce vengeance...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0027",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Piller la vieille tour",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0027",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Garde royal\n\"Autrefois, les forces armées surveillaient les environs depuis ce promontoire. Descendons, le vent est fort par ici...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0028",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Piller Gyzar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0028",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Hérault\n\"Quelle horreur ! Quittons cet endroit maudit... Je doute que nous puissions en sortir en un seul morceau...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0029",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "posséder grech",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0029",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Garde royal\n\"Nous pouvons nous servir de cette ville comme campement, le temps de panser nos blessures...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV002a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "posséder ghatt",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV002a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Hérault\n\"Maintenant que nous tenons la ville, l'ennemi est à portée de main !\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV002b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "posséder gardor",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV002b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nain\n\"Quelle chance que nous ayons pu nous emparer de la place forte des Peaux-Vertes !\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN01cf",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Chef barbare",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN01f2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ogre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN01f5",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Troll",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0206",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0208",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN020a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0210",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0212",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0214",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0216",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Champion Orque",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0219",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN021b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN021e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0220",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Brigand",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0223",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Brigand",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0226",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Champion Orque",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0229",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN022c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN022f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120SI0000",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Echoppe d'Under",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120SI0000",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Mes objets sont les meilleurs du royaume.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120SI0001",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Tour de Thurania",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120SI0001",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Je pense que ma bibliothèque magique peut vous être utile.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120SI0003",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Camp de Kulder",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120SI0003",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Entrez, je ferai de vos soldats de redoutables guerriers.",
+      "SEQ_NUM": 0
+    }
+  ]
+}

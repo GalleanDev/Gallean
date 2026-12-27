@@ -1,0 +1,754 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN00cf",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ballestero",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN00e1",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Enano",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN00e6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gigante de las colinas",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN00e9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gigante de las colinas",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN00ef",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Enano",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN00fe",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN0103",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN0104",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN0108",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100TM0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Bethrezen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100RU0000",
+      "ID_STRING": "TITLE",
+      "TEXT": "Torreón en ruinas",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100RU0001",
+      "ID_STRING": "TITLE",
+      "TEXT": "Torreón abandonado",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100RU0002",
+      "ID_STRING": "TITLE",
+      "TEXT": "Templo antiguo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100RU0003",
+      "ID_STRING": "TITLE",
+      "TEXT": "Guarida",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100LO0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Suceso 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100LO0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Suceso 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100LO0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Suceso 3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100LO0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Suceso 4",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100LO0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Suceso 5",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100LO0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Suceso 7",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100LO0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Inicio enano",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100LO0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Huida enano 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100LO0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Llegada del enano",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100LO000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Uther libre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100LO000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Movimiento Uther",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100LO000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Guardia enano",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100SI0000",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Mercader",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100SI0000",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Compro y vendo cualquier objeto.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100SI0001",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Torre de Mago",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100SI0001",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Tengo algunos nuevos conjuros que pueden interesarte.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100PL0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Begrezen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100PL0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Cualquier niño tiembla al oír su nombre infame. Este señor del infierno es conocido por su sed de sangre y crueldad. Se dice que una vez devoró 1000 esclavos en un banquete dado por Bethrezen por una victoria contra el reino de la luz.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100PL0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Athaulf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100PL0001",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Supremo señor de los clanes enanos, es conocido por su fuerza en la batalla y su valor frente a enemigos superiores. Una vez luchó siete días con sus siete noches contra el poderoso dragón rojo Arfuruzún, a quién finalmente derrotó.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100PL0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Jugador neutral",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100PL0004",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Jugador neutral",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zaorish",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Alderic",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Texto de la ciudad de Inthuric",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Enano\n\"Gymner Guardanubes es el hijo del Gran Rey de los Clanes enanos, Morok. ¡Si le haces daño, Morok te aplastará!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Texto de la ciudad de Dunera",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Sectario \n\"¡Debemos apresurarnos, amo! El Guardián del conocimiento no debe sellar el umbral hacia los infiernos... ¡Debemos liberar a Bethrezen!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gymner T30",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Consejero\n\"¡Amo! Nuestros batidores han visto a Gykmer aproximarse al umbral... ¡Está a punto de comenzar la ceremonia que sellará nuestro destino! Debe ser detenido...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN002a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leif",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Entrar zona 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Gigante de las colinas \n\"¡Wotan no tolerará esta blasfemia! Preparaos para reuniros con vuestro maldito dios en el olvido...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Entrar zona 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0008",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Gigante de las colinas \n\"¡Wotan no tolerará vuestra presencia en nuestras tierras, escoria hereje! Él nos llevará a la victoria sobre vuestras fuerzas...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Enanos borrachos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Guardia Thurin \n\"¿Por qué enviarían a Gymner aquí? Nos perderemos la cacería del troll en Gunthera...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Enano\n\"Bah.. ¿Quién sabe? Se supone que íbamos a proteger a Gymmer durante alguna ceremonia. Siempre le toca divertirse a otros...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Guardia Thurin \n\"Pásame la cerveza... ¡También podemos pasar un buen rato mientras vigilamos esta maldita puerta!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Sectario \n\"Hemos escuchado a los enanos borrachos, amo. ¡¡¡Vigilan el paso que lleva hasta la puerta!!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Victoria búsqueda 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Duque \n\"Amo, hemos cumplido nuestra tarea. El guardián del conocimiento Gymmer está muerto...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Gymner Guardanubes\n\"He... He sido derrotado. Mo.. Morok vengará mi muerte. Sen... Sentirás la ira de los clanes!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Demonólogo\n\"¡Mirad! ¡Al interrumpir la ceremonia el sello se ha roto! ¡La puerta se está abriendo! ¡Bethrezen por fin será liberado de su infernal prisión! ¡Nuestro amo vuelve con nosotros!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Demonólogo\n\"¿¡¡Qué...Qué es esto!!? ¿Un chico? ¿¡Dónde está el gran demonio que comandaba nuestros ejércitos infernales!? ¿Dónde está Bethrezen si no está encerrado aquí? ¿Nuestro líder, a quien hemos esperamos tanto... nos ha traicionado?\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ayuda no muertos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Hechicero \n\"Maestro, las Hordas de no muertos han usado su hechicería con Gymner... ¿Están intentando ayudarnos a liberar a Bethrezen? ¿Con qué propósito?\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Gymner Guardanubes \r\"¡Tus intentos por detenerme son inútiles! Los clanes no serán desbaratados y tu malditos dios quedará encerrado para siempre...\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Hechicero \n\"Gymner está comenzando la ceremonia... ¡Debemos atacar ahora, el tiempo es esencial!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "T1 Aviso",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Enano\n\"¿¡Qué!? ¿Demonios... aquí? ¡Abandonad estas tierras antes de que os aplastemos! Éstos son los territorios de los clanes enanos, marchaos mientras podáis...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Sectario \n\"Amo, ¿debemos matar al mensajero enano antes de que avise a los otros de nuestra presencia? ¡Debe ser detenido!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mensajero enano",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Consejero\n\"El mensajero enano ha llegado a su destino, señor... ¡Temo que los clanes estén ahora al corriente de nuestra presencia!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Victoria búsqueda 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Bethrezen \n\"¿No me reconoces? Inclínate ante el gobernante del Infierno...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Destruir al guardia 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0011",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Consejero\n\"Hemos capturado a un guardia... ¡La puerta no debe estar lejos! Debemos estar alerta ante los enemigos. Seguramente encontremos más resistencia a medida que nos acerquemos a la puerta.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Movimiento enano",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Guardia enano\n\"¡Marchaos, bestias! ¡No se permiten criaturas malvadas como vosotros más allá de este punto! Marchaos o pereced...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mensajero enano muerto",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Consejero\n\"¡Hemos matado al mensajero, amo! ¡Si podemos librarnos del hijo del Gran Rey antes de que selle la puerta infernal, Bethrezen será liberado!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gigantes libres",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Perder búsqueda T85",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Gymner Guardanubes \n\"¡Ja ja ja! ¡La ceremonia ha terminado! ¡Ahora la puerta permanecerá sellada durante siglos!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0017",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gymner  T40",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Sectario\n\"¡Aquí! ¡Ha llegado un mensaje de Gymmer!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mensajero enano\n\"¡Dejad estas tierras, bestias inmundas! Nunca conseguiréis detener la ceremonia de Gymmer. El destino de Bethrezen ya está sellado.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mensaje T8",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Consejero\n\"Los ingenuos enanos parecen no saber de nuestra presencia, amo. Deberíamos aprovechar la situación...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gymner T70",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0019",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Gymner Guardanubes \n\"Todo está perdido para vosotros, demonios. La puerta está casi sellada... ¡Me ocuparé de vosotros cuando termine la ceremonia!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0019",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Sectario\n\"¡Deprisa, amo! Si Gymmer triunfa, estamos condenados...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN004f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Bandido líder",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN0052",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ballestero",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN0064",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100FT0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Solliixa",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN008a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lancero",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100FT0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Tellumor",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100FT0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dunera",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100FT0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Inthuric",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN008e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100FT0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Oghock",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN0091",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN00a5",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN00b8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gigante de las colinas",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN00ba",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gigante de las colinas",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN00be",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Enano",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN00bf",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Enano",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN00c0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN00c3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN00c8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN00cc",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gymner Guardanubes",
+      "SEQ_NUM": 0
+    }
+  ]
+}

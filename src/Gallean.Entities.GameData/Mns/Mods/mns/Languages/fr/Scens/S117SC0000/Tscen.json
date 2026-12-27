@@ -1,0 +1,1223 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117LO0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Passe étroite",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117LO0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "attaques des géants des pierres",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117LO0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Entrer dans vallée2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117LO0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Uther rejoint le combat",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117LO0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lancier",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117LO0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lancier T2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117LO0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lancier T3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117LO0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "entrer dans l'Empire",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117LO0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Entrer dans vallée1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117LO000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "pegasus thanx",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117LO000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Uther",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117LO000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Paroles du géant primitif",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117LO000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dévoiler ville des géants",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117LO000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Uther apparaît",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117LO0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Capitale de l'Empire",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117LO0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "les montagnes disparaissent",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117RU0000",
+      "ID_STRING": "TITLE",
+      "TEXT": "Brasserie abandonnée",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117RU0001",
+      "ID_STRING": "TITLE",
+      "TEXT": "Kassaer",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117RU0002",
+      "ID_STRING": "TITLE",
+      "TEXT": "Balleen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117RU0004",
+      "ID_STRING": "TITLE",
+      "TEXT": "Doneggan",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117FT0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ville de Gilgam",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117FT0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Alba",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117FT0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Fogfell",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117FT0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Akar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117FT0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Castel Kalen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117FT0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Frelan",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117FT0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Castel Hasser",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117FT0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Odzark",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117TM0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Uther",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117TM0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lancier",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117TM0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lancier",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117TM0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lancier",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117TM0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ecuyer",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117TM0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ours polaire",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117UN0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Tefas",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117UN0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Magneric",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117UN0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Géant des collines",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117PL0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Neutres",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117PL0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Aucune description de la race",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117UN001b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Frelan",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117PL0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Hubert de Lalye",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117PL0009",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dans sa jeunesse, ce puissant seigneur repoussa, seul, une armée des Enfers jusqu'à la faille dont elle avait jailli. Il devint ainsi le souverain de ces terres.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117PL000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ethrell",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117PL000a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Le plus grand seigneur des Nains, il est connu pour sa férocité au combat et son courage face à des rapports de force très défavorables. Il combattit une fois sept jours et nuits d'affilée contre le puissant dragon rouge Arfuruzon, pour enfin le vaincre.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117UN0029",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kalen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117UN002f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "keleggh",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117UN0037",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loup",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117UN0042",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Brigand",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117UN0052",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Sirène",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117UN0064",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ecuyer",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117UN006b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Titan",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117UN00b5",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Chef barbare",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117UN00c4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loup",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117UN00c5",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ours polaire",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117UN00c7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Brigand",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117UN00cc",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Chef barbare",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117UN00cf",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Berserker",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117UN00d0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Chef barbare",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117UN00d1",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Chef de bande",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117UN00d4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Géant des pierres",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117UN00d9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Troll",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117UN00dc",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117UN00dd",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Géant primitif",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117UN00e0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lancier",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117UN00e8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Géant des collines",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117UN00e9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Géant primitif",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117UN00ef",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Géant des collines",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117UN00f0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Géant des pierres",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117UN00f1",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Géant des pierres",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117UN00f3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Géant primitif",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117UN00f5",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Géant des collines",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117UN00f7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Géant primitif",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117UN00fa",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ours polaire",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117UN00fb",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ours polaire",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117UN00fc",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Chef barbare",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117UN00fd",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Chef barbare",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117UN0100",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loup",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117UN0102",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loup",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117UN0104",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ours polaire",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117UN0106",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Chef de bande",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117UN010c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Assassin Impérial",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117UN0110",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Sirène",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117UN0112",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Brigand",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117UN0119",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Chef barbare",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117UN011b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lancier",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117UN0131",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Assassin Impérial",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117UN013b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Chef de bande",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117UN013f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Brigand",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117UN0143",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Chef de bande",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117UN014e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Chef de bande",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117UN0151",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Brigand",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117UN015b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Géant primitif",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117UN0188",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Brigand",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117UN018a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loup",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117UN018f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Chef de bande",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117UN0193",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117UN0194",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117UN0195",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117UN019d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117UN019e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Champion Orque",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117UN019f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Champion Orque",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117UN01a0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Champion Orque",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117EV0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "e7 vallée uther",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nain \n\"Seigneur ! Un jeune garçon ! Que peut-il bien faire ici ?\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Uther \n\"Bonjour ! Venu demander hospitalité, je fus bien accueilli par le géant de Fogfell... Votre roi a gouverné autrefois cette cité, mais plus depuis le chaos des Premières Grandes Guerres. Laissez-moi unir à nouveau votre Empire.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Géant\n\"Je suis le dernier géant des Clans de cette vallée... L'enfant dit vrai ! Aucun des Nains n'a survécu aux Premières Grandes Guerres. Plus résistant, je me suis fait un refuge des ruines d'une ville du nom de Fogfell. Elle est à vous désormais...\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Géant primitif\n\"Nous vous aiderons à défendre vos troupes contre les géants rebellent qui troublent la paix de cette contrée.\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117EV0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Victoire scénario",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Démosthène \n\"C'est un jour de triomphe pour nous tous ! Vous avez repris la ville perdue de Fogfell et je suis sûr, qu'avec votre aide, le trône sera bientôt mien à nouveau.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Démosthène \n\"Uther, je n'aurais jamais pensé vous revoir un jour... Cela faisait dix longues années que je vous avais perdu. Tout mon Empire sera bientôt à vous, mon fils...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Démosthène \n\"Veuillez porter ce Talisman de Régénération au bon roi Morok. Que votre peuple soit à jamais prospère.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117EV0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "e1 remerciements empire - jour 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Messager de l'Empire\n\"Démosthène a dû fuir la capitale ! Un rebelle du nom de Hubert de Lalye s'est emparé du trône. Ses sbires infestent désormais le palais... Je suis heureux de voir que Démosthène peut compter sur votre aide et votre amitié.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Garde royal\n\"Oui, nous capturerons Frelan, Castel Hasser et Castel Kalen. Ainsi le rebelle de Lalye n'aura d'autre choix que de se rendre !\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Messager de l'Empire \n\"Grand merci pour votre généreuse assistance. Il semblerait que la justice a fui l'Empire, ces derniers temps... Ensemble, nous materons les villes rebelles qui osent se lever contre l'Empereur.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117EV0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "e4 entrée vallée2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Arbalétrier\n\"Voilà qui est étrange... Pourquoi les géants nous menaceraient-ils ainsi ? Ce sont nos alliés ! Peut-être s'agit-il de dissidents ?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nain \n\"Regardez ! Est-ce une cité que je vois dans le lointain ? J'aperçois ses toits avec ma longue-vue... Une ville dans ces terres désolées ?\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117EV0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "posséder fogfell",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Géant \n\"Vos guerriers m'ont dit que vous cherchiez à réunir les runes. Nous possédons la Rune de Prospérité d'Idun ; vous la trouverez à Fogfell...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Hérault \n\"Merci... J'emmène ceci immédiatement au palais du roi Morok.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117EV0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "posséder akar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117EV0008",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Communiante  \n\"Nous avons trouvé cet orbe... Une étrange vibration s'en dégage.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117EV000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "posséder frelan",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Frelan \n\"Pourquoi aiderions-nous Démosthène ? Il se soucie peu de son Empire. Nous saurons nous gouverner nous-mêmes ! Laissons-le pleurer son fils et sa reine. Il ne nous dérange plus...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Garde royal\n\"Silence ! Vous avez trahi votre roi ! Il n'y a aucun honneur dans une telle lâcheté ! Prévenez Démosthène, nous avons capturé Frelan et tiendrons la ville jusqu'à ce que ses troupes viennent la revendiquer.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117EV000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "e10 uther conquiert frelan",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Uther \n\"Oui, vous allez montrer plus de respect envers mon père ! Je suis l'héritier de l'Empire !\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117EV000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "e8 uthers discours",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Uther \n\"Ne voyez-vous donc pas qui je suis, Nains ? Je suis Uther, le fils du roi Démosthène ! Je n'ai malheureusement que peu de souvenirs de mon père, mais je sais que je serai un jour empereur ! Savez-vous où se trouvent les terres de mon père ?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Garde royal \n\"Oh ! Nous avions entendu parler de votre disparition, petit homme... Mais cela fait si longtemps ! Nous vous prenons sous notre protection jusqu'à ce que nous vous amenions à votre père. Suivez-nous, jeune Uther !\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117EV000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "posséder hasser",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Novice \n\"Nous avons trouvé un bâton, seigneur.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117EV0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "posséder kalen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Kalen \n\"Les démons aident Hubert de Lalye à lutter contre l'Empire !\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117EV0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Piller Balleen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117EV0011",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Paysan \n\"Pourquoi harcelez-vous ma famille ? Nous ne cherchons qu'à échapper à la colère de Kalen...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117EV0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Piller kassaer",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Barbare \n\"Comment voulez-vous mourir lors de notre prochaine rencontre ? Nous pourrions faire un effort...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117EV0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Piller brasserie abandonnée",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nain \n\"Arrêtons-nous un instant, seigneur. Voici des tonneaux de bière qu'il serait sacrilège de laisser derrière nous sans leur faire honneur...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Maître-Sage \n\"Nous n'avons plus le temps ! D'autres choses plus importantes doivent être prises en considération, nain !\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117EV0017",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Uther meurt neutre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Démosthène\n\"Comment avez-vous pu abandonner Uther, un simple enfant ! Comment avez-vous pu le laisser partir combattre les rebelles ? J'avais perdu tout espoir de le revoir en vie et maintenant...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Garde royal\n\"Démosthène, vous nous voyez profondément et sincèrement désolés.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Démosthène\n\"Que l'on m'apporte son corps. Je lui organiserai des funérailles dignes d'un empereur... Mon pauvre enfant perdu, à jamais...\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Maître-Sage\n\"C'est étrange... Nous voulions vous avertir... Son corps a disparu !\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117EV001a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "e9 uther retour à la maison",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Uther \n\"Ainsi, voilà les terres de mon père... Je veux les défendre à vos côtés !\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Garde royal \n\"Oh non, fiston ! La guerre n'est pas un jeu de petit garçon. Le danger est réel ! Rappelez-vous, votre père est pressé de vous voir ! Nous devons vous emmener plus à l'ouest, là où votre père se cache...\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Uther\n\"Oui, faites dire à mon père que je suis revenu ! Il sera heureux d'avoir enfin de mes nouvelles... La vie dans les étendues sauvages m'a endurci, et j'en sort grandi et plus résistant. Je reviens pour défendre ma terre natale !\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nain\n\"Le géant m'a parlé de sa force colossale, tellement inattendue chez un humain si petit et si jeune ! Il serait un précieux allié dans notre combat. Laissons-le venger son père. Après tout, ces terres sont censées devenir les siennes...\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117EV001b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "e3 entrée vallée1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117EV001b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nain \n\"Le vent souffle plus fort par ici... Il siffle dans mes oreilles. Je pense qu'il apporte le bruits d'hommes festoyant plus au nord...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117EV001c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Enable uther dies MC",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117EV001d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "e6 attaque géants des pierres",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117EV001d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Géant des pierres \n\"On n'aime pas les étrangers par ici...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117EV001e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "e5 trouver objet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117EV001e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Arbalétrier \n\"Regardez, un objet reflète les rayons du soleil ! Il sera très difficile de creuser dans ce sol rocailleux...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117EV0021",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "e mort du géant",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117EV0021",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nain\n\"Le noble géant est mort au combat. Il fut loyal jusqu'au bout !\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117EV0022",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "posséder Odzark",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117EV0022",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Roi nain\n\"Partons combattre les troupes d'Hubert ! Démosthène compte sur notre soutien.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117SI0002",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Echoppe de Lergem",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117SI0002",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Mes marchandises peuvent vous être d'une grande utilité dans votre quête.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117SI0005",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Camp de Reggen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117SI0005",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Vous vous fraierez un chemin à travers les terres très rapidement.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117SI0006",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Echoppe de Tralar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117SI0006",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Je vend de tout... Au plus offrant.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117EV0032",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Uther meurt MC",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117EV0032",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Garde royal \n\"Nous devons informer Démosthène de la mort de son fils. Je m'en chargerai personnellement. C'est une affaire délicate... Il en sera très affecté.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117EV0034",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Victoire scénario 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117EV0034",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Démosthène \n\"C'est un jour de triomphe pour nous tous ! Vous avez repris la ville perdue de Fogfell et je suis sûr, qu'avec votre aide, le trône sera bientôt mien à nouveau.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S117SC0000",
+      "ID_OBJECT": "S117EV0034",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Démosthène \n\"Veuillez porter ce Talisman de Régénération au bon roi Morok. Que votre peuple soit à jamais prospère.\"",
+      "SEQ_NUM": 1
+    }
+  ]
+}

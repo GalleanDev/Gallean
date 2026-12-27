@@ -1,0 +1,1076 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0170",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Furfante",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0172",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0173",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0176",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0179",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Assassino Imperiale",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN017b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Capo furfante",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN017e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN017f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0181",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0183",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Giorno 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Consiglio del Clan\n\r\"Siamo a vostra disposizione, vostra altezza. Come consiglieri di Demostene, siamo venuti a sapere come viene condotto il regno...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Yataa'Halli\n\r\"È vero, ma sono stato anche una forza potente dietro al trono. E ora, sono al potere. So che siamo pochi, e che non abbiamo nemmeno la protezione di Wotan; le rune sono state perse con la vita nelle Grandi Guerre.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Guardiano del Sapere \n\"Non solo le rune sono perdute, ma sono anche indebolite! Dobbiamo trovare il resto delle rune ancestrali! E quindi entrare in comunione col nostro Dio, colui che abbiamo dimenticato dal tempo delle grandi guerre!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Yataa' Halli \n\"Finirò ciò che mio Padre ha lasciato incompleto! La città di Elmogrigio non ha più dato notizie. Contattateli così che possiamo espandere il nostro regno! Voglio unire le rune per adorare il nostro Dio Wotan ancora una volta.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Yataa'Halli\n\r\"Inoltre... Dobbiamo fermare questa guerra con l'Impero. Si basa sul sospetto e la sfiducia, non sui fatti. Ho inviato un messaggero a chiedere la pace con la loro nazione. Desidero essere alleata dell'Impero umano, non come mio Padre...\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "e entra Elmogrigio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ingegnere\n\r\"Aiuto infine! Non siamo riusciti a contattare il Re dai tempi delle Grandi Guerre. Una valanga bloccava la valle. Cercammo di raggiungere la capitale, e abbiamo lavorato per anni per riaprire la strada, ma ci avete raggiunto prima voi!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nano\n\r\"Cosa sta succedendo qui? Ho sentito suoni di... guerra!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ingegnere\n\r\"Dovete aiutarci, le nostre armate non possono resistere contro i maligni molto più a lungo! Non sappiamo chi siano questi uomini. Attaccano con potentissimi incantesimi. Le nostre armate sono al tuo comando, non abbiamo nessuno al guidarci!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vittoria Scenario",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Yataa'Halli\n\r\"Gente del Clan, la nostra Nazione è nuovamente unita. Sono passati 10 anni da quando il consiglio del Clan è stato seguito da tutti i Grandi Clan. Questo segna la fine di un capitolo nella nostra storia, e l'inizio di un altro, più felice!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Guardiano del sapere\n\r\"E inoltre, ora che i Clan hanno tutte e 12 le rune, dobbiamo onorare Wotan con una cerimonia. Abbiamo trascurato il nostro dovere verso il nostro Dio negli ultimi anni confusi...\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Yataa'Halli\n\r\"Raddrizzeremo questo torto! Celebriamo!\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "e lancia Elmogrigio mess",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Alchimista \n\"Da dove soffia questo vento malvagio?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Guardiano del Sapere \n\"Questo non è un semplice vento, ragazzo! È la magia degli incantesimi del Clan! Cosa stanno lanciando?\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "e perché Elmogrigio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Guardia reale\n\"E perché siete stati attaccati? Li avete minacciati in qualche modo?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ingegnere \n\"Non conosciamo le ragioni di questo assedio. Non c'è stata possibilità di diplomazia. Tre giorni fa all'alba i primi nemici sono arrivati dalle rovine del Nord. Da allora non hanno interrotto i loro attacchi. Sono determinati a distruggerci!",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "e lancia Elmogrigio 3 mess",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Guardiano del Sapere \n\"Chi lancia questa tempesta contro di noi? Chi controlla i venti con gli incantesimi dei Clan?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Possiedi Elmogrigio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0011",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nano\n\r\"I guerrieri ci hanno detto che potevamo trovare la Runa in un sacrario su un altare di pietra...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Razzia Likos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Guardia reale\n\r\"Questa è Sevendusk, un tempo città del Clan, ora solo un cumulo di macerie. Sembra che dei guerrieri si siano installati in queste abitazioni.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Guardiano del Sapere \"Guardate, la Runa della Battaglia di Braggi è ancora qui. Sembra che i nostri avversari stessero cercando di scoprire i significati della scrittura runica. Fortunatamente, non sono andati oltre qualche incantesimo di base.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Alchimista\n\r\"Bene, ora abbiamo la Runa della Battaglia di Braggi! A Elevil poi abbiamo incontrato maghi umani che possiedono saggezza runica. È indubbiamente una fortuna che i Clan infine possiedano tutte le rune!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Guardia Reale \n\"Yataa'Halli sarà soddisfatta. Crede così tanto nell'unione delle Rune! Ingegnere, fai rapporto nella capitale e dai la bella notizia a Yataa'Halli! Noi arriveremo dopo aver aiutato i cittadini di Elmogrigio a ricostruire la città.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Guardia reale \n\"Chi sono questi uomini? Forse Morok aveva ragione riguardo all'Impero umano?\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "e vicino a Likos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mago\n\r\"Non abbiamo ancora finito il nostro lavoro qui. Dovete aspettare! Non potete sfuggire a un incantesimo tanto potente, nani!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Possiedi Asmara",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nano\n\r\"Hum! Questi malandrini hanno saccheggiato la campagna circostante per decenni. Era ora che venissero fermati!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0017",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "e acque pericolose",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ingegnere\n\r\"Prudenza Mio Signore! Le ossa di prede ben più grandi riempiono queste acque!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nano \n\"Sì, ma queste acque sono anche ricche di tesori! Il carico di molte grandi navi è stato depositato qui...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Razzia nascondiglio dei ladri",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Guardia reale\n\r\"Quali ricchezze! Questi uomini devono aver depredato molti viaggiatori...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Razzia Bellia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0019",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Guardiano del Sapere\n\r\"Ah! Il mistico Bracciale dei Dragoni! Riconosco lo stemma del teschio sul suo lato... Chiunque lo porti guadagna la sua protezione.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV001a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Razzia Aragnok",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nano\n\r\"Bah! È impossibile respirare in quest'umido posto! Perfetto per i Pelleverde... Non possiedono molto. Anche se questa pergamena... Mi chiedo se possa essere utile? Le scritte sulla pergamena hanno un aspetto malvagio!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV001d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "e lancia Elmogrigio3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV001e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mago Morto",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119SI0000",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Torre del Mago",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119SI0000",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Penso che la mia biblioteca magica possa esservi d'aiuto.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119SI0002",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Mercante",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119SI0002",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Compro e vendo articoli di tutti i tipi.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119LO0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Elmogrigio 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119LO0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Elmogrigio 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119LO0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Entra a Elmogrigio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119LO0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Entra a Elmogrigio2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119LO0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vicino al Mago Likos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119LO0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "in Likos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119LO0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Acque pericolose",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119LO000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Snebbia Elmogrigio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119LO000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Yataa'Halli",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119LO000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "cap 3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119LO000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Il mago si ritira",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119LO000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Elmogrigio 3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119RU0000",
+      "ID_STRING": "TITLE",
+      "TEXT": "Aragnoc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119RU0001",
+      "ID_STRING": "TITLE",
+      "TEXT": "Bellia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119RU0004",
+      "ID_STRING": "TITLE",
+      "TEXT": "Nascondiglio dei ladri",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119RU0005",
+      "ID_STRING": "TITLE",
+      "TEXT": "Sevendusk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119FT0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Castello di roccia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119FT0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Rocca di Izmira",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119FT0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Rocca di Khazan",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119FT0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Asmara",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119FT0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Elmogrigio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119SR000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Likos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119TM0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Calderic",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119TM0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Marileif",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119TM0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Segeric",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119TM0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Brodulf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119TM0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Principessa Yataa' Halli",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Athaloc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dragog",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lanciere",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lanciere",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119PL0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Neutrali",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119PL0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Nessuna descrizione della razza",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lanciere",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN001b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lanciere",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119PL0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Golgah",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119PL0009",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "La più alta dei signori dei nani, è nota per la sua intensità in battaglia e il suo coraggio di fronte a forze soverchianti. Una volta combattè sette giorni e sette notti contro il potente drago rosso Arfuruzon prima di sconfiggerlo.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119PL000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ekrezem",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119PL000a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Qualsiasi bambino trema al sentire questo nome infame. Questo signore dell'inferno è noto per la sua sete di sangue e crudeltà. Si dice che una volta divorò 1000 schiavi ad un banchetto dato da Bethrezen per una vittoria contro il regno della luce.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0029",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mago",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN002a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Furfante",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN002c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Furfante",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN002f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Furfante",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN003b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Furfante",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN003c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Furfante",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN003d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Furfante",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0054",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Capo barbaro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0059",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Titano",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN005c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Capo furfante",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0064",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kraken",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0065",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kraken",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0067",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kraken",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0068",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kraken",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0069",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Troll",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN006e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lanciere",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0073",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0076",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Campione orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0077",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN007d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Troll",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN007e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0083",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orco selvaggio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0084",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kraken",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0092",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Furfante",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0099",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dragone verde",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN009a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dragone verde",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN009b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Alderic",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN009e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Segeric",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN00a2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Eraric",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN00a8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Balderic",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN00c0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Capo barbaro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN00c3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Capo barbaro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN00ce",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Capo furfante",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN00d8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Capo furfante",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN00df",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Furfante",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN00e4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Furfante",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN00e6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Furfante",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN00f1",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lanciere",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN00f7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Assassino Imperiale",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN00fd",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lanciere",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0102",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Campione orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0108",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN010d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0113",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orco selvaggio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0114",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Campione orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0118",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN011c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN011e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0120",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Campione orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0122",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Troll",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0125",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0128",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Capo furfante",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN013a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Furfante",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN013e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Furfante",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0006",
+      "ID_STRING": "OBJECT_TXT",
+      "TEXT": "Elimina i nemici dalle rovine a nord di Elmogrigio.",
+      "SEQ_NUM": 0
+    }
+  ]
+}

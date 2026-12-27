@@ -1,0 +1,8520 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269ST0000",
+      "WHAT": ".?AVCMidSpellCast@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB0400",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB0408",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB0410",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB0418",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB0420",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB0428",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB1400",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB0430",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB1408",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269SI0000",
+      "WHAT": ".?AVCMidSiteMerchant@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269SI0001",
+      "WHAT": ".?AVCMidSiteMage@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269SI0002",
+      "WHAT": ".?AVCMidSiteMerchant@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269SI0003",
+      "WHAT": ".?AVCMidSiteMerchant@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269SI0004",
+      "WHAT": ".?AVCMidSiteMercs@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB0438",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB1410",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB0440",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB1418",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB1420",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB1428",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB2400",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB1430",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB2408",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB1438",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB2410",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB1440",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB2418",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB2420",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB2428",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB3400",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB2430",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB3408",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB2438",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB3410",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB2440",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB3418",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB3420",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB3428",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB4400",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0000",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0001",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0002",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB3430",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0003",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB4408",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0004",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0005",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0006",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0007",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0008",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0009",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA000a",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB3438",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA000b",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB4410",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA000c",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA000d",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA000e",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA000f",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0010",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0011",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0012",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB3440",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0013",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB4418",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0014",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0015",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0016",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0017",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0018",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0019",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA001a",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA001b",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB4420",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA001c",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA001d",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA001e",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA001f",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0020",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0021",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0022",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0023",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB4428",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0024",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0025",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0026",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0027",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0028",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0029",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA002a",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA002b",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB4430",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA002c",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA002d",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA002e",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA002f",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0030",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0031",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0032",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0033",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB4438",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0034",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0035",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0036",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0037",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0038",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0039",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA003a",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA003b",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB4440",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA003c",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA003d",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA003e",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA003f",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0040",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0041",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0042",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0043",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0044",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0045",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0046",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0047",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0048",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0049",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA004a",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA004b",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA004c",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA004d",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA004e",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA004f",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0050",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0051",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0052",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0053",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0054",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0055",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0056",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0057",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0058",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0059",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA005a",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA005b",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA005c",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA005d",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA005e",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA005f",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0060",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0061",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0062",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0063",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0064",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0065",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0066",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0067",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0068",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0069",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA006a",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA006b",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA006c",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA006d",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA006e",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA006f",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0070",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0071",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0072",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0073",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0074",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0075",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0076",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0077",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269ET0000",
+      "WHAT": ".?AVCMidSpellEffects@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0078",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0079",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA007a",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA007b",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA007c",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA007d",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA007e",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA007f",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0080",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0081",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0082",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0083",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0084",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0085",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0086",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0087",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0088",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0089",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA008a",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA008b",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA008c",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA008d",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA008e",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA008f",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0090",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0091",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0092",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0093",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0094",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0095",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0096",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0097",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0098",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA0099",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA009a",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA009b",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA009c",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA009d",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA009e",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA009f",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA00a0",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA00a1",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA00a2",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA00a3",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA00a4",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA00a5",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA00a6",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA00a7",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA00a8",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA00a9",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA00aa",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA00ab",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA00ac",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA00ad",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA00ae",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA00af",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA00b0",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA00b1",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA00b2",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA00b3",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA00b4",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA00b5",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA00b6",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA00b7",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA00b8",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA00b9",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA00ba",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA00bb",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA00bc",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA00bd",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA00be",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA00bf",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA00c0",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA00c1",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA00c2",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA00c3",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA00c4",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA00c5",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA00c6",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA00c7",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA00c8",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA00c9",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA00ca",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA00cb",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA00cc",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA00cd",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA00ce",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA00cf",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA00d0",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA00d1",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA00d2",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA00d3",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA00d4",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA00d5",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA00d6",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA00d7",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA00d8",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA00d9",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA00da",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RA00db",
+      "WHAT": ".?AVCMidRoad@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269PN0000",
+      "WHAT": ".?AVCMidgardPlan@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269ML0000",
+      "WHAT": ".?AVCMidMountains@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269LO0000",
+      "WHAT": ".?AVCMidLocation@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269LO0001",
+      "WHAT": ".?AVCMidLocation@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269LO0002",
+      "WHAT": ".?AVCMidLocation@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269LO0003",
+      "WHAT": ".?AVCMidLocation@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269LO0004",
+      "WHAT": ".?AVCMidLocation@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269LO0005",
+      "WHAT": ".?AVCMidLocation@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269LO0006",
+      "WHAT": ".?AVCMidLocation@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269LO0007",
+      "WHAT": ".?AVCMidLocation@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269LO0008",
+      "WHAT": ".?AVCMidLocation@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269LO0009",
+      "WHAT": ".?AVCMidLocation@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RU0000",
+      "WHAT": ".?AVCMidRuin@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RU0001",
+      "WHAT": ".?AVCMidRuin@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RU0002",
+      "WHAT": ".?AVCMidRuin@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RU0003",
+      "WHAT": ".?AVCMidRuin@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RU0004",
+      "WHAT": ".?AVCMidRuin@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RU0005",
+      "WHAT": ".?AVCMidRuin@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RU0006",
+      "WHAT": ".?AVCMidRuin@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RU0007",
+      "WHAT": ".?AVCMidRuin@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RU0008",
+      "WHAT": ".?AVCMidRuin@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RU0009",
+      "WHAT": ".?AVCMidRuin@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RU000a",
+      "WHAT": ".?AVCMidRuin@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269RU000b",
+      "WHAT": ".?AVCMidRuin@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0000",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0001",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0002",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0003",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0004",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0005",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0006",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0007",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0008",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0009",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC000a",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC000b",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC000c",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC000d",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC000e",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC000f",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0010",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0011",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0012",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0013",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0014",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0015",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0016",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0017",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0018",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0019",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC001a",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC001b",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC001c",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC001d",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC001e",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC001f",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0020",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0021",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0022",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0023",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0024",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0025",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0026",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0027",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0028",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0029",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC002a",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC002b",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC002c",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC002d",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC002e",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC002f",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0030",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0031",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0032",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0033",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0034",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0035",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0036",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0037",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0038",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0039",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC003a",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC003b",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC003c",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC003d",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC003e",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC003f",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0040",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0041",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0042",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0043",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0044",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0045",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0046",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0047",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0048",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0049",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC004a",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC004b",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC004c",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC004d",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC004e",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC004f",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0050",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0051",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0052",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0053",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0054",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0055",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0056",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0057",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0058",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0059",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC005a",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC005b",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC005c",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC005d",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC005e",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC005f",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0060",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0061",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0062",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0063",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0064",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0065",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0066",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0067",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0068",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0069",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC006a",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC006b",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC006c",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC006d",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC006e",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC006f",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0070",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0071",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0072",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0073",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0074",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0075",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0076",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0077",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269FT0000",
+      "WHAT": ".?AVCCapital@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0078",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269FT0001",
+      "WHAT": ".?AVCCapital@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC0079",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269FT0002",
+      "WHAT": ".?AVCCapital@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC007a",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269FT0003",
+      "WHAT": ".?AVCMidVillage@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC007b",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269FT0004",
+      "WHAT": ".?AVCMidVillage@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KC007c",
+      "WHAT": ".?AVCMidStack@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269FT0005",
+      "WHAT": ".?AVCMidVillage@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269FT0006",
+      "WHAT": ".?AVCMidVillage@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269FT0007",
+      "WHAT": ".?AVCMidVillage@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269FT0008",
+      "WHAT": ".?AVCMidVillage@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269FT0009",
+      "WHAT": ".?AVCMidVillage@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269FT000a",
+      "WHAT": ".?AVCMidVillage@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB0800",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB0808",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB0810",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB0818",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB0820",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB0828",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB1800",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB0830",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB1808",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB0838",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB1810",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB0840",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB1818",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB1820",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB1828",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB2800",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB1830",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB2808",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB1838",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB2810",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269SR0000",
+      "WHAT": ".?AVCMidSubRace@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269SR0001",
+      "WHAT": ".?AVCMidSubRace@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269SR0002",
+      "WHAT": ".?AVCMidSubRace@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269SR0003",
+      "WHAT": ".?AVCMidSubRace@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269SR0004",
+      "WHAT": ".?AVCMidSubRace@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB1840",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269SR0005",
+      "WHAT": ".?AVCMidSubRace@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB2818",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269SR0006",
+      "WHAT": ".?AVCMidSubRace@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269SR0007",
+      "WHAT": ".?AVCMidSubRace@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269SR0008",
+      "WHAT": ".?AVCMidSubRace@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269SR0009",
+      "WHAT": ".?AVCMidSubRace@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269SR000a",
+      "WHAT": ".?AVCMidSubRace@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269SR000b",
+      "WHAT": ".?AVCMidSubRace@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB2820",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB2828",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB3800",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB2830",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB3808",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB2838",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB3810",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB2840",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB3818",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB3820",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB3828",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB3830",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB3838",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB3840",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269TM0000",
+      "WHAT": ".?AVCMidStackTemplate@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269TM0001",
+      "WHAT": ".?AVCMidStackTemplate@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269TM0002",
+      "WHAT": ".?AVCMidStackTemplate@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269TM0003",
+      "WHAT": ".?AVCMidStackTemplate@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269TM0004",
+      "WHAT": ".?AVCMidStackTemplate@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0000",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0001",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0002",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0003",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0004",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0005",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0006",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0007",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0008",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0009",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN000a",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN000b",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN000c",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN000e",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN000f",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0010",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0012",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0013",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0021",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0024",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN002c",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN002d",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN002e",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN002f",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0030",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0031",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0032",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0035",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0036",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN003a",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN003c",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN003d",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN003e",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0040",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0041",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0043",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0045",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0047",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0048",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0049",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN004a",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN004c",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN004d",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN004f",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0051",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0052",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0055",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0056",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0057",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0058",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN005a",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN005b",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN005c",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN005d",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN005e",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0060",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0062",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0063",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0064",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0066",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0067",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0068",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0069",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN006d",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN006e",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN006f",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0070",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0075",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0076",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0077",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269PL0000",
+      "WHAT": ".?AVCMidPlayer@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0078",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269PL0001",
+      "WHAT": ".?AVCMidPlayer@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0079",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269PL0002",
+      "WHAT": ".?AVCMidPlayer@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN007a",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269PL0003",
+      "WHAT": ".?AVCMidPlayer@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN007b",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN007c",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN007d",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN007f",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0080",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0081",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0082",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0083",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0084",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0087",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0088",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0089",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN008a",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN008b",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN008c",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN008d",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN008e",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN008f",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0090",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0091",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0095",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0096",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0097",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0098",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0099",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN009a",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN009c",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN009d",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN009e",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN009f",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN00a1",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN00a7",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN00a8",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN00a9",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN00ab",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN00ac",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN00ad",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN00ae",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN00b0",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN00b2",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN00b3",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN00b5",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN00b6",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN00b7",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN00b8",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN00ba",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN00bc",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN00bd",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN00c0",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN00c1",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN00c2",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN00c3",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN00c4",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN00c5",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN00c6",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN00c7",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN00c9",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN00ca",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN00cb",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN00cc",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN00ce",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN00d0",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN00d1",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN00d2",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN00d3",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN00d4",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN00d6",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN00d7",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN00db",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN00dc",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN00dd",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN00df",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN00e1",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN00e2",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN00e3",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN00e7",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN00e8",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN00ea",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN00eb",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN00ed",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN00ee",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN00ef",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN00f0",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN00f1",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN00f2",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN00f3",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN00f4",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN00f5",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN00f6",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN00f7",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN00f9",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN00fa",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN00fc",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN00fd",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0100",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0101",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0102",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0103",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0104",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0106",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0107",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0108",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN010a",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN010b",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN010e",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN010f",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0110",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0111",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0115",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0116",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0118",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0119",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN011a",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN011b",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN011d",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN011e",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0121",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0122",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0123",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0124",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0125",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0126",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0127",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0129",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN012a",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN012b",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN012c",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN012d",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN012e",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN012f",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0131",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0132",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0133",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0137",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0138",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0139",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN013a",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN013b",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN013c",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN013d",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN013f",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0140",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0141",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN014a",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN014c",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN014d",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN014e",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN014f",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0151",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0152",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0153",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0154",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0158",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0159",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN015a",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN015b",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN015c",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN015d",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN015f",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0160",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0161",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0162",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0164",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0165",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0166",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0167",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0168",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0169",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN016e",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN016f",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0170",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0171",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0172",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0173",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0174",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0175",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0176",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0177",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0178",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN017a",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN017b",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN017c",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN017d",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN017e",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0180",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0181",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0182",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0183",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0184",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0185",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0186",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0187",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0188",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0189",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN018a",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN018b",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN018c",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN018d",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN018e",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN018f",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0190",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0191",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0192",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0193",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0194",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0195",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0196",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0197",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0198",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0199",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN019a",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN019b",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN019c",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN019d",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN019e",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN019f",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01a0",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01a1",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269EV0000",
+      "WHAT": ".?AVCMidEvent@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01a2",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269EV0001",
+      "WHAT": ".?AVCMidEvent@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01a3",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269EV0002",
+      "WHAT": ".?AVCMidEvent@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01a4",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269EV0003",
+      "WHAT": ".?AVCMidEvent@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01a5",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269EV0004",
+      "WHAT": ".?AVCMidEvent@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01a6",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269EV0005",
+      "WHAT": ".?AVCMidEvent@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01a7",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269EV0006",
+      "WHAT": ".?AVCMidEvent@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01a8",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269EV0007",
+      "WHAT": ".?AVCMidEvent@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01a9",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269EV0008",
+      "WHAT": ".?AVCMidEvent@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01aa",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269EV0009",
+      "WHAT": ".?AVCMidEvent@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01ab",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269EV000a",
+      "WHAT": ".?AVCMidEvent@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01ac",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269EV000b",
+      "WHAT": ".?AVCMidEvent@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01ad",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269EV000c",
+      "WHAT": ".?AVCMidEvent@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01ae",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269EV000d",
+      "WHAT": ".?AVCMidEvent@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01af",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269EV000e",
+      "WHAT": ".?AVCMidEvent@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01b0",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269EV000f",
+      "WHAT": ".?AVCMidEvent@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01b1",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269EV0010",
+      "WHAT": ".?AVCMidEvent@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269EV0011",
+      "WHAT": ".?AVCMidEvent@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01b3",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269EV0012",
+      "WHAT": ".?AVCMidEvent@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269EV0013",
+      "WHAT": ".?AVCMidEvent@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01b5",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269EV0014",
+      "WHAT": ".?AVCMidEvent@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01b6",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269EV0015",
+      "WHAT": ".?AVCMidEvent@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01b7",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269EV0016",
+      "WHAT": ".?AVCMidEvent@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01b8",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269EV0017",
+      "WHAT": ".?AVCMidEvent@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01b9",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269EV0018",
+      "WHAT": ".?AVCMidEvent@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01ba",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269EV0019",
+      "WHAT": ".?AVCMidEvent@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01bb",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269EV001a",
+      "WHAT": ".?AVCMidEvent@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01bc",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269EV001b",
+      "WHAT": ".?AVCMidEvent@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01bd",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269EV001c",
+      "WHAT": ".?AVCMidEvent@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01be",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269EV001d",
+      "WHAT": ".?AVCMidEvent@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01bf",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269EV001e",
+      "WHAT": ".?AVCMidEvent@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01c0",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269EV001f",
+      "WHAT": ".?AVCMidEvent@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01c1",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269EV0020",
+      "WHAT": ".?AVCMidEvent@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01c2",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269EV0021",
+      "WHAT": ".?AVCMidEvent@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01c3",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269EV0022",
+      "WHAT": ".?AVCMidEvent@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01c4",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01c5",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01c6",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01c7",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01c8",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01c9",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01ca",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01cb",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01cc",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01cd",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01ce",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01cf",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01d1",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01d2",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01d3",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01d4",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01d7",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01d8",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01d9",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01da",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01e1",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01e2",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01e3",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01e4",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01e5",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01e6",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01e7",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01e8",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01e9",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01ea",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01eb",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01ec",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01ed",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01ee",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01ef",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01f0",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01f1",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01f2",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01f3",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01f4",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01f5",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01f6",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01f7",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01f8",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01fa",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01fb",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01fc",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01fd",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01fe",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN01ff",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0200",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0201",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0202",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0203",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0204",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0205",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0206",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0208",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0209",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN020a",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN020b",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN020c",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN020d",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN020e",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN020f",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0210",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0212",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0213",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0214",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0215",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0216",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0219",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN021a",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN021b",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN021c",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN021f",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0220",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0221",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0222",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0223",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0224",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0226",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0227",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0228",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0229",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN022a",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN022b",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN022c",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN022d",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN022e",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN022f",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0230",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0231",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0232",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0233",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0234",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0235",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0236",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB0c00",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0238",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0239",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN023a",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN023b",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN023c",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN023d",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN023e",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN023f",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB0c08",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0240",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0241",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0242",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0243",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0244",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0245",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0247",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB0c10",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0248",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0249",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN024a",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN024b",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN024c",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN024d",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN024e",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN024f",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB0c18",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0250",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0251",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0252",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0253",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0254",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0255",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0256",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0257",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB0c20",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0258",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0259",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN025a",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN025b",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN025c",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN025d",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN025f",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB0c28",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0260",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB1c00",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0261",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0262",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0263",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0264",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0265",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0266",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269UN0267",
+      "WHAT": ".?AVCMidUnit@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB0c30",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB1c08",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB0c38",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB1c10",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB0c40",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB1c18",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB1c20",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB1c28",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB2c00",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0000",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB1c30",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0001",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB2c08",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0002",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0003",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0004",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0005",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0006",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0007",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB1c38",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0009",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB2c10",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM000a",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM000b",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM000c",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM000d",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM000e",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM000f",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0010",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB1c40",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0011",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB2c18",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0012",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0013",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0014",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0015",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0016",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0017",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0018",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0019",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB2c20",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM001a",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM001b",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM001c",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM001d",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM001e",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM001f",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0020",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0021",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB2c28",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0022",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB3c00",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0023",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0024",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0025",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0026",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0027",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0028",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0029",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB2c30",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM002a",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB3c08",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM002b",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM002c",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM002d",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM002e",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM002f",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0030",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0031",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB2c38",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0032",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB3c10",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0033",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0034",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0035",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0036",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0037",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0038",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0039",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB2c40",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM003a",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB3c18",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM003b",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM003c",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM003d",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM003e",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM003f",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0040",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0041",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0042",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB3c20",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0043",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0044",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0045",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0046",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0047",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0048",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0049",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM004a",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB3c28",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM004b",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM004c",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM004d",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM004e",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM004f",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0050",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0051",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0052",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB3c30",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0053",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0054",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0055",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0056",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0057",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0058",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0059",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM005a",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB3c38",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM005b",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM005c",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM005d",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM005e",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM005f",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0060",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0061",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0062",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB3c40",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0063",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0064",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0065",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0066",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0067",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0068",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0069",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM006a",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM006b",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM006c",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM006d",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM006e",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM006f",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0070",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0071",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0072",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0073",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0074",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0075",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0076",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0077",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KS0000",
+      "WHAT": ".?AVCPlayerKnownSpells@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0078",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KS0001",
+      "WHAT": ".?AVCPlayerKnownSpells@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0079",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KS0002",
+      "WHAT": ".?AVCPlayerKnownSpells@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM007a",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269KS0003",
+      "WHAT": ".?AVCPlayerKnownSpells@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM007b",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM007c",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM007d",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM007e",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM007f",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0080",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0081",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0082",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0083",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0084",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0085",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0086",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0087",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0088",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0089",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM008a",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM008b",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM008c",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM008d",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM008e",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM008f",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0090",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0091",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0092",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0093",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0094",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0095",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0096",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0097",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0098",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0099",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM009a",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM009b",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM009c",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM009d",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM009e",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM009f",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00a0",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00a1",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00a2",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00a3",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00a4",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00a5",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00a6",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00a7",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00a8",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00a9",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00aa",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00ab",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00ac",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00ad",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00ae",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00af",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00b0",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00b1",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00b2",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00b3",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00b4",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00b5",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00b6",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00b7",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00b8",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00b9",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00ba",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00bb",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00bc",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00bd",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00be",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00bf",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00c0",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00c1",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00c2",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00c3",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00c4",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00c5",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00c6",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00c7",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00c8",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00c9",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00ca",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00cb",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00cc",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00cd",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00ce",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00cf",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00d0",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00d1",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00d2",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00d3",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00d4",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00d5",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00d6",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00d7",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00d8",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00d9",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00da",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00db",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00dc",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00dd",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00de",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00df",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00e0",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00e1",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00e2",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00e3",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00e4",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00e5",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00e6",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00e7",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00e8",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00e9",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00ea",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00eb",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00ec",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00ed",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00ee",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MP0000",
+      "WHAT": ".?AVCMidgardMap@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00ef",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00f0",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00f1",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00f2",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00f3",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00f4",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00f5",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00f6",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00f7",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00f8",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00f9",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00fa",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00fb",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00fc",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00fd",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00fe",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM00ff",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0100",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0101",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0102",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0103",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0104",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0105",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0106",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0107",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0108",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0109",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM010a",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM010b",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM010c",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM010d",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM010e",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM010f",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0110",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0111",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0112",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0113",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0114",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0115",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0116",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0117",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0118",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0119",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM011a",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM011b",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM011c",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM011d",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM011e",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM011f",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0120",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0121",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0122",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0123",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0124",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0125",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0126",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0127",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0128",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0129",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM012a",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269QL0000",
+      "WHAT": ".?AVCMidQuestLog@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM012b",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM012c",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM012d",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM012e",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM012f",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0130",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0131",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0132",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0133",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0134",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0135",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0136",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0137",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0138",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0139",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM013a",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM013b",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM013c",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM013d",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM013e",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM013f",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0140",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0141",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0142",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0143",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0144",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0145",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0146",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0147",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0148",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0149",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM014a",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM014b",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM014c",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM014d",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM014e",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM014f",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0150",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0151",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0152",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0153",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0154",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0155",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0156",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0157",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0158",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0159",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM015a",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM015b",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM015c",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM015d",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM015e",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM015f",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0160",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0161",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0162",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0163",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0164",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0165",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0166",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0167",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0168",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0169",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM016a",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM016b",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM016c",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM016d",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM016e",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM016f",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0170",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0171",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0172",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0173",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0174",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0175",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0176",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0177",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0178",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0179",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM017a",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM017b",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM017c",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM017d",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM017e",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM017f",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0180",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0181",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0182",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0183",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0184",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0186",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0187",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0188",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0189",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM018a",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM018b",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM018c",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM018d",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM018e",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM018f",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0190",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0191",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0192",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0193",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0194",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0195",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0196",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0197",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0198",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM0199",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM019a",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM019b",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM019c",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM019d",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM019e",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM019f",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01a0",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01a1",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269SD0000",
+      "WHAT": ".?AVCMidStackDestroyed@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01a2",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01a3",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01a4",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01a5",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01a6",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01a7",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01a8",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01a9",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01aa",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01ab",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01ac",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01ad",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01ae",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01af",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01b0",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01b1",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01b2",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01b3",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01b4",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01b5",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01b6",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01b7",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01b8",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01b9",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01ba",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01bb",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01bc",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01bd",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01be",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01bf",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01c0",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01c1",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01c2",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01c3",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01c4",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01c5",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01c6",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01c7",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01c8",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01c9",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01ca",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01cb",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01cc",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01cd",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01ce",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01cf",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01d0",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01d1",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01d2",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01d3",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01d4",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01d5",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01d6",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01d7",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01d8",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01d9",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01da",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01db",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01dc",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01dd",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01de",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01df",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01e0",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01e1",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01e2",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01e3",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01e4",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01e5",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01e6",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01e7",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01e8",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01e9",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01ea",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01eb",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01ec",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01ed",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01ee",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01ef",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01f0",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MM01f1",
+      "WHAT": ".?AVCMidLandmark@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269CR0000",
+      "WHAT": ".?AVCMidCrystal@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269CR0001",
+      "WHAT": ".?AVCMidCrystal@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269CR0002",
+      "WHAT": ".?AVCMidCrystal@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269CR0003",
+      "WHAT": ".?AVCMidCrystal@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269CR0004",
+      "WHAT": ".?AVCMidCrystal@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269CR0005",
+      "WHAT": ".?AVCMidCrystal@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269CR0006",
+      "WHAT": ".?AVCMidCrystal@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269CR0007",
+      "WHAT": ".?AVCMidCrystal@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269CR0008",
+      "WHAT": ".?AVCMidCrystal@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269CR0009",
+      "WHAT": ".?AVCMidCrystal@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269CR000a",
+      "WHAT": ".?AVCMidCrystal@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269CR000b",
+      "WHAT": ".?AVCMidCrystal@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269CR000c",
+      "WHAT": ".?AVCMidCrystal@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269CR000d",
+      "WHAT": ".?AVCMidCrystal@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269CR000e",
+      "WHAT": ".?AVCMidCrystal@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269CR000f",
+      "WHAT": ".?AVCMidCrystal@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269CR0010",
+      "WHAT": ".?AVCMidCrystal@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM0000",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM0001",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM0002",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM0003",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM0004",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM0005",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM0006",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM0007",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM0008",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM0009",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM000a",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM000b",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM000c",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM000d",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM000e",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM000f",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM0010",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM0011",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM0012",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM0013",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM0014",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM0015",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM0016",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM0017",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM0018",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM0019",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM001a",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM001b",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM0029",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM002d",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM002f",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM0031",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM0032",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM0035",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM0036",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM0037",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM0038",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM0039",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM003a",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM003b",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM003d",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM003e",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM0040",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM0041",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM0042",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM0044",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM0045",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM0046",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM0047",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM0049",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM004a",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM004b",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM004c",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM004d",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM004f",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM0050",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM0051",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM0052",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM0054",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM0055",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM0056",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM0057",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM0058",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM0059",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM005a",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM005c",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM005d",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM005f",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM0060",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM0061",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM0062",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM0063",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM0064",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM0065",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IM0066",
+      "WHAT": ".?AVCMidItem@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269FG0000",
+      "WHAT": ".?AVCMidgardMapFog@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269FG0001",
+      "WHAT": ".?AVCMidgardMapFog@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269FG0002",
+      "WHAT": ".?AVCMidgardMapFog@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269FG0003",
+      "WHAT": ".?AVCMidgardMapFog@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB0000",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB0008",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB0010",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB0018",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB0020",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB0028",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB1000",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB0030",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB1008",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB0038",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB1010",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269TS0000",
+      "WHAT": ".?AVCTurnSummary@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB0040",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB1018",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB1020",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB1028",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB2000",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB1030",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB2008",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB1038",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB2010",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB1040",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB2018",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB2020",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB2028",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB3000",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB2030",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB3008",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB2038",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB3010",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB2040",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB3018",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB3020",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB3028",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB4000",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB3030",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB4008",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB3038",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB4010",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269TC0000",
+      "WHAT": ".?AVCMidTalismanCharges@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB3040",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB4018",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB4020",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB4028",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB4030",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB4038",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269MB4040",
+      "WHAT": ".?AVCMidgardMapBlock@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269DP0000",
+      "WHAT": ".?AVCMidDiplomacy@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269BG0000",
+      "WHAT": ".?AVCMidBag@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269BG0001",
+      "WHAT": ".?AVCMidBag@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269BG0002",
+      "WHAT": ".?AVCMidBag@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269BG0003",
+      "WHAT": ".?AVCMidBag@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269BG0004",
+      "WHAT": ".?AVCMidBag@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269BG0005",
+      "WHAT": ".?AVCMidBag@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269BG0006",
+      "WHAT": ".?AVCMidBag@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269BG0007",
+      "WHAT": ".?AVCMidBag@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269BG0008",
+      "WHAT": ".?AVCMidBag@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269BG0009",
+      "WHAT": ".?AVCMidBag@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269BG000a",
+      "WHAT": ".?AVCMidBag@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269BG000b",
+      "WHAT": ".?AVCMidBag@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269BG000c",
+      "WHAT": ".?AVCMidBag@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269BG000d",
+      "WHAT": ".?AVCMidBag@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269BG000e",
+      "WHAT": ".?AVCMidBag@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269BG000f",
+      "WHAT": ".?AVCMidBag@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269BG0010",
+      "WHAT": ".?AVCMidBag@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269BG0011",
+      "WHAT": ".?AVCMidBag@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269BG0012",
+      "WHAT": ".?AVCMidBag@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269BG0013",
+      "WHAT": ".?AVCMidBag@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269BG0014",
+      "WHAT": ".?AVCMidBag@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269BG0015",
+      "WHAT": ".?AVCMidBag@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269BG0016",
+      "WHAT": ".?AVCMidBag@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269PB0000",
+      "WHAT": ".?AVCPlayerBuildings@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269PB0001",
+      "WHAT": ".?AVCPlayerBuildings@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269PB0002",
+      "WHAT": ".?AVCPlayerBuildings@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269PB0003",
+      "WHAT": ".?AVCPlayerBuildings@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269IF0000",
+      "WHAT": ".?AVCScenarioInfo@@"
+    },
+    {
+      "NO_SCEN": "S269SC0000",
+      "OBJ_ID": "S269SV0000",
+      "WHAT": ".?AVCMidScenVariables@@"
+    }
+  ]
+}

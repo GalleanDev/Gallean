@@ -1,0 +1,1678 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120LO0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "stolica",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120LO0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "ziemia legionów południe",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120LO0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "ziemia legionów północ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120LO0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "czarodziej",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120LO0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "zwój Wotana",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120LO0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "posłaniec",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120LO0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "wejście do płonącego miasta",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120LO0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "pomoc zamku kirran",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120LO0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "przywołaj wilki se",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120LO000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "przywołaj wilki sw",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120LO000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "przywołaj wilki nw",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120LO000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "przywołaj wilki ne",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120LO000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "posłaniec2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120LO000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "wezwij obok nieumarłych",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120LO000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "wezwij obok legionów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120LO0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "wezwij na południe",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120LO0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "nadciąga pająk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120RU0000",
+      "ID_STRING": "TITLE",
+      "TEXT": "Stara wieża",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120RU0001",
+      "ID_STRING": "TITLE",
+      "TEXT": "Rigoste",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120RU0002",
+      "ID_STRING": "TITLE",
+      "TEXT": "Stara chata",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120RU0003",
+      "ID_STRING": "TITLE",
+      "TEXT": "Odil",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120RU0004",
+      "ID_STRING": "TITLE",
+      "TEXT": "Gyzar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120RU0005",
+      "ID_STRING": "TITLE",
+      "TEXT": "Antyczna świątynia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120RU0006",
+      "ID_STRING": "TITLE",
+      "TEXT": "Zrujnowana kaplica",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120RU0007",
+      "ID_STRING": "TITLE",
+      "TEXT": "Rygelle",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120FT0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Runia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120FT0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Han'kuris",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120FT0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skalny zamek",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120FT0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ghatt",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120FT0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zigur",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120FT0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gardor",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120FT0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Baccur",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120FT0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Adzurat",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120FT0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Fort Freiden",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120FT000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Whitby",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120FT000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Xraelle",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120FT000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zamek Kiran",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120FT000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Grech",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120SR000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Odporność",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120TM0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Czarodziej",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120TM0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "zwiad",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120TM0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "wezwij wilka",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120TM0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "fulrad",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120TM0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Olbrzymi pająk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120TM0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wilk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120TM0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wilk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120TM0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wilk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120TM0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Barbarzyńcy",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120TM0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Watażka barbarzyńców",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120TM000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Watażka barbarzyńców",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120TM000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Czempion orków",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120TM000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Czempion orków",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120TM000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Czempion orków3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Brodulf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Begrezen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dhagoth",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0017",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zaorish",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0021",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Olbrzymi pająk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0033",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Włócznik",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0035",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Włócznik",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0037",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Giermek",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0038",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Czarodziej",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0044",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zbir",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN005c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Obrońca wiary",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0071",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Giermek",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120PL0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Neutralni",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120PL0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Brak opisu rasy",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120PL0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Calderic",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120PL0009",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Najwyższy z władców krasnoludów, znany jest ze swej zaciętości w bitwie i odwagi w obliczu niesprzyjających okoliczności. Kiedyś przez siedem dni i nocy walczył z wielkim smokiem ARFURUZONEM, by wreszcie go pokonać.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120PL000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Maurezen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120PL000a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Jej imieniem straszy się dzieci. Ta pani piekieł słynie ze swej krwiożerczości. Mówi się, że kiedyś, w czasie bankietu wdanego przez Bethrezena z okazji zwycięstwa nad królestwem światłości, pożarła tysiąc niewolników.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120PL000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zygreal",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120PL000b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "W swoich czasach znany jako najpotężniejszy mistrz mrocznej sztuki, władca ten zabity został przez inkwizytora Vorgela, który położył kres jego bezeceństwom. Teraz jest wskrzeszony jako nieumarły i pragnie nagiąć do swej woli wszystkich śmiertelników.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00aa",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Troll",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00ac",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ogr",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00ae",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00b5",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Czempion orków",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00b7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Syrena",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00b9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Czempion orków",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00ba",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00be",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ogr",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00c0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00c4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Troll",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00c8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00cd",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wódz zbirów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00d1",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wilk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00d3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wilk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00d8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wódz zbirów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00d9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zbir",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00dd",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Watażka barbarzyńców",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00df",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wilk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00e2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Włócznik",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00e7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Watażka barbarzyńców",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00ea",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00ef",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Czempion orków",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00f3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Watażka barbarzyńców",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00f9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wódz zbirów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00fc",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zbir",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0100",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wilk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0101",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wilk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0103",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wódz zbirów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0108",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Jaszczolud",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN010b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Jaszczolud",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN010e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wilk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0111",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wilk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0112",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zbir",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0115",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Jaszczolud",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0116",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Jaszczolud",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0117",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Włócznik",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN011d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Włócznik",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0122",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Włócznik",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0129",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Jaszczolud",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN013f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wilk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0146",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0148",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wilk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0149",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wilk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0150",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wilk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0157",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN015c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wilk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN015e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wilk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0160",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wilk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0163",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wilk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0165",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN016e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0170",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0175",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0178",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN017f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ogr",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0181",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Przywódca elfów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0185",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zbir",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN018a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Czempion orków",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN018e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wódz zbirów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0191",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wódz zbirów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0195",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Włócznik",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0199",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kraken",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN019b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Jaszczolud",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "e portent find scroll",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mędrzec\r\"Zwój... To wiadomość spisana ręką Wotana!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mędrzec \n\"Wypisano to czystym złotem! A oto, co mówią te wspaniałe litery: 'Wotan nie może rządzić, gdy nikt go nie słucha, \rBaczcie na zwiastuna świecącego w półmroku:' Zwiastuna?! Dalej napisano...\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "\"Runów krasnoludy już nie piastują\rNa ziemiach przodków bestie grasują\rBiada tym krainom, bo heretyków klątwą dotknięte\rUmarli powstają, spod ziemi biesy wychodzą przeklęte\rWiara dawnego boga od wieków zapomniana\rNadchodzi Ragnarok, zguba dzieci Wotana\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mędrzec\r\"Co to może oznaczać? Bezsilny bóg... Wotan w zapomnieniu... Ragnarok... Zmierzch bogów! To z pewnością przekona królową o konieczności wypełnienia duchowego obowiązku. Udam się do niej.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "dzień 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Yataa'Halli\r\"Musimy stanąć zjednoczeni przeciw złym siłom. Zwiadowcy donoszą o piekielnych wojskach na południu i żołnierzach Nieumarłych na północ stąd. Nasz naród znalazł się w kleszczach! Ale nie bójcie się! Krasnoludy Wotana są silne.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Strażnik królewski \n\"Góry roją się od wilków - strzeż się... Taka wataha potrafi pokonać nawet drużynę taką jak twoja!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "dzień 5",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Krasnolud\r\"Ostatni raz Mortis obudziła zmarłych, by zabić naszego króla Sturmira. Zemściła się w ten sposób za śmierć swego małżonka Galleana, który poległ z rąk Wotana. A teraz? Jakaż nienawiść trafi znów jej nieziemski umysł?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "e message legions south",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Kusznik\r\"Gymner, brat naszej wspaniałej królowej, poległ próbując powstrzymać piekielną armię... Biada nam, góra skrywająca uwięzionego Bethrezena została otwarta.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Alchemik\r\"Yataa'Halli zdaje się być równie mężna, jak jej brat Gymner!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "e message legions north",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Kusznik\r\"Gymner, brat naszej wspaniałej królowej, poległ próbując powstrzymać piekielną armię... Biada nam, góra skrywająca uwięzionego Bethrezena została otwarta.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Alchemik\r\"Yataa'Halli zdaje się być równie mężna, jak jej brat Gymner!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "dzień 3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mędrzec\r\"Królowo Yataa'Halli, wasza wysokość. Dopraszamy się łaski. Musimy zaplanować oddanie czci Wotanowi i naprawić 10 lat zaniedbań! Nie dzięki wojnie, ale dzięki rytuałom umocnimy swoją pozycję na tej ziemi.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Yataa'Halli\r\"Doczesne zmagania są tym, co zajmuje nas teraz najbardziej, Mistrzowie Sztuk. Wyprawa na święte tereny jest niemożliwa, zaprowadziłaby nas na ich ziemie! Najpierw musimy poskromić ich siły... Tym razem nie wyślę moich ludzi!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mędrzec\r\"Jak sobie życzysz.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "posiadanie Zigur",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Chłop\r\"Dziękujemy za przegnanie tych nienaturalnych stworów... Przeżyliśmy tylko dzięki temu, że się ukryliśmy!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "posiadanie Adzurat",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0008",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Giermek\r\"Moje miasto zostało złupione! Mój lud przepadł... na pewno wszyscy uciekli, tchórze! Na szczęście Mortis nie interesuje się kulturą ludzi. Moje dzieła sztuki i arrasy z dalekich krain są nietknięte!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0008",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Giermek \n\"Proszę, przyjmij to... Ulecz strudzonych.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "posiadanie zamek kiran",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wojownik\r\"To miasto jest dobrze bronione i bezpieczne... zastanawiam się jednak, czy jego mieszkańcy nie pomogliby naszej sprawie. Oni także ucierpieli od gniewu Mortis.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "posiadanie fort freiden",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV000a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Miotacz toporów\r\"To miasto jest ogromne, przydałaby nam się tak wielka twierdza!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "posiadanie baccur",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nowicjusz\r\"Nie ma tu żywej duszy! Nawet zbłąkanego psa... Całe miejsce zostało obrócone w popiół. Od kamiennej podłogi bije jeszcze ciepło!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "posiadanie Xraelle",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Czarodziej\r\"Pomocy, uwolnijcie mnie! Jestem w potrzasku! Ach, dziękuję bracia! Nie przeżył nikt z moich towarzyszy; żaden nie potrafił uniknąć wykrycia, jak ja zdołałem przy użyciu magii.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Czarodziej\r\"Jestem wdzięczny, pomogę wam.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "e messenger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Budowniczy\r\"Musiałem uciec! Słyszałem stukot podków o bruk... wizja... nadeszła Walkiria...\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Strażnik królewski\r\"Co ty mówisz? Wyrażaj się jaśniej. Cały się trzęsiesz. Co cię tak przeraziło?\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Budowniczy\r\"Uciekłem... Ruszajcie na południe. Obok posągu Ymira... Miałem wizję, przeraziłem się. Nie wrócę, o nie, nie mogę!!! Ale dar walkirii nadal tam jest!\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "e help kirran castle",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV000f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Włócznik\r\"Krasnoludy, pomóżcie nam! Nieumarli przywiedli ze sobą olbrzymie pająki z krainy śmierci. Groźba zawisła nad naszymi i waszymi miastami!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "e betray 1 kirran",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "e betray 3 kirran",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "e betray 2 kirran",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "e transform 20",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0019",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Yataa'Halli\r\"Posuwamy się do przodu, a przyjaciele czują, co znaczy krasnoludzka siła! Musimy wbić się głębiej, aby wreszcie móc oddać cześć Wotanowi. Kiedy doczesne niebezpieczeństwo mija... Niestety! Pojawia się duchowe.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV001a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "e loremaster confronts",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mędrzec \r\"Yataa'Halli, mam tu zwój zapisany przez samego Wotana. Ragnarok jest blisko! Potwierdził to zwiastun Wotana. Bóg potrzebuje naszej siły!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Yataa'Halli\r\"Jak my, śmiertelnicy, mamy pomagać Bogom? To oni są źródłem naszej siły, oni dali nam życie!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mędrzec\r\"Widzę teraz, że nasze więzi z Wotanem są dość złożone, że się tak wyrażę. Mam wiele pytań, ale jedno jest jasne... Musimy - jak obwieścił nam zwiastun - uszanować runy przodków. Wotan słabnie!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV001b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "e transform 30",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV001b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Strażnik królewski\r\"Odnieśliśmy kolejne zwycięstwo! Odpychajmy armie zła dalej, a nic nie powstrzyma Klanów. Za Wotana!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV001c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "e transform 40",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV001c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Yataa'Halli\r\"Dalej krasnoludowie! Niech droga wiedzie was w sam głąb kraju tych czartów!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV001d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wygraj scenariusz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV001d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Yataa'Halli\r\"Klany! Odegnaliśmy niebezpieczeństwo! Nasi przeciwnicy zostali na pewien czas stłumieni. Bardzo dobrze... Ale musimy być czujniejsi w przyszłości i trzymać zwiadowców w pogotowiu.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0021",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "splądruj Odil",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0021",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Kusznik\r\"Tu właśnie schronili się słudzy Mortis. Przepędźmy ich z tej ziemi, zanim zbliżą się do krasnoludzkiej krainy.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0022",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "splądruj stary dom",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0022",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Krasnolud\r\"Cóż za przerażające spotkanie! W młodości słyszałem ludowe opowieści o wampirach. Nie sądziłem jednak, że naprawdę istnieją, dopóki nieumarłe armie Mortis nie przypuściły ataku podczas Wielkich Wojen.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0023",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "splądruj zrujnowaną kaplicę",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0023",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mędrzec\r\"Rozumiem... Tę kaplicę poświęcono zapomnianemu bogu. Czy taki los spotka tez naszą krasnoludzką cywilizację?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0024",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "splądruj rigoste",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0024",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Krasnolud\r\"Uwaga na potłuczone szkło, wszędzie go pełno. To rozbite fiolki i butelki, kiedyś były w nich pewnie jakieś paskudne eliksiry! Aaa! Jedna z nich umknęła uwadze Zielonoskórych.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0025",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "splądruj Rygelle",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0025",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Alchemik\r\"Uch, ci Zielonoskórzy żyją w naprawdę prymitywnych warunkach! Znalazłem to w wejściu. Staroć, ale można ją sprzedać za okrągłą sumkę.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0026",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "splądruj starożytną świątynię",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0026",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Krasnolud\r\"Mędrcze, przyjrzyj się proszę temu przedmiotowi.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0026",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mędrzec\r\"Tak, przy pomocy tego przedmiotu możemy użyć magii demonów przeciw nim samym... Cóż to za piękna zemsta!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0027",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "splądruj starą wieżę",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0027",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Strażnik królewski\r\"Kiedyś z tego miejsca wojska sprawowały pieczę nad krajem. Zejdźmy na dół, wiatr jest tu bardzo mocny.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0028",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "splądruj gyzar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0028",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Budowniczy\r\"To straszne! Opuśćmy to przeklęte miejsce...  A już się bałem, że nie ujdziemy z życiem.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0029",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "posiadanie grech",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0029",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Strażnik królewski\r\"W tym mieście możemy zająć się naszymi rannymi...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV002a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "posiadanie ghatt",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV002a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Budowniczy\r\"Posiadając to miasto, mamy wroga w zasięgu ręki!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV002b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "posiadanie gardor",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV002b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Krasnolud\r\"Dobrze, że przejęliśmy tę twierdzę Zielonoskórych!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN01cf",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Watażka barbarzyńców",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN01f2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ogr",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN01f5",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Troll",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0206",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0208",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN020a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0210",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0212",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0214",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0216",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Czempion orków",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0219",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN021b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN021e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0220",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zbir",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0223",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zbir",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0226",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Czempion orków",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0229",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN022c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN022f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120SI0000",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Wieża Undera",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120SI0000",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Moje towary są najlepsze w całym królestwie.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120SI0001",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Wieża Thuranii",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120SI0001",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Myślę, że moja magiczna biblioteka może cię zainteresować.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120SI0003",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Obóz Kuldera",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120SI0003",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Wejdźcie, a uczynię z waszych słabych żołnierzy zacnych wojowników.",
+      "SEQ_NUM": 0
+    }
+  ]
+}

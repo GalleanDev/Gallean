@@ -1,0 +1,1089 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "BELONGS_TO": "g040um0206",
+      "TYPE": "Lord",
+      "LORD_CAT": "Diplomat",
+      "MODIF_ID": "g340um0206"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact1",
+      "ITEM_ID": "G000IG3002",
+      "BELONGS_TO": "g000um2202",
+      "MODIF_ID": "g411um2202"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact2",
+      "ITEM_ID": "G000IG3002",
+      "BELONGS_TO": "g000um2202",
+      "MODIF_ID": "g412um2202"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact1",
+      "ITEM_ID": "G001IG0182",
+      "BELONGS_TO": "g000um2204",
+      "MODIF_ID": "g411um2204"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact2",
+      "ITEM_ID": "G001IG0182",
+      "BELONGS_TO": "g000um2204",
+      "MODIF_ID": "g412um2204"
+    },
+    {
+      "TYPE": "EquipmentOccupied",
+      "SLOT": "Banner",
+      "BELONGS_TO": "g000um2305",
+      "MODIF_ID": "g411um2305"
+    },
+    {
+      "TYPE": "EquipmentOccupied",
+      "SLOT": "Banner",
+      "BELONGS_TO": "g006um0044",
+      "MODIF_ID": "g417um0044"
+    },
+    {
+      "TYPE": "Ground",
+      "GROUND": "Water",
+      "BELONGS_TO": "g040um0017",
+      "MODIF_ID": "g451um0017"
+    },
+    {
+      "TYPE": "Ground",
+      "GROUND": "Forest",
+      "BELONGS_TO": "g040um0021",
+      "MODIF_ID": "g451um0021"
+    },
+    {
+      "TYPE": "OwnTerrain",
+      "BELONGS_TO": "g040um0264",
+      "MODIF_ID": "g451um0264"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact1",
+      "ITEM_ID": "G001IG0720",
+      "BELONGS_TO": "g040um0402",
+      "MODIF_ID": "g451um0402"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact2",
+      "ITEM_ID": "G001IG0720",
+      "BELONGS_TO": "g040um0402",
+      "MODIF_ID": "g452um0402"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact1",
+      "ITEM_ID": "G001IG0721",
+      "BELONGS_TO": "g040um0404",
+      "MODIF_ID": "g451um0404"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact2",
+      "ITEM_ID": "G001IG0721",
+      "BELONGS_TO": "g040um0404",
+      "MODIF_ID": "g452um0404"
+    },
+    {
+      "TYPE": "EquipmentEmpty",
+      "SLOT": "Artifact1",
+      "BELONGS_TO": "g040um0404",
+      "MODIF_ID": "g453um0404"
+    },
+    {
+      "TYPE": "EquipmentEmpty",
+      "SLOT": "Artifact2",
+      "BELONGS_TO": "g040um0404",
+      "MODIF_ID": "g453um0404"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact1",
+      "ITEM_ID": "G001IG0733",
+      "BELONGS_TO": "g040um0407",
+      "MODIF_ID": "g451um0407"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact2",
+      "ITEM_ID": "G001IG0733",
+      "BELONGS_TO": "g040um0407",
+      "MODIF_ID": "g452um0407"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact1",
+      "ITEM_ID": "G001IG0734",
+      "BELONGS_TO": "g040um0407",
+      "MODIF_ID": "g453um0407"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact2",
+      "ITEM_ID": "G001IG0734",
+      "BELONGS_TO": "g040um0407",
+      "MODIF_ID": "g453um0407"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact1",
+      "ITEM_ID": "G001IG0734",
+      "BELONGS_TO": "g040um0408",
+      "MODIF_ID": "g451um0408"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact2",
+      "ITEM_ID": "G001IG0734",
+      "BELONGS_TO": "g040um0408",
+      "MODIF_ID": "g452um0408"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact1",
+      "ITEM_ID": "G001IG0733",
+      "BELONGS_TO": "g040um0408",
+      "MODIF_ID": "g453um0408"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact2",
+      "ITEM_ID": "G001IG0733",
+      "BELONGS_TO": "g040um0408",
+      "MODIF_ID": "g453um0408"
+    },
+    {
+      "TYPE": "EquipmentEmpty",
+      "SLOT": "Artifact1",
+      "BELONGS_TO": "g040um0410",
+      "MODIF_ID": "g451um0410"
+    },
+    {
+      "TYPE": "EquipmentEmpty",
+      "SLOT": "Artifact2",
+      "BELONGS_TO": "g040um0410",
+      "MODIF_ID": "g451um0410"
+    },
+    {
+      "TYPE": "Ground",
+      "GROUND": "Forest",
+      "BELONGS_TO": "g040um0411",
+      "MODIF_ID": "g451um0411"
+    },
+    {
+      "TYPE": "Ground",
+      "GROUND": "Water",
+      "BELONGS_TO": "g040um0411",
+      "MODIF_ID": "g452um0411"
+    },
+    {
+      "TYPE": "Ground",
+      "GROUND": "Forest",
+      "BELONGS_TO": "g040um0423",
+      "MODIF_ID": "g451um0423"
+    },
+    {
+      "TYPE": "Fortification",
+      "BELONGS_TO": "g040um0423",
+      "MODIF_ID": "g451um0423"
+    },
+    {
+      "TYPE": "EquipmentEmpty",
+      "SLOT": "Artifact1",
+      "BELONGS_TO": "g040um0428",
+      "MODIF_ID": "g451um0428"
+    },
+    {
+      "TYPE": "EquipmentEmpty",
+      "SLOT": "Artifact2",
+      "BELONGS_TO": "g040um0428",
+      "MODIF_ID": "g451um0428"
+    },
+    {
+      "TYPE": "EquipmentEmpty",
+      "SLOT": "Battle1",
+      "BELONGS_TO": "g040um0428",
+      "MODIF_ID": "g452um0428"
+    },
+    {
+      "TYPE": "EquipmentEmpty",
+      "SLOT": "Battle2",
+      "BELONGS_TO": "g040um0428",
+      "MODIF_ID": "g452um0428"
+    },
+    {
+      "TYPE": "EquipmentEmpty",
+      "SLOT": "Tome",
+      "BELONGS_TO": "g040um0428",
+      "MODIF_ID": "g453um0428"
+    },
+    {
+      "TYPE": "EquipmentEmpty",
+      "SLOT": "Boots",
+      "BELONGS_TO": "g040um0428",
+      "MODIF_ID": "g454um0428"
+    },
+    {
+      "TYPE": "NearbyRuin",
+      "RADIUS": 5,
+      "BELONGS_TO": "g040um0447",
+      "MODIF_ID": "g451um0447"
+    },
+    {
+      "TYPE": "NearbyResourceNode",
+      "RADIUS": 5,
+      "BELONGS_TO": "g040um0448",
+      "MODIF_ID": "g451um0448"
+    },
+    {
+      "TYPE": "Position",
+      "POSITION": 0,
+      "BELONGS_TO": "g014um1056",
+      "MODIF_ID": "g425um1056"
+    },
+    {
+      "TYPE": "Position",
+      "POSITION": 2,
+      "BELONGS_TO": "g014um1056",
+      "MODIF_ID": "g425um1056"
+    },
+    {
+      "TYPE": "Position",
+      "POSITION": 4,
+      "BELONGS_TO": "g014um1056",
+      "MODIF_ID": "g425um1056"
+    },
+    {
+      "TYPE": "Position",
+      "POSITION": 0,
+      "BELONGS_TO": "g014um1057",
+      "MODIF_ID": "g425um1057"
+    },
+    {
+      "TYPE": "Position",
+      "POSITION": 2,
+      "BELONGS_TO": "g014um1057",
+      "MODIF_ID": "g425um1057"
+    },
+    {
+      "TYPE": "Position",
+      "POSITION": 4,
+      "BELONGS_TO": "g014um1057",
+      "MODIF_ID": "g425um1057"
+    },
+    {
+      "TYPE": "Position",
+      "POSITION": 0,
+      "BELONGS_TO": "g014um1058",
+      "MODIF_ID": "g425um1058"
+    },
+    {
+      "TYPE": "Position",
+      "POSITION": 2,
+      "BELONGS_TO": "g014um1058",
+      "MODIF_ID": "g425um1058"
+    },
+    {
+      "TYPE": "Position",
+      "POSITION": 4,
+      "BELONGS_TO": "g014um1058",
+      "MODIF_ID": "g425um1058"
+    },
+    {
+      "TYPE": "Position",
+      "POSITION": 0,
+      "BELONGS_TO": "g014um1062",
+      "MODIF_ID": "g425um1062"
+    },
+    {
+      "TYPE": "Position",
+      "POSITION": 2,
+      "BELONGS_TO": "g014um1062",
+      "MODIF_ID": "g425um1062"
+    },
+    {
+      "TYPE": "Position",
+      "POSITION": 4,
+      "BELONGS_TO": "g014um1062",
+      "MODIF_ID": "g425um1062"
+    },
+    {
+      "TYPE": "Position",
+      "POSITION": 0,
+      "BELONGS_TO": "g014um1065",
+      "MODIF_ID": "g425um1065"
+    },
+    {
+      "TYPE": "Position",
+      "POSITION": 2,
+      "BELONGS_TO": "g014um1065",
+      "MODIF_ID": "g425um1065"
+    },
+    {
+      "TYPE": "Position",
+      "POSITION": 4,
+      "BELONGS_TO": "g014um1065",
+      "MODIF_ID": "g425um1065"
+    },
+    {
+      "TYPE": "Position",
+      "POSITION": 0,
+      "BELONGS_TO": "g014um1067",
+      "MODIF_ID": "g425um1067"
+    },
+    {
+      "TYPE": "Position",
+      "POSITION": 2,
+      "BELONGS_TO": "g014um1067",
+      "MODIF_ID": "g425um1067"
+    },
+    {
+      "TYPE": "Position",
+      "POSITION": 4,
+      "BELONGS_TO": "g014um1067",
+      "MODIF_ID": "g425um1067"
+    },
+    {
+      "BELONGS_TO": "g040um0153",
+      "TYPE": "Lord",
+      "LORD_CAT": "Mage",
+      "MODIF_ID": "g140um0153"
+    },
+    {
+      "BELONGS_TO": "g040um0153",
+      "TYPE": "Lord",
+      "LORD_CAT": "Warrior",
+      "MODIF_ID": "g240um0153"
+    },
+    {
+      "BELONGS_TO": "g040um0153",
+      "TYPE": "Lord",
+      "LORD_CAT": "Diplomat",
+      "MODIF_ID": "g340um0153"
+    },
+    {
+      "BELONGS_TO": "g201um9278",
+      "TYPE": "Lord",
+      "LORD_CAT": "Mage",
+      "MODIF_ID": "g301um9278"
+    },
+    {
+      "BELONGS_TO": "g201um9278",
+      "TYPE": "Lord",
+      "LORD_CAT": "Warrior",
+      "MODIF_ID": "g401um9278"
+    },
+    {
+      "BELONGS_TO": "g201um9278",
+      "TYPE": "Lord",
+      "LORD_CAT": "Diplomat",
+      "MODIF_ID": "g501um9278"
+    },
+    {
+      "BELONGS_TO": "g040um0099",
+      "TYPE": "Nearby",
+      "NEAR_MODIF": "g201um9368",
+      "RADIUS": 2,
+      "HOSTILE": false,
+      "MODIF_ID": "g951um9368"
+    },
+    {
+      "BELONGS_TO": "g040um0382",
+      "TYPE": "Nearby",
+      "NEAR_MODIF": "g201um9367",
+      "RADIUS": 4,
+      "HOSTILE": false,
+      "MODIF_ID": "g951um9367"
+    },
+    {
+      "BELONGS_TO": "g040um0382",
+      "TYPE": "Nearby",
+      "NEAR_MODIF": "g040um0383",
+      "RADIUS": 4,
+      "HOSTILE": false,
+      "MODIF_ID": "g790um0383"
+    },
+    {
+      "BELONGS_TO": "g040um0382",
+      "TYPE": "Nearby",
+      "NEAR_MODIF": "g201um9371",
+      "RADIUS": 4,
+      "HOSTILE": false,
+      "MODIF_ID": "g951um9371"
+    },
+    {
+      "BELONGS_TO": "g040um0382",
+      "TYPE": "Nearby",
+      "NEAR_MODIF": "g040um0393",
+      "RADIUS": 4,
+      "HOSTILE": false,
+      "MODIF_ID": "g790um0393"
+    },
+    {
+      "BELONGS_TO": "g040um0382",
+      "TYPE": "Nearby",
+      "NEAR_MODIF": "g201um9372",
+      "RADIUS": 1,
+      "HOSTILE": true,
+      "MODIF_ID": "g951um9372"
+    },
+    {
+      "BELONGS_TO": "g040um0382",
+      "TYPE": "Nearby",
+      "NEAR_MODIF": "g040um0391",
+      "RADIUS": 1,
+      "HOSTILE": true,
+      "MODIF_ID": "g790um0391"
+    },
+    {
+      "TYPE": "EquipmentOccupied",
+      "SLOT": "Banner",
+      "BELONGS_TO": "g006um0044",
+      "MODIF_ID": "g418um0044"
+    },
+    {
+      "TYPE": "EquipmentOccupied",
+      "SLOT": "Banner",
+      "BELONGS_TO": "g000um2305",
+      "MODIF_ID": "g412um2305"
+    },
+    {
+      "TYPE": "EquipmentEmpty",
+      "SLOT": "Banner",
+      "BELONGS_TO": "g040um0428",
+      "MODIF_ID": "g455um0428"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact1",
+      "ITEM_ID": "G000IG9137",
+      "BELONGS_TO": "g040um0438",
+      "MODIF_ID": "g451um0438"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact2",
+      "ITEM_ID": "G000IG9137",
+      "BELONGS_TO": "g040um0438",
+      "MODIF_ID": "g451um0438"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact1",
+      "ITEM_ID": "G001IG0603",
+      "BELONGS_TO": "g040um0254",
+      "MODIF_ID": "g451um0254"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact2",
+      "ITEM_ID": "G001IG0603",
+      "BELONGS_TO": "g040um0254",
+      "MODIF_ID": "g451um0254"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact1",
+      "ITEM_ID": "G001IG0604",
+      "BELONGS_TO": "g040um0254",
+      "MODIF_ID": "g453um0254"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact2",
+      "ITEM_ID": "G001IG0604",
+      "BELONGS_TO": "g040um0254",
+      "MODIF_ID": "g453um0254"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact1",
+      "ITEM_ID": "G000IG2001",
+      "BELONGS_TO": "g040um0227",
+      "MODIF_ID": "g451um0227"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact2",
+      "ITEM_ID": "G000IG2001",
+      "BELONGS_TO": "g040um0227",
+      "MODIF_ID": "g451um0227"
+    },
+    {
+      "TYPE": "OwnTerrain",
+      "BELONGS_TO": "g040um0264",
+      "MODIF_ID": "g453um0264"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact1",
+      "ITEM_ID": "G001IG0045",
+      "BELONGS_TO": "g000um2202",
+      "MODIF_ID": "g413um2202"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact2",
+      "ITEM_ID": "G001IG0045",
+      "BELONGS_TO": "g000um2202",
+      "MODIF_ID": "g413um2202"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact1",
+      "ITEM_ID": "G000IG9137",
+      "BELONGS_TO": "g006um0046",
+      "MODIF_ID": "g417um0046"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact2",
+      "ITEM_ID": "G000IG9137",
+      "BELONGS_TO": "g006um0046",
+      "MODIF_ID": "g417um0046"
+    },
+    {
+      "TYPE": "Ground",
+      "GROUND": "Water",
+      "BELONGS_TO": "g040um0412",
+      "MODIF_ID": "g451um0412"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact1",
+      "ITEM_ID": "G000IG2003",
+      "BELONGS_TO": "g000um2302",
+      "MODIF_ID": "g411um2302"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact2",
+      "ITEM_ID": "G000IG2003",
+      "BELONGS_TO": "g000um2302",
+      "MODIF_ID": "g411um2302"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact1",
+      "ITEM_ID": "G001IG0046",
+      "BELONGS_TO": "g002um0001",
+      "MODIF_ID": "g413um0001"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact2",
+      "ITEM_ID": "G001IG0046",
+      "BELONGS_TO": "g002um0001",
+      "MODIF_ID": "g413um0001"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact1",
+      "ITEM_ID": "G001IG0124",
+      "BELONGS_TO": "g002um0001",
+      "MODIF_ID": "g415um0001"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact2",
+      "ITEM_ID": "G001IG0124",
+      "BELONGS_TO": "g002um0001",
+      "MODIF_ID": "g415um0001"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact1",
+      "ITEM_ID": "G001IG0487",
+      "BELONGS_TO": "g040um0431",
+      "MODIF_ID": "g451um0431"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact2",
+      "ITEM_ID": "G001IG0487",
+      "BELONGS_TO": "g040um0431",
+      "MODIF_ID": "g451um0431"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact1",
+      "ITEM_ID": "G000IG3017",
+      "BELONGS_TO": "g040um0431",
+      "MODIF_ID": "g453um0431"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact2",
+      "ITEM_ID": "G000IG3017",
+      "BELONGS_TO": "g040um0431",
+      "MODIF_ID": "g453um0431"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact1",
+      "ITEM_ID": "G001IG0102",
+      "BELONGS_TO": "g040um0431",
+      "MODIF_ID": "g455um0431"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact2",
+      "ITEM_ID": "G001IG0102",
+      "BELONGS_TO": "g040um0431",
+      "MODIF_ID": "g455um0431"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact1",
+      "ITEM_ID": "G001IG0589",
+      "BELONGS_TO": "g040um0410",
+      "MODIF_ID": "g452um0410"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact2",
+      "ITEM_ID": "G001IG0589",
+      "BELONGS_TO": "g040um0410",
+      "MODIF_ID": "g452um0410"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact1",
+      "ITEM_ID": "G001IG0590",
+      "BELONGS_TO": "g040um0410",
+      "MODIF_ID": "g452um0410"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact2",
+      "ITEM_ID": "G001IG0590",
+      "BELONGS_TO": "g040um0410",
+      "MODIF_ID": "g452um0410"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact1",
+      "ITEM_ID": "G001IG0591",
+      "BELONGS_TO": "g040um0410",
+      "MODIF_ID": "g452um0410"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact2",
+      "ITEM_ID": "G001IG0591",
+      "BELONGS_TO": "g040um0410",
+      "MODIF_ID": "g452um0410"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact1",
+      "ITEM_ID": "G001IG0592",
+      "BELONGS_TO": "g040um0410",
+      "MODIF_ID": "g452um0410"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact2",
+      "ITEM_ID": "G001IG0592",
+      "BELONGS_TO": "g040um0410",
+      "MODIF_ID": "g452um0410"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact1",
+      "ITEM_ID": "G001IG0593",
+      "BELONGS_TO": "g040um0410",
+      "MODIF_ID": "g452um0410"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact2",
+      "ITEM_ID": "G001IG0593",
+      "BELONGS_TO": "g040um0410",
+      "MODIF_ID": "g452um0410"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact1",
+      "ITEM_ID": "G001IG0594",
+      "BELONGS_TO": "g040um0410",
+      "MODIF_ID": "g452um0410"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact2",
+      "ITEM_ID": "G001IG0594",
+      "BELONGS_TO": "g040um0410",
+      "MODIF_ID": "g452um0410"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact1",
+      "ITEM_ID": "G001IG0595",
+      "BELONGS_TO": "g040um0410",
+      "MODIF_ID": "g452um0410"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact2",
+      "ITEM_ID": "G001IG0595",
+      "BELONGS_TO": "g040um0410",
+      "MODIF_ID": "g452um0410"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact1",
+      "ITEM_ID": "G001IG0693",
+      "BELONGS_TO": "g040um0410",
+      "MODIF_ID": "g452um0410"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact2",
+      "ITEM_ID": "G001IG0693",
+      "BELONGS_TO": "g040um0410",
+      "MODIF_ID": "g452um0410"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact1",
+      "ITEM_ID": "G001IG0045",
+      "BELONGS_TO": "g040um0326",
+      "MODIF_ID": "g451um0326"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact2",
+      "ITEM_ID": "G001IG0045",
+      "BELONGS_TO": "g040um0326",
+      "MODIF_ID": "g451um0326"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact1",
+      "ITEM_ID": "G001IG0047",
+      "BELONGS_TO": "g000um2305",
+      "MODIF_ID": "g414um2305"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact2",
+      "ITEM_ID": "G001IG0047",
+      "BELONGS_TO": "g000um2305",
+      "MODIF_ID": "g414um2305"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact1",
+      "ITEM_ID": "G001IG0047",
+      "BELONGS_TO": "g006um0044",
+      "MODIF_ID": "g420um0044"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact2",
+      "ITEM_ID": "G001IG0047",
+      "BELONGS_TO": "g006um0044",
+      "MODIF_ID": "g420um0044"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact1",
+      "ITEM_ID": "G001IG0720",
+      "BELONGS_TO": "g006um0048",
+      "MODIF_ID": "g417um0048"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact2",
+      "ITEM_ID": "G001IG0720",
+      "BELONGS_TO": "g006um0048",
+      "MODIF_ID": "g417um0048"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact1",
+      "ITEM_ID": "G001IG0044",
+      "BELONGS_TO": "g000um7548",
+      "MODIF_ID": "g411um7548"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact2",
+      "ITEM_ID": "G001IG0044",
+      "BELONGS_TO": "g000um7548",
+      "MODIF_ID": "g411um7548"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact1",
+      "ITEM_ID": "G001IG0045",
+      "BELONGS_TO": "g002um0055",
+      "MODIF_ID": "g413um0055"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact2",
+      "ITEM_ID": "G001IG0045",
+      "BELONGS_TO": "g002um0055",
+      "MODIF_ID": "g413um0055"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact1",
+      "ITEM_ID": "G001IG0197",
+      "BELONGS_TO": "g002um0006",
+      "MODIF_ID": "g413um0006"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact2",
+      "ITEM_ID": "G001IG0197",
+      "BELONGS_TO": "g002um0006",
+      "MODIF_ID": "g413um0006"
+    },
+    {
+      "BELONGS_TO": "g040um0099",
+      "TYPE": "ScenarioVariable",
+      "VARIABLE": "DAMAGE1_MULTI",
+      "IGNORED_BY": [
+        "g201um9256",
+        "g201um9255"
+      ],
+      "MODIF_ID": "g612um9256"
+    },
+    {
+      "BELONGS_TO": "g040um0099",
+      "TYPE": "ScenarioVariable",
+      "VARIABLE": "DAMAGE2_MULTI",
+      "IGNORED_BY": [
+        "g201um9257",
+        "g201um9255"
+      ],
+      "MODIF_ID": "g612um9257"
+    },
+    {
+      "BELONGS_TO": "g040um0099",
+      "TYPE": "ScenarioVariable",
+      "VARIABLE": "HEAL1_MULTI",
+      "IGNORED_BY": [
+        "g201um9258",
+        "g201um9255"
+      ],
+      "MODIF_ID": "g612um9258"
+    },
+    {
+      "BELONGS_TO": "g040um0099",
+      "TYPE": "ScenarioVariable",
+      "VARIABLE": "HEAL2_MULTI",
+      "IGNORED_BY": [
+        "g201um9259",
+        "g201um9255"
+      ],
+      "MODIF_ID": "g612um9259"
+    },
+    {
+      "BELONGS_TO": "g040um0099",
+      "TYPE": "ScenarioVariable",
+      "VARIABLE": "POWER1_MULTI",
+      "IGNORED_BY": [
+        "g201um9260",
+        "g201um9255"
+      ],
+      "MODIF_ID": "g612um9260"
+    },
+    {
+      "BELONGS_TO": "g040um0099",
+      "TYPE": "ScenarioVariable",
+      "VARIABLE": "POWER2_MULTI",
+      "IGNORED_BY": [
+        "g201um9261",
+        "g201um9255"
+      ],
+      "MODIF_ID": "g612um9261"
+    },
+    {
+      "BELONGS_TO": "g040um0099",
+      "TYPE": "ScenarioVariable",
+      "VARIABLE": "INITIATIVE_MULTI",
+      "IGNORED_BY": [
+        "g201um9262",
+        "g201um9255"
+      ],
+      "MODIF_ID": "g612um9262"
+    },
+    {
+      "BELONGS_TO": "g040um0099",
+      "TYPE": "ScenarioVariable",
+      "VARIABLE": "ARMOR_FLAT",
+      "IGNORED_BY": [
+        "g201um9263",
+        "g201um9255"
+      ],
+      "MODIF_ID": "g612um9263"
+    },
+    {
+      "BELONGS_TO": "g040um0099",
+      "TYPE": "ScenarioVariable",
+      "VARIABLE": "REGEN_FLAT",
+      "IGNORED_BY": [
+        "g201um9264",
+        "g201um9255"
+      ],
+      "MODIF_ID": "g612um9264"
+    },
+    {
+      "BELONGS_TO": "g040um0099",
+      "TYPE": "ScenarioVariable",
+      "VARIABLE": "NEGOTIATE_FLAT",
+      "IGNORED_BY": [
+        "g201um9265",
+        "g201um9255"
+      ],
+      "MODIF_ID": "g612um9265"
+    },
+    {
+      "BELONGS_TO": "g040um0099",
+      "TYPE": "ScenarioVariable",
+      "VARIABLE": "DRAIN1_FLAT",
+      "IGNORED_BY": [
+        "g201um9266",
+        "g201um9255"
+      ],
+      "MODIF_ID": "g612um9266"
+    },
+    {
+      "BELONGS_TO": "g040um0099",
+      "TYPE": "ScenarioVariable",
+      "VARIABLE": "DRAIN2_FLAT",
+      "IGNORED_BY": [
+        "g201um9267",
+        "g201um9255"
+      ],
+      "MODIF_ID": "g612um9267"
+    },
+    {
+      "BELONGS_TO": "g040um0099",
+      "TYPE": "ScenarioVariable",
+      "VARIABLE": "XPGAIN_MULTI",
+      "IGNORED_BY": [
+        "g201um9268",
+        "g201um9255"
+      ],
+      "MODIF_ID": "g612um9268"
+    },
+    {
+      "BELONGS_TO": "g040um0099",
+      "TYPE": "ScenarioVariable",
+      "VARIABLE": "MOVEMENT_FLAT",
+      "IGNORED_BY": [
+        "g201um9269",
+        "g201um9255"
+      ],
+      "MODIF_ID": "g612um9269"
+    },
+    {
+      "BELONGS_TO": "g040um0099",
+      "TYPE": "ScenarioVariable",
+      "VARIABLE": "SCOUT_FLAT",
+      "IGNORED_BY": [
+        "g201um9270",
+        "g201um9255"
+      ],
+      "MODIF_ID": "g612um9270"
+    },
+    {
+      "BELONGS_TO": "g040um0099",
+      "TYPE": "ScenarioVariable",
+      "VARIABLE": "TRADEDISCOUNT_FLAT",
+      "IGNORED_BY": [
+        "g201um9271",
+        "g201um9255"
+      ],
+      "MODIF_ID": "g612um9271"
+    },
+    {
+      "BELONGS_TO": "g040um0099",
+      "TYPE": "ScenarioVariable",
+      "VARIABLE": "CRITDAMAGE1_FLAT",
+      "IGNORED_BY": [
+        "g201um9272",
+        "g201um9255"
+      ],
+      "MODIF_ID": "g612um9272"
+    },
+    {
+      "BELONGS_TO": "g040um0099",
+      "TYPE": "ScenarioVariable",
+      "VARIABLE": "CRITDAMAGE2_FLAT",
+      "IGNORED_BY": [
+        "g201um9273",
+        "g201um9255"
+      ],
+      "MODIF_ID": "g612um9273"
+    },
+    {
+      "BELONGS_TO": "g040um0099",
+      "TYPE": "ScenarioVariable",
+      "VARIABLE": "CRITPOWER1_FLAT",
+      "IGNORED_BY": [
+        "g201um9274",
+        "g201um9255"
+      ],
+      "MODIF_ID": "g612um9274"
+    },
+    {
+      "BELONGS_TO": "g040um0099",
+      "TYPE": "ScenarioVariable",
+      "VARIABLE": "CRITPOWER2_FLAT",
+      "IGNORED_BY": [
+        "g201um9275",
+        "g201um9255"
+      ],
+      "MODIF_ID": "g612um9275"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact1",
+      "ITEM_ID": "G001IG0603",
+      "BELONGS_TO": "g040um0254",
+      "MODIF_ID": "g455um0254"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact2",
+      "ITEM_ID": "G001IG0603",
+      "BELONGS_TO": "g040um0254",
+      "MODIF_ID": "g455um0254"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact1",
+      "ITEM_ID": "G001IG0604",
+      "BELONGS_TO": "g040um0254",
+      "MODIF_ID": "g457um0254"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Artifact2",
+      "ITEM_ID": "G001IG0604",
+      "BELONGS_TO": "g040um0254",
+      "MODIF_ID": "g457um0254"
+    },
+    {
+      "TYPE": "EquipmentItem",
+      "SLOT": "Tome",
+      "ITEM_ID": "G001IG0423",
+      "BELONGS_TO": "g040um0402",
+      "MODIF_ID": "g453um0402"
+    }
+  ]
+}

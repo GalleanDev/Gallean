@@ -1,0 +1,1096 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "BELONGS_TO": "G000UM7877",
+      "TYPE": "Fortification",
+      "MODIF_ID": "g040um7877"
+    },
+    {
+      "BELONGS_TO": "G000UM9105",
+      "TYPE": "Pick",
+      "MODIF_ID": "g210um9105"
+    },
+    {
+      "BELONGS_TO": "G000UM9105",
+      "TYPE": "Pick",
+      "MODIF_ID": "g220um9105"
+    },
+    {
+      "BELONGS_TO": "G000UM9105",
+      "TYPE": "Pick",
+      "MODIF_ID": "g230um9105"
+    },
+    {
+      "BELONGS_TO": "G000UM9105",
+      "TYPE": "Pick",
+      "MODIF_ID": "g240um9105"
+    },
+    {
+      "BELONGS_TO": "G000UM9105",
+      "TYPE": "Pick",
+      "MODIF_ID": "g250um9105"
+    },
+    {
+      "BELONGS_TO": "G000UM9105",
+      "TYPE": "Pick",
+      "MODIF_ID": "g260um9105"
+    },
+    {
+      "BELONGS_TO": "G000UM9106",
+      "TYPE": "Pick",
+      "MODIF_ID": "g210um9106"
+    },
+    {
+      "BELONGS_TO": "G000UM9106",
+      "TYPE": "Pick",
+      "MODIF_ID": "g220um9106"
+    },
+    {
+      "BELONGS_TO": "G000UM9106",
+      "TYPE": "Pick",
+      "MODIF_ID": "g230um9106"
+    },
+    {
+      "BELONGS_TO": "G000UM9106",
+      "TYPE": "Pick",
+      "MODIF_ID": "g240um9106"
+    },
+    {
+      "BELONGS_TO": "G000UM9106",
+      "TYPE": "Pick",
+      "MODIF_ID": "g250um9106"
+    },
+    {
+      "BELONGS_TO": "G000UM9106",
+      "TYPE": "Pick",
+      "MODIF_ID": "g260um9106"
+    },
+    {
+      "BELONGS_TO": "G000UM9106",
+      "TYPE": "Pick",
+      "MODIF_ID": "g270um9106"
+    },
+    {
+      "BELONGS_TO": "G000UM9106",
+      "TYPE": "Pick",
+      "MODIF_ID": "g280um9106"
+    },
+    {
+      "BELONGS_TO": "G000UM9106",
+      "TYPE": "Pick",
+      "MODIF_ID": "g290um9106"
+    },
+    {
+      "BELONGS_TO": "G000UM9106",
+      "TYPE": "Pick",
+      "MODIF_ID": "g300um9106"
+    },
+    {
+      "BELONGS_TO": "G000UM7962",
+      "TYPE": "Lord",
+      "MODIF_ID": "g010um7962",
+      "LORD_CAT": "Mage"
+    },
+    {
+      "BELONGS_TO": "G000UM7963",
+      "TYPE": "Lord",
+      "MODIF_ID": "g020um7963",
+      "LORD_CAT": "Warrior"
+    },
+    {
+      "BELONGS_TO": "G000UM7964",
+      "TYPE": "Lord",
+      "MODIF_ID": "g030um7964",
+      "LORD_CAT": "Diplomat"
+    },
+    {
+      "BELONGS_TO": "G000UM7974",
+      "TYPE": "Lord",
+      "MODIF_ID": "g010um7974",
+      "LORD_CAT": "Mage"
+    },
+    {
+      "BELONGS_TO": "G000UM8016",
+      "TYPE": "Lord",
+      "MODIF_ID": "g020um8016",
+      "LORD_CAT": "Warrior"
+    },
+    {
+      "BELONGS_TO": "G000UM8139",
+      "TYPE": "Lord",
+      "MODIF_ID": "g030um8139",
+      "LORD_CAT": "Diplomat"
+    },
+    {
+      "BELONGS_TO": "G000UM8149",
+      "TYPE": "Lord",
+      "MODIF_ID": "g030um8149",
+      "LORD_CAT": "Diplomat"
+    },
+    {
+      "BELONGS_TO": "G000UM8150",
+      "TYPE": "Lord",
+      "MODIF_ID": "g030um8150",
+      "LORD_CAT": "Diplomat"
+    },
+    {
+      "BELONGS_TO": "G000UM8151",
+      "TYPE": "Lord",
+      "MODIF_ID": "g030um8151",
+      "LORD_CAT": "Diplomat"
+    },
+    {
+      "BELONGS_TO": "G000UM8152",
+      "TYPE": "Lord",
+      "MODIF_ID": "g030um8152",
+      "LORD_CAT": "Diplomat"
+    },
+    {
+      "BELONGS_TO": "G000UM8154",
+      "TYPE": "Lord",
+      "MODIF_ID": "g030um8154",
+      "LORD_CAT": "Diplomat"
+    },
+    {
+      "BELONGS_TO": "G000UM8155",
+      "TYPE": "Lord",
+      "MODIF_ID": "g030um8155",
+      "LORD_CAT": "Diplomat"
+    },
+    {
+      "BELONGS_TO": "G000UM8156",
+      "TYPE": "Lord",
+      "MODIF_ID": "g020um8156",
+      "LORD_CAT": "Warrior"
+    },
+    {
+      "BELONGS_TO": "G000UM8158",
+      "TYPE": "Lord",
+      "MODIF_ID": "g020um8158",
+      "LORD_CAT": "Warrior"
+    },
+    {
+      "BELONGS_TO": "G000UM8161",
+      "TYPE": "Lord",
+      "MODIF_ID": "g010um8161",
+      "LORD_CAT": "Mage"
+    },
+    {
+      "BELONGS_TO": "G000UM8162",
+      "TYPE": "Lord",
+      "MODIF_ID": "g010um8162",
+      "LORD_CAT": "Mage"
+    },
+    {
+      "BELONGS_TO": "G000UM8170",
+      "TYPE": "Lord",
+      "MODIF_ID": "g030um8170",
+      "LORD_CAT": "Diplomat"
+    },
+    {
+      "BELONGS_TO": "G000UM8173",
+      "TYPE": "Lord",
+      "MODIF_ID": "g010um8173",
+      "LORD_CAT": "Mage"
+    },
+    {
+      "BELONGS_TO": "G000UM8176",
+      "TYPE": "Lord",
+      "MODIF_ID": "g020um8176",
+      "LORD_CAT": "Warrior"
+    },
+    {
+      "BELONGS_TO": "G000UM8209",
+      "TYPE": "Lord",
+      "MODIF_ID": "g010um8209",
+      "LORD_CAT": "Mage"
+    },
+    {
+      "BELONGS_TO": "G000UM8209",
+      "TYPE": "Lord",
+      "MODIF_ID": "g020um8209",
+      "LORD_CAT": "Warrior"
+    },
+    {
+      "BELONGS_TO": "G000UM8209",
+      "TYPE": "Lord",
+      "MODIF_ID": "g030um8209",
+      "LORD_CAT": "Diplomat"
+    },
+    {
+      "BELONGS_TO": "G000UM8284",
+      "TYPE": "Lord",
+      "MODIF_ID": "g010um8284",
+      "LORD_CAT": "Mage"
+    },
+    {
+      "BELONGS_TO": "G000UM8286",
+      "TYPE": "Lord",
+      "MODIF_ID": "g010um8286",
+      "LORD_CAT": "Mage"
+    },
+    {
+      "BELONGS_TO": "G000UM8290",
+      "TYPE": "Lord",
+      "MODIF_ID": "g020um8290",
+      "LORD_CAT": "Warrior"
+    },
+    {
+      "BELONGS_TO": "G000UM8312",
+      "TYPE": "Lord",
+      "MODIF_ID": "g020um8312",
+      "LORD_CAT": "Warrior"
+    },
+    {
+      "BELONGS_TO": "G000UM8313",
+      "TYPE": "Lord",
+      "MODIF_ID": "g020um8313",
+      "LORD_CAT": "Warrior"
+    },
+    {
+      "BELONGS_TO": "G000UM8314",
+      "TYPE": "Lord",
+      "MODIF_ID": "g030um8314",
+      "LORD_CAT": "Diplomat"
+    },
+    {
+      "BELONGS_TO": "G000UM8315",
+      "TYPE": "Lord",
+      "MODIF_ID": "g030um8315",
+      "LORD_CAT": "Diplomat"
+    },
+    {
+      "BELONGS_TO": "G000UM8318",
+      "TYPE": "Lord",
+      "MODIF_ID": "g020um8318",
+      "LORD_CAT": "Warrior"
+    },
+    {
+      "BELONGS_TO": "G000UM8318",
+      "TYPE": "Lord",
+      "MODIF_ID": "g010um8318",
+      "LORD_CAT": "Mage"
+    },
+    {
+      "BELONGS_TO": "G000UM8318",
+      "TYPE": "Lord",
+      "MODIF_ID": "g030um8318",
+      "LORD_CAT": "Diplomat"
+    },
+    {
+      "BELONGS_TO": "G000UM8319",
+      "TYPE": "Lord",
+      "MODIF_ID": "g020um8319",
+      "LORD_CAT": "Warrior"
+    },
+    {
+      "BELONGS_TO": "G000UM8319",
+      "TYPE": "Lord",
+      "MODIF_ID": "g010um8319",
+      "LORD_CAT": "Mage"
+    },
+    {
+      "BELONGS_TO": "G000UM8319",
+      "TYPE": "Lord",
+      "MODIF_ID": "g030um8319",
+      "LORD_CAT": "Diplomat"
+    },
+    {
+      "BELONGS_TO": "G000UM8320",
+      "TYPE": "Lord",
+      "MODIF_ID": "g030um8320",
+      "LORD_CAT": "Diplomat"
+    },
+    {
+      "BELONGS_TO": "G000UM8323",
+      "TYPE": "Lord",
+      "MODIF_ID": "g010um8323",
+      "LORD_CAT": "Mage"
+    },
+    {
+      "BELONGS_TO": "G000UM8326",
+      "TYPE": "Lord",
+      "MODIF_ID": "g020um8326",
+      "LORD_CAT": "Warrior"
+    },
+    {
+      "BELONGS_TO": "G000UM8328",
+      "TYPE": "Terrain",
+      "MODIF_ID": "g100um8328",
+      "TERRAIN": "Heretic"
+    },
+    {
+      "BELONGS_TO": "G000UM8329",
+      "TYPE": "Lord",
+      "MODIF_ID": "g020um8329",
+      "LORD_CAT": "Warrior"
+    },
+    {
+      "BELONGS_TO": "G000UM8329",
+      "TYPE": "Lord",
+      "MODIF_ID": "g010um8329",
+      "LORD_CAT": "Mage"
+    },
+    {
+      "BELONGS_TO": "G000UM8329",
+      "TYPE": "Lord",
+      "MODIF_ID": "g030um8329",
+      "LORD_CAT": "Diplomat"
+    },
+    {
+      "BELONGS_TO": "G000UM8330",
+      "TYPE": "Lord",
+      "MODIF_ID": "g020um8330",
+      "LORD_CAT": "Warrior"
+    },
+    {
+      "BELONGS_TO": "G000UM8330",
+      "TYPE": "Lord",
+      "MODIF_ID": "g010um8330",
+      "LORD_CAT": "Mage"
+    },
+    {
+      "BELONGS_TO": "G000UM8330",
+      "TYPE": "Lord",
+      "MODIF_ID": "g030um8330",
+      "LORD_CAT": "Diplomat"
+    },
+    {
+      "BELONGS_TO": "G000UM8331",
+      "TYPE": "Lord",
+      "MODIF_ID": "g010um8331",
+      "LORD_CAT": "Mage"
+    },
+    {
+      "BELONGS_TO": "G000UM8331",
+      "TYPE": "Lord",
+      "MODIF_ID": "g020um8331",
+      "LORD_CAT": "Warrior"
+    },
+    {
+      "BELONGS_TO": "G000UM8331",
+      "TYPE": "Lord",
+      "MODIF_ID": "g030um8331",
+      "LORD_CAT": "Diplomat"
+    },
+    {
+      "BELONGS_TO": "G000UM8332",
+      "TYPE": "Lord",
+      "MODIF_ID": "g010um8332",
+      "LORD_CAT": "Mage"
+    },
+    {
+      "BELONGS_TO": "G000UM8332",
+      "TYPE": "Lord",
+      "MODIF_ID": "g020um8332",
+      "LORD_CAT": "Warrior"
+    },
+    {
+      "BELONGS_TO": "G000UM8332",
+      "TYPE": "Lord",
+      "MODIF_ID": "g030um8332",
+      "LORD_CAT": "Diplomat"
+    },
+    {
+      "BELONGS_TO": "G000UM8333",
+      "TYPE": "Lord",
+      "MODIF_ID": "g030um8333",
+      "LORD_CAT": "Diplomat"
+    },
+    {
+      "BELONGS_TO": "G000UM8334",
+      "TYPE": "Lord",
+      "MODIF_ID": "g030um8334",
+      "LORD_CAT": "Diplomat"
+    },
+    {
+      "BELONGS_TO": "G000UM8337",
+      "TYPE": "Lord",
+      "MODIF_ID": "g020um8337",
+      "LORD_CAT": "Warrior"
+    },
+    {
+      "BELONGS_TO": "G000UM8338",
+      "TYPE": "Lord",
+      "MODIF_ID": "g020um8338",
+      "LORD_CAT": "Warrior"
+    },
+    {
+      "BELONGS_TO": "G000UM8350",
+      "TYPE": "Lord",
+      "MODIF_ID": "g020um8350",
+      "LORD_CAT": "Warrior"
+    },
+    {
+      "BELONGS_TO": "G000UM8351",
+      "TYPE": "Lord",
+      "MODIF_ID": "g020um8351",
+      "LORD_CAT": "Warrior"
+    },
+    {
+      "BELONGS_TO": "G000UM8352",
+      "TYPE": "Lord",
+      "MODIF_ID": "g010um8352",
+      "LORD_CAT": "Mage"
+    },
+    {
+      "BELONGS_TO": "G000UM8353",
+      "TYPE": "Lord",
+      "MODIF_ID": "g010um8353",
+      "LORD_CAT": "Mage"
+    },
+    {
+      "BELONGS_TO": "G000UM8354",
+      "TYPE": "Lord",
+      "MODIF_ID": "g030um8354",
+      "LORD_CAT": "Diplomat"
+    },
+    {
+      "BELONGS_TO": "G000UM8355",
+      "TYPE": "Lord",
+      "MODIF_ID": "g030um8355",
+      "LORD_CAT": "Diplomat"
+    },
+    {
+      "BELONGS_TO": "G000UM8358",
+      "TYPE": "Lord",
+      "MODIF_ID": "g020um8358",
+      "LORD_CAT": "Warrior"
+    },
+    {
+      "BELONGS_TO": "G000UM8367",
+      "TYPE": "Lord",
+      "MODIF_ID": "g020um8367",
+      "LORD_CAT": "Warrior"
+    },
+    {
+      "BELONGS_TO": "G000UM8367",
+      "TYPE": "Lord",
+      "MODIF_ID": "g010um8367",
+      "LORD_CAT": "Mage"
+    },
+    {
+      "BELONGS_TO": "G000UM8367",
+      "TYPE": "Lord",
+      "MODIF_ID": "g030um8367",
+      "LORD_CAT": "Diplomat"
+    },
+    {
+      "BELONGS_TO": "G000UM8368",
+      "TYPE": "Lord",
+      "MODIF_ID": "g020um8368",
+      "LORD_CAT": "Warrior"
+    },
+    {
+      "BELONGS_TO": "G000UM8368",
+      "TYPE": "Lord",
+      "MODIF_ID": "g010um8368",
+      "LORD_CAT": "Mage"
+    },
+    {
+      "BELONGS_TO": "G000UM8368",
+      "TYPE": "Lord",
+      "MODIF_ID": "g030um8368",
+      "LORD_CAT": "Diplomat"
+    },
+    {
+      "BELONGS_TO": "G000UM8369",
+      "TYPE": "Lord",
+      "MODIF_ID": "g010um8369",
+      "LORD_CAT": "Mage"
+    },
+    {
+      "BELONGS_TO": "G000UM8369",
+      "TYPE": "Lord",
+      "MODIF_ID": "g020um8369",
+      "LORD_CAT": "Warrior"
+    },
+    {
+      "BELONGS_TO": "G000UM8369",
+      "TYPE": "Lord",
+      "MODIF_ID": "g030um8369",
+      "LORD_CAT": "Diplomat"
+    },
+    {
+      "BELONGS_TO": "G000UM8371",
+      "TYPE": "Lord",
+      "MODIF_ID": "g030um8371",
+      "LORD_CAT": "Diplomat"
+    },
+    {
+      "BELONGS_TO": "G000UM8372",
+      "TYPE": "Lord",
+      "MODIF_ID": "g030um8372",
+      "LORD_CAT": "Diplomat"
+    },
+    {
+      "BELONGS_TO": "G000UM8375",
+      "TYPE": "Lord",
+      "MODIF_ID": "g020um8375",
+      "LORD_CAT": "Warrior"
+    },
+    {
+      "BELONGS_TO": "G000UM8375",
+      "TYPE": "Lord",
+      "MODIF_ID": "g010um8375",
+      "LORD_CAT": "Mage"
+    },
+    {
+      "BELONGS_TO": "G000UM8375",
+      "TYPE": "Lord",
+      "MODIF_ID": "g030um8375",
+      "LORD_CAT": "Diplomat"
+    },
+    {
+      "BELONGS_TO": "G000UM8377",
+      "TYPE": "Lord",
+      "MODIF_ID": "g020um8377",
+      "LORD_CAT": "Warrior"
+    },
+    {
+      "BELONGS_TO": "G000UM8377",
+      "TYPE": "Lord",
+      "MODIF_ID": "g010um8377",
+      "LORD_CAT": "Mage"
+    },
+    {
+      "BELONGS_TO": "G000UM8377",
+      "TYPE": "Lord",
+      "MODIF_ID": "g030um8377",
+      "LORD_CAT": "Diplomat"
+    },
+    {
+      "BELONGS_TO": "G000UM8378",
+      "TYPE": "Lord",
+      "MODIF_ID": "g020um8378",
+      "LORD_CAT": "Warrior"
+    },
+    {
+      "BELONGS_TO": "G000UM8378",
+      "TYPE": "Lord",
+      "MODIF_ID": "g010um8378",
+      "LORD_CAT": "Mage"
+    },
+    {
+      "BELONGS_TO": "G000UM8378",
+      "TYPE": "Lord",
+      "MODIF_ID": "g030um8378",
+      "LORD_CAT": "Diplomat"
+    },
+    {
+      "BELONGS_TO": "G000UM8379",
+      "TYPE": "Lord",
+      "MODIF_ID": "g010um8379",
+      "LORD_CAT": "Mage"
+    },
+    {
+      "BELONGS_TO": "G000UM8380",
+      "TYPE": "Lord",
+      "MODIF_ID": "g010um8380",
+      "LORD_CAT": "Mage"
+    },
+    {
+      "BELONGS_TO": "G000UM8381",
+      "TYPE": "Lord",
+      "MODIF_ID": "g030um8381",
+      "LORD_CAT": "Diplomat"
+    },
+    {
+      "BELONGS_TO": "G000UM8382",
+      "TYPE": "Lord",
+      "MODIF_ID": "g030um8382",
+      "LORD_CAT": "Diplomat"
+    },
+    {
+      "BELONGS_TO": "G000UM8385",
+      "TYPE": "Lord",
+      "MODIF_ID": "g020um8385",
+      "LORD_CAT": "Warrior"
+    },
+    {
+      "BELONGS_TO": "G000UM8386",
+      "TYPE": "Lord",
+      "MODIF_ID": "g020um8386",
+      "LORD_CAT": "Warrior"
+    },
+    {
+      "BELONGS_TO": "G000UM8414",
+      "TYPE": "Lord",
+      "MODIF_ID": "g020um8414",
+      "LORD_CAT": "Warrior"
+    },
+    {
+      "BELONGS_TO": "G000UM8418",
+      "TYPE": "Lord",
+      "MODIF_ID": "g030um8418",
+      "LORD_CAT": "Diplomat"
+    },
+    {
+      "BELONGS_TO": "G000UM8419",
+      "TYPE": "Lord",
+      "MODIF_ID": "g030um8419",
+      "LORD_CAT": "Diplomat"
+    },
+    {
+      "BELONGS_TO": "G000UM8514",
+      "TYPE": "Lord",
+      "MODIF_ID": "g020um8514",
+      "LORD_CAT": "Warrior"
+    },
+    {
+      "BELONGS_TO": "G000UM8524",
+      "TYPE": "Lord",
+      "MODIF_ID": "g020um8524",
+      "LORD_CAT": "Warrior"
+    },
+    {
+      "BELONGS_TO": "G000UM8527",
+      "TYPE": "Lord",
+      "MODIF_ID": "g030um8527",
+      "LORD_CAT": "Diplomat"
+    },
+    {
+      "BELONGS_TO": "G000UM8530",
+      "TYPE": "Lord",
+      "MODIF_ID": "g010um8530",
+      "LORD_CAT": "Mage"
+    },
+    {
+      "BELONGS_TO": "G000UM8623",
+      "TYPE": "Lord",
+      "MODIF_ID": "g020um8623",
+      "LORD_CAT": "Warrior"
+    },
+    {
+      "BELONGS_TO": "G000UM8673",
+      "TYPE": "Ground",
+      "MODIF_ID": "g050um8673",
+      "GROUND": "Forest"
+    },
+    {
+      "BELONGS_TO": "G000UM8691",
+      "TYPE": "Pick",
+      "MODIF_ID": "g210um8691"
+    },
+    {
+      "BELONGS_TO": "G000UM8691",
+      "TYPE": "Pick",
+      "MODIF_ID": "g220um8691"
+    },
+    {
+      "BELONGS_TO": "G000UM8691",
+      "TYPE": "Pick",
+      "MODIF_ID": "g230um8691"
+    },
+    {
+      "BELONGS_TO": "G000UM8691",
+      "TYPE": "Pick",
+      "MODIF_ID": "g240um8691"
+    },
+    {
+      "BELONGS_TO": "G000UM8691",
+      "TYPE": "Pick",
+      "MODIF_ID": "g250um8691"
+    },
+    {
+      "BELONGS_TO": "G000UM8691",
+      "TYPE": "Pick",
+      "MODIF_ID": "g260um8691"
+    },
+    {
+      "BELONGS_TO": "G000UM8692",
+      "TYPE": "Pick",
+      "MODIF_ID": "g210um8692"
+    },
+    {
+      "BELONGS_TO": "G000UM8692",
+      "TYPE": "Pick",
+      "MODIF_ID": "g220um8692"
+    },
+    {
+      "BELONGS_TO": "G000UM8692",
+      "TYPE": "Pick",
+      "MODIF_ID": "g230um8692"
+    },
+    {
+      "BELONGS_TO": "G000UM8692",
+      "TYPE": "Pick",
+      "MODIF_ID": "g240um8692"
+    },
+    {
+      "BELONGS_TO": "G000UM8692",
+      "TYPE": "Pick",
+      "MODIF_ID": "g250um8692"
+    },
+    {
+      "BELONGS_TO": "G000UM8692",
+      "TYPE": "Pick",
+      "MODIF_ID": "g260um8692"
+    },
+    {
+      "BELONGS_TO": "G000UM8692",
+      "TYPE": "Pick",
+      "MODIF_ID": "g270um8692"
+    },
+    {
+      "BELONGS_TO": "G000UM8692",
+      "TYPE": "Pick",
+      "MODIF_ID": "g280um8692"
+    },
+    {
+      "BELONGS_TO": "G000UM8692",
+      "TYPE": "Pick",
+      "MODIF_ID": "g290um8692"
+    },
+    {
+      "BELONGS_TO": "G000UM8692",
+      "TYPE": "Pick",
+      "MODIF_ID": "g300um8692"
+    },
+    {
+      "BELONGS_TO": "G000UM8755",
+      "TYPE": "Ground",
+      "MODIF_ID": "g050um8755",
+      "GROUND": "Forest"
+    },
+    {
+      "BELONGS_TO": "G000UM8756",
+      "TYPE": "Fortification",
+      "MODIF_ID": "g040um8756"
+    },
+    {
+      "BELONGS_TO": "G000UM8757",
+      "TYPE": "Fortification",
+      "MODIF_ID": "g040um8757"
+    },
+    {
+      "BELONGS_TO": "G000UM8757",
+      "TYPE": "Ruin",
+      "MODIF_ID": "g310um8757"
+    },
+    {
+      "BELONGS_TO": "G000UM8757",
+      "TYPE": "NearbyFortification",
+      "MODIF_ID": "g320um8757",
+      "RADIUS": 1
+    },
+    {
+      "BELONGS_TO": "G000UM8757",
+      "TYPE": "NearbyRuin",
+      "MODIF_ID": "g330um8757",
+      "RADIUS": 1
+    },
+    {
+      "BELONGS_TO": "G000UM8758",
+      "TYPE": "Ground",
+      "MODIF_ID": "g050um8758",
+      "GROUND": "Forest"
+    },
+    {
+      "BELONGS_TO": "G000UM8767",
+      "TYPE": "Terrain",
+      "MODIF_ID": "g090um8767",
+      "TERRAIN": "Dwarf"
+    },
+    {
+      "BELONGS_TO": "G000UM8768",
+      "TYPE": "Ground",
+      "MODIF_ID": "g050um8768",
+      "GROUND": "Forest"
+    },
+    {
+      "BELONGS_TO": "G000UM8769",
+      "TYPE": "Ground",
+      "MODIF_ID": "g060um8769",
+      "GROUND": "Water"
+    },
+    {
+      "BELONGS_TO": "G000UM8771",
+      "TYPE": "Fortification",
+      "MODIF_ID": "g040um8771"
+    },
+    {
+      "BELONGS_TO": "G000UM8772",
+      "TYPE": "NearbyRuin",
+      "MODIF_ID": "g330um8772",
+      "RADIUS": 1
+    },
+    {
+      "BELONGS_TO": "G000UM8775",
+      "TYPE": "Fortification",
+      "MODIF_ID": "g040um8775"
+    },
+    {
+      "BELONGS_TO": "G000UM8779",
+      "TYPE": "Ground",
+      "MODIF_ID": "g060um8779",
+      "GROUND": "Water"
+    },
+    {
+      "BELONGS_TO": "G000UM8779",
+      "TYPE": "Ground",
+      "MODIF_ID": "g050um8779",
+      "GROUND": "Forest"
+    },
+    {
+      "BELONGS_TO": "G000UM8798",
+      "TYPE": "Terrain",
+      "MODIF_ID": "g090um8798",
+      "TERRAIN": "Dwarf"
+    },
+    {
+      "BELONGS_TO": "G000UM8798",
+      "TYPE": "Terrain",
+      "MODIF_ID": "g080um8798",
+      "TERRAIN": "Human"
+    },
+    {
+      "BELONGS_TO": "G000UM8798",
+      "TYPE": "Terrain",
+      "MODIF_ID": "g100um8798",
+      "TERRAIN": "Heretic"
+    },
+    {
+      "BELONGS_TO": "G000UM8798",
+      "TYPE": "Terrain",
+      "MODIF_ID": "g130um8798",
+      "TERRAIN": "Elf"
+    },
+    {
+      "BELONGS_TO": "G000UM8798",
+      "TYPE": "Terrain",
+      "MODIF_ID": "g110um8798",
+      "TERRAIN": "Undead"
+    },
+    {
+      "BELONGS_TO": "G000UM8883",
+      "TYPE": "Pick",
+      "MODIF_ID": "g210um8883"
+    },
+    {
+      "BELONGS_TO": "G000UM8883",
+      "TYPE": "Pick",
+      "MODIF_ID": "g220um8883"
+    },
+    {
+      "BELONGS_TO": "G000UM8883",
+      "TYPE": "Pick",
+      "MODIF_ID": "g230um8883"
+    },
+    {
+      "BELONGS_TO": "G000UM8896",
+      "TYPE": "Terrain",
+      "MODIF_ID": "g100um8896",
+      "TERRAIN": "Heretic"
+    },
+    {
+      "BELONGS_TO": "G000UM8949",
+      "TYPE": "Ground",
+      "MODIF_ID": "g060um8949",
+      "GROUND": "Water"
+    },
+    {
+      "BELONGS_TO": "G000UM8950",
+      "TYPE": "Ground",
+      "MODIF_ID": "g060um8950",
+      "GROUND": "Water"
+    },
+    {
+      "BELONGS_TO": "G000UM8978",
+      "TYPE": "Position",
+      "MODIF_ID": "g140um8978",
+      "POSITION": 0
+    },
+    {
+      "BELONGS_TO": "G000UM8978",
+      "TYPE": "Position",
+      "MODIF_ID": "g160um8978",
+      "POSITION": 2
+    },
+    {
+      "BELONGS_TO": "G000UM8978",
+      "TYPE": "Position",
+      "MODIF_ID": "g180um8978",
+      "POSITION": 4
+    },
+    {
+      "BELONGS_TO": "G000UM8978",
+      "TYPE": "Position",
+      "MODIF_ID": "g150um8978",
+      "POSITION": 1
+    },
+    {
+      "BELONGS_TO": "G000UM8978",
+      "TYPE": "Position",
+      "MODIF_ID": "g170um8978",
+      "POSITION": 3
+    },
+    {
+      "BELONGS_TO": "G000UM8978",
+      "TYPE": "Position",
+      "MODIF_ID": "g190um8978",
+      "POSITION": 5
+    },
+    {
+      "BELONGS_TO": "G001UM0002",
+      "TYPE": "Position",
+      "MODIF_ID": "g171um0002",
+      "POSITION": 3
+    },
+    {
+      "BELONGS_TO": "G001UM0002",
+      "TYPE": "Position",
+      "MODIF_ID": "g191um0002",
+      "POSITION": 5
+    },
+    {
+      "BELONGS_TO": "G001UM0002",
+      "TYPE": "Position",
+      "MODIF_ID": "g151um0002",
+      "POSITION": 1
+    },
+    {
+      "BELONGS_TO": "G001UM0003",
+      "TYPE": "Position",
+      "MODIF_ID": "g171um0003",
+      "POSITION": 3
+    },
+    {
+      "BELONGS_TO": "G001UM0003",
+      "TYPE": "Position",
+      "MODIF_ID": "g191um0003",
+      "POSITION": 5
+    },
+    {
+      "BELONGS_TO": "G001UM0003",
+      "TYPE": "Position",
+      "MODIF_ID": "g151um0003",
+      "POSITION": 1
+    },
+    {
+      "BELONGS_TO": "G001UM0031",
+      "TYPE": "Position",
+      "MODIF_ID": "g141um0031",
+      "POSITION": 0
+    },
+    {
+      "BELONGS_TO": "G001UM0031",
+      "TYPE": "Position",
+      "MODIF_ID": "g161um0031",
+      "POSITION": 2
+    },
+    {
+      "BELONGS_TO": "G001UM0031",
+      "TYPE": "Position",
+      "MODIF_ID": "g181um0031",
+      "POSITION": 4
+    },
+    {
+      "BELONGS_TO": "G001UM0034",
+      "TYPE": "Position",
+      "MODIF_ID": "g161um0034",
+      "POSITION": 2
+    },
+    {
+      "BELONGS_TO": "G001UM0034",
+      "TYPE": "Position",
+      "MODIF_ID": "g171um0034",
+      "POSITION": 3
+    },
+    {
+      "BELONGS_TO": "G001UM0038",
+      "TYPE": "Fortification",
+      "MODIF_ID": "g041um0038"
+    },
+    {
+      "BELONGS_TO": "G001UM0038",
+      "TYPE": "Ruin",
+      "MODIF_ID": "g311um0038"
+    },
+    {
+      "BELONGS_TO": "G001UM0038",
+      "TYPE": "NearbyFortification",
+      "MODIF_ID": "g321um0038",
+      "RADIUS": 1
+    },
+    {
+      "BELONGS_TO": "G001UM0038",
+      "TYPE": "NearbyRuin",
+      "MODIF_ID": "g331um0038",
+      "RADIUS": 1
+    },
+    {
+      "BELONGS_TO": "G001UM0041",
+      "TYPE": "Position",
+      "MODIF_ID": "g161um0041",
+      "POSITION": 2
+    },
+    {
+      "BELONGS_TO": "G001UM0041",
+      "TYPE": "Position",
+      "MODIF_ID": "g171um0041",
+      "POSITION": 3
+    },
+    {
+      "BELONGS_TO": "G001UM0051",
+      "TYPE": "NearbyRuin",
+      "MODIF_ID": "g331um0051",
+      "RADIUS": 1
+    },
+    {
+      "BELONGS_TO": "G001UM0051",
+      "TYPE": "NearbyFortification",
+      "MODIF_ID": "g321um0051",
+      "RADIUS": 1
+    },
+    {
+      "BELONGS_TO": "G001UM0056",
+      "TYPE": "Ground",
+      "MODIF_ID": "g061um0056",
+      "GROUND": "Water"
+    },
+    {
+      "BELONGS_TO": "G000UM9113",
+      "TYPE": "Terrain",
+      "MODIF_ID": "g110um9113",
+      "TERRAIN": "Undead"
+    },
+    {
+      "BELONGS_TO": "G000UM9113",
+      "TYPE": "Terrain",
+      "MODIF_ID": "g080um9113",
+      "TERRAIN": "Human"
+    },
+    {
+      "BELONGS_TO": "G000UM9113",
+      "TYPE": "Terrain",
+      "MODIF_ID": "g090um9113",
+      "TERRAIN": "Dwarf"
+    },
+    {
+      "BELONGS_TO": "G000UM9113",
+      "TYPE": "Terrain",
+      "MODIF_ID": "g100um9113",
+      "TERRAIN": "Heretic"
+    },
+    {
+      "BELONGS_TO": "G000UM9113",
+      "TYPE": "Terrain",
+      "MODIF_ID": "g120um9113",
+      "TERRAIN": "Neutral"
+    },
+    {
+      "BELONGS_TO": "G000UM9113",
+      "TYPE": "Terrain",
+      "MODIF_ID": "g130um9113",
+      "TERRAIN": "Elf"
+    },
+    {
+      "BELONGS_TO": "G001UM0075",
+      "TYPE": "Terrain",
+      "MODIF_ID": "g111um0075",
+      "TERRAIN": "Undead"
+    }
+  ]
+}

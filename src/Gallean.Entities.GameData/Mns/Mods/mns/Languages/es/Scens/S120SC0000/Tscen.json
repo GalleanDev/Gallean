@@ -1,0 +1,1678 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120LO0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Capital",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120LO0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "tierra sur de las legiones",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120LO0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "tierra norte de las legiones",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120LO0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mago",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120LO0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "pergamino de Wotan",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120LO0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "mensajero",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120LO0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "entrar ciudad en llamas",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120LO0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "ayudar al castillo kirran",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120LO0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "lobos genera. se",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120LO000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "lobos genera. so",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120LO000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "lobos genera. no",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120LO000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "lobos genera. ne",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120LO000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "mensajero2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120LO000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "genera. no muertos cerca",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120LO000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "genera. legiones cercanas",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120LO0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "genera. al sur",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120LO0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "araña genera.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120RU0000",
+      "ID_STRING": "TITLE",
+      "TEXT": "Torre vieja",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120RU0001",
+      "ID_STRING": "TITLE",
+      "TEXT": "Rigoste",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120RU0002",
+      "ID_STRING": "TITLE",
+      "TEXT": "Casa vieja",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120RU0003",
+      "ID_STRING": "TITLE",
+      "TEXT": "Odil",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120RU0004",
+      "ID_STRING": "TITLE",
+      "TEXT": "Gyzar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120RU0005",
+      "ID_STRING": "TITLE",
+      "TEXT": "Templo antiguo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120RU0006",
+      "ID_STRING": "TITLE",
+      "TEXT": "Ermita en ruinas",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120RU0007",
+      "ID_STRING": "TITLE",
+      "TEXT": "Rygelle",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120FT0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Runia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120FT0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Han'kuris",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120FT0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Castillo de Roca",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120FT0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ghatt",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120FT0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zigur",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120FT0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gardor",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120FT0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Baccur",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120FT0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Adzurat",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120FT0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Fuerte Freiden",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120FT000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Whitby",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120FT000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Xraelle",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120FT000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Castillo de Kiran",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120FT000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Grech",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120SR000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Resistencia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120TM0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mago",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120TM0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "batidor",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120TM0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "genera. lobo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120TM0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Fulrad",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120TM0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Araña gigante",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120TM0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lobo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120TM0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lobo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120TM0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lobo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120TM0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Bárbaros",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120TM0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Jefe bárbaro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120TM000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Jefe bárbaro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120TM000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Campeón orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120TM000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Campeón orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120TM000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Campeón orco3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Brodulf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Begrezen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dhagoth",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0017",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zaorish",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0021",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Araña gigante",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0033",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lancero",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0035",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lancero",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0037",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Escudero",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0038",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mago",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0044",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Bandido",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN005c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Defensor de la fe",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0071",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Escudero",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120PL0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Neutrales",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120PL0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ninguna descripción de raza",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120PL0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Calderic",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120PL0009",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Supremo señor de los clanes enanos, es conocido por su fuerza en la batalla y su valor frente a enemigos superiores. Una vez luchó siete días con sus siete noches contra el poderoso dragón rojo Arfuruzún, a quién finalmente derrotó.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120PL000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Maurezen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120PL000a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Cualquier niño tiembla al oír su nombre infame. Esta señora del infierno es conocida por su sed de sangre y crueldad. Se dice que una vez devoró 1000 esclavos en un banquete dado por Bethrezen por una victoria contra el reino de la luz.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120PL000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zygreal",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120PL000b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Conocido en sus tiempos por ser el discípulo más poderoso de la magia negra, murió a manos del inquisidor Vorgel, quien terminó con su reinado de terror. Ahora ha resucitado como no muerto para subyugar a todos los mortales a su voluntad.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00aa",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Troll",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00ac",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ogro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00ae",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00b5",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Campeón orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00b7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Sirena",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00b9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Campeón orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00ba",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00be",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ogro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00c0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00c4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Troll",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00c8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00cd",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Bandido líder",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00d1",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lobo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00d3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lobo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00d8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Bandido líder",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00d9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Bandido",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00dd",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Jefe bárbaro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00df",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lobo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00e2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lancero",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00e7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Jefe bárbaro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00ea",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00ef",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Campeón orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00f3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Jefe bárbaro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00f9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Bandido líder",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN00fc",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Bandido",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0100",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lobo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0101",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lobo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0103",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Bandido líder",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0108",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Hombre lagarto",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN010b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Hombre lagarto",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN010e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lobo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0111",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lobo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0112",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Bandido",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0115",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Hombre lagarto",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0116",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Hombre lagarto",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0117",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lancero",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN011d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lancero",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0122",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lancero",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0129",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Hombre lagarto",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN013f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lobo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0146",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0148",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lobo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0149",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lobo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0150",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lobo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0157",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN015c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lobo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN015e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lobo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0160",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lobo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0163",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lobo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0165",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN016e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0170",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0175",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0178",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN017f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ogro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0181",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Señor de los elfos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0185",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Bandido",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN018a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Campeón orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN018e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Bandido líder",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0191",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Bandido líder",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0195",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lancero",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0199",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kraken",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN019b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Hombre lagarto",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "i portento encuentra pergamino",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Guardián del conocimiento\n\"¡Un pergamino... Es un mensaje escrito por la mano de Wotan!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Guardián del conocimiento\n\"¡Está escrito en oro puro! Y esto es lo que dicen las maravillosas letras: 'Wotan no puede gobernar si nadie le escucha. \rEscucha el portento por el que refulge el ocaso.'\n¿Que significará? Sigue...\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Guardián del conocimiento\n\"Cuando las runas se olviden \ry las bestias aprovechen viejos favores.\rTierras malditas por el hereje, muertos caminan e infernales dejan la tierra. Dios nada puede hacer; su reinado se olvida. Tras el olvido llega el Ragnarok.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Guardián del conocimiento\r\n\"¿Qué puede significar esto? dios no puede actuar... Wotan en el olvido... Ragnarok... ¡El Crepúsculo de los dioses! ¡Esto convencerá a la Reina de nuestros deberes espirituales! Iré a verla.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Día 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Yataa'Halli\n\"Hemos de unirnos frente a los peligros externos. Los batidores me avisaron de los ejércitos infernales al sur y los no muertos al norte. ¡Nuestra nación está atrapada entre tales amenazas! Pero no temáis, los enanos son fuertes con Wotan.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Guardia del Rey \n\"Cuidado, las montañas están infectadas de lobos... ¡Una manada de esas criaturas es capaz de vencer incluso a un grupo de vuestra fuerza!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "día 5",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Enano\n\"La última vez que Mortis despertó a los muertos fue para acabar con nuestro Rey Sturmir. Se cobró la venganza de la muerte de su compañero, Gallean, a manos de Wotan. ¿Y ahora? ¿Qué odio arde ahora en su espantosa mente?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "i mensaje legiones sur",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ballestero\n\"Gymner, hermano de nuestra buena reina, murió evitando que el ejército infernal llegara hasta nosotros... pero, ay, se ha abierto una brecha en la carcel que mantenía a Bethrezen cautivo.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Alquimista\n\"¡Parece que Yataa'Halli posee el mismo valor que su hermano Gymmer!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "i mensaje legiones norte",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ballestero\n\"Gymner, hermano de nuestra buena reina, murió evitando que el ejército infernal llegara hasta nosotros... pero, ay, se ha abierto una brecha en la carcel que mantenía a Bethrezen cautivo.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Alquimista\n\"¡Parece que Yataa'Halli posee el mismo valor que su hermano Gymmer!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "día 3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Guardián del conocimiento\r\"Reina Yataa'Halli, alteza. Debemos hacer planes en honor a Wotan, pues nuestros 10 años de descuido deben repararse! No es a través de la guerra sino de los ritos como podemos asegurar nuestra posición en este reino.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Yataa'Halli\n\"Las luchas terrenales son lo más importante ahora, Maestros del Saber. ¡Imposible una expedición a los terrenos ceremoniales, pues nos adentraría en territorio enemigo! ¡No enviaré a mi gente en este momento!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Guardián del conocimiento\n\"Como desees.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "poseer Zigur",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Campesino\n\"Gracias por derrotar a esas antinaturales criaturas... ¡Nuestra única opción para sobrevivir era escondernos!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "poseer Adzurat",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0008",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Escudero\n\"¡Mi ciudad ha sido saqueada! Mi gente se ha ido... Probablemente habrán huido, los muy cobardes. Afortunadamente, Mortis no tiene interés alguno en la cultura humana. ¡Mis obras de arte y mis tapices de tierras lejanas no han sufrido daños!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0008",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Escudero \n\"Por favor, tomad esto... Sana a aquellos que están cansados.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "poseer Castillo Kiran",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Guerrero\n\"Esta ciudad está segura y bien protegida... Pero me pregunto si quizás sus habitantes podrían haber ayudado en nuestra causa. También estaban sufriendo la ira de Mortis.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "poseer Fuerte Freiden",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV000a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Lanzador de hachas\n\"Esta ciudad es grande. ¡Lo que podríamos hacer con una fortaleza de este tamaño!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "poseer Baccur",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Novicia\n\"¡No hay ni un alma! Ni siquiera un perro callejero... ¡Todo el lugar ha sido quemado, el suelo de piedra todavía está caliente!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "poseer Xraelle",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mago\n\"¡Socorro! ¡Desatadme! ¡Estoy atrapado! Ah - gracias, hermanos. Ninguno de mis camaradas sobrevivió; ninguno tenía mi habilidad para evitar la detección, gracias al uso de la magia, por supuesto.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mago\n\"Te lo agradezco, deja que te ayude.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "i mensajero",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ingeniero\n\"¡Tengo que irme! Oigo el ruido de cascos en los adoquines... Una visión... viene la Valquiria...\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Guardia del Rey\r\"¿Qué estás diciendo? ¡Habla claro! Estás temblando, ¿qué te ha asustado así?\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ingeniero\n\"Me voy... Por favor, ve al sur... Y por la estatua de Ymir... Me llegó una visión, estaba asustado. No puedo volver... No... ¡no puedo! Pero el regalo de la Valquiria... ¡está aquí!\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "i ayuda castillo kirran",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV000f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Lancero\n\"¡Enanos, ayudadnos! Los no muertos han revivido a las arañas gigantes... ¡Y son una amenaza tanto para nuestra ciudad como para la vuestra!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "i traic. 1 kirran",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "i traic. 3 kirran",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "i traic. 2 kirran",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "i transformar 20",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0019",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Yataa'Halli\n\"Estamos progresando. ¡Los infernales están empezando a sentir cuál es la fuerza de los enanos! Seguid invadiendo su terreno para que finalmente podamos honrar a Wotan. Una vez superado el peligro mortal, hete aquí que surge uno espiritual.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV001a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "i si enfrenta al Guardián del conocimiento",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Guardián del conocimiento\n\"Yataa'Halli, tengo un pergamino escrito por la mano de Wotan. ¡El Ragnarok está cerca! Wotan lo confirma en este augurio. ¡Necesita nuestra fuerza!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Yataa'Halli\n\"¿Cómo podemos los mortales ayudar a los dioses? ¡Son la fuente de nuestra fuerza, nos dan la vida!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Guardián del conocimiento\n\"Si me permite decirlo, veo que la relación de Wotan para con nosotros no es tan sencilla, alteza. Tengo muchas preguntas, pero una cosa está clara... Debemos honrar las runas ancestrales. ¡Wotan se debilita!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV001b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "i transformar 30",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV001b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Guardia del Rey\n\"¡Hemos conseguido otra victoria! Seguid empujando a los ejércitos malvados y los clanes serán imparables. ¡Por Wotan!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV001c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "i transformar 40",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV001c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Yataa'Halli\n\"¡Seguid adelante, enanos! ¡Sigamos avanzando hacia los territorios más profundos de estos infernales!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV001d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Victoria escenario",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV001d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Yataa'Halli\n\"¡Lo hemos logrado! Nuestros adversarios han sido reducidos de momento, bien hecho... Pero debemos estar más atentos en el futuro y tener a nuestros batidores sobre aviso.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0021",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "saquear  Odil",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0021",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ballestero\n\"Los siervos de Mortis se refugian aquí. Deja que limpiemos esta zona antes de que se acerquen a las tierras enanas.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0022",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "saquear casa vieja",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0022",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Enano\n\"¡Qué aterrador encuentro! Cuando era un enano joven oí cuentos de vampiros. Nunca imaginé que existirían de verdad hasta que los ejércitos de no muertos de Mortis atacaron en las Grandes Guerras.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0023",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "saquear ermita en ruinas",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0023",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Guardián del conocimiento\n\"Ya veo... Esta capilla está dedicada a la adoración de un dios olvidado. ¿Será éste el destino de la civilización enana?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0024",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "saquear  Rigoste",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0024",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Enano\n\"Tened cuidado con los cristales rotos que hay esparcido por aquí. Hay muchos tubos y botellas; puede que alguno vez contuvieran elixires malvados! ¡Ah! ¡Aquí hay una botella que ha sobrevivido a los bárbaros pieles verdes.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0025",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "saquear  Rygelle",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0025",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Alquimista\n\"¡Argh, los pieles verdes viven en las condiciones más brutales! Encontré esto en la entrada. Es viejo, pero podríamos venderlo por una buena suma.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0026",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "saquear templo antiguo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0026",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Enano\n\"Guardián del conocimiento, por favor, echa un vistazo a este objeto.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0026",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Guardián del conocimiento\n\"Sí, con este objeto podemos usar la propia magia de los demonios contra ellos... ¡Que maravillosa venganza!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0027",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "saquear torre vieja",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0027",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Guardia del Rey\n\"Los ejércitos ya han reconocido el terreno desde este punto ventajoso. Descendamos, el viento sopla fuerte aquí.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0028",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "saquear  Gyzar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0028",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ingeniero\n\"¡Es horrible! Dejemos este lugar maldito... No creo que saliéramos de aquí de una sola pieza.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0029",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "poseer Grech",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV0029",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Guardia del Rey\n\"Podemos usar la ciudad para atender a nuestros heridos...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV002a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "poseer Ghatt",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV002a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ingeniero\n\"¡La posesión de esta ciudad pone al enemigo al alcance de la mano!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV002b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "poseer Gardor",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120EV002b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Enano\n\"¡Qué suerte que tomamos esta fortaleza de los pieles verdes!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN01cf",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Jefe bárbaro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN01f2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ogro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN01f5",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Troll",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0206",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0208",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN020a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0210",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0212",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0214",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0216",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Campeón orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0219",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN021b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN021e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0220",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Bandido",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0223",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Bandido",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0226",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Campeón orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN0229",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN022c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120UN022f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120SI0000",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Mercader",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120SI0000",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Los objetos que tengo en venta son los mejores del reino.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120SI0001",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Torre de Mago",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120SI0001",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Creo que mi biblioteca mágica puede servirte de ayuda.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120SI0003",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Campamento militar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "ID_OBJECT": "S120SI0003",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Entra, haré dignos luchadores de tus frágiles soldados.",
+      "SEQ_NUM": 0
+    }
+  ]
+}

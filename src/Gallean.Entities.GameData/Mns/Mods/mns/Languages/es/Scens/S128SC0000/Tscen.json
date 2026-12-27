@@ -1,0 +1,3988 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128SR000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Enanos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128SR000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Arañas",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128SR000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mantígoras",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128TM0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Defensor de la fe",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128TM0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mago blanco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128TM0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Jagare",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128TM0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Fendright",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128TM0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Marileif",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128TM0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Araña roja gigante",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128TM0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Araña gigante",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128TM0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Troll",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128TM0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wyrm temible",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128TM0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dragón de muerte",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128UN0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Clovis",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128UN0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Trudulf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128UN0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Baalhu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128UN0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Huun'reh",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128PL0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Neutrales",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128PL0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Sin descripción de raza",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128PL0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Konrad",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128PL0001",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "En su juventud, este poderoso señor se mantuvo firme contra un ejército de los infiernos y sin apoyo de nadie lo derrotó sellando la entrada que los arrojaba. Entonces se convirtió en soberano de este reino.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128PL0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Bertin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128PL0002",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Supremo señor de los clanes enanos, es conocido por su fuerza en la batalla y su valor frente a enemigos superiores. Una vez luchó siete días con sus siete noches contra el poderoso dragón rojo Arfuruzún, a quién finalmente derrotó.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128PL0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Huuxera",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128PL0003",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Cualquier niño tiembla al oír su nombre infame. Este señor del infierno es conocido por su sed de sangre y crueldad. Se dice que una vez devoró 1000 esclavos en un banquete dado por Bethrezen por una victoria contra el reino de la luz.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128PL0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gangren",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128PL0004",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Conocido en sus tiempos por ser el discípulo más poderoso de la magia negra, murió a manos del inquisidor Vorgel, quien terminó con su reinado de terror. Ahora ha resucitado como no muerto para subyugar a todos los mortales a su voluntad.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128UN00bf",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Genialiish",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Intro Text",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Asesor\n\"¡Señor! Crowley ha pedido nuestra ayuda una vez más. Quiere que escoltemos a sus tropas a un lugar situado al Sur de nuestra isla.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Duque\n\"¡Malditos humanos! ¿Por qué no viene Crowley a pedírmelo en persona? Nosotros, a diferencia de los humanos, no somos cobardes. Dile que venga a vernos... ¡ahora!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Asesor\n\"¡Cuidado! No queremos comprometer la ventaja que Bethrezen nos ha otorgado. Creen que somos siervos del Padre Celestial, por lo que deberíamos interpretar el papel. Nos condujeron hasta Lachla'an y nos llevarán hasta la fuente.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leg Loc Exit Island",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Asesor\n\"Para encontrar el lugar, debemos dirigirnos hacia el Sur; cuando termine la cordillera, deberemos marchar hacia el Este hasta alcanzar unas cataratas situadas en un pequeño valle.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leg Loc Humans Territory",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Explorador\n\"Señor, estas tierras no están bajo el control de Crowley. Tal vez sus tropas fueron expulsadas.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leg Capture Point Hope 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Humano\n\"Sobrevivimos a la inquisición de Crowley y sobreviviremos a esto. No os creáis los dueños de esta ciudad. Todos os estamos vigilando... Y aguardando vuestra caída.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Asesor\n\"¿Qué quieres decir? ¿Crowley abandonó su ciudad? ¿Por qué? Bueno, lo mismo da: así tenemos más carne humana que degustar.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leg Capture Point Hope 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Humano\n\"Sobrevivimos a la inquisición de Crowley y sobreviviremos a esto. No os creáis los dueños de esta ciudad. Todos os estamos vigilando... Y aguardando vuestra caída.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Asesor\n\"¡Silencio! ¡Ahora sois prisioneros!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leg Capture Confidence",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Duque\n\"Ya veremos si piensas lo mismo mientras padeces una eternidad de sufrimiento...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leg Capture Gando",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Consejero\n\"¡Esos malditos pieles verdes siempre están incordiando!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leg Capture Krub City",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0008",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Duque\n\"Los tesoros encontrados en esta ciudad nos ayudarán en nuestra empresa. Necesitamos toda la ayuda posible ahora que ese maldito Crowley nos ha fallado.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0008",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Asesor\n\"Los pieles verdes no tienen nada nuevo que contarnos. No son más que simples peones de los elfos.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leg Capture Fort Kjell",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Rey enano\n\"¡Marchaos! ¡Nuestros primos ya nos han hablado de vuestras fechorías! Aún a estáis a tiempo de largaros y evitar la batalla.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Asesor\n\"Nuestro explorador nos informa de la presencia de enanos en las cercanías, aunque no creo que puedan suponernos amenaza alguna. No hay rastro de los elfos. Deberíamos seguir adelante, aquí no hay nada que valga la pena.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leg Capture Stunnart Poin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV000a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Asesor\n\"Por fin hemos encontrado un rastro de los elfos. Las bestias que custodian este castillo son una señal. A medida que nos acerquemos a la tríada de ciudades, los elfos invocaran criaturas cada vez más poderosas.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV000a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Señor de los demonios\n\"Sí, estamos cada vez más cerca. La llamada de Bethrezen se hace cada vez más fuerte. Debemos dirigirnos hacia el Sur, sé que él nos está guiando.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leg Capture Misery",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Duque\n\"El hedor de la pudredumbre dejada por los no muertos es insoportable. No hay rastro de los elfos, ¿por qué seguimos aquí?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leg Capture Tormenta",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Duque\n\"Creo que nos hemos equivocado de camino. No veo elfos por ningún lado.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leg Loot Ruined Lochouse",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Goblin\n\"¡Sí, nosotros decir! ¡Nosotros ver los elfos! ¡No hacernos daño! ¡Ellos viven en Norte! ¡Monstruos, piedad! ¡Piedad!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leg Loot Deserted Church",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Asesor\n\"Las hordas de no muertos se están extendiendo más allá de su tierra de origen. ¿Por qué los libera Mortis de su esclavitud?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leg Loot Garrison",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV000f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Duque\n\"¡Esta victoria tiene un gran valor! Aquí se preparaba gran parte del ejército del Imperio.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leg Loot Heretic Temple",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Consejero\n\"No entiendo por qué el Imperio seguía dejando que esos 'herejes' entrenasen aquí. Suelen repudiar a los no creyentes.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leg Loot Looted Shop",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0011",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Asesor\n\"No cabe duda de que los pieles verdes quemaron este negocio. Aunque creo que nosotros habríamos hecho lo mismo...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leg Loot Guard Tower 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Consejero\n\"Es curioso cómo los clanes siguen divididos cuando es obvio que la unión hace la fuerza. Tienen mentes tan pequeñas como sus cuerpos. Bethrezen jamás permitiría que semejantes ratas entrasen en su reino.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leg Loot Guard Tower 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Asesor\n\"Los enanos aprecian estas atalayas, pero no les han servido de mucho, ¿verdad?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leg Loot Pit",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Consejero\n\"El dragón rojo es una criatura muy poderosa. Disfruta de la lava casi tanto como nosotros, ¡pero este hedor es insoportable!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leg Loot Town Hall",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Asesor\n\"Llevamos horas torturando a estos humanos, ¡pero no nos dicen nada! Eso sí, hemos encontrado escritos élficos. ¡Debemos de estar cerca del escondite!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leg Loc Emp Borders",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ángel guardián\n\"¡Herejes! ¡El Imperio del Padre Celestial está protegido! ¡Atrás, demonios! ¡Volved al infierno!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ángel guardián\n\"¡Y no volváis, criaturas del mal!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0017",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leg Loc Dwarves Borders",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leg Loc Valkyrie",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Valquiria\n\"¡Ya basta! ¡Marchaos de aquí!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leg Enter Trap",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0019",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Asesor\n\"Señor, ésta no es la zona que buscamos. ¿Dónde están las tropas de Crowley?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0019",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Caballero del Imperio\n\"El Imperio ha capturado a los traidores, quienes no tardaron en revelar los planes de esta reunión. Seréis ejecutados por orden de Emry de Abrissel.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV001a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leg Killed Jagare",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Asesor\n\"Ya sé lo que ha pasado aquí, señor. El Imperio ha debido derrocar a Crowley. Eso nos deja en una posición muy desfavorable.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Duque\n\"¿Quién necesita la ayuda de los mortales? ¡Somos los hijos del poderoso Bethrezen!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV001b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leg Loot Armory",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV001b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Asesor\n\"Creo que esto no le hará falta a los pieles verdes...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV001c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spawn Clans",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV001d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spawn Clans Disabler",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV001e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spawn Empire",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV001f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spawn Empire Disabler",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0020",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loot Garrison Tower",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0021",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loot Guard Tower",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0022",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spawn Spiders 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0023",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spawn Spiders 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0024",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spawn Trolls",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0025",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Win",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0025",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Señor elfo\n\"¡Drullia'an! ¡No! ¡Éste es nuestro fin!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0025",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Drullia'an\n\"¡Huid, hijos míos! ¡Huid!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0025",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Señor de los demonios\n\"¡Ha llegado nuestra hora! ¡Ven, oh, gran Bethrezen! ¡Que tu sangre brote desde la fuente! ¡Quema estas tierras!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0026",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leg Loc Elven Realm",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0026",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Duque\n\"Estamos entrando en territorio élfico, señor. La pureza que se respira es inconfundible...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0027",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leg Loc Elves Strategy",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0027",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Asesor\n\"Los elfos han construido una serie de castillos situados en posiciones estratégicas para proteger la fuente. Debemos estar preparados para hacer frente a un gran número de defensores.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0028",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leg Enter Zone 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0028",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Consejero\n\"¡Los elfos deben de estar al tanto de nuestra llegada, señor! Están intentando ocultarnos su posición. Abrid bien los ojos: seguro que hay un pasaje secreto por aquí.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0037",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leg Capture High Point",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0037",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Lanar el Sabio\n\"Podéis seguir por el sendero de destrucción, bestias, pero no os llevará adónde esperáis.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0037",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Asesor\n\"¡El camino nos llevará adónde nosotros queramos, elfo!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0038",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loc Lizard Borders",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0038",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Piel de serpiente\n\"¿Qué queréissss, pielesss de fuego? ¡Losss elfosss esstán hacia el Essste. Dejadnosss en paz.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0039",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leg Loot Lair",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0039",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Duque\n\"Nos aproximamos al hogar de Elgrid, el domador de monstruos. Sin duda nos iremos encontrando con seres cada vez más exóticos.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV003a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loot Medusa Lair",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV003a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Asesor\n\"El hedor en esta guarida es insoportable. ¿Por qué seguimos aquí, señor?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV003b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leg Loc Und Borders",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV003b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Duque\n\"Nos acercamos a la región dominada por los no muertos. Los humanos esperan un ataque, pero no supondrán una amenaza para nosotros.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV003c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spawn Trolls Disabler",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV004b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leg Loot Khan'naan City",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV004b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Asesor\n\"¿Qué clase de ciudad es ésta? No hay murallas, ni mazmorras. No es una capital digna de un señor de los demonios. No podemos quedarnos.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV004c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loot Andara'an",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV004c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Caballero infernal\n\"¡Los tenemos acorralados! ¡Sigamos adelante en nombre de Bethrezen!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV004d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Fog Elf Zone",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV004e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leg Loc Bethrezen's Messa",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV004e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Súcubo\n\"¡El aullido de Bethrezen retumba en mis oídos! ¡Exige que liberemos su poder! ¡Está furioso! Su fiebre me consume, ¡necesita que encontremos ese pozo!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV004e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Cambia formas\n\"¡Yo también escucho su grito! ¡Debemos purificar la tierra con fuego!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV004e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Demonio abismal\n\"¡Larga vida al rey del infierno! ¡Quemadlo todo!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV004e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Asesor\n\"La llamada de Bethrezen se hace cada vez más intensa, señor. Debemos darnos prisa, no seremos capaces de controlar a las tropas mucho más.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV004f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leg Loc Last Elf City",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV004f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Drullia'an\n\"¡Ningún enemigo ha penetrado jamás la ciudad oculta de Zhilovers. ¡No lo permitiremos!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV004f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Duque\n\"¡Te aseguro que eso va a cambiar, princesa!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0050",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leg Enter Spawn Zone 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0051",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leg Enter Spawn Zone 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0052",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Boss Warning",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0052",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Súcubo\n\"Señor, a medida que avancemos por territorio élfico deberemos enfrentarnos a su magia.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0052",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Súcubo\n\"Guardad bien todo amuleto o pócima que encontréis. Sin duda los necesitaremos más adelante.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128UN0249",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ángel",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128UN024c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ángel",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128UN024f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ángel",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128UN0252",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ángel",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128UN0255",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ángel",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128UN0260",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Shiindal",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128UN0269",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zythaar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128UN0278",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dragón de condenación",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Catarata",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0002",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Meseta",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0003",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Meseta",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0004",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Catarata",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0005",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Meseta",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0006",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Meseta",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0007",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Esqueleto empalado",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128UN0297",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Konrad",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0008",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Esqueleto empalado",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0009",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Esqueleto empalado",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM000a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Esqueleto empalado",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM000b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Estatua del Imperio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM000c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada demoníaca",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM000d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada demoníaca",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM000e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada demoníaca",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM000f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada demoníaca",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0010",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada demoníaca",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0011",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada demoníaca",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0012",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada demoníaca",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0013",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada demoníaca",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0014",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada demoníaca",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0015",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada demoníaca",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0016",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada demoníaca",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0017",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada demoníaca",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0018",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada demoníaca",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0019",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada demoníaca",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM001a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada demoníaca",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM001b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada demoníaca",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM001c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada demoníaca",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM001d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada demoníaca",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM001e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada demoníaca",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM001f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada demoníaca",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0020",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada demoníaca",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0021",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Pozo de lava",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0022",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Pozo de lava",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0023",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Pozo de lava",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0024",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Pozo de lava",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0025",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Pozo de lava",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0026",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Pozo de lava",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0027",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Pozo de lava",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0028",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Pozo de lava",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0029",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Obelisco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM002a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Obelisco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM002b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada de no muertos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM002c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada de no muertos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM002d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada de no muertos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM002e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada de no muertos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM002f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada de no muertos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0030",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada de no muertos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0031",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada de no muertos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0032",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada de no muertos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0033",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada de no muertos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0034",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada de no muertos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0035",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada de no muertos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0036",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada de no muertos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0037",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada de no muertos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0038",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada de no muertos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0039",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada de no muertos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM003a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada de no muertos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM003b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada de no muertos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM003c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada de no muertos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM003d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada de no muertos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM003e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada de no muertos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM003f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada de no muertos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0040",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada de no muertos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0041",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada de no muertos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0042",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada de no muertos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0043",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada de no muertos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0044",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada de no muertos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0045",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada de no muertos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0046",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada de no muertos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128UN02d6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ardobert",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0047",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada de no muertos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0048",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada de no muertos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0049",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Fuente",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM004a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Fuente",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM004b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Fuente",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM004c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Montaña",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM004d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Montaña",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM004e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM004f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0050",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0051",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0052",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0053",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0054",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0055",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0056",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0057",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0058",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0059",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM005a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM005b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM005c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM005d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM005e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM005f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Esqueleto",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0060",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Esqueleto",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0061",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Esqueleto",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0062",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Montaña",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0063",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Montaña",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0064",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Montaña",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0065",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Montaña",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0066",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Montaña",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0067",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Casa élfica",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0068",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Casa élfica",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0069",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Montaña",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM006a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Montaña",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM006b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Montaña",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM006c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Montaña",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM006d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Tumba de la reina Taladrielle",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM006e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Montaña",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM006f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Montaña",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0071",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Montaña",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0072",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Montaña",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0073",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Montaña",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0074",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Montaña",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0075",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Montaña",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0077",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Montaña",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0078",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Montaña",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0079",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Montaña",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM007a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Montaña",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM007b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM007c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM007d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM007e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM007f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0080",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0081",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0082",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0083",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0084",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0085",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0086",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0087",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Estatua de los clanes",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0088",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada de los clanes",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0089",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada de los clanes",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM008a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada de los clanes",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM008b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada de los clanes",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM008c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada de los clanes",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM008d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada de los clanes",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM008e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada de los clanes",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM008f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada de los clanes",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0090",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada de los clanes",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0091",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada de los clanes",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0092",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada de los clanes",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0093",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Montaña",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0094",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Montaña",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0095",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Montaña",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0096",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Montaña",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0097",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Remolino",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0098",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Cementerio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0099",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Cementerio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM009a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Cruz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM009b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Cruz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM009c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Cruz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM009d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Cruz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM009e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada del Imperio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM009f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada del Imperio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00a0",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada del Imperio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00a1",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada del Imperio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00a2",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada del Imperio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00a3",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada del Imperio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00a4",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada del Imperio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00a5",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada del Imperio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00a6",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada del Imperio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00a7",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Muro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00a8",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Muro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00a9",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Muro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00aa",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada del Imperio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00ab",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada del Imperio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00ac",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada del Imperio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00ad",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada del Imperio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00ae",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada del Imperio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00af",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada del Imperio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00b0",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada del Imperio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00b1",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada del Imperio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00b2",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada del Imperio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00b3",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada del Imperio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00b4",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada del Imperio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00b5",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Estatua del Imperio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00b7",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00b9",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Estatua del Imperio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00ba",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Montaña",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00bb",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Montaña",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00bc",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Montaña",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00bd",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Montaña",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00be",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Montaña",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00bf",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Montaña",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00c0",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Montaña",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00c1",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Montaña",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00c2",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Montaña",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00c3",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada del Imperio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00c4",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada del Imperio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00c5",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada del Imperio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00c6",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Muro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00c7",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada del Imperio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00c8",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada del Imperio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00c9",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada del Imperio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00ca",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada del Imperio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00cb",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada del Imperio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00cc",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada del Imperio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00cd",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada del Imperio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00ce",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada del Imperio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00cf",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada del Imperio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00d0",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada del Imperio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00d1",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada del Imperio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00d2",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada del Imperio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00d3",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada del Imperio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00d4",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada del Imperio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00d5",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada del Imperio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128UN0365",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Weroc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00d6",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00d7",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00d8",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00d9",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00da",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Muro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00dd",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00de",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00df",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00e0",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00e1",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Torre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00e2",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00e3",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00e4",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00e5",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00e6",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00e7",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00e8",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00e9",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00ea",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00eb",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128UN037c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Elgrid el Domador",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00ef",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00f0",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00f1",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00f2",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00f5",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00f7",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128UN0387",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lanar el Sabio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00f8",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00f9",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00fa",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00fb",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00fc",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Guarida de araña",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00fd",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Guarida de araña",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00fe",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM00ff",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0100",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0101",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0102",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0103",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0104",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0105",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Pozo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0106",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Cruz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0107",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Cementerio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0108",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Cementerio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0109",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM010a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM010b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM010c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM010d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM010e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM010f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0110",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0111",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Pozo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0112",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0113",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0114",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0115",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0116",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Fuente",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0117",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Fuente",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0118",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Torre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0119",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Guarida de araña",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM011a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Hielo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM011b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Hielo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128UN03ab",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Drullia'an",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM011c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Hielo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM011d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Hielo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM011e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Hielo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM011f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Hielo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0120",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Hielo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0121",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Hielo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0122",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Catarata",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0123",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Catarata",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0124",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Montaña",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0125",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0126",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Casa élfica",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0127",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Casa élfica",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0128",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Casa élfica",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM012a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Casa élfica",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM012b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Casa élfica",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM012c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Pozo élfico de energía mística",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM012d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Volcán",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM012e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM012f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0130",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0131",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0132",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0133",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0134",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0135",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0136",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0137",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0138",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM013a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM013b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM013c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM013d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM013e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM013f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0140",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0141",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0142",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0143",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0144",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0145",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ciudad élfica",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0146",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ciudad élfica",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0147",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ciudad élfica",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0148",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ciudad élfica",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0149",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Casa élfica",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM014a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Casa élfica",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM014b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Casa élfica",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM014c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Casa élfica",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM014d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Casa élfica",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM014e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM014f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0150",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0151",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0152",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0153",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0154",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0155",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0156",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128MM0157",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128SI0000",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Mercader",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128SI0000",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Aquí hay de todo para todos... ¡menos para los pieles verdes!",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128SI0001",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Mercader",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128SI0001",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "¡Vendo productos de primera calidad!",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128SI0002",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Mercader",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128SI0002",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Yo te echaré una mano si llenas la mía de oro, amigo.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128SI0003",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Mercader",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128SI0003",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Ofrezco sanación a los heridos.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128SI0004",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Mercader",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128SI0004",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Aquí tengo todo lo que puedas necesitar.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128SI0005",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Mercader",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128SI0005",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Material militar de primera calidad.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128SI0006",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Torre de Mago",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128SI0006",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Los poderes de Bethrezen a tu alcance... Por un módico precio.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128SI0007",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Torre de Mago",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128SI0007",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "El poder de la Tierra a tu disposición.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128SI0008",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Campamento militar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128SI0008",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Un entrenamiento digno de héroes.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128SI0009",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Campamento militar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128SI0009",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Entrenaré a tus guerreros por un módico precio.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128SI000a",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Campamento mercenario",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128SI000a",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "¡Sin dolor no hay gloria!",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128SI000b",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Campamento mercenario",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128SI000b",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Compra toda clase de bestias domadas.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128LO0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Legions Ambush",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128LO0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leg not Crowley",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128LO0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Night",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128LO0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Elves Zone 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128LO0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spawn Dwarf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128LO0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spawn Angel",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128LO0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Defender to Undead",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128LO0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Exit Island",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128LO0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Empire Borders",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128LO0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dwarves Borders",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128LO000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Valkyrie Loc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128LO000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leg Ambush 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128LO000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leg Ambush 3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128LO000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spawn Spiders",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128LO000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spawn Trolls",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128LO000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Enter Elves Magic Zone",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128LO0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Elves Zone 5",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128LO001c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Elf Realm 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128LO001d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Strategy Castles",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128LO001e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lizard Borders",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128LO001f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Bethrezen Message",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128LO0020",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Last Elf City",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128LO0021",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Remove mountains",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128LO0022",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Waterfalls",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128LO0023",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spawn Elf 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128LO0024",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spawn Elf 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128LO0025",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spawn Zone 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128LO0026",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spawn Zone 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128RU0000",
+      "ID_STRING": "TITLE",
+      "TEXT": "Granja en ruinas",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128RU0001",
+      "ID_STRING": "TITLE",
+      "TEXT": "Castillo derruido",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128RU0002",
+      "ID_STRING": "TITLE",
+      "TEXT": "Biblioteca",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128RU0003",
+      "ID_STRING": "TITLE",
+      "TEXT": "Iglesia abandonada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128RU0004",
+      "ID_STRING": "TITLE",
+      "TEXT": "Torre de guarnición",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128RU0005",
+      "ID_STRING": "TITLE",
+      "TEXT": "Tienda saqueada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128RU0006",
+      "ID_STRING": "TITLE",
+      "TEXT": "Templo del Hereje",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128RU0007",
+      "ID_STRING": "TITLE",
+      "TEXT": "Armería",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128RU0008",
+      "ID_STRING": "TITLE",
+      "TEXT": "Torre vigía",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128RU0009",
+      "ID_STRING": "TITLE",
+      "TEXT": "Torre vigía",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128RU000a",
+      "ID_STRING": "TITLE",
+      "TEXT": "Casa en ruinas",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128RU000b",
+      "ID_STRING": "TITLE",
+      "TEXT": "Torre vigía élfica",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128RU000c",
+      "ID_STRING": "TITLE",
+      "TEXT": "Templo élfico",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128RU000d",
+      "ID_STRING": "TITLE",
+      "TEXT": "Guarida",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128RU000e",
+      "ID_STRING": "TITLE",
+      "TEXT": "Guarida de medusa",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128RU000f",
+      "ID_STRING": "TITLE",
+      "TEXT": "Ayuntamiento",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128RU0010",
+      "ID_STRING": "TITLE",
+      "TEXT": "Pozo oscuro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128RU0011",
+      "ID_STRING": "TITLE",
+      "TEXT": "Ciudad de Khan'naan",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128RU0012",
+      "ID_STRING": "TITLE",
+      "TEXT": "Andara'an",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128FT0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Trent",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128FT0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Primera",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128FT0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kenoshann",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128FT0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ciudad de Zolik",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128FT0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Confianza",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128FT0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zhilovers",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128FT0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Fuerte Kjell",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128FT0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ciudad Krub",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128FT000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gando",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128FT000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Punto Alto",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128FT000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Punto Stunnart",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128FT000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Castillo de las miserias",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128FT000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Tormenta",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128FT000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Punto Esperanza",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S128SC0000",
+      "ID_OBJECT": "S128EV0019",
+      "ID_STRING": "OBJECT_TXT",
+      "TEXT": "Captura las tres ciudades élficas sin la ayuda del ejército de Crowley.",
+      "SEQ_NUM": 0
+    }
+  ]
+}

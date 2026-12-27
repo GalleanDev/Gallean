@@ -1,0 +1,2469 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123UN026d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Tefas",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Intro Text",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Gelma'ar\n\"Mettete via le armi! Cerchiamo solo il vostro aiuto!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Emry di Abrissel\n\"Cosa ci fanno qui gli lefi?\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Millu\n\"Sono tempi difficili per i figli di Gallean, nonostante egli sia tornato. Mortis massacrò il nostro popolo e uccise la nostra regina... Le sue truppe continuano ad invadere le poche città che ci restano.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Emry di Abrissel\n\"Chi vi guida? Come faccio a sapere che non si tratta di una trappola?\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Millu\n\"Non ci guida nessuno, anche se un profeta chiamato Lachla'an dice di essere un messaggero di Gallean. Ha delle visioni, vede umani ed elfi lottare fianco a fianco. Ci aiuterete perché così è scritto.\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Emry di Abrissel\n\"Dov'è questo profeta? Mi piacerebbe parlare con un elfo capace di predire il futuro...\"",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Millu\n\"Nelle sue visioni ha contemplato la tua lotta per raggiungere la corona. Ti aiuterà a riuscirci se accetti un'alleanza. Vogliamo riconquistare tre delle nostre capitali del Sud, e per farlo ci serve l'aiuto del tuo esercito.\"",
+      "SEQ_NUM": 7
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Emry di Abrissel\n\"La vicinanza di quei soldati fetidi è motivo sufficiente per prendere provvedimenti. Comunica al mio esploratore la posizione delle città. Se ciò che dici è vero, andrò a trovare il tuo profeta per parlare della nostra alleanza.\"",
+      "SEQ_NUM": 8
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Millu\n\"Perfetto! Consegnerò le istruzioni al tuo esploratore e attenderò il suo ritorno. Non ti preoccupare per me, monterò un accampamento nel bosco. Lì aspetterò che tu prenda una decisione.\"",
+      "SEQ_NUM": 9
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Emp Lose Kill Elves",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Emry di Abrissel\n\"Idiota! Gli elfi ci portano promesse di pace e tu li attacchi... Hai tradito l'Impero!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Intro Text day 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Okknor\n\"Signore, è vero. Ho dovuto viaggiare solo mezza giornata in direzione Sud per vedere le tracce dei non morti. Sono ogni giorno più vicini.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Emry di Abrissel\n\"D'accordo. Forse il miglior modo di dimostrare il mio diritto al trono è liberare queste terre da quegli esseri. Elfi, vi aiuteremo, ma i miei uomini non lotteranno da soli. Spero vedere i vostri sul campo di battaglia.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Millu\n\"Gli elfi attendono il tuo arrivo, umano. Questa decisione ci è stata già rivelata dal profeta. Il mio popolo è pronto.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Emry di Abrissel\n\"Certo! Mi stai simpatico... Non so se credere a tutto quello che dici, ma mi piaci!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Millu\n\"Gema'ar e gli studenti ti aiuteranno, ma conto sulla protezione del tuo esercito. Se lui muore, gli elfi non accetteranno questa alleanza.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Emp Loc Intro to Crowley",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Emry di Abrissel\n\"Non mi fare ridere. Come può quel fanatico puntarmi il dito addosso?\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Emry di Abrissel\n\"Compagni, sareste così gentili da buttar fuori questi buoni a nulla dal mio giardino?\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Emp Meet Ambrielle text",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Emry di Abrissel\n\"Come avete fatto ad entrare? Non mi toglierete di mezzo così facilmente!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Assassino imperiale\n\"Se volessi ucciderti ti assicuro che non staresti parlando con me in questo momento. Ho un messaggio di Ambrielle.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Emry di Abrissel\n\"Cosa vuole da me la Duchessa?\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Assassino imperiale\n\"La mia signora ha un'estesa rete di spie fedeli a Demostene. Adesso che lui è morto, è logico che la persona più informata dell'Impero assuma il potere.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Emry di Abrissel\n\"Dunque anche lei aspira alla corona? Allora dille da parte mia che potremo trattare il tema davanti ad un bel banchetto.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Assassino imperiale\n\"Un banchetto?\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Emry di Abrissel\n\"È così.\"",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Emp Win",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Millu\n\"Per Gallean! Le visioni si sono realizzate!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Emry di Abrissel\n\"Ma certo! Forse dubitavi di me?\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Millu\n\"No, certo che no...\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Emry di Abrissel\n\"Ah ah ah!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Millu\n\"È ora che tu conosca Lachla'an. Io rimarrò a Tristi'il ad aiutare nella ricostruzione della città, ma ti farò vedere come raggiungere il profeta.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Emp Ambrielle dinner text",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Sir Dorias\n\"Signore, la duchessa è qui. Dice di venire per un banchetto.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Emry de Abrissel\n\"Fatela entrare. Vediamo se la signora Ambrielle è bella tanto quanto pericolosa...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Lady Ambrielle\n\"Sono venuto a parlare della mia ascesa al trono. I tuoi uomini sono benvenuti nel mio esercito, e tu saresti un gran duca. Unisciti alla mia causa.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Emry de Abrissel\n\"Parli sempre di affari prima di mangiare? Seguimi, il banchetto ci attende...\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Qualche ora dopo...",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Emry di Abrissel\n\"Certo che hai proprio la testa dura! Non ho intenzione di sottomettermi alla bandiera di Verzillin, checché tu ne dica!\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Lady Ambrielle\n\"Ti assicuro che il nostro prossimo incontro non sarà accompagnato da vino, Emry. Non intendo permettere che due uomini assetati di potere conducano l'Impero alla guerra!\"",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Emry di Abrissel\n\"Quella donna è la nostra carta migliore per riunire l'Impero. È più bella di quando mi aspettassi, ma è anche più ingamba!\"",
+      "SEQ_NUM": 7
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Emp Capture Sanimos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Emp Capture Vorems",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV000a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Millu\n\"Quanto mi dispiace vedere la città ridotta così... Mortis ha distrutto qualsiasi cosa abbia trovato sul suo cammino.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Emp Capture Me'ellis",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Signore elfo\n\"Non ci sono superstiti.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Millu\n\"Sei cieco? Io ne vedo molti!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Signore elfo \n\"Guarda attentamente, Millu. Sono malati e moribondi. Non sopravviveranno al cambio di stagione.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Millu\n\"Come puoi dire così? Siamo sopravvissuti alla guerra e non perderemo la speranza!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Emp Capture Tristi'il",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Millu\n\"Io sono nato qui. È terribile vedere Tristi'il in rovina. Malgrado ciò, vi dobbiamo la nostra eterna gratitudine per avercela restituito, umani.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Emp Approach Sanimos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV000f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Inquisitore\n\"Presto! Alle mura! Si avvicinano i peccatori!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Emp Capture  Evenshade",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Cavaliere\n\"Pagani, pagherete per il sangue versato!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Emp Lose triggerer",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0011",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Emry di Abrissel\n\"No! Se quegli elfi cadessero perderemmo l'alleanza!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Emp Found Crowley Spy tex",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Jillins\n\"Signore, abbiamo trovato questo sulla porta delle sue stanze.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Spia\n\"...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Emry di Abrissel\n\"Ti manda Lady Ambrielle, non è così?\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Spia\n\"...\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Emry di Abrissel\n\"Lo sapevo. Accompagnate questo signore nella camera degli ospiti fin quando non gli verrà voglia di parlare.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Jillins\n\"Portatelo nella cella!\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Emp Scout to Elves loc te",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Okknor\n\"Signore, i miei uomini si sono fatti strada nei territori del Sud controllati da Mortis. Abbiamo trrovato degli elfi, ma...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Millu\n\"Ma cosa? Hai notizie di Tristi'il?\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Okknor\n\"Gli elfi vagano senza meta per i campi. Sono pieni di ferite. Non rispondono alla nostra chiamata e, se ci avviciniamo, ci assalgono.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Emry di Abrissel\n\"Si, è così che si comportano quelle bestie. Lasciano i guerrieri feriti e alienati. Alla fine, la cosa migliore è porre fine alla loro sofferenza.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Millu\n\"Ma di sicuro saranno rimasti degli elfi incontaminati nelle città! Dobbiamo fare in fretta!\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Emp Lose",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Emp Capture Agustelle",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Emp Capture Jaffesbrim",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Orco\n\"Nostri figli recuperare questa terra! Mai ucciderete noi!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Dresdon\n\"Mio signore, perché andiamo avanti con tutto questo? Concentriamoci nelle città elfiche!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0017",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Emp Capture Blegg",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Dresdon\n\"Andate via da qui. Adesso.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Dresdon\n\"Guardie! Portatelo al patibolo!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Emp Capture Ebonshere",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Emp Loot Crulsevere",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0019",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Dresdon\n\"Cosa ci fanno qui i giganti?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0019",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Zera\n\"A giudicare dai loro talismani io direi che venerano lo stesso dio dei barbari. Dobbiamo stare attenti.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV001a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Emp Loot Akjeda",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Zera\n\"Maledetto Crowley! Ha allevato questo drago per utilizzarlo contro di noi!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV001b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Emp Loot Gress Manor",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV001b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Natell\n\"Che puzza! Possiamo evitare le tane di ragno d'ora in poi?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV001c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Emp Loot Dermick's Watch",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV001c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ingegnere\n\"Adesso basta! Abbiamo avvertito i clan della tua meschinità... Presto non sarai altro che un brutto ricordo!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV001d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Emp Loot Sacred Vaults",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV001d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Natell\n\"Che magnifiche grotte! Un luogo adatto a conservare reliquie.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV001d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Zera\n\"Io direi che è il modo che hanno i nani di rendere più facile il lavoro in miniera.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV001e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Emp Capture Horrill",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV001e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Uomo lucertola\n\"Quesssssssto è nossssstro. Indietrooooo! Non avete dirittoooo!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV001f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Emp Loot Orc Trading Post",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV001f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Guardia\n\"Qui non c'è granché, mio signore. È tutto così ripugnante.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0020",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Emp Loot Cathek Tower",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0020",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Natell\n\"Povere bestie! Di sicuro il padrone del cielo ha perso la testa ed il resto dei grifoni sono morti di dolore. I non morti hanno devastatoogni cosa...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0021",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Emp Loot Gravehaunt",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0021",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Zera\n\"In nome del Padre Supremo purifichiamo questo lluogo. Libera la sua terra da ogni male, Signore.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123SI0000",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Mercante",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123SI0000",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Non vedete che sto lavorando?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0022",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Emp Loot Iseude",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0022",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Dresdon\n\"Signore, non da qui. Dobbiamo andare verso Ovest se vogliamo raggiungere i non morti prima che sia troppo tardi. Gli elfi dipendono da noi!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123SI0001",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Torre del Mago",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123SI0001",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "I poteri della natura possono essere controllati con un semplice gesto...",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123SI0002",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Mercante",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123SI0002",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Avanti, amici! Il vecchio Teali ha proprio quello che cercate.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0024",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Emp Loc Horrill",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123SI0003",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Mercante",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123SI0003",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "I nostri mariti sono al fronte. Per favore, compra qui e aiutaci a mantenere le nostre famiglie.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0025",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Day 15 Set Orders",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123SI0004",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Mercante",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123SI0004",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Cosa?",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0026",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loc Dwarves",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0026",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Okknor\n\"Signore, consiglio di evitare i nani di questa zona. Dicono siano specialmente abili nell'arte della guerra.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123SI0005",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Mercante",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123SI0005",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Non abbiamo più birra, ma abbiamo molto altro!",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123SI0006",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Accampamento militare",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123SI0006",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Sembrate dei buoni guerrieri: qui diventerete i migliori sulla piazza.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123SI0007",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Accampamento militare",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123SI0007",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Farò dei tuoi guerrieri delle macchine di morte.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0002",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Montagna",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0003",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Casa elfica",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0004",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Casa elfica",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0007",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Scheletro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0008",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Scheletro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0009",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora dei non morti",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM000a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora dei non morti",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM000b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora dei non morti",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM000c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora dei non morti",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM000d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora dei non morti",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM000e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora dei non morti",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM000f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora dei non morti",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0010",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora dei non morti",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0011",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora dell'Impero",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0012",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora dell'Impero",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0013",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora dell'Impero",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0014",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora dell'Impero",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0016",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora dell'Impero",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0017",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora dell'Impero",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0018",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora dell'Impero",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0019",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora dell'Impero",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM001e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Muro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM001f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Muro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0020",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Muro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0021",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Muro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0022",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Scheletro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0023",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Scheletro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0024",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Scheletro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0025",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Scheletro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0026",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Scheletro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0027",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Scheletro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0028",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Montagna",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0029",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Montagna",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM002a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Montagna",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM002b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Montagna",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM002c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Montagna",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM002d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM002e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM002f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0030",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Cascata",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0031",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Cascata",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0032",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Altopiano",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0033",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Altopiano",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0034",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Altopiano",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0036",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Altopiano",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0037",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Altopiano",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0038",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Altopiano",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0039",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Altopiano",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM003a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Altopiano",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM003b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Altopiano",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM003d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Altopiano",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM003e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Altopiano",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM003f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Altopiano",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0040",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Altopiano",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0041",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Altopiano",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0042",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Altopiano",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0043",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Altopiano",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0044",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Altopiano",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0045",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Altopiano",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0046",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Altopiano",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0047",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Altopiano",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0048",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0049",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM004a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM004b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM004c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM004d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Pozzo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM004e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Cimitero",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM004f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Montagna",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0050",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Montagna",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0051",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Montagna",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0052",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Montagna",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0053",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Montagna",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0054",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Montagna",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0055",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Montagna",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0056",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Montagna",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0057",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0058",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0059",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM005a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM005b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM005d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM005e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0061",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0062",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0063",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0064",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0065",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0066",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0067",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0068",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora dell'Impero",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0069",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora dell'Impero",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM006a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora dell'Impero",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM006b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora dell'Impero",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM006c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Muro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM006d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Muro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM006e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Muro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM006f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Muro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0070",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Muro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0072",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora dell'Impero",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0073",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Torre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0074",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Torre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0075",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Torre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0076",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Torre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0077",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Fontana",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0078",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0079",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM007a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM007b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM007c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM007d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM007e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM007f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0080",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0081",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0082",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora dell'Impero",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0083",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora dei clan",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0084",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora dei clan",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0085",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora dei clan",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0086",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora dei clan",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0087",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Montagna",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0088",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0089",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM008a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM008b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM008c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM008d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM008e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM008f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0090",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0091",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Scheletro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0092",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora dei non morti",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0093",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora dei non morti",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0094",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora dei non morti",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0095",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora dei non morti",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0096",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora dei non morti",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0097",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora dei non morti",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0098",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora dei non morti",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0099",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora dei non morti",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM009a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora dei non morti",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM009b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora dei non morti",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM009c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora dei non morti",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM009d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora dei non morti",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM009e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Scheletro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM009f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Scheletro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM00a0",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Scheletro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM00a1",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora dei non morti",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM00a2",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora dei non morti",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM00a3",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora dei non morti",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM00a4",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora dei non morti",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM00a5",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora dei non morti",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM00a6",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora dei non morti",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM00a7",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora dei non morti",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM00a8",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora dei non morti",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM00a9",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Scheletro inchiodato",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM00aa",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Scheletro inchiodato",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM00ab",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Scheletro inchiodato",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM00ac",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Scheletro inchiodato",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM00ad",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Scheletro inchiodato",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM00ae",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Scheletro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM00af",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Scheletro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM00b0",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Scheletro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM00b1",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Scheletro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM00b2",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Cimitero",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM00b3",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Montagna",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM00b4",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Pozzo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM00b5",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM00b6",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM00b7",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM00b8",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM00b9",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM00ba",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Statua imepriale",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM00bb",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Statua imepriale",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM00bc",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Croce",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM00bd",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Croce",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM00be",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ghiaccio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM00bf",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ghiaccio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123LO0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Oracolo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123LO0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Intro to Crowley",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123LO0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Krieghild",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123LO0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Sanimos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123LO0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gelm",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123LO0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dermick Garrison",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123LO0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Horrill",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123LO0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Nani",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123RU0000",
+      "ID_STRING": "TITLE",
+      "TEXT": "La torre di Dermik",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123RU0001",
+      "ID_STRING": "TITLE",
+      "TEXT": "Cripte sacre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123RU0002",
+      "ID_STRING": "TITLE",
+      "TEXT": "Postazione commerciale di orchi",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123RU0003",
+      "ID_STRING": "TITLE",
+      "TEXT": "Spirito",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123RU0004",
+      "ID_STRING": "TITLE",
+      "TEXT": "Torre di Cathek",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123RU0005",
+      "ID_STRING": "TITLE",
+      "TEXT": "Magione Gress",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123RU0006",
+      "ID_STRING": "TITLE",
+      "TEXT": "Iseude",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123RU0007",
+      "ID_STRING": "TITLE",
+      "TEXT": "Akjeda",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123RU0008",
+      "ID_STRING": "TITLE",
+      "TEXT": "Crulsevere",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123RU0009",
+      "ID_STRING": "TITLE",
+      "TEXT": "Horrill",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123FT0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gullingham",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123FT0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Muluckh",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123FT0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vorems",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123FT0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Tristi'il",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123FT0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Me'ellis",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123FT0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Jaffesbrim",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123FT0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Blegg",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123FT0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ebonshere",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123FT0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Evenshade",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123FT0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Sanimos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123FT000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Challeroi",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123FT000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Agustelle",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123SR000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Esercito del conte Crowley",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123SR000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Guarnigione di non morti",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123SR000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Elfi contagiati",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123SR000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Nani",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123TM0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Witeric",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123UN0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gelma'ar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123PL0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Neutrali",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123PL0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Nessuna descrizione di razza",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123PL0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Medreic",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123PL0001",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "In gioventù, questo potente signore respinse tenacemente l'esercito dell'inferno e senza l'aiuto di nessuno riuscì a sconfiggerlo sigillando il portale che lo scacciò. Fu allora che divenne sovrano di questo regno.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123PL0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ucrumeth",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123PL0002",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Noto ai sui tempi per essere l'adepto più potente della magia nera, morì per mano dell'inquisitore Vorgel, che mise fine al suo regno di terrore. Adesso è tornato in vita in qualità di non morto per soggiogare alla sua volontà qualsiasi mortale.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123UN001a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lo sceriffo di Crowley",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123UN0172",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Centauro contagiato",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123UN0173",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wyrm temibile",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123UN0179",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Centauro contagiato",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123UN017f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Signore degli elfi contagiato",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123UN0189",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Signore degli elfi contagiato",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123UN0191",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Elfo contagiato",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0002",
+      "ID_STRING": "OBJECT_TXT",
+      "TEXT": "Recupera le città elfiche di Vorems, Me'ellis e Tristi'il.",
+      "SEQ_NUM": 0
+    }
+  ]
+}

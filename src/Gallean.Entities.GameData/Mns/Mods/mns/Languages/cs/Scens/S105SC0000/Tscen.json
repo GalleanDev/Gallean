@@ -1,0 +1,866 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105PL0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Neutrální",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105PL0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Žádný popis",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105PL0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105PL0009",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Tento mocný pán se zamlada samojediný postavil armádě pekelné a jednou rukou ji zničil, neboť zapečetil bránu, jež vojska na tento svět přiváděla. Poté se stal nezávislým vládcem říše.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105PL000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Asumuel",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105PL000a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Každé dítě se třese, zaslechne-li toto neblahé jméno - tento vládce pekel totiž proslul nezřízenou krvežíznivostí. Na jedné hostině, pořádané na počest Bethrezena a jeho vítězství nad královstvím světla, prý pozřel 1000 otroků.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ardobert",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zaorish",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Asteroth",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Pekelník",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Pekelník",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Démon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kultista",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kultista",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zuřivý válečník",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN001e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Démon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN0020",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kraken",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Rituální varování",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Temný čaroděj\n\"Pane! Tady pracují podivné okultní síly, ten rituál na nás přivolává démony! Musíme tu ďábelskou bránu uzavřít!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN0024",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mořská panna",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "T 1 Drama",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Rádce\n\"Naši zvědové zjistili, že jsme obklíčeni nemrtvými. My však jejich vojska nemůžeme objevit!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Bethrezen\n\"Je jasné, že tu nejsou žádní nemrtví.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Rádce\n\"Co tím míníš, pane Bethrezene? Copak jsme sem nepřitáhli, abychom na ně udeřili?\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Uther\n\"Já nejsem Bethrezen!.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Rádce\n\"Nejsi Bethrezen? Ale jednal jsi jako on...\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Uther\n\"To brzy pochopíš. Asterothu! Zažeň tyto démony do nižších sfér! Už je nebudeme potřebovat!\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "T 1-2 Drama",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Asteroth\n\"Ano, budeme vládnout společně! Nikdy nás nedokáží porazit!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "T 1-3 Drama",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Pekelník\n\"Služební démoni, už vás nepotřebujeme!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Pekelník\n\"Stojíme před naším skutečným pánem Bethrezenem! A jemu za tu zradu zaplatíte!\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Text města Gromdam",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Střelec\n\"Copak nevíte, kdy ztichnout, démoni? Uther bude vládnout těmto zemím a vy se budete muset držet opodál!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Text města Rotturdam",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Rytíř\n\"Odstupte, démoni! Očekáváme našeho spasitele Uthera. Až dorazí, potrestá vás za všechny hříchy!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN002a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Onyxová gargoyla",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Démonický zplozenec",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN002c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Démon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Démonický zplozenec 15",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Démonický zplozenec 25",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN002e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Onyxová gargoyla",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zničení kultistů",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Pandémon\n\"Zničili jsme vyvolávací okruh, pane. Démoni se už více nebudou rodit.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zničení démonů",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Pandémon\n\"Zničili jsme vyvolávací okruh, pane. Démoni se už více nebudou rodit.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Varování před vodou",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Rádce\n\"Dej si pozor, pane, zdejší moře ovládají mořské čarodějnice, jež hodují na všem, co se dostane do jejich říše.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Asteroth T2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Situační zóna",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV000f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Vévoda\n\"Říše lidí se přidala k Asterothovi! Uzavřeli jakési spojenectví! Vypadá to, že Uther císařství úplně očaroval. Za tím vším vězí pravděpodobně Hubert de Lalye.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN0032",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kultista",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Astoroth je blízko",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Asteroth\n\"Ještě jedna chyba, smrtelníku, a zničím tě sám! Bethrezenova říše je už minulostí!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN0034",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kultista",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Onyxový tah T15",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Poslání splněno",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Asteroth\n\"Grrrrrrr! Máte štěstí, že jste unikli mému hněvu, démoni! Ale já nemohu být zničen!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Démonolog\n\"Vyšlehl plamen a Asteroth v něm zmizel! Uprchl! Takže jsme zvítězili!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Asteroth T40",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Asteroth\n\"Zbabělci! Zničím vás sám! Budete litovat svých zrádných činů!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Úkol pro skřety",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Skřet\n\"Horké kůže, my potřebovat pomoč, bratr skřet ztracen. Vy pomočit nám?\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Vévoda\n\"Co od nás chcete?\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Skřet\n\"Ty sem podvést skřeta a my ti pak něco dát.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN0039",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Císařský vrah",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Odměna od skřetů",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Skřet\n\"GROOOOUÁÁÁR! Skřet!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Skřet\n\"Bratřík zpátky. My ti pomočit. Ty nadívat se do velkého města. Tam poklad.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Skřet\n\"My rádi horké kůže. My pomoči tubě.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN003d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Císařský vrah",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN0046",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Císařský vrah",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN004c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Císařský vrah",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN0056",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kopiník",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN005f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kopiník",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN0066",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kultista",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN0068",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kultista",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN006c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Démonolog",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN0071",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dagar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN0077",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kultista",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN0078",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zuřivý válečník",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN007c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Démon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN007d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Démon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105FT0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Město Fergal",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105FT0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Satoria",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105FT0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gromdam",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN008b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105FT0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Rotturdam",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN00a3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN00a8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN00be",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zlobr",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN00c3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Císařský vrah",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN00ca",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN00e3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Pekelník",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105TM0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Démon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105TM0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Onyxová gargoyla",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105TM0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Pekelník",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105TM0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Tiamath",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105RU0000",
+      "ID_STRING": "TITLE",
+      "TEXT": "Úkryt",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105RU0001",
+      "ID_STRING": "TITLE",
+      "TEXT": "Rozbořená věž",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105RU0002",
+      "ID_STRING": "TITLE",
+      "TEXT": "Zřícená základna",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105RU0003",
+      "ID_STRING": "TITLE",
+      "TEXT": "Strašidelné síně",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105LO0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Asterothův začátek",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105LO0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Místo zplozenců",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105LO0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Asterothův cíl",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105LO0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ďábelský Uther 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105LO0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ďábelský Uther 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105LO0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ďábelská Beth 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105LO0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Démon 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105LO0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Démon 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105LO0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vodní varování",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105LO0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Asteroth T2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105LO000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Situace",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105LO000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Asterothův tah",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105LO000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ztracený skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105LO000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skřetí úkol",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105SI0000",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Ebhonův obchod",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105SI0000",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Všechno, co mám, je na prodej.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105SI0001",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Underův kvelb",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105SI0001",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Pořádně si prohlédni mé zboží - třeba tě něco zaujme.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105SI0002",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Othonova věž",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105SI0002",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Mám tu spoustu čarodějných kouzel, která tě mohou ochránit.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0002",
+      "ID_STRING": "OBJECT_TXT",
+      "TEXT": "Porazit pána démonů Asterotha",
+      "SEQ_NUM": 0
+    }
+  ]
+}

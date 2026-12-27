@@ -1,0 +1,1853 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115SI0000",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Ejellin obchod",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115SI0000",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Všechno, co mám, je na prodej",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115SI0001",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Underikova věž",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115SI0001",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Má kouzla ti mohou na tvých cestách pomoci.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115SI0002",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Malavienův tábor",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115SI0002",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Potřebuješ nějaké brance?",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115SI0003",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Furrenův obchod",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115SI0003",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Prodávám všechno... pokud mi zaplatíš.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115SI0004",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Thurinovo zboží",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115SI0004",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Jen se podívej na moje zboží - snad tě něco zaujme.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115SI0005",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Werrikův kvelb",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115SI0005",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Jen si prohlédni mou nabídku a třeba ti něco padne do oka.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115SI0006",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Tralarův krámek",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115SI0006",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Hezky si všechno prohlédni a možná se ti něco zalíbí.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115SI0007",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Ebhonův obchod",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115SI0007",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Tak okoukni, co mám na prodej - třeba po něčem zatoužíš.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115SI0008",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Gunnerova věž",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115SI0008",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Moje kouzla jsou nejmocnější v kraji.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115LO0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Událost 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115LO0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Varování odpadlíků",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115LO0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Elfové vpředu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115LO0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kostlivý pán T1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115LO0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zrada kostlivého pána",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115LO0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Doupě kostlivého pána",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115LO0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Elfí území",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115LO0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Elfí vstup",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115LO0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Elfí základna",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115LO0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Elfí vstup 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115LO000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dračí volání",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115RU0000",
+      "ID_STRING": "TITLE",
+      "TEXT": "Ztracená mastaba",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115RU0001",
+      "ID_STRING": "TITLE",
+      "TEXT": "Prastará tvrz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115RU0002",
+      "ID_STRING": "TITLE",
+      "TEXT": "Opuštěný chrám",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115RU0003",
+      "ID_STRING": "TITLE",
+      "TEXT": "Rigelské zříceniny",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115RU0004",
+      "ID_STRING": "TITLE",
+      "TEXT": "Zničené síně",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115RU0005",
+      "ID_STRING": "TITLE",
+      "TEXT": "Pradávný chrám",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115RU0006",
+      "ID_STRING": "TITLE",
+      "TEXT": "Prastarý chrám",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115RU0007",
+      "ID_STRING": "TITLE",
+      "TEXT": "Tanherasova tvrz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115RU0008",
+      "ID_STRING": "TITLE",
+      "TEXT": "Doupě",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115FT0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gwania",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115FT0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Oberin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115FT0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ycharix",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115FT0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Sjurech",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115FT0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Effrezem",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115FT0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Hagken",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115FT0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lennora",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115FT0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Sollonia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115FT0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Regunil",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115FT000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Begguni",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115FT000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lemurik",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115FT000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Timorik",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115FT000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Polzeň",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115FT000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Stříbroval",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115SR000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Armáda kostlivého pána",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115TM0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Baalhu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Edwin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Witerik",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zagamon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Huun'reh",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN0059",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Xhmaah",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN006e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Obrovský černý pavouk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115PL0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Neutrální muž",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115PL0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Žádný popis",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115PL0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gunther",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115PL0001",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Tento mocný pán se zamlada samojediný postavil armádě pekelné a jednou rukou ji zničil, neboť zapečetil bránu, jež vojska na tento svět přiváděla. Poté se stal nezávislým vládcem říše.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115PL0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Droktulf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115PL0002",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Tento nejvyšší z trpasličích pánů si získal věhlas díky nesmírné síle v boji a odvaze tváří v tvář nesmírné přesile. Jednou po celých sedm dní a nocí bojoval s mocným rudým drakem Arfuruzonem, než nad ním konečně zvítězil.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115PL0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Krynin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115PL0003",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Každé dítě se třese, zaslechne-li toto neblahé jméno - tento vládce pekel totiž proslul nezřízenou krvežíznivostí. Na jedné hostině, pořádané na počest Bethrezena a jeho vítězství nad královstvím světla, prý pozřel 1000 otroků.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115PL0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Nigosh",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115PL0004",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Tento pán svého času proslul jako nejmocnější z adeptů černého umění. Jeho hrůzovládě sice učinil přítrž inkvizitor Vorgel, který ho zabil, avšak nyní zloduch opět povstal coby nemrtvý, sžírán neutuchající touhou podrobit každého smrtelníka své vůli.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN0083",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN008c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Trol",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN0090",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN009d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zuřivý válečník",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN00a0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Onyxová gargoyla",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN00a1",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Démonolog",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN00a6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kostlivý pán",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN00ae",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN00b3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN00b4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN00be",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zlobr",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN00bf",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN00c6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Trol",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN00c9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN00cb",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN00ce",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN00f7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kentauří kopiník",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN0104",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lesní elf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN0112",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Titán",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN0113",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Junnen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN0117",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Čaroděj",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN0121",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vesničan",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN013a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mistrovský lupič",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN013f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Obrovský pavouk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN015a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lesní elf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN0162",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Elfí pán",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN0173",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lesní elf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN0183",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Thesoris",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN018a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Čaroděj",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN0191",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Trol",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN019b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ještěran",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Text města Effrezem",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Vévoda\n\"Bethrezen vás ztrestá za to, že zabíjíte naše soukmenovce, nemrtvé zrůdy. Teď ochutnáte náš hněv!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN01a2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zlobr",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Text měst Polzeň",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mrtvý rytíř\n\"Měsssto je úplně zničeno, pane. Vyhnali jsssme odsssud všechny démony.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Text města Hagken",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Lich\n\"V tomto měssstě jsssme objevili Galleanovy relikvie. Sssvaté elfí území je již blízko!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Text města Lennora",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Elfí pán\n\"Naše nejjasnější královna učiní přítrž vašim zrůdným plánům, kostliváci!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Arcilich\n\"Pomůžeš nám vzkřísssit Galleana. Copak před dávnými časssy nebyl i vaším bohem?\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Elfí pán\n\"Cože!?! To není možné! Jak můžete vědět o našem bohu Galleanovi?\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Arcilich\n\"Mortisss násss vyssslala, abychom vzkřísssili Galleanovo tělo. V boji sss Wotanem sssice padl, ale my ho opět vzkřísssíme k životu.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Elfí pán\n\"Nás neobelstíte, nemrtví! Královna Taladrielle vás zastaví, ať už nám bohové pomohou, či nikoliv.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Text města Sollonia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Elfí věštec\n\"Modlete se, aby vaše temná bohyně nikdy nepotkala Sollonielle, bohyni světla a života!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Královna lichů\n\"Cožpak nevíš, že Mortisss je sssamotná Sssolonielle? Avšak tím jménem už sssi dávno neříká. Ssstále jsssi takový blázen, že sssi myssslíš, že násss může zassstavit naše vlassstní bohyně?\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Elfí věštec\n\"...\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Královna lichů\n\"Víš, o čem mluvím, elfe. Už dlouho jsssi od sssvé bohyně nessspatřil žádné znamení...\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Elfí věštec\n\"Pokud mluvíš pravdu, pak vás musíme zničit. Solonielle by nikdy nic takového nedopustila.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Text města Regunil",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Akolyta\n\"Prosím, vzdejte se temného tažení vaší zvrácené bohyně - plodí jen zlo!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mrtvý rytíř\n\"Nessstůjte nám v cessstě, človíčkové! Nic násss nemůže zassstavit!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Text města Begguni",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Černokněžník\n\"Elfové jsou už blízko - kašna v tomto městě je plná elfí vody. Musíme být opatrní, zdá se, že jsou připraveni se nám postavit.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Text města Lemurik",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Alchymista\n\"Objevila se znamení Ragnaroku. Zlý osud se blíží.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Královna lichů\n\"Galleanovo znovuzrození je na dosssah. Až ssse sss ním Mortisss ssspojí, bude vládnout všem zemím!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Alchymista\n\"Znovuzrození boha?! Pak je konec skutečně blízko!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Text města Timoric",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0008",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Kamenný obr\n\"Utíkejte! Kmeny jsou odsouzeny k zániku! U Wotanova vousu, co s námi bude? Teď už Ragnaroku nic nezabrání!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0008",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Přízrak Prusheen\n\"Trpassslíci jsssou pověrčiví - věří, že brzy nassstane konec sssvěta. Mortisss proti nim použila jejich vlassstní ssstrach.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN01ab",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zlobr",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vytvoření Baalhu T20",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Tah císařství T15",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spojenectví císařství a kmenů",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN01af",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mořská panna",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Poslání splněno",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Čarodějka Taladrielle\n\"Jak... jak jste mne mohli porazit... Solonielle je tedy opravdu mrtvá! Naši bohové nás opustili...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mrtvý rytíř\n\"Bylo to Mortisssino přání, elfové. Sssolonielle už více není...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Čarodějka Taladrielle\n\"Od... odpusťte mi, mé děti... už vás nemohu dále ochraňovat...\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Přízrak Prusheen\n\"Nassstal časss znovu oživit Mortisssina muže. Připravte obřad!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Poslání selhalo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV000f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Přízrak Prusheen\n\"Ztratili jsssme Utherovu krev! Naši sssokové ji zničili! Nyní už nemůžeme Galleana nijak oživit!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN01b1",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mořská panna",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zpráva T1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Přízrak Prusheen\n\"Mortisss z vásss má radossst.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mrtvý rytíř\n\"Jsssme připraveni possslouchat, Prusssheen, co po násss Mortisss žádá?\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Přízrak Prusheen\n\"Káže nám, abychom ssse vydali do elfích zemí a tam provedli obřad. Gallean pak opět povssstane! Musssíme přemoci Taladrielle, elfí královnu, a zajissstit tak sssvatou půdu.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mrtvý rytíř\n\"Tak ssse ssstane, pane.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Kostlivý pán\n\"Co je to za possslání? Bohyně nám měla dát za úkol zničit elfy!\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Přízrak Prusheen\n\"Budeš possslouchat, kossstlivý pane! O Mortisssiných rozhodnutích ssse nepochybuje!\"",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Kostlivý pán\n\"Upossslechnu Mortisssiných příkazů.\"",
+      "SEQ_NUM": 7
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Armáda kostlivého pána",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0011",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Kostlivý pán\n\"Pojďte, mé dítky, jsssem váš nový pán!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0011",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Spektra\n\"Ano, pane, jsssme připraveni ti sloužit.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0011",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Kostlivý pán\n\"Už žádnou Mortisss nepotřebuji. Sssloužím jen sssám sssobě. Všechna vojssska, která na mě pošleš, budou zničena.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Armáda kostlivého pána 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Šílený kostlivý pán",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Kostlivý pán\n\"Jste ssslabí, nemrtví. Possstarám ssse o vásss sssám. Připravte ssse na sssetkání ssse sssvým novým pánem!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zrada kostlivého pána",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Kostlivý pán\n\"Už tě více nepotřebuji, Mortisss. Sssloužím jen sssám sssobě. Všichni, které vyšleš, aby mne pokořili, padnou!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Přízrak Prusheen\n\"Zrádný kostlivče! Tentokrát tě už zničíme nadobro. Pojďte, moji věrní! Ztrestejte toho zrádce!\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kostlivý pán může zradit",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN01b7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lední medvěd",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Legie táhnout T20",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0017",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kmeny táhnou T10",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zpráva T4",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ctihodný válečník\n\"Do elfích zemí nikdy nedorazíte! Přísahám u Wotanova vousu, že vám to překazíme!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Paladin\n\"Ve jménu Říše lidí zůstaneme po boku horských kmenů a zničíme vás! Vaši soukmenovci už příliš dlouho sužují Nevendaar - nyní tomu učiním přítrž!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mrtvý rytíř\n\"Už mnohokrát jssste dokázali, že jssste zbabělci.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Paladin\n\"My a zbabělci?! Co si to dovoluješ? Můj meč už prosí o to, co koluje v tvých proklatých žilách! Utkám se s tebou kdykoliv!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mrtvý rytíř\n\"Mortisss nepotřebuje ssspojence, aby dosssáhla sssvých cílů. Jen takoví ssslaboši jako vy ssse musssí v časssech nebezpečí ssspojovat!\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ctihodný válečník\n\"Myslete si, co chcete, mrtvoly! Ověříme si to na bitevním poli!\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vstup k elfům",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0019",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nosferatu\n\"Vssstoupili jsssme do elfího měsssta, pane. Elfové ssse však ssskvěle vyznají v magii, a proto possstupujme pomalu.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0019",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Čarodějka Taladrielle\n\"Setkáváme se naposledy, nemrtví. Nyní draze zaplatíte za to, že jste vtrhli na naše území. Odplatou za zlo, jež jste všude kolem sebe šířili, vás nyní zničím.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0019",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Arcilich\n\"A jak sssi myssslíte, že to provedete, bezbožníci? Za námi ssstojí Mortisss. Opět zvítězíme!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0019",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Čarodějka Taladrielle\n\"K tomu, abych vás smetla s povrchu zemského, nepotřebuji žádného boha. Postačí mé čarodějné umění.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0019",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Elfí pán\n\"Zničím je sám, Taladrielle, neměj strach.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV001b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Elfí základna",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV001b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nosferatu\n\"Elfí základna. Takže už musssíme ssstát blízko elfí osssady.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV001c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vstup k elfům",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV001c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Přízrak Prusheen\n\"Před sssebou máme elfí země. Musssíme je zbavit té jejich královny! Zničit ji!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV001e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Elfí území 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV001e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Čarodějka Taladrielle\n\"Ke mně, draci! Volám vás ještě jednou - zachraňte elfy!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV001f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Elfí území",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV001f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Čarodějka Taladrielle\n\"Poskvrnili jste naši posvátnou půdu, nemrtvé zrůdy! Musíme se bránit a zničit vás!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0020",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zpráva T12",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0020",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Přízrak Prusheen\n\"Všichni ssse násss tu sssnaží zassstavit. Kmeny a císssařství ssse ssspojily! Vynaloží všechnu sssvou moc, aby nám zabránily dobytí elfích zemí.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0020",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mrtvý rytíř\n\"My sssvou bohyni nezklameme. Vše je připraveno. Odssstraníme elfí královnu.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0020",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Přízrak Prusheen\n\"Sssvatá zem, již hledáme, leží na západě. Měj ssse však na pozoru - je sssilně ssstřežena!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0021",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zpráva T26",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0021",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Paladin\n\"Jak už asi víš, jsme velmi dobře připraveni a nic nás nezastraší. Nyní máte poslední možnost se zachránit! Vzdejte se svých úmyslů a odejděte!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0021",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mrtvý rytíř\n\"Máme takový úkol, jaký sssmrtelníci nikdy nemohou pochopit. Nessstůjte nám v cessstě. Musssíme Galleana opět vzkřísssit k životu.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0021",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Paladin\n\"Ta zaslepenost vás zničí! Naše svaté vojsko je nepřemožitelné.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN01c3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kamenný obr",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0022",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zpráva T38",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0022",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Přízrak Prusheen\n\"Pamatuj, že elfům se dossstane velké podpory od té lidssské chátry. Všichni ssstojí proti nám. Učiň vše potřebné, abychom mohli sssplnit úkol, který nám zadala Mortisss.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0022",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mrtvý rytíř\n\"Ano, Prusssheen, naše vojssska už byla vyssslána, aby sssplnila toto possslání.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0022",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Přízrak Prusheen\n\"Gallean musssí znovu obživnout!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0023",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Před elfy",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115EV0023",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nosferatu\n\"Před námi jsssou elfové! Jejich přítomnossst dává tušit, že ssstojíme blízko sssvému cíli.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN01c8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Barbarský náčelník",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN01cb",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Barbarský náčelník",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN01cd",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Trpaslík",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN01d2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Barbarský náčelník",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN01d4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Trpaslík",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN01d6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kopcový obr",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN01dd",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zelený drak",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN01e7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Modrý drak",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN01ef",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Trol",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN01f3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN01fa",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN0202",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kentauří kopiník",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN0206",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lesní elf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN0219",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN0225",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kentauří kopiník",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN0236",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kultista",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN023a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kultista",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN023d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Démon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN024c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kultista",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN0252",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kultista",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN0284",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mořská panna",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN028a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Barbarský náčelník",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN028e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spektra",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN0293",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombie",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN029b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vlk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN029e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vlk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN02a1",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vlk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN02ab",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lední medvěd",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN02ac",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kultista",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN02b0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Chloderic",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN02b5",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Romarik",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN02b9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dagarik",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN02bf",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN02c2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN02c6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Velký skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN02cd",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Godefroy",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN02ce",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ellis",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN02cf",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Konrád",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN02da",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Démon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN02de",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Démon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN02e5",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Démon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN02e9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Obrovský černý pavouk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN02ec",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Obrovský černý pavouk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN02ee",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Obrovský pavouk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN0303",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Nekromant",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN030e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN0316",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Tiamath",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN0319",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Tiamath",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN031d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vyšší bytost",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN0321",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN032e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN0339",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN034e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN0361",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vlk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN037f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN0383",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gunrha",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN0384",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zagath",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN038d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Pekelník",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN039f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Damien",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN03a9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Baalhu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S115SC0000",
+      "ID_OBJECT": "S115UN03ab",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Baalhu",
+      "SEQ_NUM": 0
+    }
+  ]
+}

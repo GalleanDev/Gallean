@@ -1,0 +1,1328 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN021b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spearman",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN0227",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Squire",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN022f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Calderic",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN0257",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Guard",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "City Penuric text",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nosferat\r\"The Mounnntain Clansss want to ssstop usss from reaching ourrr goal! We haaave dissscovered a parchment which reveaaals theirrr queen'sss ordersss.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nosferat \n\"The parrrchment ssspeaks of an alliance with the Barbariansss. We mussst hurrry to rrreach the Elven landsss.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "City Ssemmar text",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Lich Queen \n\"We haaave founnnd an ancient book in thisss city. It ssspeaks offf an ancient creaturrre named Dorrragon. He wasss a half-god, half-dragon being.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Lich Queen\r\"Doragon rrruled the dragonsss for a millennia before he wasss ssslain. Sssince he died, the dragonsss have causssed much sssuffering, and fought amongssst themssselves to find a new rulerrr.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "City Instar text",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Peasant\r\"My children were eaten by the beasts that lurk in the mountains... I hope they devour you too, Undead!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Death Knight\r\"Foolish knave... Mortisss will prevaaail in her tasssk to revive Galleannn. No beasssts can ssstop usss.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "City Grumsh text",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Barbarian\r\"Grumph! You tough... But mountain dwarfs kill you! Princess Yataa, she strong enough to win...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "City Xundell text",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Oracle Elf \n\"You will not bring that cursed demon blood through these mountains! We will not let you pass!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Barbarian Warning",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nosferat\r\"The spiritsss warnnn usss of the dangerrr ahead. There isss a town occupied by barbariansss. We mussst be warrry of them.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Barbarian Army T36",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0008",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wraith Prusheen \n\"The Clansss hired Barbarrrian mercenaries to help them to defffeat usss. Prepare yourssselves Hordesss, they are near...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Path Warning",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Initiate \n\"We can smell the foul stench of beasts - they lurk ahead... Beware, Master! This is the only passage leading to the Elven Lands.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nosferat \n\"Massster, thisss isss the forrrbidden mountainsss. All who daaared enter it have perissshed. We mussst not fail Mortisss; we mussst bring Uther's blood acrosss safely.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dragons Free",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV000a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Death Knight \n\"Massster! The dragonsss have broken frrree of the charm. Ssstay not nearrr, they willl attack everrrything in sssight!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Own Doragon's Eye",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wraith Prusheen \n\"Mortisss isss pleasssed to seee thaaat you were wise enough to bring theee Eye.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Lich Queen \n\"What mussst beee done with it?\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wraith Prusheen \n\"Patience minionssss, you will know in tiiime...\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Path Trap",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wraith Prusheen \n\"Beware! Beasssts are apprrroaching. They will attaaack you...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Death Knight \n\"To armsss! Hordesss prrrepare for battle!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Eye Charm",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wraith Prusheen \n\"Hordesss, place the eye on the dragonnn ssstatue. It will enable the eye'sss powerrr...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Lich Queen \n\"Yesss, Prusssheeen! It will be done.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Lich Queen \n\"Massster! The dragonsss are now under our control... The Doragon arrrtifact works!\"",
+      "SEQ_NUM": 8
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wraith Prusheen \n\"The Eye'sss powerrr enables us to control the dragonsss near it. But the charm isss not eterrrnal...\"",
+      "SEQ_NUM": 9
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Eye Charm 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Eye Hint",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nosferat \n\"The dragon ssstatue is misssing an Eye, massster.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Lich Queen \n\"Thisss mussst be the ssstatue of Doragon that we heard offf! Maybe it could be of sssome ussse to usss.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Win Quest",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nosferat \n\"We have reached the Elven landsss massster! Mortis' goal is nearrr. The ritual to revive Gallean caaan begin.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Elf Warning",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Centaur\n\"Begone, Undead! You have no business in our lands... One step forward, and you will be destroyed! Taladrielle, our queen, will not tolerate your intrusion!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dwarf Dagaric",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Dagaric \n\"Halt!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Dagaric\r\"Queen Yataa'Halli has sent me to stop you. Prepare yourselves to die...\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Death Knight \n\"You and your Queeen will not ssstop usss from reviving Galleannn.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Dagaric\r\"We care not about your quest! I will prevent whatever plans you and that wretched goddess of yours have made!\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Bone Lord Join",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Bone Lord\r\"Follow meee, my minionsss... For the glorrry of Mortisss.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Specter \n\"Yesss massster. We are yoursss to command.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0017",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Message T1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nosferat \n\"What doesss Mortisss requessst of usss Prusssheen?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wraith Prusheen \n\"Mortisss requesssts that we brinnng the demonnn-child'sss blood to the sssacred Elven Landsss.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wraith Prusheen \n\"To helllp you accomplisssh this quessst, Mortisss offersss you the Bone Lorrrd. He obeysss Mortissss and will do her bidding to help you...\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Bone Lord \n\"I am here to serrrve Mortisss. Order and I will obey...\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wraith Prusheen \n\"Beware, Hordesss! The passsage isss guarrrded by ancient beasssts. Your rrroad will be perilousss, but Mortisss needsss usss to reach the Elven landsss, nonethelesss.\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dragon Berzerk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nosferat\r\"Thisss ssseems to be a Dragonnn cemeterrry Massster. The Dragonsss have innnhabited these landsss for many centuriesss. We should be cautiousss...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Enter Zone Clans",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0019",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wraith Prusheen \n\"Beware Hordesss, the Clansss are coming from the mountainsss. They are numerousss and well aaarmed...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV001a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lose Quest",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nosferat \n\"We have lossst the divine Blood massster! Our enemiesss have dessstroyed it...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV001b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Elven Lands",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV001b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nosferat \n\"We have reached the Elven landsss massster. We mussst bring the blood forwarrrd.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV001c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Bone Lord Destroyed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV001c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Lich Queen \n\"The Bone Lorrrd wasss dessstroyed...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV001c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wraith Prusheen \n\"Fear not, Hordesss. The armorrr will allow him to regenerrrate. He willll come back to aaaid you in otherrr quesssts.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV001d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Message T7",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV001d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nosferat\r\"Therrre mussst be fierce creaturesss on thessse landsss... All our ssscouts have not returned Masssster. Could the rumorsss about the beastsss be true?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114SI0000",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Furren's Shop",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114SI0000",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "How may I help you stranger?",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114SI0001",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Nvidal's Tower",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114SI0001",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "I think my magical library can be of some help to you.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114SI0002",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Sallat's Shop",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114SI0002",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "May I be of any to you?",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114SI0003",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Lisallat's Shop",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114SI0003",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "My wares are the best in the land!",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114SI0004",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Thurin's Shop",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114SI0004",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "My items are the best in the realm.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN02cb",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Hydral",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN02d2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Aasgoroth",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN02eb",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Guardian of the Sacred Lands",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN02f1",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Guardian of the Sacred Lands",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN02f6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Guardian of the Sacred Lands",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN02fe",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Guardian of the Sacred Lands",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN0308",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Guardian of the Sacred Lands",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN030c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Guardian of the Sacred Lands",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN0320",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Alderic",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN0326",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zagamon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114LO0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Event 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114LO0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Event 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114LO0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Event 2-1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114LO0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Event 2-2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114LO0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Event 4",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114LO0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Eye Location",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114LO0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Clans Free",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114LO0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Elf Lands",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114LO0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dwarf Warning",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114LO0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Empire Mage",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114LO000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Elf 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114LO000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wolves Attack",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114LO000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Enter Legions Territory",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114LO000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Bone Lord",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114LO000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Beast Trap",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114LO000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Elf Warning",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114LO0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Bone Lord T1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114LO0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dragon Berzerk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114LO0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Clans Free Trap",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114LO0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Elven Lands",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114RU0000",
+      "ID_STRING": "TITLE",
+      "TEXT": "Crumbled Manoir",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114RU0001",
+      "ID_STRING": "TITLE",
+      "TEXT": "Keletha Ruins",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114RU0002",
+      "ID_STRING": "TITLE",
+      "TEXT": "Abandoned Keep",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114RU0003",
+      "ID_STRING": "TITLE",
+      "TEXT": "Ancient Temple",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114RU0004",
+      "ID_STRING": "TITLE",
+      "TEXT": "Ruined Church",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114RU0005",
+      "ID_STRING": "TITLE",
+      "TEXT": "Kassel",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114RU0006",
+      "ID_STRING": "TITLE",
+      "TEXT": "Ruined Farm",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114FT0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kenorum",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114FT0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Baalzhu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114FT0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Fhillen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114FT0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Henzador",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114FT0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Instar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114FT0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Grumsh",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114FT000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Xundell",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114FT000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ssemmar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114FT000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Penuric",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114TM0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Barbarian Chieftain",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114TM0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Barbarian Chieftain",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Hrolf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Sagoth",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zythaar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114PL0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Neutral Male",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114PL0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "No race description",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114PL0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Calderic",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114PL0001",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Highest lord of the dwarf lords, he is known for his intensity in battle and his courage in the face of overwhelming odds. He once fought seven days and nights against the mighty red dragon ARFURUZON to finally defeat him.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114PL0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gunrha",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114PL0002",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Every child trembles at the hearing of this most infamous name. This lord of hell is known for his blood thirsts. It is said that he once ate 1000 slaves at a banquet given by Bethrezen for a victory against the kingdom of light.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114PL0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gangren",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114PL0003",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Known in his times as the mightiest of all adepts of the black art, this lord was slain by the inquisitor Vorgel who ended his reign of terror. He is now resurrected as an undead with the intention to subjugate every mortal to his will.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN0023",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Blue Dragon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN0026",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Green Dragon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN0027",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Black Dragon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN0030",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "White Dragon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN0059",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Bone Lord",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN0060",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spearman",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN0063",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Squire",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN008c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN0097",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc Champion",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN009a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Tiamath",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN00a2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Polar Bear",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN00aa",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Hill Giant",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN00af",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Giant Spider",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN00b0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wolf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN00c2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Giant Black Spider",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN00de",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Barbarian Chieftain",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN00e1",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Barbarian Chieftain",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN00f4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goderic",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN00f9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Rock Giant",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN0111",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Barbarian Chieftain",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN011f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wolf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN0121",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wolf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN0124",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wolf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN0126",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wolf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN012d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Barbarian Chieftain",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN0134",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Barbarian Chieftain",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN0139",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dagaric",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN013b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Barbarian Chieftain",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN013f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Giant Black Spider",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN0150",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Master Thug",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN0154",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombie",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN0160",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombie",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN016f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Titan",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN0177",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Specter",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN0185",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Squire",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN018a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ogre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN0191",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Barbarian Chieftain",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN019a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wolf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN01a4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN01aa",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spearman",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN01ad",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spearman",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN01be",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Barbarian Chieftain",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN01ce",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Troll",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN01d2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN01d9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN01df",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN01e9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    }
+  ]
+}

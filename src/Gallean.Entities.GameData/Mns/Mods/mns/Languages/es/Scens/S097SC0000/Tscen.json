@@ -1,0 +1,978 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097TM0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombi",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097TM0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Espectro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097TM0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Nigromante",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097TM0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Campeón esqueleto",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097TM0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vampiro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097TM0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vampiro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dagar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Tefas",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Daquel",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lancero centauro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097PL0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Neutrales",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097PL0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ninguna descripción de raza",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097PL0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Konrad",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097PL0009",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "En su juventud, este poderoso señor se mantuvo firme contra un ejército de los infiernos y sin apoyo de nadie lo derrotó sellando la entrada que los arrojaba. Entonces se convirtió en soberano de este reino.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097PL000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gangren",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097PL000a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Conocido en sus tiempos por ser el discípulo más poderoso de la magia negra, murió a manos del inquisidor Vorgel, quien terminó con su reinado de terror. Ahora ha resucitado como no muerto para subyugar a todos los mortales a su voluntad.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN0021",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Elfo de los bosques",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097PL000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Begrezen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097PL000b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Cualquier niño tiembla al oír su nombre infame. Este señor del infierno es conocido por su sed de sangre y crueldad. Se dice que una vez devoró 1000 esclavos en un banquete dado por Bethrezen por una victoria contra el reino de la luz.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN002f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN003e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ogro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN0041",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Demonólogo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN0055",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Bersérker",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN005a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Demonio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN006e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Demonio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN007c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN007e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN0086",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Demonio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN0090",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dragón de muerte",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN0092",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Titán",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN0094",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lancero",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN0098",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lancero",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN009c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN00a0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN00a2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Hombre lobo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN00a7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Hombre lobo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN00ab",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Bandido",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN00b6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN00bb",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN00c2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Elfo de los bosques",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN00c6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Elfo de los bosques",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN00e6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Hombre lagarto",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN00e8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Hombre lagarto",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN00ea",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Bandido",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN00f7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombi",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN00fc",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombi",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN0100",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Bersérker",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN0107",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Sirena",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN010d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Daquel'ka",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN0123",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zythaar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN0128",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Espectro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN0148",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN014c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN0150",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN0158",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Hombre lagarto",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN01d2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lollena Noverde",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN01d4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Señor de los elfos Hyllia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Daquel'ka T10 Orden",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Movimiento Zythaar T 15",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Victoria búsqueda",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Caballero pegaso\n\r\"¡Lyf ha muerto! Enhorabuena, mi señor, hemos derrotado al ángel negro de Mortis...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mensaje T1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Tirador\n\"¡Al fin hemos llegado, mi señor! ¡Debemos darnos prisa! Los elfos están en peligro... Su ciudad se encuentra al oeste de aquí.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Convocar no muerto T10",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Convocar no muerto T25",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ciudad élfica",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Señor de los elfos\n\"¡Saludos, humanos! ¡Vuestra ayuda es bienvenida! ¡Un elfo maldito llamado Lyf nos ha asediado con su ejército de no muertos! Sabemos que Mortis debe estar detrás de esto...\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Hechicero\n\"¿Un elfo maldito? Cómo es posible... ¡Se debe haber utilizado magia muy poderosa! ¿Qué mago puede tener ese poder?\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Señor de los elfos\n\"Nuestros oráculos contaron que la propia Mortis transformó a Lyf en esa desgracia... ¡Hasta le dio poder para controlar a sus esbirros! Debemos ayudarte a destruirlo. Pero, por favor, ¡no entreis en la Ciudad de los Elfos!\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lyf T12",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0008",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Lyf el elfo oscuro\n\"¿Qué creéis que hacéis, humanos? Mis acciones no son asunto vuestro. ¡Fuera!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lyf T25",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Lyf el elfo oscuro\n\"¿Persistís en vuestro inútil intento de detenerme? ¡Mortis no tolerará más vuestra presencia! Es vuestra última advertencia, marchaos ahora o moriréis...",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lyf T45",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV000a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Lyf el elfo oscuro\n\"¡Me temo que ya habéis probado bastante mi paciencia! Rezad lo que sepáis, pues ni el Padre Celestial podrá salvaros ahora...\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ciudad de Ugghekk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Arquero goblin\n\"Tú matarnos. ¡Ahora muere!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mensajero T20",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Acólito\r\n\"Señor, un mensajero elfo pide una audiencia. ¡Trae noticias de la ciudad de los elfos!",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mensajero elfo\n\r\"¡Los no muertos están quebrando nuestras defensas! Nuestras tropas no han dormido en días... ¡Los malditos no muertos nos atacan sin cesar! ¡Por favor, date prisa, antes de que sea demasiado tarde!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Llegada de mensaje",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Aviso Lyf 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Explorador\n\r\"Ciertamente, hemos llegado a un extraño lugar, mi señor... Nada crece en estas tierras baldías. ¡Deberíamos tener cuidado! ¡Y estar atentos a cualquier extraña criatura que esta tierra pueda engendrar!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Lyf el elfo oscuro \n\"Sí, se recomienda precaución... ¡Pero es demasiado tarde! ¡Las extrañas criaturas os buscan! ¡Ja! Os advertí que no me tomaseis a la ligera... ¡Esta vez, ofreceré vuestro cadáver a Mortis! ¡Ja ja ja!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Texto de la ciudad de Gromdam",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Demonólogo\r\n\"¡Luchad todo lo que queráis, humanos! ¡El nacimiento de Bethrezen está cerca! Es demasiado tarde, todos sufriréis un milenio de dolor...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Texto de la ciudad de Fox",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Texto de la ciudad de Brisburgo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Guerrero\n\"¡Cómo te atreves a atacarnos... Mortis te transformará como hizo con Lyf el elfo!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Texto de la ciudad de Castillo de Avonia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Hechicero\r\n\"Ésta era una antigua ciudad élfica... ¡Mira allí! ¡Esos dibujos muestran a Lyf antes de ser transformado por Mortis en elfo oscuro! Tras la transformación, la única opción de los elfos fue abandonar la ciudad... ¡Es un adversario peligroso!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Unión sirena",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Sirena \n\"Bienvenidos, humanos... Fui enviada por los elfos para ayudaros. Os protegeré hasta que lleguemos a territorio élfico. Están en la isla del Lago Ullguth, al oeste de aquí.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0017",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Muerte de Hyllia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Explorador\n\"Los elfos han sido derrotados, mi señor... ¡Ahora nada se interpone entre nuestras fuerzas y las Hordas de no muertos! ¡Nos superan en número!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Elfo T33",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Lollena Noverde\n\"Ya he soportado bastante los ataques de los no muertos... ¡Solucionaré el problema ahora mismo!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Señor de los elfos Hyllia\n\"Espera Lollena, es una locura... ¡Son demasiado fuertes para nuestros ejércitos!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Lollena Noverde\n\"¡No! ¡Nadie derrotará a los elfos! No puedo esperar más, debo cumplir mi misión... ¡Los no muertos deben ser destruidos!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Señor de los elfos Hyllia\n\r\"Como desees, Lollena... ¡No puedo desafiar tus deseos! Pero por favor, ten cuidado, la nación elfa te necesita...\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ciudad élfica 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV001a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mensajero T10",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Elfo de los bosques\n\"Debemos darnos prisa, amigos del Imperio. La ciudad élfica está al oeste de aquí, en una isla. No sé cuanto tiempo podrán aguantar...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097SI0000",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Torre de Mago",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097SI0000",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Mis conjuros pueden ayudarte en tu misión.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097SI0001",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Mercader",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097SI0001",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Échale un vistazo a mis mercancías; puede que te interese algo.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097SI0002",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Mercader",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097SI0002",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Échale un vistazo a mis mercancías; puede que te interese algo.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097SI0003",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Mercader",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097SI0003",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Compro y vendo cualquier objeto.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097SI0004",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Guardabosques",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097LO0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Centauro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097LO0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Guardia demonio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097LO0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Hombre lobo 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097LO0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Hombre lobo 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097LO0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Convocar Lyf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097LO0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mensaje élfico",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097LO0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Erhog",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097LO0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Unión sirena",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097RU0000",
+      "ID_STRING": "TITLE",
+      "TEXT": "Castillo abandonado",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097RU0001",
+      "ID_STRING": "TITLE",
+      "TEXT": "Perthin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097RU0002",
+      "ID_STRING": "TITLE",
+      "TEXT": "Templo derruido",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097RU0003",
+      "ID_STRING": "TITLE",
+      "TEXT": "Torreón en ruinas",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097RU0004",
+      "ID_STRING": "TITLE",
+      "TEXT": "Mastaba perdida",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097RU0005",
+      "ID_STRING": "TITLE",
+      "TEXT": "Mastaba perdida",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097RU0006",
+      "ID_STRING": "TITLE",
+      "TEXT": "Templo antiguo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097FT0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Castillo Alba",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097FT0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Venusi",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097FT0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Torreón de Indrusus",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097FT0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Groshhenn",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097FT0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ugghekk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097FT0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Suldon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097FT0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Taura",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097FT0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ciudad del Zorro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097FT0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gromdam",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097FT0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Castillo de Avonia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097FT000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Brisburgo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0007",
+      "ID_STRING": "OBJECT_TXT",
+      "TEXT": "Destruir a Lyf el elfo oscuro antes de que derrote a los elfos. Hyllia debe sobrevivir.",
+      "SEQ_NUM": 0
+    }
+  ]
+}

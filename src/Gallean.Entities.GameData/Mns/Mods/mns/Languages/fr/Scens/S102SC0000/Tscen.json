@@ -1,0 +1,1034 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102TM0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gerbert",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102TM0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lothaire",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102TM0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Konrad",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102UN0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Guilbert",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102UN0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zaorish",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102UN0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Calderic",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102PL0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Hubert de Lalye",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102PL0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dans sa jeunesse, ce puissant seigneur repoussa, seul, une armée des Enfers jusqu'à la faille dont elle avait jailli. Il devint ainsi le souverain de ces terres.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102PL0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Baalhu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102PL0001",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Chaque enfant tremble à la simple mention de son nom. Ce seigneur des Enfers est connu pour son appétit sanguinaire et insatiable. Il aurait englouti 1000 esclaves à un banquet donné par Bethrezen.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102PL0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Droctulf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102PL0002",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Grand seigneur des Nains, il est connu pour sa férocité au combat et son courage face à des rapports de force très défavorables. Il combattit une fois sept jours et nuits d'affilée contre le puissant dragon rouge Arfuruzon, pour enfin le vaincre.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102PL0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Joueur neutre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102PL0004",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Joueur neutre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102UN0036",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Bethrezen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102UN003d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Sirène",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102UN0056",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Brigand",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102UN0063",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lancier",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102UN0098",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Homme-Lézard",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102UN009d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Homme-Lézard",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102UN00a9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Chef de bande",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102UN00ab",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Garde d'Hubert",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102UN00b6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loup",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102UN00dc",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102UN00e2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Champion Orque",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102UN00ee",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102UN00ef",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Champion Orque",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102UN00f2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Nain",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102UN00f8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loup",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102UN00fd",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ogre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102UN0103",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gobelin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102UN0108",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombie",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102UN0111",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dragon de Ruine",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102UN0130",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ecuyer",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102UN0143",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102UN0149",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ecuyer",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102UN0156",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombie",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102UN015b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spectre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102UN015f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Nécromancien",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102UN0168",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombie",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102UN016d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombie",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102UN0170",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Nécromancien",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102UN017a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombie",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102UN0182",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kraken",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102UN018e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102UN0192",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102UN0199",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Garde d'Hubert",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102UN01a1",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombie",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102UN01a5",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spectre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102UN01a9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Nécromancien",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102UN01ab",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Garde d'Hubert",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102UN01ba",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombie",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102UN01bd",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombie",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102UN01c0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombie",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102UN01c9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Garde d'Hubert",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102UN01cd",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Garde d'Hubert",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102UN01cf",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Garde d'Hubert",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102UN01dc",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Brigand",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102UN01df",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Brigand",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102UN01e7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Troll",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102EV0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Texte Tellorum",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Montagnard \n\"Nous méprisons Cahuzak autant que vous et ceux de votre race... Le Haut-Roi Morok Gardenuages vous châtiera pour nous avoir attaqué !\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102EV0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Texte Unlluven",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Hubert de Lalye \n\"Vous ne méritez pas notre confiance. Comment osez-vous vous emparer de ce qui est mien ? Vous regretterez cette trahison !\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102EV0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Texte Hubef",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Invocateur \n\"Cette ville est proche de la forteresse des Clans des Nains. Nous devrons faire preuve de prudence !\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102EV0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Evénement Gunneria",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Adepte \n\"Hubert de Lalye a fait brûler cette ville quand elle a refusé de lui livrer trois vierges... Un bel exemple de justice infernale, maître...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102EV0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Texte Abliven",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Chef de bande \n\"Bernard de Cahuzak était l'oncle d'Hubert de Lalye. Il s'était rebellé contre le roi au cours des Premières Grandes Guerres, il y a dix ans. La traîtrise semble héréditaire chez les de Lalye...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102EV0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Texte Reffugia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102EV0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Texte Nahneen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102EV0008",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Faucheuse\n\"Vous ne nous échapperez pas éternellement, démon infantile... Mortis a besoin de vous...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102EV0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Victoire quête",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Bethrezen \n\"Prosternez-vous ! Je suis l'héritier disparu de l'Empire ! Joignez-vous à mes armées et nous régnerons ensemble !\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Hubert de Lalye \n\"Uther ? Avec vous à mes côtés, je rallierai sans mal toutes les bannières de l'Empire sous mon étendard ! J'accepte cette alliance !\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Bethrezen \n\"Sage décision, faible mortel... Votre tâche consiste désormais à renverser ce pathétique Démosthène !\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102EV000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Territoire de de Laly",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102EV000a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Invocateur \n\"Le domaine d'Hubert de Lalye s'étend devant nous... Il semble aussi cruel que vous êtes puissant !\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102EV000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Territoire",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Conseiller \n\"Le roi a abandonné ces terres, maître... Nous pourrions nous en emparer avec la plus grande facilité !\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102EV000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Bethrezen tué",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Démonologue \n\"Bethrezen est mort ! Nous avons failli à notre devoir. Quelle ironie, le libérer pour qu'il soit tuer peu après ! Combien de temps attendrons-nous avant de fouler la terre sous forme de démons ? Les Légions sont condamnées aux ténèbres !\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102EV000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "En guerre avec l'Empire",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Hubert de Lalye \n\"Créatures impies ! Je vais vous révéler la véritable nature du Mal ! Votre incursion dans mon domaine ne restera pas impunie ...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102EV000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Message T1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Conseiller\n\"Un messager nous apporte des nouvelles de Hubert de Lalye, Maître !\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "\"Texte du message : \n'Aucune créature démoniaque n'est digne de ma confiance ! Quittez ces terres sur le champ !' \n... C'est une lettre de menace !\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Conseiller \n\"Je vois que la conclusion d'une alliance avec cette vermine ne sera pas chose aisée... Mais nous devons gagner leur confiance si nous voulons résister aux forces mort-vivantes qui nous menacent...\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102EV000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Uther dans zone 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102EV000f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Garde d'Hubert\n\"Uther ! Vous êtes de retour ! Où étiez-vous au cours de ces dix longues années ? Nous sommes à vos ordres, sire !\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102EV0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Utherdans zone 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Garde d'Hubert\n\"Seigneur Uther ! Vous pouvez passer. De Lalye sera heureux de vous voir...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102EV0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ralliement Ecuyer",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102EV0011",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ecuyer \n\"Maître Uther ? Vous êtes vivant ? Comment est-ce possible ? S'il vous plaît, acceptez de me prendre à votre service ! Je désire rejoindre les rangs de votre armée...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102EV0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Message T8",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Conseiller \n\"Nous devons nous allier à Hubert de Lalye... C'est notre seul espoir ! Nombreux sont ceux qui voudraient nous voir morts et enterrés, maître !\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102EV0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Message T1-1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Bethrezen \n\"De Lalye ne saurait résister à ma vue ! Cet humain dont l'ambition n'a d'égale que la bêtise ne pourra refuser une alliance...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Bethrezen \n\"Sus à l'ennemi, démons !\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102EV0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Victoire quête 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Hubert de Lalye \n\"Uther ? Uther, l'héritier perdu ?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Bethrezen \n\"Oui, de Lalye ! Je suis celui que l'on nomme Uther... Vous serez grassement récompensé si vous m'aidez à m'emparer de l'Empire...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Hubert de Lalye \n\"Je vous servirai, Uther...\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102EV0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Message Dw T4",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Vétéran \n\"Partez, démons ! Ne voyez-vous pas que les Clans ont la force de résister à vos assauts !\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Bethrezen \n\"Qu'ai-je donc à craindre de demi-humains comme vous... Votre prison n'a su me retenir et vos misérables armées n'ont pu m'arrêter !\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Vétéran \n\"Vous avez été prévenus... Faites face, lâches...\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102EV0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Empalé",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Conseiller \n\"Hubert de Lalye a ordonné que soient empalés tous ceux qui se trouvent dans ces champs... Ce serait une recrue de choix !\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102EV0017",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Eraric T15",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102SI0000",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Echoppe de Tralar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102SI0000",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Je crois que je pourrais vous être utile.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102SI0001",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Tour d'Othon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102SI0001",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "J'ai quelques sorts puissants qui pourraient vous intéresser.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102SI0002",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Camp de Guther",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102SI0003",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Echoppe d'Under",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102SI0003",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Mes marchandises peuvent vous être d'une grande utilité dans votre quête.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102LO0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Texte Gunneria",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102LO0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Evénement 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102LO0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Utherdans zone 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102LO0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Evénement 4",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102LO0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Evénement 6-2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102LO0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Evénement 6-1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102LO0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Uther dans zone1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102LO0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mouvement de Pégase",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102LO0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ecuyer",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102LO000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Uther T1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102LO000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Empalé",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102RU0000",
+      "ID_STRING": "TITLE",
+      "TEXT": "Donjon en ruines",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102RU0001",
+      "ID_STRING": "TITLE",
+      "TEXT": "Vieille maison",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102RU0002",
+      "ID_STRING": "TITLE",
+      "TEXT": "Repaire",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102RU0003",
+      "ID_STRING": "TITLE",
+      "TEXT": "Vieux tumulus",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102RU0004",
+      "ID_STRING": "TITLE",
+      "TEXT": "Kundesa",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102RU0005",
+      "ID_STRING": "TITLE",
+      "TEXT": "Tour",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102RU0006",
+      "ID_STRING": "TITLE",
+      "TEXT": "Odense",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102RU0007",
+      "ID_STRING": "TITLE",
+      "TEXT": "Repaire",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102FT0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "BethRunia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102FT0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Tzuulek",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102FT0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Queboric",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102FT0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Tellorum",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102FT0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Unlluven",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102FT0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Castel Gunkerth",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102FT0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Reffugia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102FT0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Nahneen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102FT0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ablliven",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S102SC0000",
+      "ID_OBJECT": "S102FT0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Hubef",
+      "SEQ_NUM": 0
+    }
+  ]
+}

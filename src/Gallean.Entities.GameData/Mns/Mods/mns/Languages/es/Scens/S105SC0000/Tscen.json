@@ -1,0 +1,866 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105PL0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Neutrales",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105PL0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ninguna descripción de raza",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105PL0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105PL0009",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "En su juventud, este poderoso señor se mantuvo firme contra un ejército de los infiernos y sin apoyo de nadie lo derrotó sellando la entrada que los arrojaba. Entonces se convirtió en soberano de este reino.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105PL000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Asumuel",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105PL000a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Cualquier niño tiembla al oír su nombre infame. Este señor del infierno es conocido por su sed de sangre y crueldad. Se dice que una vez devoró 1000 esclavos en un banquete dado por Bethrezen por una victoria contra el reino de la luz.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ardobert",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zaorish",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Asteroth",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Diablo abisal",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Diablo abisal",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Demonio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Sectario",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Sectario",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Bersérker",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN001e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Demonio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN0020",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kraken",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Aviso ritual",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Hechicero\n\r\"¡Maestro! Aquí hay en funcionamiento extrañas fuerzas de lo oculto... ¡Un ritual está llamando a demonios para que nos ataquen! Debemos cerrar esa puerta infernal...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN0024",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Sirena",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "T 1 Drama",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Consejero\n\"Nuestros batidores han rastreado los alrededores buscando a los no muertos... no se pudo encontrar ninguna de sus fuerzas.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Uther\n\"Es obvio que no hay no muertos en estas tierras...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Consejero\n\"¿Qué quereis decir, amo Bethrezen? ¿¡No hemos venido aquí para emboscarles!?\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Uther\n\"Yo no soy Bethrezen...\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Consejero\n\"¿¡No eres Bethrezen!? Pero... todo este tiempo... ¿Qué significa esto?\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Uther\n\"Pronto lo entenderás... ¡Asteroth! Aplasta a estos demonios de los planos inferiores. Ya no los queremos para nada, ¡¿verdad?!\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "T 1-2 Drama",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Asteroth\n\"¡Sí, reinaremos juntos! ¡No serán capaces de desafiarnos!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "T 1-3 Drama",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Diablo abisal\n\"Demonios sirvientes... ¡ya no os necesitamos!!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Diablo abisal\n\"¡Obedecemos a nuestro verdadero amo Bethrezen! Él os hará pagar por vuestra traición...\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Texto de la ciudad de Gromdam",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Tirador\n\"¿No sabéis cuándo abandonar, demonios? ¡Uther gobierna estas tierras y tendréis que apartaros!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Texto de la ciudad de Rottudam",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Caballero\n\"¡Atrás, demonios! Esperamos a nuestro salvador, Uther... ¡Cuando llegue, os haremos pagar por vuestros pecados!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN002a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gárgola de ónice",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Genera. demonio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN002c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Demonio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Genera. demonio 15",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Genera. demonio 25",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN002e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gárgola de ónice",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Destruir sectarios",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Pandemónium \n\"Hemos destruido el círculo de convocación, maestro. No se generarán más demonios....\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Destruir Demonol",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Pandemónium \n\"Hemos destruido el círculo de convocación, maestro. No se generarán más demonios....\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Aviso agua",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Consejero\n\"Sed precavido, amo... Estos mares están controlados por brujas marinas. Capturan a cualquiera que entre en su reino.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Asteroth T2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zona de situación",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV000f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Duque \n\"El Imperio se ha unido a la causa de Asteroth! ¡Han sellado algún tipo de alianza! Parece que Uther ha hechizado al Imperio. Seguramente Hubert de Lalye está detrás de esto...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN0032",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Sectario",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Asteroth cerca",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Asteroth \n\"Otro error mortal... ¡Yo mismo te destruiré! El reinado de Bethrezen es historia...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN0034",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Sectario",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Movimiento ónice T15",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Victoria búsqueda",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Asteroth \n\"¡Ghhhooarrr! ¡Sois afortunados por haber escapado de mi ira, demonios! Pero no puedo ser destruido...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Demonólogo\n\"¡Asteroth ha desaparecido en una llamarada! ¡Ha escapado! Pero hemos triunfado...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Asteroth T40",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Asteroth \n\"¡Cobardes! Os destruiré yo mismo... ¡Os arrepentiréis de vuestros traicioneros actos!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Búsqueda orca",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Orco \n\"Pieles caliente... Nosotros ayudar... Hermano orco perdido... ¿Tú ayudar?\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Duque \n\"¿Qué necesitas de nosotros?\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Orco \n\"Traer orco aquí... Nosotros dar algo a ti...\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN0039",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Asesino imperial",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Recompensa orca",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Orco \n\"GHOOOOAAR! Orco...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Orco\n\"Hermano regresar. Nosotros ayudarte... Dejar tesoro en gran ciudad capital...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Orco \n\"Nosotros gustar pieles calientes. Nosotros ayudar...\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN003d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Asesino imperial",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN0046",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Asesino imperial",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN004c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Asesino imperial",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN0056",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lancero",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN005f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lancero",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN0066",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Sectario",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN0068",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Sectario",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN006c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Demonólogo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN0071",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dagar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN0077",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Sectario",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN0078",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Bersérker",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN007c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Demonio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN007d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Demonio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105FT0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ciudad de Fergal",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105FT0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Satoria",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105FT0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gromdam",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN008b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105FT0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Rotturdam",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN00a3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN00a8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN00be",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ogro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN00c3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Asesino imperial",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN00ca",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105UN00e3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Diablo abisal",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105TM0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Demonio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105TM0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gárgola de ónice",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105TM0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Diablo abisal",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105TM0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Tiamath",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105RU0000",
+      "ID_STRING": "TITLE",
+      "TEXT": "Escondrijo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105RU0001",
+      "ID_STRING": "TITLE",
+      "TEXT": "Torre en ruinas",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105RU0002",
+      "ID_STRING": "TITLE",
+      "TEXT": "Puesto derruido",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105RU0003",
+      "ID_STRING": "TITLE",
+      "TEXT": "Mansión encantada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105LO0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Asteroth comienza",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105LO0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "genera. punto",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105LO0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Destino de Asteroth",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105LO0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Uther Abisal 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105LO0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Uther Abisal 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105LO0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Beth. Abisal 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105LO0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Demonio 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105LO0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Demonio 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105LO0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Aviso agua",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105LO0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Asteroth T2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105LO000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Situación",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105LO000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Movimiento Asteroth",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105LO000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orco perdido",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105LO000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Búsqueda orca",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105SI0000",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Mercader",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105SI0000",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Todo lo que poseo está a la venta.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105SI0001",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Mercader",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105SI0001",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Échale un vistazo a mis mercancías; puede que te interese algo.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105SI0002",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Torre de Mago",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105SI0002",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Poseo muchos conjuros mágicos para protegerte.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S105SC0000",
+      "ID_OBJECT": "S105EV0002",
+      "ID_STRING": "OBJECT_TXT",
+      "TEXT": "Destruir al señor demonio Asteroth",
+      "SEQ_NUM": 0
+    }
+  ]
+}

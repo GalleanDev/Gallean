@@ -1,0 +1,4191 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125UN0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Jagare",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125UN0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Trudulf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125UN0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Baalhu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125UN0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Huun'reh",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125PL0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Neutrale",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125PL0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Keine Volksbeschreibung",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125PL0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Jagare",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125PL0001",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dieser mächtige Fürst hat in seiner Jugend einst gegen eine Höllenarmee standgehalten und sie ganz alleine besiegt, indem er das Tor versiegelte, aus dem sie kamen. Er wurde anschließend der Herrscher seines Reiches.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125PL0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Bertin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125PL0002",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Als oberster der Zwergenfürsten ist er für seine Stärke im Kampf und seine Tapferkeit angesichts schlechter Chancen bekannt. Einst kämpfte er sieben Tage und Nächte gegen den mächtigen Roten Drachen ARFURUZON, um ihn schließlich zu besiegen.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125PL0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Huuxera",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125PL0003",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Jedes Kind erschaudert bei der Erwähnung dieses Namens. Dieser Höllenfürst ist für seinen Blutdurst bekannt, und es heißt, er hätte einmal 1000 Sklaven bei einem Bankett verschlungen, das Bethrezen nach einem Sieg über das Königreich des Lichts gab.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125PL0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gangren",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125PL0004",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Zur Lebzeiten galt er als mächtigster aller Adepten der Schwarzen Künste, bis er von Inquisitor Vorgel erschlagen wurde.Nun wurde er als Untoter wieder belebt und beabsichtigt, jeden einzelnen Sterblichen seinem Willen zu unterwerfen.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Tag 5",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Okknor \r\n\"Sire, in diesem Lande geht irgendwas vor sich. Die Hitze ist so gewaltig. Wir konnten uns kaum nach Osten vordringen. Und seht euch den Himmel an!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Emry von Abrissel \r\n\"Ja, ich sehe auch den Blutbefleckten Himmel über die Berge hängen aber was ist mit den großen Rauchschwaden dort hinten?\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Okknor \r\n\"Rauch und Feuer, Milord. Die Dämonenfeuer breiten sich schnell bei den schneebedeckten Berghütten aus. Es kommt eine ungeheure Macht, die sich über das Königreich ausbreitet. Noch nie waren die Dämonen so stark.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Emry von Abrissel \r\n\"Und was ist mit den Elfen? Hat man was gehört?\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Okknor \r\n\"Nichts, kein Wort, kein Zeichen von ihnen. Die Elfen hatten Drei heilige Städte tief in den Ländern, die jetzt in Flammen stehen. Wie kann ein Volk so viel Leid ertragen?\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Emry von Abrissel \r\n\"Die Elfen sind ein geduldiges und edles Volk. Ihre Lebensweise ist seit tausenden von Jahren unverändert geblieben. Im großen und ganzen sind die Jüngsten Tragödien nur ein vorübergehender Albtraum, der mit der Zeit verblassen wird.\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Intro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Emry von Abrissel \r\n\"Herzogin! Seid nicht beunruhigt! Wir sind nicht wegen Euch hier! Wir sind hier, um Euch gegen die Invasion zu Unterstützen!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Lady Ambrielle\r\n\"Ich bin mir eurer Absichten bewusst. Ich wurde darüber informiert, bevor ihr Delgrenere verlassen habt. Ich schulde Euch dank, aber denkt nicht das ihr mich davon abhalten werdet, wenn es um meine Pläne für den Thron geht.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Emry von Abrissel \r\n\"Beim Hochvater! Wir haben keine Zeit, über den Thron zu streiten. Wir haben ein Imperium zu führen... zusammen. Wir werden das gemeinsam machen, wie verbündete.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Lady Ambrielle \r\n\"Ihr? Würdet einem anderen erlauben an eurer Seite zu herrschen? Ich muss sagen ... Ich bin beeindruckt. Also gut. Dann können Sie gerne in meinem Schloss bleiben. Sehen wir ob es auch nach dem Alptraum noch so ist.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Emry von Abrissel \r\n\"Ich werde meine Späher schicken, um den Wahnsinn im Osten zu untersuchen.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Intro Tag 10",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Lady Ambrielle \r\n\"Emry, es gibt etwas, das ihr wissen solltet. Ich habe meine Spione geschickt, um die Elfen zu kontaktieren. Sie haben viel mehr in den letzten Wochen gelitten, als ihr euch es vorstellen könnt.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Emry von Abrissel \r\n\"Ja, sie waren überzeugt dass dieser mysteriöse Lachla'an mit ihrem Gott sprechen würde. Eine Schande dass ihr Messias getötet wurde. Crowley hatt da seine Finger im Spiel.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Lady Ambrielle \r\n\"Lachla'an wurde getötet, das ist wahr aber es gibt noch mehr. Ich habe vollstes Vertrauen in meine Spione, aber was sie erzählen, ist kaum zu glauben. Sie sagen, Gallean selbst hätte seine Kinder gegen das Böse von Mortis verteidigt.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Emry von Abrissel \r\n\"So ist es also wahr? Ihr Gott ist zurückgekehrt! Wir müssen einige Dinge mit den Elfen richtig stellen wenn nun ihr Gott in unseren Ländern umherstreift.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Lady Ambrielle \r\n\"Gallean ist zurückgekehrt, aber sein Zorn auf die Untoten und Mortis hat die Umliegende Natur in eine Abscheulichkeit verwandelt. Sein Zorn hat den Wald, den er erschaffen hat, total verdorben. Die Elfen haben keinen Schutz mehr.",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Lady Ambrielle \r\n\"Wir müssen Kontakt zu meinen Spionen aufnehmen. Sie werden in den nordwestlichen Sumpfgebieten verfolgt von den Dämonen. Sie können uns weiter helfen, sobald wir sie finden.\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Tag 2 Demonen Zur Stadt",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loc Locate Reinforcements",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Verzillin Spion \r\n\"Ihr habt lange gebraucht, um Unterstützung zu schicken. Wir haben diese Elfen überzeugt, uns im Kampf gegen die Armeen von Bethrezen zu unterstützen. Wir sollten keine Zeit verschwenden...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loc Boss",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nebiros \r\n\"Was ist das für ein Gestank der Gerechtigkeit, der in der Luft liegt? Widerlich! Menschen und Elfen! Wissen die den nicht das sie schon verloren haben?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Emry von Abrissel \r\n\"Du bist wahrlich groß - Biest, aber warum sollten wir uns vor einem Dämon verstecken? Das Imperium hat weit mehr von deiner Art aus diesem Lande entfernt!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nebiros \r\n\"Narren! Könnt ihr es den nicht erkennen, wer vor euch steht? Ich beziehe meine Kraft aus den Eingeweiden der Hölle! Ich verbreite Bethrezen's Pest, um deine armseligen Städte zu verschlingen!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Lady Ambrielle \r\n\"Habt ihr es gehört? Diese Kreatur ist die Quelle der Plage und sieht verdammt häßlich aus. Vernichtet es.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nebrios \r\n\"Grrrr...Brennt!\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Win2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nebiros \r\n\"Du hast mich vielleicht besiegt, ab...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Emry von Abrissel\r\n\"Große Klappe nichts dahinter! Das ist ein Sieg, nicht nur für das Imperium, sondern für ganz Nevendaar. Niemand hätte der feurigen Pest entkommen können. Nebiro war nur einer von Bethrezen's Schergen. Wir alle wurden getäuscht!",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Emry von Abrissel \r\n\"Prinzessin Illumielle. Ihre Leute sind jetzt frei! Kommen Sie aus dem Versteck! Ihr werdet unter dem Schutz von Ambrelle erstmal stehen.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Lady Ambrielle \r\n\"Nun. Es scheint, dass nicht alle meine Geheimnisse so gut bewahrt sind, wie ich dachte. Ich werde dir dafür vergeben, - Lieber Emry.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Illumielle \r\n\"Es gibt Hoffnung für unsere Wälder. Ich bin dankbar, Menschen. Vielleicht werden wir eines Tages wieder Seite an Seite kämpfen. Vielleicht, eines Tages wird es keine Notwendigkeit geben um überhaupt kämpfen zu müssen.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Emry von Abrissel \r\n\"Lebt wohl, edle Kinder von Gallean. Möget ihr wieder in eure Wälder zurückkehren. Und während wir über die Wiedergeburt sprechen, gibt es noch eine kleine Angelegenheit, um der wir uns kümmern müssen. Nicht wahr, Herzogin?\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Lady Ambrielle \r\n\"Wir arbeiten gut zusammen, Emry. Ich bin mir sicher, dass wir zu einer vernünftigen Übereinkunft kommen können. Lassen Sie uns das weiter diskutieren... bei einem Abendessen.\"",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Emry von Abrissel \r\n\"Ja! Ein großes Bankett! Eine Frau, die direkt auf mein Herz zielt! Vorsicht, Ambrielle... das könnt zu einem ewigen Bündnis werden... Ha Ha Ha....\"",
+      "SEQ_NUM": 7
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loot Heretic Temple",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Natell \r\n\"Es scheint, die Clans versuchen gegen die Ketzer zu kämpfen. Wir sind vielleicht nicht verbündete, aber sie kämpfen irgendwie für uns.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loot Garrison Tower",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0008",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Dresdon \r\n\"Lobt den Hochvater! Wir haben endlich unsere Garnison zurück. Wie es mich schmerzt, es so zerstört zu sehen. Es wird einige Zeit dauern, bis alles wieder normal läuft aber darum können wir uns jetzt nicht kümmern.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loot Deserted Church",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Natell \r\n\"Es scheint, als ob die Untoten hier herumlungern. Das Böse das sich hier ausbreitet muss so stark sein das die Plage angezogen wird...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loot Library",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV000a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Zera \r\n\"Eine Bibliothek! Wunderbar! Seht nur all' die Bücher, die wir hier gefunden haben! Diese werden uns im Krieg sicherlich helfen!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Capture Point Hope",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Emry von Abrissel \r\n\"Leute von Point Hope, ich biete euch die Freiheit an. Unter meinem Banner wird das Imperium gedeihen! Unterstützt mich und eure Schrecklichen Tage werden nur eine blasse Erinnerung sein!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Hauptmann Fellweather \r\n\"Warum sollten wir euch vertrauen? Uther hatte auch solche Versprechen und sie waren nichts als Lügen! So ist doch - Männer?\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Emry von Abrissel \r\n\"Ich bin kein Dämon. Ich bin ein Mann, so wie du und deine Brüder. Sieh meine Männer - siehst du Angst in ihren Augen? Siehst du Bosheit in meinen? Nein, sie folgen mir nicht aus Angst sondern aus Respekt. Vertraut uns.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Hauptmann Fellweather \r\n\"Vielleicht sagt ihr die Wahrheit. Vielleicht auch nicht. Wir werden euch bei eurer Suche helfen, aber ihr müsst euch unsere Loyalität verdienen.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loot Crumbled Castle",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Zera \r\n\"Das ist zutiefst beunruhigend! Wir müssen diesen Boden weihen!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loot Pit",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Dresdon \r\n\"Seht! Dieser verbrannte Leichnam hält einen Trank an seinem Mund! Was auch immer er trinken wollte, er hat zu lange gebraucht! Ich werde den Trank von seinen Fingern lösen...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Zera \r\n\"Das ist ja widerlich...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loot Medusa Lair",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV000f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Medusa \r\n\"Wasss wollt ihr? Die Feuerhäutigen sind össstlich von hier. Lasssst unsss, wir haben nichtsss was ihr wollt!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loot Guard Tower",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Okknor\r\n\"Die Zwerge bevorzugen solche Wachtürme, aber sie haben ihnen wohl nicht gut getan?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loot Looted Shop",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0011",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Okknor \r\n\"Kein zweifel! Grünhäute brannten diesen bescheidenen Laden nieder. Was für Wilde!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Capture Misery Castle",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Zera \r\n\"Der Gestank der Untoten ist fast unerträglich. Müssen wir hier lange bleiben?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Capture Tormenta",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Dresdon \r\n\"Ich denke, wir sind in die falsche Richtung gegangen - wir haben Untote gefunden, aber keine dämonischen Ursprungs. Ich sehe nur verfaultes Kadaver und tote Bäume...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Day 1 Set Orders",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loc Village Battle",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Dresdon \r\n\"Es gab hier eine große Schlacht in diesem kleinen Dorf, das ist offensichtlich. Seht ihr die zerbrochenen Mauern und die herumliegenden Leichen? Die Bewohner müssen diese Mauern in Eile errichtet haben, während die Dämonen angriffen.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loot Armory",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Dresdon \r\n\"Wir tun den Zwergen hier einen Gefallen, indem wir die Orks vernichten. Glauben ihr, dass sie versuchen werden, hier ihre eigene Festung zu errichten?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0017",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loc Craters 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Zera \r\n\"Das große Übel ist heraufbeschworen worden! Diese Löcher im Boden leuchten mit den Feuern der Hölle.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loc Craters 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Zera \r\n\"Soviel Böses was aus der Erde heraufbeschworen wurde! Diese Löcher sind wie schlagende Herzen mit dem Feuer aus der Hölle.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Win1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV001a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Capture Confidence",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ritter \r\n\"Unsere schöne Stadt Confidence, wie wir ihre glänzenden Mauern und Glocken vermisst haben. Die Leute in der Stadt sind jetzt wieder sicher.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Zera \r\n\"Ja, die Zwerge sind durch die dämonische Plage nach Westen in unsere Länder getrieben worden. Ihre Grenzen werden von Tag zu Tag enger. Ich habe wirklich Mitleid mit ihnen.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV001b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Capture Krub City",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV001b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Dresdon \r\n\"Diese Stadt stinkt nach Trollen. Es wird Jahrzehnte dauern, bis der Geruch weg ist.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV001c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Capture Gando",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV001c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Jillins \r\n\"Die Clans konnten diese Stadt nicht lange Halten, Milord. Es ist klar, dass diese Mauern von Grünhäuten gebaut wurde. Unsere Leute werden tun, was sie können, um den Schaden zu reparieren, aber diese Stadt ist ein reinster Trümmerhaufen.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV001d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Capture Fort Kjell",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV001d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Zera \r\n\"Wir nähern uns der Quelle des Bösen, Milord. Nach den Berichten breitet sie sich aus dem Norden aus. Es gibt weitere hinweise die wir in der Runenschrift gefunden haben. Diese Stadt muss eins den Berg Clan's gehört haben.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV001e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Capture High Point",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV001e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Natell \r\n\"Milord, die Verwüstung hier ist einfach schrecklich. Wir stehen in einer alten Elfenstadt. Aber davon sieht man kaum noch was.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV001f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Capture Stunnart Point",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV001f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Natell \r\n\"Diese Schriftrollen erzählen das Schicksal von Elgrid, einem Elfenfürsten, der hier wohnte. Die Seuche zerstörte Elgrid's Kreaturen und die Dämonen vertrieben ihn von hier.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0020",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loot Ruined Town Hall",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0020",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Dresdon \r\n\"Alles klar, Männer. Ihr kennt das Verfahren, wie man mit Doppelgängern umgeht. Ach.. Mullens, wie heißt Ihre älteste Tochter?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0020",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mullens \n\"Eleesa.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0020",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Dresdon \r\n\"Semble, wie heißt eure älteste Tochter?\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0020",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Semble \n\"...Eleesa...\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0020",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Dresdon \r\n\"Echt jetzt? Verdammt. Bringt Semble zum nächsten Baum und hängt ihn auf.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0020",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Semble \r\n\"Argh.... Bethrezen wird deine Seele verschlingen. Brennen sollst du!\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0021",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spawn Demons",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0023",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spawn Demons Enabler",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0024",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spawn Spiders1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0025",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spawn Spiders1 Enabler",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0026",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spawn Spiders2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0027",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spawn Spiders2 Enabler",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV0028",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spawn Spiders Disabler",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV002a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loc Legion Trap",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV002a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Okknor \r\n\"Der Ozean kocht hier. So etwas habe ich noch nie gesehen.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV002a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Natell \r\n\"Nevendaar bricht auseinander, während Bethrezen das Land verschandelt. Das ist Wahnsinn! Wir müssen uns beeilen!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV002b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loc Old Cap",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125EV002b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Dresdon \r\n\"Offensichtlich war dies die alte Hauptstadt der Dämonen. Jetzt, wo sie in das Elfen Gebiet vorgedrungen sind, liegt es in Trümmern. Diese Stadt wird immer noch von gefährlichen dämonischen Kreaturen manchmal überrannt.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125UN01e0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zaorish",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wasserfall",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0004",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wasserfall",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0005",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0006",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0007",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Aufgespießtes Skelett",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0008",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Aufgespießtes Skelett",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0009",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Aufgespießtes Skelett",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM000a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Aufgespießtes Skelett",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM000b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Statue des Imperium",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM000c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Unterkünfte der Legionen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM000d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Unterkünfte der Legionen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM000e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Unterkünfte der Legionen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM000f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Unterkünfte der Legionen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0010",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Unterkünfte der Legionen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0011",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Unterkünfte der Legionen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0012",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Unterkünfte der Legionen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0013",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Unterkünfte der Legionen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0014",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Unterkünfte der Legionen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0015",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Unterkünfte der Legionen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0016",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Unterkünfte der Legionen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0017",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Unterkünfte der Legionen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0018",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Unterkünfte der Legionen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0019",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Unterkünfte der Legionen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM001a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Unterkünfte der Legionen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM001b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Unterkünfte der Legionen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM001c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Unterkünfte der Legionen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM001d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Unterkünfte der Legionen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM001e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Unterkünfte der Legionen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM001f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Unterkünfte der Legionen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0020",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Unterkünfte der Legionen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0021",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0022",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0023",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0024",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0025",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0026",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0027",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0028",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0029",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Obelisk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM002a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Obelisk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM002b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Stätte der Untoten",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM002c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Stätte der Untoten",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM002d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Stätte der Untoten",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM002e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Stätte der Untoten",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM002f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Stätte der Untoten",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0030",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Stätte der Untoten",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0031",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Stätte der Untoten",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0032",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Stätte der Untoten",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0033",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Stätte der Untoten",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0034",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Stätte der Untoten",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0035",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Stätte der Untoten",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0037",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Stätte der Untoten",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0038",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Stätte der Untoten",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0039",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Stätte der Untoten",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM003a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Stätte der Untoten",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM003b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Stätte der Untoten",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM003c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Stätte der Untoten",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM003d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Stätte der Untoten",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM003e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Stätte der Untoten",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM003f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Stätte der Untoten",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0040",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Stätte der Untoten",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0041",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Stätte der Untoten",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0042",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Stätte der Untoten",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0043",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Stätte der Untoten",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0045",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Stätte der Untoten",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0046",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Stätte der Untoten",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0047",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Stätte der Untoten",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0048",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Stätte der Untoten",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0049",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Springbrunnen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM004a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Springbrunnen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM004b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Springbrunnen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM004c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Berg",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM004d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Berg",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM004e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seegras",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM004f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seegras",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0052",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seegras",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0053",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seegras",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0054",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seegras",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0056",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seegras",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0057",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seegras",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0058",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seegras",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0059",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seegras",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM005a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seegras",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM005b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seegras",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM005c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seegras",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM005d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seegras",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM005e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM005f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Skelett",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0060",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Skelett",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0061",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Skelett",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0062",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Berg",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0063",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Berg",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0064",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Berg",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0065",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Berg",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0066",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Berg",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0067",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Haus der Elfen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0068",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Haus der Elfen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0075",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Berg",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM007b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutraler Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM007c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutraler Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM007d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutraler Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM007e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutraler Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM007f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutraler Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0080",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutraler Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0081",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutraler Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0082",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutraler Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0083",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutraler Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0084",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutraler Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0085",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutraler Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0086",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutraler Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0088",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Hütte der Bergclans",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0089",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Hütte der Bergclans",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM008a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Hütte der Bergclans",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM008b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Hütte der Bergclans",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM008c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Hütte der Bergclans",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM008d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Hütte der Bergclans",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM008e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Hütte der Bergclans",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM008f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Hütte der Bergclans",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0090",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Hütte der Bergclans",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0091",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Hütte der Bergclans",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0092",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Hütte der Bergclans",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0093",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Berg",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0094",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Berg",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0095",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Berg",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0096",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Berg",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0097",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wasserstrudel",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0098",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Friedhof",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0099",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Friedhof",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM009a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Kreuz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM009b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Kreuz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM009c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Kreuz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM009d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Kreuz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM009e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Bewohntes Land des Imperiums",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM009f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Bewohntes Land des Imperiums",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM00a0",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Bewohntes Land des Imperiums",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM00a1",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Bewohntes Land des Imperiums",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM00a2",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Bewohntes Land des Imperiums",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM00a3",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Bewohntes Land des Imperiums",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM00a4",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Bewohntes Land des Imperiums",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM00a5",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Bewohntes Land des Imperiums",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM00a6",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Bewohntes Land des Imperiums",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM00a7",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Mauer",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM00a8",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Mauer",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM00a9",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Mauer",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM00aa",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Bewohntes Land des Imperiums",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM00ab",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Bewohntes Land des Imperiums",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM00ac",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Bewohntes Land des Imperiums",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM00ad",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Bewohntes Land des Imperiums",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM00ae",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Bewohntes Land des Imperiums",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM00af",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Bewohntes Land des Imperiums",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM00b0",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Bewohntes Land des Imperiums",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM00b1",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Bewohntes Land des Imperiums",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM00b2",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Bewohntes Land des Imperiums",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM00b3",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Bewohntes Land des Imperiums",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM00b4",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Bewohntes Land des Imperiums",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM00b5",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Statue des Imperium",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM00b7",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM00b9",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Statue des Imperium",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM00ba",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Berg",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM00bb",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Berg",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM00bc",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Berg",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM00bd",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Berg",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM00be",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Berg",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM00bf",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Berg",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM00c0",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Berg",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM00c1",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Berg",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM00c2",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Berg",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM00c3",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Bewohntes Land des Imperiums",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM00c4",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Bewohntes Land des Imperiums",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM00c5",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Bewohntes Land des Imperiums",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM00c6",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Mauer",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM00c7",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Bewohntes Land des Imperiums",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM00c8",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Bewohntes Land des Imperiums",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM00c9",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Bewohntes Land des Imperiums",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM00ca",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Bewohntes Land des Imperiums",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM00cb",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Bewohntes Land des Imperiums",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM00cc",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Bewohntes Land des Imperiums",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM00cd",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Bewohntes Land des Imperiums",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM00ce",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Bewohntes Land des Imperiums",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM00cf",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Bewohntes Land des Imperiums",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM00d0",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Bewohntes Land des Imperiums",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM00d1",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Bewohntes Land des Imperiums",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM00d2",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Bewohntes Land des Imperiums",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM00d3",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Bewohntes Land des Imperiums",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM00d4",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Bewohntes Land des Imperiums",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM00d5",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Bewohntes Land des Imperiums",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM00d6",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM00d7",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM00d8",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM00d9",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM00da",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Brunnen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM00dd",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM00de",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM00df",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM00e0",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM00e1",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Turm",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM00fc",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Spinnen Nest",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM00fd",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Spinnen Nest",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM00fe",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutraler Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM00ff",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutraler Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0100",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutraler Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0101",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutraler Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0102",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutraler Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0103",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutraler Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0104",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutraler Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0105",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Brunnen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0106",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Kreuz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0107",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Friedhof",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0108",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Friedhof",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0109",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutraler Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM010a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutraler Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM010b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutraler Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125UN039b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Hazky'la",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM010c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutraler Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM010d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutraler Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM010e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutraler Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM010f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutraler Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0110",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutraler Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0112",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0113",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0114",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0115",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0118",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Turm",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0119",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Spinnen Nest",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0122",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wasserfall",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0123",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wasserfall",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125UN03b4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dagaric",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM012e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM012f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0131",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0132",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0134",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0139",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM013a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM013b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM013c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM013d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM013e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM013f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0140",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0141",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0142",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0145",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0148",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0149",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM014b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125UN03db",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Okrezall",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM014d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM014f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0150",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0153",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0155",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0156",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0158",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0159",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM015a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM015c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM015f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0162",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0163",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0164",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0166",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0167",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0168",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM016c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM016e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0170",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0171",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0172",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0175",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0176",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0178",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125UN040a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Maurezen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125UN040b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Xhmaah",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM017c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125UN040c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Maurezen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0181",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0182",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Obelisk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0184",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0185",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0186",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0187",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0188",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0189",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125UN041a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Nebiros",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM018b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM018c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM018d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM018e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM018f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0190",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0194",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0195",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0197",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM019d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM019e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM019f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01a0",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01a2",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01a4",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01a7",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01ac",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01ad",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125UN043e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Alderic",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01b0",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01b1",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01b5",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01b6",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01b7",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01b8",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01b9",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Spinnen Nest",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01bb",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Spinnen Nest",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01bc",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Obelisk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01bd",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01be",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01bf",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01c0",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01c1",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01c2",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01c3",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01c4",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Unterkünfte der Legionen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01c5",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Unterkünfte der Legionen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01c6",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Unterkünfte der Legionen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01c7",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Unterkünfte der Legionen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01c8",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Unterkünfte der Legionen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01c9",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Unterkünfte der Legionen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01ca",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Unterkünfte der Legionen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01cb",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Unterkünfte der Legionen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01cc",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Unterkünfte der Legionen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01cd",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Unterkünfte der Legionen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01ce",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Unterkünfte der Legionen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01cf",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Unterkünfte der Legionen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01d0",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Unterkünfte der Legionen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01d1",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Unterkünfte der Legionen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01d2",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01d3",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01d4",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Aufgespießtes Skelett",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01d5",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Aufgespießtes Skelett",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01d6",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Aufgespießtes Skelett",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01d7",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Aufgespießtes Skelett",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01d8",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Friedhof",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01d9",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Skelett",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01da",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Skelett",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01db",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Obelisk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01dc",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Obelisk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01dd",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01de",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Springbrunnen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01df",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Mauer",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01e0",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Mauer",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01e1",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Turm",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01e2",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01e3",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01e4",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01e5",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01e6",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01e7",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Turm",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01e8",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wasserfall",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01e9",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Unterkünfte der Legionen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01ea",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Unterkünfte der Legionen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01eb",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Unterkünfte der Legionen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01ec",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Unterkünfte der Legionen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01ed",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Unterkünfte der Legionen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01ee",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Unterkünfte der Legionen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01ef",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Unterkünfte der Legionen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01f0",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Unterkünfte der Legionen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01f1",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Unterkünfte der Legionen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01f2",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Unterkünfte der Legionen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01f3",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Unterkünfte der Legionen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01f7",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01f8",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seegras",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01f9",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seegras",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01fa",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seegras",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01fb",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seegras",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01fc",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Vulkan",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01fe",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Bethrezen's Magische Mauer",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM01ff",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Vulkan",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0200",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Erdspalt",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0201",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Erdspalt",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0204",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Erdspalt",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0205",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Khan'naan in Flammen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0206",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seegras",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0207",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seegras",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0208",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seegras",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0209",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seegras",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM020a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seegras",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM020b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seegras",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM020c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seegras",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM020d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seegras",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM020e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seegras",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM020f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seegras",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0210",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seegras",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0211",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seegras",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0212",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seegras",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125MM0213",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seegras",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125SI0000",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Thurin's Laden",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125SI0000",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Bitte nimm was du willst und geh!",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125SI0001",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Allar's Laden",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125SI0001",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Meine Auswahl an Waren ist im ganzen Land berühmt!",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125SI0002",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Mariann's Markt",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125SI0002",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Ich kann euch helfen, wenn ihr was braucht. Solange Ihre Gold habt.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125SI0004",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Norly's Laden",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125SI0004",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Kommt rein, nimmt euch ein Ale und ruht Eure müden Füße aus!",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125SI0005",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Allar's Laden",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125SI0005",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Kostenlos ein Schädel bei jedem Einkauf.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125SI0006",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Gareth's Labor",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125SI0006",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "All die Kraft, die Bethrezen zu bieten hat, ist immer griffbereit... zu einem Preis...",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125SI0007",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Malavien's Turm",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125SI0007",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Die Kraft der Erde steht Ihnen zur Verfügung.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125SI0008",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Anjalin's Lager",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125SI0008",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Sie werden wahre Verteidiger des Reiches.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125SI0009",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Metaca's Lager",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125SI0009",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Ich werde Eure Einheiten für eine kleine Gegenleistung trainieren.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125SI000a",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Righon's Lager",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125SI000a",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Der härteste der harten, alles zu einem Preis.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125SI000b",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Purthen's Lager",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125SI000b",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Alle Arten von gezähmten Monstern können hier erworben werden!",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125SI000c",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Heligen Haus",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125SI000c",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Ich habe nicht viel, aber es sollte genügen.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125SI000d",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Thurania's Turm",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125SI000d",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Ärgere mich nicht mit deinen kleinen Anfragen.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125LO0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Verstärkung",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125LO0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Boss",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125LO0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Captain Appear",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125LO0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Village Battle",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125LO0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Craters1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125LO0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Craters2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125LO0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spawn Demons",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125LO0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spawn Spiders",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125LO0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Legions Trap",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125LO0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Old Leg Cap",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125RU0000",
+      "ID_STRING": "TITLE",
+      "TEXT": "Bauernhofruine",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125RU0001",
+      "ID_STRING": "TITLE",
+      "TEXT": "Zerfallene Burg",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125RU0002",
+      "ID_STRING": "TITLE",
+      "TEXT": "Bibliothek",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125RU0003",
+      "ID_STRING": "TITLE",
+      "TEXT": "Verlassene Kirche",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125RU0004",
+      "ID_STRING": "TITLE",
+      "TEXT": "Garnisonsturm",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125RU0005",
+      "ID_STRING": "TITLE",
+      "TEXT": "Ransacked Laden",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125RU0006",
+      "ID_STRING": "TITLE",
+      "TEXT": "Ketzertempel",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125RU0007",
+      "ID_STRING": "TITLE",
+      "TEXT": "Waffenkammer",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125RU0008",
+      "ID_STRING": "TITLE",
+      "TEXT": "Wächterturm",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125RU0009",
+      "ID_STRING": "TITLE",
+      "TEXT": "Hexen Turm",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125RU000a",
+      "ID_STRING": "TITLE",
+      "TEXT": "Zerstörtes Lochouse",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125RU000b",
+      "ID_STRING": "TITLE",
+      "TEXT": "Elfen Tempel",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125RU000c",
+      "ID_STRING": "TITLE",
+      "TEXT": "Wächterturm der Elfen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125RU000d",
+      "ID_STRING": "TITLE",
+      "TEXT": "Feste der Berg Clans",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125RU000e",
+      "ID_STRING": "TITLE",
+      "TEXT": "Nest der Medusa",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125RU000f",
+      "ID_STRING": "TITLE",
+      "TEXT": "Ruiniertes Rathaus",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125RU0010",
+      "ID_STRING": "TITLE",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125RU0011",
+      "ID_STRING": "TITLE",
+      "TEXT": "Andara'an",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125FT0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Norhold",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125FT0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Nortolm",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125FT0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kenoshann",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125FT0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zolik City",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125FT0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Confidence",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125FT0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Fort Kjell",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125FT0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Die Stadt Krub",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125FT000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gando",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125FT000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "High Point",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125FT000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Stunnart Point",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125FT000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Burg Misery",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125FT000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Tormenta",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125FT000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Point Hope",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125SR000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zwerge",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125SR000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spinnen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125SR000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mantikoren",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125SR0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dämonen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125TM0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Glaubenskrieger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125TM0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Weißer Zauberer",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125TM0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Jagare",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125TM0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Fendright",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125TM0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Marileif",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125TM0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Schwarze Riesenspinne",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125TM0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Riesenspinne",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125TM0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Troll",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125TM0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Hauptmann Fellweather",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S125SC0000",
+      "ID_OBJECT": "S125TM0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dämon",
+      "SEQ_NUM": 0
+    }
+  ]
+}

@@ -1,0 +1,1357 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0005",
+      "POS_X": 44,
+      "POS_Y": 55,
+      "INDEX": 15,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0006",
+      "POS_X": 43,
+      "POS_Y": 55,
+      "INDEX": 2,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0007",
+      "POS_X": 42,
+      "POS_Y": 55,
+      "INDEX": 2,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0008",
+      "POS_X": 41,
+      "POS_Y": 55,
+      "INDEX": 2,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0009",
+      "POS_X": 40,
+      "POS_Y": 55,
+      "INDEX": 8,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA000a",
+      "POS_X": 40,
+      "POS_Y": 54,
+      "INDEX": 3,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA000b",
+      "POS_X": 40,
+      "POS_Y": 53,
+      "INDEX": 10,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA000c",
+      "POS_X": 39,
+      "POS_Y": 53,
+      "INDEX": 2,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA000d",
+      "POS_X": 38,
+      "POS_Y": 53,
+      "INDEX": 2,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA000e",
+      "POS_X": 37,
+      "POS_Y": 53,
+      "INDEX": 7,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA000f",
+      "POS_X": 37,
+      "POS_Y": 52,
+      "INDEX": 3,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0010",
+      "POS_X": 37,
+      "POS_Y": 51,
+      "INDEX": 9,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0011",
+      "POS_X": 38,
+      "POS_Y": 51,
+      "INDEX": 11,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0012",
+      "POS_X": 38,
+      "POS_Y": 50,
+      "INDEX": 3,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0013",
+      "POS_X": 38,
+      "POS_Y": 49,
+      "INDEX": 3,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0014",
+      "POS_X": 38,
+      "POS_Y": 48,
+      "INDEX": 3,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0015",
+      "POS_X": 38,
+      "POS_Y": 47,
+      "INDEX": 10,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0016",
+      "POS_X": 37,
+      "POS_Y": 47,
+      "INDEX": 2,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0017",
+      "POS_X": 36,
+      "POS_Y": 47,
+      "INDEX": 2,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0019",
+      "POS_X": 35,
+      "POS_Y": 46,
+      "INDEX": 13,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA001a",
+      "POS_X": 34,
+      "POS_Y": 58,
+      "INDEX": 14,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA001b",
+      "POS_X": 34,
+      "POS_Y": 57,
+      "INDEX": 3,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA001c",
+      "POS_X": 34,
+      "POS_Y": 56,
+      "INDEX": 3,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA001d",
+      "POS_X": 34,
+      "POS_Y": 55,
+      "INDEX": 9,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA001e",
+      "POS_X": 35,
+      "POS_Y": 55,
+      "INDEX": 2,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA001f",
+      "POS_X": 36,
+      "POS_Y": 55,
+      "INDEX": 11,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0020",
+      "POS_X": 36,
+      "POS_Y": 54,
+      "INDEX": 9,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0021",
+      "POS_X": 37,
+      "POS_Y": 54,
+      "INDEX": 11,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0022",
+      "POS_X": 43,
+      "POS_Y": 40,
+      "INDEX": 14,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0023",
+      "POS_X": 43,
+      "POS_Y": 39,
+      "INDEX": 3,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0024",
+      "POS_X": 43,
+      "POS_Y": 38,
+      "INDEX": 3,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0025",
+      "POS_X": 43,
+      "POS_Y": 37,
+      "INDEX": 3,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0026",
+      "POS_X": 43,
+      "POS_Y": 36,
+      "INDEX": 3,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0027",
+      "POS_X": 43,
+      "POS_Y": 35,
+      "INDEX": 3,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0028",
+      "POS_X": 43,
+      "POS_Y": 34,
+      "INDEX": 10,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0029",
+      "POS_X": 42,
+      "POS_Y": 34,
+      "INDEX": 8,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA002a",
+      "POS_X": 42,
+      "POS_Y": 33,
+      "INDEX": 3,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA002b",
+      "POS_X": 42,
+      "POS_Y": 32,
+      "INDEX": 6,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA002c",
+      "POS_X": 41,
+      "POS_Y": 32,
+      "INDEX": 2,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA002d",
+      "POS_X": 40,
+      "POS_Y": 32,
+      "INDEX": 8,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA002e",
+      "POS_X": 40,
+      "POS_Y": 31,
+      "INDEX": 3,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA002f",
+      "POS_X": 40,
+      "POS_Y": 30,
+      "INDEX": 10,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0030",
+      "POS_X": 39,
+      "POS_Y": 30,
+      "INDEX": 8,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0031",
+      "POS_X": 39,
+      "POS_Y": 29,
+      "INDEX": 10,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0032",
+      "POS_X": 38,
+      "POS_Y": 29,
+      "INDEX": 2,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0033",
+      "POS_X": 37,
+      "POS_Y": 29,
+      "INDEX": 2,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0034",
+      "POS_X": 36,
+      "POS_Y": 29,
+      "INDEX": 12,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0035",
+      "POS_X": 43,
+      "POS_Y": 32,
+      "INDEX": 11,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0036",
+      "POS_X": 43,
+      "POS_Y": 31,
+      "INDEX": 3,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0037",
+      "POS_X": 43,
+      "POS_Y": 30,
+      "INDEX": 3,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0038",
+      "POS_X": 43,
+      "POS_Y": 29,
+      "INDEX": 9,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0039",
+      "POS_X": 44,
+      "POS_Y": 29,
+      "INDEX": 2,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA003a",
+      "POS_X": 45,
+      "POS_Y": 29,
+      "INDEX": 2,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA003b",
+      "POS_X": 46,
+      "POS_Y": 29,
+      "INDEX": 2,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA003c",
+      "POS_X": 47,
+      "POS_Y": 29,
+      "INDEX": 11,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA003d",
+      "POS_X": 47,
+      "POS_Y": 28,
+      "INDEX": 3,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA003e",
+      "POS_X": 47,
+      "POS_Y": 27,
+      "INDEX": 3,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA003f",
+      "POS_X": 47,
+      "POS_Y": 26,
+      "INDEX": 13,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0040",
+      "POS_X": 5,
+      "POS_Y": 4,
+      "INDEX": 13,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0041",
+      "POS_X": 5,
+      "POS_Y": 5,
+      "INDEX": 3,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0042",
+      "POS_X": 5,
+      "POS_Y": 6,
+      "INDEX": 3,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0043",
+      "POS_X": 5,
+      "POS_Y": 7,
+      "INDEX": 3,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0044",
+      "POS_X": 5,
+      "POS_Y": 8,
+      "INDEX": 8,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0045",
+      "POS_X": 6,
+      "POS_Y": 8,
+      "INDEX": 10,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0046",
+      "POS_X": 6,
+      "POS_Y": 9,
+      "INDEX": 8,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0047",
+      "POS_X": 7,
+      "POS_Y": 9,
+      "INDEX": 2,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0048",
+      "POS_X": 8,
+      "POS_Y": 9,
+      "INDEX": 2,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0049",
+      "POS_X": 9,
+      "POS_Y": 9,
+      "INDEX": 4,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA004a",
+      "POS_X": 9,
+      "POS_Y": 10,
+      "INDEX": 8,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA004b",
+      "POS_X": 10,
+      "POS_Y": 10,
+      "INDEX": 2,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA004c",
+      "POS_X": 11,
+      "POS_Y": 10,
+      "INDEX": 2,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA004d",
+      "POS_X": 12,
+      "POS_Y": 10,
+      "INDEX": 2,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA004e",
+      "POS_X": 13,
+      "POS_Y": 10,
+      "INDEX": 2,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA004f",
+      "POS_X": 14,
+      "POS_Y": 10,
+      "INDEX": 11,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0050",
+      "POS_X": 14,
+      "POS_Y": 9,
+      "INDEX": 9,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0051",
+      "POS_X": 15,
+      "POS_Y": 9,
+      "INDEX": 11,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0052",
+      "POS_X": 15,
+      "POS_Y": 8,
+      "INDEX": 3,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0053",
+      "POS_X": 15,
+      "POS_Y": 7,
+      "INDEX": 3,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0054",
+      "POS_X": 16,
+      "POS_Y": 6,
+      "INDEX": 2,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0055",
+      "POS_X": 15,
+      "POS_Y": 6,
+      "INDEX": 7,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0056",
+      "POS_X": 17,
+      "POS_Y": 6,
+      "INDEX": 2,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0057",
+      "POS_X": 18,
+      "POS_Y": 6,
+      "INDEX": 2,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0058",
+      "POS_X": 19,
+      "POS_Y": 6,
+      "INDEX": 2,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0059",
+      "POS_X": 20,
+      "POS_Y": 6,
+      "INDEX": 10,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA005a",
+      "POS_X": 20,
+      "POS_Y": 7,
+      "INDEX": 3,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA005b",
+      "POS_X": 20,
+      "POS_Y": 8,
+      "INDEX": 8,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA005c",
+      "POS_X": 21,
+      "POS_Y": 8,
+      "INDEX": 2,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA005d",
+      "POS_X": 22,
+      "POS_Y": 8,
+      "INDEX": 10,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA005e",
+      "POS_X": 23,
+      "POS_Y": 9,
+      "INDEX": 2,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA005f",
+      "POS_X": 22,
+      "POS_Y": 9,
+      "INDEX": 8,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0060",
+      "POS_X": 24,
+      "POS_Y": 9,
+      "INDEX": 2,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0061",
+      "POS_X": 25,
+      "POS_Y": 9,
+      "INDEX": 2,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0062",
+      "POS_X": 26,
+      "POS_Y": 9,
+      "INDEX": 11,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0063",
+      "POS_X": 26,
+      "POS_Y": 8,
+      "INDEX": 3,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0064",
+      "POS_X": 26,
+      "POS_Y": 7,
+      "INDEX": 9,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0065",
+      "POS_X": 27,
+      "POS_Y": 7,
+      "INDEX": 2,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0066",
+      "POS_X": 28,
+      "POS_Y": 7,
+      "INDEX": 2,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0067",
+      "POS_X": 29,
+      "POS_Y": 7,
+      "INDEX": 2,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0068",
+      "POS_X": 30,
+      "POS_Y": 7,
+      "INDEX": 2,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0069",
+      "POS_X": 31,
+      "POS_Y": 7,
+      "INDEX": 10,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA006a",
+      "POS_X": 31,
+      "POS_Y": 8,
+      "INDEX": 3,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA006b",
+      "POS_X": 31,
+      "POS_Y": 9,
+      "INDEX": 3,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA006c",
+      "POS_X": 31,
+      "POS_Y": 10,
+      "INDEX": 14,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA006f",
+      "POS_X": 15,
+      "POS_Y": 5,
+      "INDEX": 3,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0070",
+      "POS_X": 15,
+      "POS_Y": 4,
+      "INDEX": 10,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0071",
+      "POS_X": 14,
+      "POS_Y": 4,
+      "INDEX": 2,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0072",
+      "POS_X": 13,
+      "POS_Y": 4,
+      "INDEX": 2,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0073",
+      "POS_X": 12,
+      "POS_Y": 4,
+      "INDEX": 2,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0075",
+      "POS_X": 11,
+      "POS_Y": 4,
+      "INDEX": 2,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0077",
+      "POS_X": 10,
+      "POS_Y": 4,
+      "INDEX": 2,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0078",
+      "POS_X": 9,
+      "POS_Y": 4,
+      "INDEX": 9,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0079",
+      "POS_X": 9,
+      "POS_Y": 5,
+      "INDEX": 3,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA007a",
+      "POS_X": 9,
+      "POS_Y": 6,
+      "INDEX": 3,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA007c",
+      "POS_X": 9,
+      "POS_Y": 8,
+      "INDEX": 3,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA007d",
+      "POS_X": 9,
+      "POS_Y": 7,
+      "INDEX": 3,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA007e",
+      "POS_X": 35,
+      "POS_Y": 47,
+      "INDEX": 8,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA007f",
+      "POS_X": 17,
+      "POS_Y": 30,
+      "INDEX": 15,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0080",
+      "POS_X": 16,
+      "POS_Y": 30,
+      "INDEX": 2,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0081",
+      "POS_X": 15,
+      "POS_Y": 30,
+      "INDEX": 2,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0082",
+      "POS_X": 14,
+      "POS_Y": 30,
+      "INDEX": 2,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0083",
+      "POS_X": 13,
+      "POS_Y": 30,
+      "INDEX": 2,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0084",
+      "POS_X": 12,
+      "POS_Y": 30,
+      "INDEX": 2,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0085",
+      "POS_X": 11,
+      "POS_Y": 30,
+      "INDEX": 2,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0086",
+      "POS_X": 10,
+      "POS_Y": 30,
+      "INDEX": 2,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0087",
+      "POS_X": 9,
+      "POS_Y": 30,
+      "INDEX": 9,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0088",
+      "POS_X": 9,
+      "POS_Y": 31,
+      "INDEX": 3,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0089",
+      "POS_X": 9,
+      "POS_Y": 32,
+      "INDEX": 3,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA008a",
+      "POS_X": 9,
+      "POS_Y": 33,
+      "INDEX": 11,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA008b",
+      "POS_X": 8,
+      "POS_Y": 33,
+      "INDEX": 9,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA008c",
+      "POS_X": 8,
+      "POS_Y": 34,
+      "INDEX": 3,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA008d",
+      "POS_X": 8,
+      "POS_Y": 35,
+      "INDEX": 3,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA008e",
+      "POS_X": 8,
+      "POS_Y": 36,
+      "INDEX": 3,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA008f",
+      "POS_X": 8,
+      "POS_Y": 37,
+      "INDEX": 3,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0090",
+      "POS_X": 8,
+      "POS_Y": 38,
+      "INDEX": 3,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0091",
+      "POS_X": 8,
+      "POS_Y": 39,
+      "INDEX": 11,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0092",
+      "POS_X": 7,
+      "POS_Y": 39,
+      "INDEX": 9,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0093",
+      "POS_X": 7,
+      "POS_Y": 40,
+      "INDEX": 11,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0094",
+      "POS_X": 6,
+      "POS_Y": 40,
+      "INDEX": 9,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0095",
+      "POS_X": 6,
+      "POS_Y": 41,
+      "INDEX": 3,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0096",
+      "POS_X": 6,
+      "POS_Y": 42,
+      "INDEX": 3,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0097",
+      "POS_X": 6,
+      "POS_Y": 43,
+      "INDEX": 3,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0098",
+      "POS_X": 6,
+      "POS_Y": 44,
+      "INDEX": 3,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA0099",
+      "POS_X": 6,
+      "POS_Y": 45,
+      "INDEX": 3,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA009a",
+      "POS_X": 6,
+      "POS_Y": 46,
+      "INDEX": 3,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA009b",
+      "POS_X": 6,
+      "POS_Y": 47,
+      "INDEX": 3,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA009c",
+      "POS_X": 6,
+      "POS_Y": 48,
+      "INDEX": 3,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA009d",
+      "POS_X": 6,
+      "POS_Y": 49,
+      "INDEX": 3,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA009e",
+      "POS_X": 6,
+      "POS_Y": 50,
+      "INDEX": 3,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA009f",
+      "POS_X": 6,
+      "POS_Y": 51,
+      "INDEX": 11,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA00a0",
+      "POS_X": 5,
+      "POS_Y": 51,
+      "INDEX": 9,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA00a1",
+      "POS_X": 5,
+      "POS_Y": 52,
+      "INDEX": 3,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA00a2",
+      "POS_X": 5,
+      "POS_Y": 53,
+      "INDEX": 3,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA00a3",
+      "POS_X": 5,
+      "POS_Y": 54,
+      "INDEX": 3,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA00a4",
+      "POS_X": 5,
+      "POS_Y": 55,
+      "INDEX": 3,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA00a5",
+      "POS_X": 5,
+      "POS_Y": 56,
+      "INDEX": 8,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA00a6",
+      "POS_X": 6,
+      "POS_Y": 56,
+      "INDEX": 10,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA00a7",
+      "POS_X": 6,
+      "POS_Y": 57,
+      "INDEX": 3,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA00a8",
+      "POS_X": 6,
+      "POS_Y": 58,
+      "INDEX": 3,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA00a9",
+      "POS_X": 6,
+      "POS_Y": 59,
+      "INDEX": 3,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA00aa",
+      "POS_X": 6,
+      "POS_Y": 60,
+      "INDEX": 3,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA00ab",
+      "POS_X": 6,
+      "POS_Y": 61,
+      "INDEX": 3,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA00ac",
+      "POS_X": 6,
+      "POS_Y": 62,
+      "INDEX": 3,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA00ad",
+      "POS_X": 6,
+      "POS_Y": 63,
+      "INDEX": 1,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA00ae",
+      "POS_X": 5,
+      "POS_Y": 63,
+      "INDEX": 2,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA00af",
+      "POS_X": 4,
+      "POS_Y": 63,
+      "INDEX": 12,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA00b0",
+      "POS_X": 6,
+      "POS_Y": 64,
+      "INDEX": 3,
+      "VAR": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA00b1",
+      "POS_X": 6,
+      "POS_Y": 65,
+      "INDEX": 14,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA00b2",
+      "POS_X": 7,
+      "POS_Y": 63,
+      "INDEX": 2,
+      "VAR": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ROAD_ID": "S272RA00b3",
+      "POS_X": 8,
+      "POS_Y": 63,
+      "INDEX": 15,
+      "VAR": 0
+    }
+  ]
+}

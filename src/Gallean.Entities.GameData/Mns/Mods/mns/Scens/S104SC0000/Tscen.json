@@ -1,0 +1,1398 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104LO0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Event 7",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104LO0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Event 9",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104LO0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Primitive Giant",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104LO0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Primitive spawn",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104LO0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Giants T35",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104LO0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "T1 Asteroth",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104LO0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "T1 Asteroth 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104LO0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Bethrezen Angel",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104LO0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Undead Lands",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104LO0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Undead Trap",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104LO000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Occult",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104LO000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Пещера голема",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104RU0000",
+      "ID_STRING": "TITLE",
+      "TEXT": "Ruined Tower",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104RU0001",
+      "ID_STRING": "TITLE",
+      "TEXT": "Old House",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104RU0002",
+      "ID_STRING": "TITLE",
+      "TEXT": "Tower",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104RU0003",
+      "ID_STRING": "TITLE",
+      "TEXT": "Den",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104RU0004",
+      "ID_STRING": "TITLE",
+      "TEXT": "Abandoned Temple",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104RU0005",
+      "ID_STRING": "TITLE",
+      "TEXT": "Ruined Tower",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104RU0006",
+      "ID_STRING": "TITLE",
+      "TEXT": "Haunted Tower",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104FT0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ikvannir",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104FT0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Viizack",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104FT0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Runefang",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104FT0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Tunnsen's Hall",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104FT0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mallorin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104FT0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Stollgeth",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104FT0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Shrrakha",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104FT0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Sullonia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104FT0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Davonnin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104TM0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Grunnen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104TM0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Alderic",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104TM0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Woterim",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104TM0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Primitive Giant",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104TM0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Angel",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104TM0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Onyx Gargoyle",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Renard",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lofemyr",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Eraric",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104PL0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Weroc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104PL0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "In his youth, this mighty lord once stood fast against an army from hell and single-handedly defeated them by sealing the gateway that spew them. He then became sovereign of his realm.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104PL0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Baal",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104PL0001",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Every child trembles at the hearing of this most infamous name. This lord of hell is known for his blood thirsts. It is said that he once ate 1000 slaves at a banquet given by Bethrezen for a victory against the kingdom of light.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104PL0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Segeric",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104PL0002",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Highest lord of the dwarf lords, he is known for his intensity in battle and his courage in the face of overwhelming odds. He once fought seven days and nights against the mighty red dragon ARFURUZON to finally defeat him.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104PL0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Neutral player",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104PL0004",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral player",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN0055",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Thug",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN0058",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Master Thug",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN0060",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Peasant",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN0079",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Cagneric",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN007e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Asteroth",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN0083",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Specter",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN0085",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombie",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN0088",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skeleton Champion",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN009b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombie",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN009d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombie",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN00a0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombie",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN00a3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombie",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN00aa",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wolf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN00b4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc Champion",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN00b5",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ogre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN00b6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN00c0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN00c6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wolf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN00c7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Titan",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN00e5",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Angel",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN0114",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Specter",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN0116",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombie",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN0118",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Doomdrake",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN011d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Deathdragon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN011e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lich",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN0121",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vampire",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN0125",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skeleton Champion",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN0132",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wolf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN0155",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombie",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN015d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN0177",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombie",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN017d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Necromancer",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN0187",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN0194",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN019e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Angel",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN01a0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Angel",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN01ac",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombie",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN01b1",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN01bd",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN01c0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN01c3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ogre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN01c8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN01cf",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc Champion",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN01d2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wolf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN01d4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wolf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN01d6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wolf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN01dd",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wolf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN01e3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ogre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN01e9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN01ec",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ukkhenga",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN01ef",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Primitive Giant",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN01f2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Primitive Giant",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN01f4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Primitive Giant",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN01f6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Primitive Giant",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN01f8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN01fb",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN0207",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Angel",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN0221",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Occultist",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN0229",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Centaur Charger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN0256",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Guard",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "City Tunnsen Text",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Elder One \n\"H..how could this be...Tunsen...Tunsen the Mighty..has fallen...What kind of foul sorcery...is this...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "City Mallorin Text",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Druidess \n\"The Elder tree foresaw your downfall... May Wotan unleash the seven winds upon you!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "City Sullonia Text",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Counselor \n\"The city of Sullonia is ours, Master!...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "City Davinnin Text",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Speaman\n\"Why such violence! What is it that your kind seek?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "City Stollgeth Text",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Counselor \n\"We can hear the sounds of giants echoing through the mountains to the north... They must be immense!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Asteroth Killed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Sorcerer \n\"Master! Asteroth escaped in an infernal plane before he was killed. He lives on, somewhere...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Asteroth T25",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Asteroth \n\"You are not my true master! I will rely on my own powers to survive... Now that I am free from the Clans trap, no one can stop my influence from spreading!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Witch \n\"Asteroth is out of control! How can we fight him! Flee!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Asteroth T30",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Bethrezen \n\"You are not ready to rule yourself! Bow before me, untaught creature! I am your master...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Asteroth \n\"Yes, Master Bethrezen... Please forgive me! I feel your strength overpowers me!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Bethrezen \n\"Fear not! I control this beast! He will be punished for his actions...\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Win Quest",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Arch-Devil \n\"We have secured the northern border master! The lands are ours!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Giant Passage T35",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Anti-Paladin \n\"The giants have found a passage through the mountains! Beware Master, they will attack us!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Reinforcements T40",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Duke \n\"The Mountain Clans have reinforcements coming from the north! Beware, they have sent the great hero Grunnen - he who fought in the First Great Wars a decade ago!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Primitive Giant",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Counselor\r\"Beware master, many scouts have disappeared here! Something must have prevented their returning to us, Undead creatures probably... Advance with caution...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Duke \n\"Master! Giants have been seen approaching from the south!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Primitive Spawn",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Message T1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Bethrezen \n\"We must reinforce our position on these territories... Set your demons upon the lands!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Asteroth \n\"Yes, Master Bethrezen...\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Asteroth \n\"Cohorts! We must capture the cities Sullonia, Tunnsen's Hall and Mallorin in order to control these lands. Forward!\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Message T6",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0011",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Possessed \n\"Master, the alliance have sent a messenger to meet us!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0011",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Venerable Warrior \n\"You will pay for your crimes, Demons! We have assembled a force which you can never hope to beat! Return to the fires which you sprang from...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0011",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Asteroth \n\"Ha ha ha! Toy not with us, half-men! We will do no such thing... You stand between us and our goals! Bow or perish...\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Angels T30",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Duke \n\"Beware, Master! The Highfather is helping the Empire! A mighty light was seen near their capital...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Message T1-1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Azurite Gargoyle\n\"I speak on Bethrezen's behalf...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Asteroth \n\"What is this?! What are you saying? Bethrezen is presently among us!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Azurite Gargoyle\n\"Bethrezen forbids these actions! You must cease now.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Bethrezen \n\"We are losing precious time, cohorts! Attack this traitor... \"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Asteroth \n\"Yes, Master! He will be destroyed!\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Message T1-2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Onyx Gargoyle \n\"You will pay for your treachery... By Bethrezen I swear it!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0017",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Message T14",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Venerable Warrior \n\"Why do you persist in your attempts to defeat us? Our allied forces will not be vanquished...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Bethrezen \n\"Your flesh shall burn in our eternal fires before long, mortal...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Venerable Warrior \n\"We may be flesh and blood, but we shall banish you from this mortal realm...\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Bethrezen \n\"How can you hope to stop me? You are already dead...\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Prim Spawn Stop",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Counselor \n\"The King of the giants has been vanquished, Master! Our wrath will be feared by the giants henceforth!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Undead Lands",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0019",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Counselor \n\"Still the Undead... They are everywhere! What do they want from us? What does their wretched Goddess Mortis seek?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV001a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Undead Trap",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nightmare \n\"Give usss the boy! Mortisss has sent usss to claim himmm...\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Demonologist \n\"The boy! What do the undead want with him. You have been pursuing all of this time to gain our leader? This is folly, for he could never be vanquished by the likes of you...\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nightmare \n\"We have need of thhe boy, that issss sufficient! Now! Are you prepared to fight for his liffffe, or will you ssssave yoursssselves?!\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV001b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Message T45",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV001b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Bethrezen \n\"Press on, Demons! Our forces grow weary of these petty skirmishes... Destroy them all in one fell swoop!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN028f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Rollon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV001c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Alliance",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV001d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Cloderic Move",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV001e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Cagneric T15",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV001f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Occult",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV001f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Occultist \n\"Do you not learn, beasts? Your evil blood shall be spilled on these battlefields!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0020",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Message T8",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0020",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Occultist \n\"You have evaded us long enough demon- boy... We will not rest until we find you!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0020",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Asteroth \n\"Before you touch Bethrezen you will have to deal with me...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0020",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Occultist \n\"Your turn will come... Our master will destroy you all!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0021",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Предупреждение о големе",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0021",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Counselor\nMaster, there are a great many human bones around this cave. A creature of terrifying power must dwell inside! We should prepare ourselves if we want to explore this place.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104SI0000",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Tralar's Shop",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104SI0000",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Everything I possess is for sale.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0022",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Наемники",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0022",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Duke\nMaster, rumors have reached us that powerful demons dwell in these parts. They could become valuable allies.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0022",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Arch-Devil\nThey want payment for their service? Master, these apostates should have their tongues torn out for not being ready to carry out the will of Bethrezen without question!",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0022",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Duke\nMaster, it is for you to decide whether we need the services of these demons or not. Their camp lies to the east...",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN0296",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leif",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104SI0001",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Lergem's Shop",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104SI0001",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Everything I possess is for sale.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104SI0002",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Kilgen's Shop",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104SI0002",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "My items are the best in the realm.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104SI0003",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Unhira's Tower",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104SI0003",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "I have some powerful spells that might interest you.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104SI0004",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Dennar's Camp",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104SI0004",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "We will go with you, for a price.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN029d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Heyrik",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN02c7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Bertin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN02d3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Geldwin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN02d8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leif",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN02da",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Hrolf",
+      "SEQ_NUM": 0
+    }
+  ]
+}

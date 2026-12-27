@@ -1,0 +1,5850 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265SI0000",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Лавка Аллара",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265SI0000",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "За деньги... торгую всем.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265SI0001",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Лавка Саллата",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265SI0001",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Продам всё, что у меня есть.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265SI0002",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Лавка Реддена",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265SI0002",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Продам всё, что у меня есть.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265SI0003",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Лагерь Пуртена",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265SI0003",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Мои солдаты - лучшие в округе.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265SI0004",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Башня Йолана",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265SI0004",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "У меня есть могучие чары за умеренную цену.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265SI0005",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Рынок Саллата",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265SI0005",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Взгляни на мои запасы, может, найдёшь среди них что-нибудь любопытное.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265SI0006",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Лагерь Иггара",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265SI0006",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "За условленную плату обучу твоих воинов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265SI0007",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Лагерь Гутера",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265SI0007",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Мои наёмники пополнят твоё войско... За подходящую цену.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265LO0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "M elfow",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265LO0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Teren Klanow1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265LO0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Teren Klanуw 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265LO0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ruina z kluczem",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265LO0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Marileif",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265LO0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mur",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265LO0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zglebiczart",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265LO0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Verkhall",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265LO0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orkowie1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265LO0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orkowie2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265LO000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Teren orkow3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265LO000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Teren barbow",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265LO000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wieza czarodzieja",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265LO000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kultysta1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265LO000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kultysta2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265LO000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kultysta3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265LO0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "SLugi ida",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265LO0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Pod miastem sprzymierzony",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265LO0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Przed finalowa walka",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265RU0000",
+      "ID_STRING": "TITLE",
+      "TEXT": "Твердыня Вечного Вихря",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265RU0001",
+      "ID_STRING": "TITLE",
+      "TEXT": "Замок Скорбного Колокола",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265RU0002",
+      "ID_STRING": "TITLE",
+      "TEXT": "Стойбище",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265RU0003",
+      "ID_STRING": "TITLE",
+      "TEXT": "Башня чародея",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265RU0004",
+      "ID_STRING": "TITLE",
+      "TEXT": "Пещера Кровавого Клыка",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265RU0005",
+      "ID_STRING": "TITLE",
+      "TEXT": "Корона Золотых Листьев",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265RU0006",
+      "ID_STRING": "TITLE",
+      "TEXT": " Логово",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265RU0007",
+      "ID_STRING": "TITLE",
+      "TEXT": "Медвежье логово",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265RU0008",
+      "ID_STRING": "TITLE",
+      "TEXT": "Грот Жемчужной Бездны",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265RU0009",
+      "ID_STRING": "TITLE",
+      "TEXT": "Базилика чудес",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265FT0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Город Фергал",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265FT0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Фростфанг",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265FT0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Пристань",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265FT0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Северная крепость",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265FT0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Морозный Пик",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265FT0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Веркхалл",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265FT0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Грум'Так",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265FT0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Перхон",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265FT0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Крепость Измира",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265FT0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Оденбург",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265FT000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Венуси",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265FT000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Галлимар",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265TM0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Дьявол Преисподней",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ардоберт",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Радульф",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зехура",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Торн",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Трудульф",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN0033",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Тролль",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN003b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гролм Ставиан",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN004c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Последователь культа",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN0050",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Русалка",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN0055",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Титан",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN006d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Белый медведь",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN006e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Горный великан",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN0072",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Кракен",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN0074",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Дикий великан",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265PL0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Нейтралы",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265PL0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нет описания расы",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN0078",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Аталок",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265PL0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Золиан",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265PL0001",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "В дни своей юности эта могущественная повелительница выступила против армии ада и в одиночку победила ее, запечатав врата, через которые та вошла в мир. После этого она стала правительницей своей страны.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265PL0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Хейрик",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265PL0002",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Высший и самый уважаемый из правителей гномов. Он славится тем, что никогда не теряет мужества даже перед лицом более сильного противника. Однажды он сражался с могущественным красным драконом Арфурузоном семь дней и семь ночей, пока не победил его.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265PL0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Бегрот",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265PL0003",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Его именем пугают детей. Этот повелитель ада известен своей кровожадностью. Говорят, однажды он пожрал 1000 рабов на пиру, который Бетрезен устроил в честь победы над королевством света.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265PL0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Торн",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265PL0004",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Этот опытный боец давно сражается за честь эльфов, никому не войти в лес без его ведома.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN007c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Марилейф",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN0082",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Горный великан",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN0084",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Старейшина",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN0088",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN008e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN0090",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Снежный Волк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN0092",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Волк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN0098",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вождь орков",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN009e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN00a3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Белый медведь",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN00a5",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ледяной Волкодав",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN00a9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Кракен",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN00ab",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Кракен",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN00ad",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Морской змей",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN00af",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Русалка",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN00b2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Русалка",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN00b6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Кракен",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN00b8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Русалка",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN00bc",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Кракен",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN00be",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Кракен",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN00c0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Русалка",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN00c3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Русалка",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN00c6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Русалка",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN00ca",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вождь орков",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN00d0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Копейщик",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN00d4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Титан",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN00d7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зеленый дракон",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN00d8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Белый дракон",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN00dc",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вождь орков",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN00e0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN00e2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблин",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN00e8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ловчий",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN00f6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Бранн Эльтор",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN00fb",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Головорез",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN0101",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Лесной эльф",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN0107",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Повелитель Эльфов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN010a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вождь орков",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN010e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Берсерк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN0112",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Демон",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN0113",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Белый медведь",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN0116",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Кракен",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN0118",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Инквизитор",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN0138",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Разбойник",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN0154",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Разбойник",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN0159",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Эрарик",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN015c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Райнон Белопламенный ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN0165",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Кракен",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN0168",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Отшельник",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN016e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Белый маг",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN017a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Аликс",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN017c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Титан",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN017e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Людоед",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN0181",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Тролль",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN0184",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Бурый медведь",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN0186",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Копейщик",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN018b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Маг",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN018e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ловчий",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN0190",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Шаманка",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN0194",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вождь варваров",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN0196",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вождь варваров",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN019a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Слуга Варнека",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN019d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Слуга Варнека",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN01a0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вождь орков",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "001 Sojusz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "002 Dzien 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Эрцгерцог Наргул \n*стоит над бездной, вслушиваясь в воздух, что пульсирует ритмом песни*\rЧувствуете? Песнь из бездны знает наши имена. Дааа... бездна больше не спит.\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Моргель \n*медленно подходит, с тенью тревоги*\rЯ её слышу. И мне не нравится, как она произносит моё имя. Это не пение - это клинок, что рассекает грань между мирами.\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Альсерин \n*холодно улыбается, глядя на огни, пляшущие во мраке*\rЭто гимн рождения. Мать пробуждается в муках, как всякое существо, что возвращается из изгнания.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Моргель \n*исподлобья смотрит на неё*\rА если возвращение Матери разорвёт не только мир, но и нас? Легионы уже раскалываются. Среди нас ходят шепотки. Иные острее бритвы.\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Эрцгерцог Наргул \n*оборачивается, голос его твердеет*\rПусть раскалываются. Пусть очистятся. Лишь те, кто не дрогнет при последнем крике, пройдут сквозь врата.\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Альсерин \n*склоняет голову, голосом почти молитвенным*\rА те, кто дрогнет... станут удобрением.\r \n",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Моргель \n*холодно, с ноткой предостережения*\rСмотри не просчитайся, Наргул. Боги, даже мёртвые, не терпят соперников.\r \n",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Эрцгерцог Наргул \n*вполголоса, глядя в пустоту перед собой*\rА я не терплю слабости.\r \n",
+      "SEQ_NUM": 7
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "003 Dzien 5",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Разведчик Зартал \n*преклоняет колено перед Наргулом, окровавленный, с ожогами на плече*\rВладыка Бездны... вести с дороги. Кольцо вокруг нас сжимается.\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Эрцгерцог Наргул \n*холодно, не отрывая взгляда от пульсирующих рун*\rГовори. Всё, что ты видел.\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Разведчик Зартал \nНа юге... эльфы и сила природы.\rНа востоке - Кланы, что готовят рунические обряды. А с севера...\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Разведчик Зартал \n*стискивает зубы, сплёвывает кровь*\rИмперия. Кресты, огонь, фанатизм. Инквизиторы ведут войска, будто шагают в объятия святой резни. \r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Разведчик Зартал \nНо главное - все три стана заключили союз против нас и жаждут нас уничтожить.\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Эрцгерцог Наргул \nОни не ведают, что творят и во что лезут. Они не знают мощи терний. Их поглотит она, вместе с моим топором и магией проклятых. А что с уцелевшим гномом, который тоже слышал голос Матери Терний? \r \n",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Разведчик Зартал \nЕго схватили и казнили гномьи воины. За измену старались обойтись с ним как можно жесточе, но до демонических пыток им было далеко.\r \n",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Эрцгерцог Наргул \nОн сыграл свою роль среди Легионов. Больше он не шепнёт ни слова ни во имя Матери Терний, ни против нас.\r \n",
+      "SEQ_NUM": 7
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN01a4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Толстый бес",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "004 korona zlotych lisci",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Наргул \n*всматривается в дверь башни*\rБыстрее. Не оставляйте ничего, что могло бы нас выдать.\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Моргель \n*обшаривает полки, поднимает свиток удара*\rПоздно. Часовой уже скрылся. Я слышал треск веток на северной тропе.\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Альсерин \n*сжимает кулаки, глаза её пылают*\rПусть бежит. Пусть несёт весть. Им останется только страх перед Легионами Проклятых.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "005 pod m elfow",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Наргул \n*стоит на холме, глядя на стены эльфийского города*\rЗдесь кончается наше терпение. Их время вышло.\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Альсерин \n*готовит заклинания, в глазах огонь*\rПусть почувствуют, что такое настоящая преисподняя - гнев Матери Терний.\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Элион \nПопробуйте тронуть ветвь - и все деревья восстанут против вас, попробуйте ранить благородных созданий - и придёт возмездие с севера и востока. Мы знаем, что вы замышляете, и не дадим вам завершить проклятые обряды.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Лира \n*эльфийская чародейка, холодно наблюдает за противниками*\rВаша песнь несёт смерть, а не искупление. Чего вы хотите добиться, отворяя врата Бездны?\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Наргул \n*решительным тоном*\rВласти, что изменит судьбы всех миров. Или гибели, что их очистит.\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Элион \nМы на шаг впереди вас, скоро мы уничтожим ваше проклятое племя. Мы, благородные, защищаем мир от вашего апокалипсиса.\r \n",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Моргель \n*с улыбкой*\rАпокалипсис или новый порядок - мир давно уже развалился на куски. Вы станете лишь удобрением и воспоминанием. Никто по вам не заплачет.\r \n",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "006 Venusi",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Наргул \n*стоит на раскалённой площади среди руин эльфийского города*\rИх стены пали, а с ними эльфийская гордыня и магия.\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Альсерин \n*смотрит на горящие деревья*\rМать Терний сотворит из их силы нечто новое. Пусть служит нашей песне, а не их пению.\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Наргул \n*смотрит вдаль, где уже маячит следующая цель*\rВперёд. Тернии должны врасти глубже.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "007 Dzien 15",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Разведчик Зартал \n*быстро входит, глаза блестят от напряжения*\rВладыка, у меня новые вести. Город союзных рас лежит на западе, но вход запечатан могучей рунической магией.\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Наргул \n*хмурится, глядя на горизонт*\rРуны... Должно быть, они в полном отчаянии. Но цель ясна - прочешем все закоулки на землях Кланов, пока не узнаем, как распечатать вход.\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Моргель \n*разглядывает карту, указывая направление*\rОни лишь оттягивают свою участь. Она давно отмечена Матерью Терний.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Наргул \n*решительно*\rГотовьтесь к трудному пути. Эти муравьи будут драться до последней капли крови, но на землях Кланов мы наверняка найдём ответ.\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN01a9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Бурый медведь",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "008 +1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "009 +1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN01ab",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Епископ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "010 Teren klanow",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV000a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Наргул \n*стоит на краю скального ущелья, откуда доносится стук молотов и щитов*\rОни уже чуют наше присутствие. Сами на это напросились. Скоро здесь не останется камня на камне, а сила рун уйдёт вместе с нами.\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV000a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Моргель \n*смотрит вниз, где гномы укрепляют ворота крепости*\rСтены у них крепкие, а воины несгибаемы. Пора проверить, пробьёт ли магия терний их оборону.\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "011 Pod r krasnali",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Разведчик Зартал \nИщейки не ошибаются. Всё говорит о том, что именно здесь у гномов хранится нечто ценное. То, что позволит сломать руническую преграду и добраться до города союзников и места нашего предназначения.\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Наргул \n*вместе со спутниками крадётся среди скал, подбираясь к руинам крепости*\rМы близко. Тише, слушайте.\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Марилейф \n*грозный пожилой гном, сидит у костра*\rНадоел мне этот дозор. Ключ этот - просто старая сказка. Зачем мы тут сидим, если всё равно ничего не происходит?\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Торин \nПивка бы сейчас. Чем пялиться на эти руны, лучше в корчму пойти. Эльфы и Империя разберутся с адским войском, а этот вечный дозор смысла не имеет. Ну что, идём?\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Марилейф \nЭх, с другой стороны, нельзя. Нам не велено покидать это место. Не знаю, что хуже - пасть от демонов или угодить на самые тяжкие, изматывающие работы и до конца дней сменить топор на кирку.\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Торин \nА мне сдаётся, что всё это только чтобы заманить демонов. Что этот волшебный ключ вовсе не работает. Беречь столь ценную вещь не поставили бы нас одних.\r \n",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Наргул \n*поднимает руку, давая знак к атаке*\rСейчас или никогда. Воспользуемся их рассеянностью.\r \n",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Марилейф \nКлянусь бородой Вотана, они здесь! Топоры в руки, бейте тревогу!\r \n",
+      "SEQ_NUM": 7
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "012 c.d",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN01af",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Циклоп",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "013 Klucz zdobyty",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Наргул \n*разгребает пепел и обломки, стоя в тёмном нутре разрушенной крепости*\rСмотрите сюда. Что-то блестит под этими камнями.\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Моргель \n*наклоняется и поднимает тяжёлый рунический артефакт, покрытый старыми знаками*\rЭто, должно быть, рунический ключ - источник силы этой печати. Теперь эти черви от нас не спрячутся. \r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Альсерин \n*сжимает ключ в ладони, и глаза её вспыхивают силой*\rМать Терний дождётся нового обряда, и ничто нам не помешает.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Наргул \n*с холодной улыбкой* \nЭто лишь начало. Песнь Беззвёздной Ночи может зазвучать и разнестись по всему Невендаару.\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN01b0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Людоед",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "014 Mrozny szczyt",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV000f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Мудрец \nТщетны ваши стремления, демоны. Можете сжечь город или уничтожить отряд, но вам никогда не пробиться сквозь мощь рун и нашу решимость. Пророчества станут явью.\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV000f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Наргул \nТвоя твердыня пала, падёт и ваш союз. Так ведь гласили слова твоего пророчества? Был уже один пророк у эльфов - и ни своей смерти, ни дальнейшей судьбы не разглядел.\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "015 Dzien 20",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Разведчик \n* преклоняет колено перед Наргулом*\rВладыка... вести подтверждаются. Ищейки чуют сильную руническую магию на востоке. Видели огромное голубое драконье сияние. Ключ, который они стерегут, должен оказаться в наших руках.\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Наргул \n*сжимает рукоять топора*\rРуническая преграда... типичная трусость. Пусть прячутся, мы их всё равно найдём.\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Моргель \n*хмурится*\rТакая печать сотворена не людской рукой. Это глубинная магия, гномья, а может, и древняя. Ключ где-то рядом.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Альсерин \n*холодным тоном*\rГномы. Ну конечно. Кто ещё построит замок без дверей?\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Наргул \n*обращаясь к спутникам*\rУверенности у нас нет, но есть направление. Ключ должен быть у гномов - может, спрятан, может, под строгой охраной, но цель наша ясна.\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Альсерин \n*спокойно, почти благоговейно*\rВсе пытаются нас остановить, потому что знают: вместе с нами идёт конец света.\r \n",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Наргул \n*тоном, полным ледяной решимости*\rМы добудем этот ключ. Откроем печать. И тогда мир по-настоящему поймёт, что такое Бездна.\r \n",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN01b2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вождь орков",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "016 Marileif",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0011",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Наргул \nОни не знали, что стерегут. Но мы знаем, и совсем скоро сломаем их магическую преграду.\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0011",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Моргель \n*склоняется над телом Торина*\rИные стражи не достойны врат, которые охраняют.\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0011",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Альсерин \nПусть врата треснут, а небо содрогнётся.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "017 dzien pozniej",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Разведчик \n*преклоняет колено перед Наргулом, снег на его плечах парит от огня горящих руин*\rМой господин... Дорога к городу ведёт через сухой перевал. Стены старые, но укреплены эльфийскими песнями и гномьими рунами. Ключ откроет нам вход.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Наргул \n*смотрит на запад, где небо горит последними полосами багрянца*\rНам не нужно приглашение. Лишь проход. Остальное - уже наша заслуга.\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "018 otwarcie przejscia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Рассказчик \nРуническая преграда сияет холодным светом. Воздух дрожит. Три знака рас, высеченные на камнях, мерцают - солнце Империи, луна эльфов, молот гномов. Наргул держит в руке рунический ключ.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Моргель \n*стиснув кулаки, голос почти гневный*\rВсе ополчились на нас - люди, эльфы, гномы. Их клятвы, предки и храмы. А теперь и их последние врата.\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Моргель \n*тихо, будто не желая нарушить торжественность мига*\rЧетыре печати, четыре народа. Щит прошлого, сотканный из страха.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Альсерин \n*смотрит на ключ, будто на реликвию*\rОткроем их. Пусть мир переступит черту, которую ему никогда не суждено было переступать.\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Наргул \n*касается воздуха перед преградой, и пальцы его слегка дрожат от отражённой магии*\rСвятое место... для них. Но для Матери это темница. Скоро оборона святого воинства сгорит, как все, кто встаёт у нас на пути. Да рухнут врата!\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "019 c.d",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "020 Pod Verhall",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Легионы подходят к северной твердыне Империи. Город высится за стенами и башнями, на которых реют стяги союза людей и эльфов. На стенах собрались солдаты и маги. Сверху к ним обращается Магистр Ордена Пылающего Меча.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Капитан Бранн Эльтор \n*кричит со стен, воздев меч к небу*\rАдские выродки! Это вам не забытое селение! Это Веркхалл, оплот Народа!\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Магистр Фаэльрос из Коллегии Стихий \n*встаёт рядом, с посохом, пылающим красным светом*\rПусть у вас тернии, пусть вы несёте мрак - но у вас нет душ. Нет того знания, что человечество копило тысячелетиями.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Капитан Бранн \n*уверенно, дерзко*\rМы не боимся ни ваших шепотков, ни ваших чудовищ. У нас есть братство, есть клятва. И есть союз!\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Моргель \n*Наргулу, холодно, с презрением*\rКрасивые слова. Жаль, погибнут раньше своих хозяев.\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Наргул \n*спокойно, без тени чувств*\rПусть их клятвы станут надгробиями. Сжечь защитников дотла.\r \n",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "021 Zdob. Verkhall",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Рассказчик \nГород горит. Тела рыцарей и магов лежат на пепелище. У входа в сожжённую Коллегию Магии перед Наргулом бросают троих пленённых учёных в кандалах. Один из них, едва живой, поднимает голову.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Магистр Фаэльрос \n*харкая кровью, голос слабый, но полный ненависти*\rВы победили... пока. Но вам никогда не понять, что мы храним. Никогда не постичь этой... глубины.\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Маг из рода Веннаров \n*с трудом, со сломанной рукой*\rВы лишь эхо давнего мятежа... Сдохнете так же, как те, кого поглотила Бездна.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ученик - Селиад \n*горько улыбается, несмотря ни на что*\rЗемля будет вас помнить, но не как завоевателей... а как проклятие. А проклятие всегда оборачивается.\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Альсерин \n*склоняется над ними, шепча почти нежно*\rВы не понимаете. Это не мы пришли за вами... Это мир вас отверг.\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Наргул \n*отворачивается и идёт к стенам, где реет стяг Легиона*\rПриберегите гнев. Может, пригодится в следующей жизни.\r \n",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "022 +1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "023 +1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV001a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "024+1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV001b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "025 Teren orkow",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV001b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Рассказчик \nТуман окутывает берега скалистого острова. Крылья Легионов бесшумно рассекают воду. Вдали маячит частокол зеленокожих. Дым костров, вопли, лязг оружия - лагерь в полной боевой готовности... хотя и без всякой дисциплины. ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV001b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Моргель \n*тише обычного*\rНе слышу барабанов. То ли пьяны, то ли глупы. То ли и то и другое.\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV001b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Наргул \n*с презрительным спокойствием*\rИм не нужны слова, чтобы умереть. Выступаем. Без обрядов. Без вопросов.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN01bd",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Волк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV001c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "026 Grum'thak",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV001c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Рассказчик \nЛагерь горит. Среди тел орочьих вождей - ни один не успел даже опомниться. Лишь немногие бежали в леса или бросились в воду. Город взят без особого сопротивления. Стяг Легионов водружён на главной площади.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV001c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Альсерин \n*отряхивая пепел с ладоней*\rЭто была не битва. Это была поправка.\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV001c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Наргул \n*отворачиваясь от мёртвого шамана, который не успел даже произнести заклинание*\rНе всякий вопль заслуживает ответа. Отсюда наши баронессы будут терзать кланы.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV001d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "027 pod m barbow",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV001d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Рассказчик \nЛегионы выходят на берег каменистого острова. Воздух пропитан дымом курильниц, запахом палёного мяса и странными, гулкими заклинаниями. Рослые варвары стоят в круге из костей, лица их вымазаны грязью и кровью.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV001d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Моргель \n*щурится, будто что-то его раздражает*\rИх заклинания... звучат как вопль слепого огня. Но что-то в этом ритме... живёт.\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV001d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Наргул \n*холодно обрывает его*\rЖивёт лишь до той поры, пока не падёт к подножию Бездны. Вперёд. Не останавливайтесь.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV001d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Вождь варваров \n*подходит ближе, сжимая топор и фетиш из зубов, говорит на грубом, непонятном наречии*\r[Grz'sh marak tul Vragg! Nokta dein Orrogh!]\r* перевод: \"Тени не сожрут наших сердец! Духи смерти слепы перед кровью!\"*\r ",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV001d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Альсерин \n*взгляд, полный презрения и любопытства разом*\rДаже их язык сражается. Варварство пляшет на грани безумия и отваги.\r \n",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN01bf",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Бурый медведь",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV001e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "028 Grolm Stawian",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV001e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Рассказчик \nГролм падает на колени, истекая кровью. Несмотря на гибель товарищей, глаза его всё ещё горят яростью. Он что-то шипит сквозь зубы, оплёвывая землю у ног Наргула.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV001e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Гролм Ставиан \n*с последним вздохом рычит что-то вроде проклятия*\r[Nar'ra hul... Akkrh Va'khresh!]\r(Перевод: \"Земля запомнит терние... Но шеи не склонит!\")\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV001e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Наргул \n*холодно, без тени сочувствия*\rЗемля не бунтует. Просто иногда забывает, кому служит.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV001e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Моргель \n*глядя, как дух Гролма поднимается и тает*\rИх магия... пусть и примитивная, но дух её здесь. Она кружит. Даже мёртвая - опасна.\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN01c0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Последователь культа",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV001f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "029 Perchon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV001f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Рассказчик \nРунические круги разрушены, тотемы повалены, обрядовые костры погасли. Варварские селения сгорели, но их боевой дух всё ещё витает в воздухе. Жрецы изучают брошенные магические предметы.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV001f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Альсерин \n*стоя над алтарём из черепов*\rЭто было не просто примитивно. Это была глубокая, дикая связь с Чем-то. Грубая... и могучая.\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV001f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Наргул \n*коротко, окончательным тоном*\rПусть их язык умолкнет. Знание остаётся. Кровь уже пролита.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0020",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "030 Pod wieza czarodzieja",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0020",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Рассказчик \nГород высоких башен и мерцающих куполов. Воздух так пропитан магией, что искрит. Со стен летят молнии заклинаний. Ярость магов озаряет небо, но Легионы идут вперёд, будто сквозь туман.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0020",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Альсерин \n*сухо смеётся, щит тёмной силы отражает огненный клинок*\rСколько ещё раз они попытаются постичь то, чего не понимают?\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0020",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Моргель \n*поднимая руку, останавливает заклинание в воздухе*\rОбряды из книг... Их искусство - театр для смертных.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0020",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Белый маг \nДемоны рядом, пора проверить знания на деле!\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0020",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Наргул \n*спокойно, идя во главе*\rИм не запереть Бездну словом. Им не спастись от самих себя. Какая-то искра с неба не остановит демона, наивный магус.\r \n",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0020",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Архиинквизитор Кэлрус \n*в отчаянии, но полный гордости*\rМы выплюнем ваши души вам под ноги, слуги Терния! Пламя Империи никогда не угаснет!\r \n",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0020",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Наргул \n*с ноткой ненависти*\rПосмотрим, что угаснет первым - пламя Империи или пламя слуг преисподней.\r \n",
+      "SEQ_NUM": 7
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0021",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "031 wieza spladrowana",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0021",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Рассказчик \nБашни рухнули, тайные знания сгорели. Библиотеки в огне. Остатки книг магов лежат перед руинами бастиона.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0021",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Моргель \n*листает обгоревший гримуар*\rИх знание было глубоким... но всё равно коренилось в страхе.\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0021",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Наргул \n*глядя на небо, сквозь которое пробиваются тени Бездны*\rТо, что они пытаются обуздать, - мы в этом родились.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0021",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Кэлрус \n*полуживой, хриплым шёпотом*\rВы ищете не победы... Вы жаждете конца. И это вас погубит.\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0021",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Альсерин \n*подходит и опускается рядом на колено, глядя ему в глаза*\rНе мы его несём. Мы его лишь понимаем.\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0022",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "032 Warownia Izmira",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0022",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Рассказчик \nНад руинами поднимается дым, а легионеры проходят меж пепелищ. Уцелевшие горожане и маги Империи падают на колени - кто от страха, кто в гневе.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0022",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Капитан Варлен \n*опираясь на сломанный меч, сплёвывает кровь*\rДумаете, вы победили? Империя вас раздавит... А мы вернёмся, чтобы увидеть, как вы гибнете в огне!\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0022",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Наргул \n*с лёгкой насмешливой улыбкой*\rСкажи это миру, который уже рушится. Твоё пламя будет лишь искрами среди пепла.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0022",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Селинна \n*дрожащим голосом, но всё ещё гордо*\rВы понятия не имеете, с чем играют ваши проклятые руки. Сила, которую вы освободите, пожрёт вас первыми.\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0022",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Моргель \n*сухо смеясь*\rВсе вы твердите это, пока кровь не остынет в жилах. А потом... тишина.\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0022",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Уцелевший солдат \n*на коленях, умоляет*\rМолю... пощадите тех, кто ничего не сделал.\r \n",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0022",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Наргул \n*холодно, без чувств*\rБедняга. Мир не спрашивал, виновны ли вы. А я не спрашиваю мир.\r \n",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN01c4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вождь орков",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0023",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "033 Zamek zalobnego dzwon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0023",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Рассказчик \nЗамок горит, эхо скорбных колоколов стихает среди руин. В огромном тронном зале лежит смертельно раненный гвардеец, последний защитник артефакта.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0023",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Имперский Гвардеец \n*кашляет кровью, сжимая копьё слабеющими руками*\rНет... вы не можете его забрать... Святые клялись, что оно никогда не попадёт в руки демонов...\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0023",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Наргул \n*присаживается возле раненого, протягивая руку к копью*\rКлятвы... как колокола. Прекрасны, пока не треснут.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0023",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Имперский Гвардеец \n*из последних сил*\rПроклятые... когда поднимете его в бою... пробудится гнев, которого вам не сдержать... да станет оно вашим прок... проклятием!\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0023",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Моргель \n*со зловещей улыбкой*\rПусть пробуждается. Будет на ком его сорвать.\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0023",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Рассказчик \nГвардеец теряет силы. Наргул вырывает копьё из его рук. Артефакт сияет зеленоватым древним светом.",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0023",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Альсерин \n*шёпотом, почти благоговейно*\rКопьё Алкмаарской Троицы... Песнь Бездны сама привела нас к нему.\r \n",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0024",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "034 Sludzy Varneka",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0024",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Слуга Варнека \nЕсли ты думал, Наргул, что смерть Варнека положит конец схваткам с нами, ты крепко ошибаешься. Ты выиграл немного времени, но и мы своё сделали.\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0024",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Слуга Варнека \nПрекрасными песнями, под покровом служения Всеотцу, мы навлекли на тебя гнев всего Инквизитория. Они уже знают, где тебя искать. Скоро лжепророк, присвоивший голос единственной Матери Терний, будет заточён навеки!\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0024",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Наргул \nГлупцы! Ваши дела - плод бездонной глупости и безмерного страха. Хотите быть так близко к Матери Терний, а боитесь её воли и голоса сильнее крыс. Скоро её тернии вас поглотят. Хоть на это сгодятся ваши туши!\r \n",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0025",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "035 za murami",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0025",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Рассказчик \nУлицы пусты. Лишь ветер несёт пепел и клочья знамён. Каменные львы у ворот разбиты в щебень, знаки охранных заклятий выжжены. Воздух напряжён, как перед бурей. В глубине города маячит цитадель с озарёнными башнями.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0025",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Моргель \n*недоверчиво, тихо*\rУ ворот нас не ждут. Значит... они где-то глубже.\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0025",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Альсерин \n* шагая по опустевшей площади*\rЯ чувствую их присутствие... Могучие. Каждый несёт гнев своего рода.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0025",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Наргул \n*глядя вперёд, ледяным голосом*\rИм не заглушить гнева Легионов и Матери Терний. Они - последняя печать. Мы сломаем её огнём.\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0026",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "036 przed finalowa walka",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0026",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Рассказчик \nПо ту сторону долины, на стенах города, встают трое представителей древних союзов. Магия густеет, воздух тяжелеет, как перед бурей. Наргул выходит на предполье, окружённый тенью Легионов. Сквозь ветер разносятся голоса.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0026",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Райнон Белопламенный \n*поднимая руку в жесте заклинателя, и голос его наливается светом*\rМы прекрасно знаем, чего вы хотите, и не дадим вам сделать ни шагу. Адские обряды, кощунственный шёпот... Вам конец прежде, чем вы допоёте песнь.\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0026",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Маэвир Тысячи Шрамов \n*натягивает тетиву, гневно бросая слова*\rСтолько смертей, столько руин - и всё ради поклонов какой-то Терновой Мамаше? Ваша гниль здесь не разольётся. Клянусь Галлеаном - вы не пройдёте.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0026",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Элиен Серебряная Слеза \n*голос её звучит, как ветер в кронах умирающих деревьев*\rВаше присутствие пятнает землю. Землю, которую мы должны были беречь. Уходите в бездну, из которой пришли, - пока здесь не расцвели ваши могилы.\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0026",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Наргул \n*холодно, без чувств, почти мягко*\rНе я принёс конец. Я лишь открыл дверь. А вы стоите у самого её порога.\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN01c8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Кракен",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0027",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "038 Wygrana",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0027",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Чемпионы Союза лежат мёртвыми у ног Наргула: эльфийская жрица рассыпалась, как фарфор, капитан людей обращён в пепел у алтаря, гномий великан пронзён собственным громом, а шершень втоптан в мостовую. Тишина становится глубже, почти потусторонней.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0027",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Моргель \n*слегка опираясь на окровавленный бастион*\rЭто был их последний рубеж. Теперь уже никто не встанет между нами... и ею.\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0027",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Альсерин \n*на коленях над руническим кругом, поглощая остатки магии*\rПеснь Беззвёздной Ночи уже летит. Её слышно в пустоте. Её слышат даже те, кто ещё не спит.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0027",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Наргул \n*глядя в небо, где бездна уже расщепляется*\rТак пусть мир узнает, что последний свет был ложью. Истина рождается в Тернии.\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0027",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Мать Терний \nНаконец-то, вы заставили меня ждать так долго...\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN01c9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Страж чащи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0028",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "037 inni",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN01cb",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Бурый медведь",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN01ce",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зеленый дракон",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN01d2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вождь орков",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN01d7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN01da",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN01df",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Дикий великан",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN01e0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Лесной эльф",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN01e5",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Линдаллос",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN01e9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Торн",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN01ed",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Волк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN01f1",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Волк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN01f3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Людоед",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN01f5",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Сивидд",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN01f9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Лемвере",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN01fe",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Каприэль",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN0202",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Морской змей",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN0204",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Русалка",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN0208",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Кракен",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN020b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Титан",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN0210",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Конрад",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN0214",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Снежный Волк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN0218",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Синий дракон",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN021b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоар",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN021e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ангел",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN0220",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Маг",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN0224",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Епископ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN0229",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Копейщик",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN022d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Инквизитор",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN0231",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Маг",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN0236",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Маг",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN023a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вождь орков",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN023d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Людоед",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN023f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вождь орков",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN0242",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN0246",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Тролль",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN0249",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Циклоп",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN024c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Людоед",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN024e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Морской змей",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN024f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Конрад",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN0253",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Имбер",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN0259",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Савари",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN025c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гюнтер",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN0260",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Инквизитор",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN0264",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Циклоп",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN0268",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Имперский Гвардеец",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN026c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ангел",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN0270",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Слуга Варнека",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN0274",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN0277",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Епископ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN027d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Головорез",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN0282",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Элион",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Плато",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN0290",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Красный дракон",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0001",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Плато",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0002",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Плато",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265UN0292",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Отшельник",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0003",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Плато",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0004",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Обрыв",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0005",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Обрыв",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0006",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Обрыв",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0007",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Горы Кланов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0008",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Горы Кланов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0009",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Горы Кланов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM000a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Горы Кланов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM000b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Горы Кланов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM000c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Горы Кланов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM000d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Горы Кланов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM000e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Горы Кланов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM000f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Горы Кланов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0010",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Горы Кланов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0011",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Горы Кланов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0012",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Горы Кланов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0013",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Горы Кланов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0014",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Горы Кланов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0015",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Горы Кланов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0016",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Горы Кланов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0017",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Горы Кланов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0018",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Горы Кланов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0019",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Гора",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM001a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Гора",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM001b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Гора",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM001c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Лёд",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM001d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Лёд",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM001e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Лёд",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM001f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Лёд",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0020",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Лёд",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0021",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Лёд",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0022",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Лёд",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0023",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Лёд",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0024",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Лёд",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0025",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Лёд",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0026",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Лёд",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0027",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Лёд",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0028",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Лёд",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0029",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Лёд",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM002a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Дом Горных кланов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM002b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Дом Горных кланов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM002c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Дом Горных кланов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM002d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Гномья пивоварня",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM002e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Гномья пивоварня",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM002f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Статуя Кланов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0030",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Статуя Кланов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0031",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Статуя Кланов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0032",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Статуя Кланов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0033",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Статуя Кланов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0034",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Статуя Кланов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0035",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Статуя Кланов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0036",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Статуя Кланов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0037",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Статуя Кланов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0038",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Обитель Кланов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0039",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Обитель Кланов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM003a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Обитель Кланов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM003b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Обитель Кланов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM003c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Обитель Кланов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM003d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Обитель Кланов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM003e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Обитель Кланов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM003f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Обитель Кланов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0040",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Обитель Кланов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0041",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Обитель Кланов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0042",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Обитель Кланов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0043",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Обитель Кланов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0044",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Обитель Кланов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0045",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Обитель Кланов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0046",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Обитель Кланов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0047",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Колодец",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0048",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Колодец",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0049",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Колодец",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM004a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Колодец",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM004b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Башня",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM004c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Разрушенная стена",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM004d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Разрушенная стена",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM004e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Разрушенная стена",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM004f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Разрушенная стена",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0050",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральные стены",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0051",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водоворот",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0052",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водоросли",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0053",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водоросли",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0054",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водоросли",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0055",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водоросли",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0056",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водоросли",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0057",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водоросли",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0058",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водоросли",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0059",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водоросли",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM005a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водоросли",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM005b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водоросли",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM005c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водоросли",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM005d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водоросли",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM005e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водоросли",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM005f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водоросли",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0060",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водоросли",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0061",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водоросли",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0062",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водоросли",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0063",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водоросли",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0064",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водоросли",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0065",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водоросли",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0066",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водоросли",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0067",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водоросли",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0068",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водоросли",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0069",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водоросли",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM006a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водоросли",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM006b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водоросли",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM006c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водоросли",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM006d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водоросли",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM006e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водоросли",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM006f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водоросли",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0070",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водоросли",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0071",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водоросли",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0072",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водоросли",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0073",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водоросли",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0074",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водоросли",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0075",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водоросли",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0076",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водоросли",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0077",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Фонтан",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0078",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Фонтан",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0079",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Фонтан",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM007a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Фонтан",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM007b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM007c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM007d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM007e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM007f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0080",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0081",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0082",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0083",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0084",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0085",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0086",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0087",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0088",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0089",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM008a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM008b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM008c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM008d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM008e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM008f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0090",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0091",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0092",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Статуя Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0093",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Статуя Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0094",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Статуя Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0095",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Памятник Юберу де Лали (Юбер де Лали был хорошим человеком)",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0096",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0097",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0098",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0099",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM009a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM009b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM009c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM009d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM009e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM009f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00a0",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00a1",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00a2",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00a3",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00a4",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00a5",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00a6",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00a7",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00a8",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00a9",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00aa",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00ab",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00ac",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00ad",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00ae",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00af",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00b0",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00b1",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00b2",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00b3",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00b4",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00b5",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00b6",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00b7",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00b8",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00b9",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00ba",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00bb",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00bc",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00be",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00bf",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00c0",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00c1",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00c2",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00c3",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00c4",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00c5",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00c6",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00c7",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00c8",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00c9",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00ca",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00cb",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00cc",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00cd",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00ce",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00cf",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00d0",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00d1",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00d2",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00d3",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00d4",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00d5",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00d6",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00d7",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00d8",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00d9",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00da",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00db",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00dc",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00dd",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00de",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00df",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00e0",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00e1",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00e2",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Обелиск",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00e3",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Обелиск",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00e4",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Легионов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00e5",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Легионов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00e6",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Легионов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00e7",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Легионов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00e8",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Легионов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00e9",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Легионов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00ea",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Легионов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00eb",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Легионов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00ec",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Легионов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00ed",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Легионов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00ee",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Легионов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00ef",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Легионов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00f0",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Легионов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00f1",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Легионов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00f2",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Легионов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00f3",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00f4",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00f5",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00f6",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00f7",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00f8",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Крест",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00f9",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Крест",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00fa",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00fb",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00fc",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00fd",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00fe",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM00ff",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0100",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0101",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0102",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0103",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0104",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0105",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0106",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0107",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0108",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0109",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM010a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM010b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM010c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM010d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM010e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM010f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0110",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0111",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0112",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0113",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0114",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0115",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0116",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0117",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0118",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0119",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM011a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM011b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM011c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM011d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM011e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM011f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0120",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0121",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0122",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0123",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0124",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0125",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0126",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0127",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0128",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0129",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM012a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM012b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM012c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM012d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM012e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM012f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0130",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0131",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0132",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0133",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0134",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0135",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0136",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0137",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0138",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0139",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM013a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM013b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM013c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM013d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM013e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM013f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0140",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0141",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0142",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0143",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0144",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0145",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0146",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0147",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0148",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0149",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM014a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM014b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Гномья пивоварня",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM014c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Крест",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM014d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Крест",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM014e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM014f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0150",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0151",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0152",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0153",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0154",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0155",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0156",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0157",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0158",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0159",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM015a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM015b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM015c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM015d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM015e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM015f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0160",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0161",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0162",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0163",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Дом Эльфов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0164",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Дом Эльфов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0165",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Дом Эльфов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0166",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Дом Эльфов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0167",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Дом Эльфов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0168",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Дом Эльфов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0169",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Дом Эльфов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM016a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Дом Эльфов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM016b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Дом Эльфов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM016c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Дом Эльфов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM016d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Дом Эльфов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM016e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Дом Эльфов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM016f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Дом Эльфов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0170",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Дом Эльфов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0171",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Дом Эльфов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0172",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Дом Эльфов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0173",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Дерево",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0174",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Дерево",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0175",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Дерево",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0176",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Дерево",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0177",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Жилище",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0178",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Жилище",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0179",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Жилище",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM017a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Жилище",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM017b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Город эльфов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM017c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Город эльфов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM017d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Город эльфов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM017e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Город эльфов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM017f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Город эльфов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0180",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Город эльфов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0181",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Город эльфов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0182",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Город эльфов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0183",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Гора",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0184",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Гора",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0185",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Обрыв",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0186",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Арена",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0188",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Арена - Храм с площадью",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0189",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Арена - Храм с площадью",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM018a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Арена - Храм с площадью",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM018b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM018c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM018d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM018e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM018f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0190",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0191",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0192",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0193",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0194",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0195",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0196",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0197",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0198",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM0199",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM019a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM019b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Кланы Стена",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM019c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Кланы Стена",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM019d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Кланы Башня",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM019e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM019f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM01a0",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM01a1",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM01a2",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM01a3",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM01a4",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Гора",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM01a5",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Гора",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM01a6",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Колодец",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM01a7",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Статуя Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM01a8",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Статуя Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM01a9",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Фонтан",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM01aa",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Фонтан",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM01ab",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Гора",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM01ac",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Гора",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM01ad",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Гора",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM01ae",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM01af",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM01b0",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM01b1",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM01b2",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение саванны",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM01b3",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение саванны",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM01b4",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение саванны",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM01b5",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение саванны",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM01b6",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Скелет на колу",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM01b7",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Скелет на колу",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM01b8",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Скелет на колу",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM01b9",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Скелет на колу",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM01ba",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Жилище",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM01bb",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Жилище",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM01bc",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Жилище",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM01bd",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Магистрат",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265MM01be",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV000e",
+      "ID_STRING": "OBJECT_TXT",
+      "TEXT": "Отопри руническим ключом вход в город союзников и захвати его.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S265SC0000",
+      "ID_OBJECT": "S265EV0010",
+      "ID_STRING": "OBJECT_TXT",
+      "TEXT": "Добудь рунический ключ.",
+      "SEQ_NUM": 0
+    }
+  ]
+}

@@ -1,0 +1,1433 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112SR000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Banda Wilczych Cieni",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112TM0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Syrena",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112TM0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Watażka barbarzyńców",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112TM0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Watażka barbarzyńców",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112TM0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Syrena",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112TM0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombi",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112UN0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Guilbert",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112UN0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Alderic",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112UN0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zythaar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112UN0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Syrena",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112UN000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Syrena",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112UN0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kraken",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112UN0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wąż morski",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112PL0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Neutralny mężczyzna",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112PL0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Brak opisu rasy",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112PL0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Winfrid",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112PL0001",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "W czasach młodości ten wielki władca stanął samotnie przeciw wojsku piekieł i pokonał je zapieczętowując bramy, które je wypluwały. Następnie objął suwerenną władzę nad swoim królestwem.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112PL0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Charulf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112PL0002",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Najwyższy z władców krasnoludów, znany jest ze swej zaciętości w bitwie i odwagi w obliczu niesprzyjających okoliczności. Kiedyś przez siedem dni i nocy walczył z wielkim smokiem ARFURUZONEM, by wreszcie go pokonać.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112PL0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Huun'reh",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112PL0003",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "W swoich czasach znany jako najpotężniejszy mistrz mrocznej sztuki, władca ten zabity został przez inkwizytora Vorgela, który położył kres jego bezeceństwom. Teraz jest wskrzeszony jako nieumarły i pragnie nagiąć do swej woli wszystkich śmiertelników.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112UN003b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Olbrzymi czarny pająk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112UN003c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Tytan",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112UN0045",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Demon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112UN004e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zbir",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112UN0076",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Niedźwiedź polarny",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112UN007a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Watażka barbarzyńców",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112UN007e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Berserker",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112UN0092",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Górski olbrzym",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112UN0094",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skalny olbrzym",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112UN00ee",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gaugeric",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112UN00f3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Cloderic",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112UN00f7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gertin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112UN00fa",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Romaric",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112UN0101",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Rycerz Dasannar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112UN010b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Konrad",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112UN011d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Włócznik",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112UN0121",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zbir",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112UN012b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zbir",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112UN014d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ogr",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112UN014f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lothaire",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112UN015b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Włócznik",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112UN015f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wyznawca",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112UN0163",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Demon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112UN0167",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112UN0173",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112UN0178",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ogr",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112UN017c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Troll",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112UN0181",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Włócznik",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112UN0186",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Włócznik",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112UN018f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Berserker",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112UN0195",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Jaszczolud",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112UN0198",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Jaszczolud",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112UN019f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Jaszczolud",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112UN01ab",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Włócznik",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112UN01af",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Włócznik",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112UN01b6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Włócznik",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112UN01bc",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Włócznik",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112UN01c3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Chłop",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112UN01c6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Biały czarodziej",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112UN01d0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Winfrid",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112UN01d5",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112UN01d9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112UN01df",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wilk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112UN01e1",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Watażka barbarzyńców",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112UN01e5",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Watażka barbarzyńców",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112UN01e8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112UN01ec",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112UN01f0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112UN01f4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112UN01f9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112UN0202",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wilk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112UN020a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112UN0214",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112UN0218",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112UN0222",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Tytan",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112UN022d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Calderic",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112UN0234",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ogr",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112UN023a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Godefroy",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112EV0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Miasto Methral - tekst",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Meduza \n\"Nie powinniście tu byli przychodzić... Wszyssstkie dzieci Ashhhlisssgi będą wasss ścigać...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112EV0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Miasto Ludevic - tekst",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112EV0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Miasto Beruria - tekst",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Łowca czarownic\r\"Wytropimy wszelkie zło nękające nasze królestwo i wypalimy je! Jesteście głupcami myśląc, że bez walki oddamy nasze ziemie...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Rycerz Śmierci \n\"Mało nasss obchodzi wasza ziemia, a wasz losss jeszcze mniej, ludzie. Mortisss ma dla nasss ważniejsze zadania niż walka z wami...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112EV0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Miasto Venaril - tekst",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Włócznik\r\"Zdradliwe istoty! Nasze połączone armie i flota Górskich Klanów zetrą was na proch!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112EV0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Miasto Allanar - tekst",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Rycerz Imperium \n\"Nasza święta armia was powstrzyma! Demosthene i jego sprzymierzeńcy z Górskich Klanów znają wasze plany... Przygotujcie się na spotkanie losu.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112EV0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Miasto Wunerioc - tekst",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wojownik\r\"Powstrzymaliśmy barbarzyńców, panie. Czaili się w tym mieście... Teraz odcięliśmy im zaopatrzenie.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112EV0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zasadzka syreny",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Syrena \n\"Wpadliście w pułapkę. Teraz się wami pożywimy...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112EV0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ostrzeżenie tytana",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112EV0008",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Tytan\r\"Mamy dość waszych podstępów, nieumarli! Przygotujcie się na spotkanie ze swymi nowymi władcami...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112EV0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ziemie Imperium",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nosferat \n\"Panie, weszliśmy na terytorium Imperium. Musimy być ossstrożni. Wróg może nasss powssstrzymać.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Rycerz Dassannar \n\"Znów się spotykamy... Walczyłem przeciw wam w Pierwszej Wielkiej Wojnie i zostaliście pokonani. Przygotujcie się na powrót tam, skąd przybyliście!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nosferat \n\"Dasssannar jessst blisssko! Ossstrożnie, panie. Pamiętaj o przessstrogach Mortisss: to potężny święty wojownik...\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112EV000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wygraj Misję",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Rycerz Śmierci \n\"Hunneria padła! Zwyciężyliśmy, panie! Święta armia zossstała pokonana. Mortisss będzie miała powody do radości...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112EV000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Przymierze",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112EV000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wiadomość T1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112EV000f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Lisza królowa \n\"Czego oczekuje od nasss Mortisss?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112EV000f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Upiór Prusheen\r\"Mortisss rozkazała nam zdobyć miasto Hunneria. To złamie morale sprzymierzonych i zakłóci ich kanały dyplomatyczne.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112EV000f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Upiór Prusheen\r\"Strzeżcie się słudzy, Mortisss szepcze o rycerzu bez skazy imieniem Dasssannar. Sam jeden może pokrzyżować nasze plany...\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112EV0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Obok chłopa",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112EV0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Posłaniec cienia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112EV0011",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Zbiry z bandy Wilczych Cieni \n\"Nieumarli... Znaleźliśmy potężny artefakt, który pomoże wam pokonać nieprzyjaciół.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112EV0011",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Zbir z bandy Wilczych Cieni \n\"Za mną, pokażę wam, gdzie jest ten przedmiot...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112EV0011",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nosferat \n\"Jesssteśmy wam wdzięczni, Wilcze Cienie... Gdzie on jessst?\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112EV0011",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Zbir z bandy Wilczych Cieni \n\"Tędy...\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112EV0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zasadzka cienia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Zbir \n\"Ha ha ha! Bezmyślne istoty... Przykro mi, ale już was nie potrzebujemy... Hubert przejmie Imperium, a wy do niczego już się nie przydacie!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Rycerz Śmierci \n\"Zossstaliśmy oszukani, panie. Wilcze Cienie nass zdradziły.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Zbir z bandy Wilczych Cieni \n\"Nie jesteś takim głupcem, jak myślałem, nieumarły. Żegnaj... W tych stronach pachnie śmiercią. Baw się dobrze z Zielonoskórymi. Ha ha ha!\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112EV0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zasadzka cienia 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112EV0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Włącz zasadzkę cienia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112EV0017",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wąż morski",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112EV0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wiadomość T5",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Czarodziej \n\"Zniszczymy was, nieumarli. Przemówiła tajemna wiedza.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Rycerz Śmierci \n\"Ssspróbujcie, jeśli taka wasza wola, żywi! Nasza bogini raz jeszcze zwycięży, nic nasss już nie powstrzyma.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Czarodziej\r\"Nie udała się wam próba rozbicia naszego przymierza! Slookarijj był tylko jednym z wielu wysłanych do nas emisariuszy!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Rycerz Śmierci \n\"Zgromadziliście się wszyscy w jednym miejssscu? Dossskonale, zniszczymy wszyssstkich za jednym zamachem!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112EV0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wiadomość T3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112EV0019",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nosferat \n\"Duchy donoszą. Górssskie Klany posiadają wielką flotę. Zachowaj ossstrożność podróżując morzem.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112EV001a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wiadomość T12",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Czcigodny wojownik \n\"Odejdźcie natychmiast! Nie będziemy dłużej tolerować waszej obecności, nieumarli. Nie zapomnieliśmy o waszej zdradzie w czasie ataku na Warownię Sturmira.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Rycerz Śmierci \n\"Uznajemy tylko zwierzchnictwo Mortisss, półludzie. Tym razem pozbędziemy się wasss raz na zawsze...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Czcigodny wojownik \n\"Hmm! Nie mogę się doczekać naszego spotkania na polu bitwy. Niebawem dopadniemy wasze zgniłe armie i zniszczymy je wszystkie!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112EV001b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Rycerz Dassannar martwy",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112EV001b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Rycerz Dassannar \n\"N...Nie! J...Jak mogliśmy przegrać?! Wszechojciec się od nas odwrócił...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112EV001c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wiadomość T26",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112EV001c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Czcigodny wojownik \n\"Porzućcie wasze plany podboju trupoludzie! Jesteście w mniejszości. Odejdźcie stąd w pokoju...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112EV001c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Rycerz Śmierci \n\"Nie próbuj nasss powssstrzymać, krasssnoludzie. Zwyciężymy dzięki sile Mortisss.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112EV001c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Czcigodny wojownik\r\"Mortis, bezcielesna bogini? Wotan ją pokonał... Jak zamierzacie nas zwyciężyć, skoro wasza bogini przegrała z naszym bogiem?\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112EV001c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Rycerz Śmierci \n\"Wasz tchórzliwy bóg ją oszukał, powinniście o tym wiedzieć. A może kapłani wasss okłamują?\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112EV001c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Czcigodny wojownik \n\"Wśród Klanów nie rozprzestrzeniają się kłamstwa! Pokonani zawsze zrzucają winę za swą porażkę na zdrajców. Wotan niebawem da przyzwolenie na wasze całkowite zniszczenie!\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112EV001d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Pomoc Mortis",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112EV001d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Upiór Prusheen\r\"Moritsss szepcze raz jeszcze... Nasza wszechmocna bogini ożywi zwłoki, aby pomogły nam w rozbiciu sprzymierzonych armii.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112EV001d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nekromanta \n\"Powstańcie, dzieci Mortis i ruszajcie odkrywać królestwo...\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112EV001e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wiadomość T31",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112EV001e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Upiór Prusheen \n\"Strzeżcie się... Wielki Król Górskich Klanów jessst rozwścieczony. Będzie walczył do upadłego, coś ssstrasznie go rozzłościło...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112EV001e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Upiór Prusheen \n\"Musimy ukończyć misssję Mortisss tak szybko jak to możliwe. Hunneria musi upaść...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112EV001f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ostrzeżenie Imperium",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112EV001f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Duch\n\"Uważaj, panie. Leżące przed nami tereny należą do Imperium. Planują zasssadzkę, musimy poruszać się bardzo ossstrożnie...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112SI0000",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Wieża Malaviena",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112SI0000",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Myślę, że moja magiczna biblioteka może cię zainteresować.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112SI0002",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Sklep Sallata",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112SI0002",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Przyjrzyj się moim towarom. Może znajdziesz wśród nich coś interesującego.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112SI0003",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Sklep Kilgena",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112SI0003",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Sprzedam wszystko, co posiadam.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112SI0004",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Sklep Thurina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112SI0004",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Moje towary pomogą ci w twojej misji.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112SI0006",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Wieża Nibora",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112SI0006",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Moje czary są najpotężniejsze w regionie.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112SI0007",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Obóz Forcecusa",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112SI0007",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Niebawem zasnujesz krainę swoja zasłoną.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112SI0008",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Obóz Turiona",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112SI0008",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Moje jaszczurki są najlepsze w okolicy.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112SI0009",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Obóz Turiona",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112SI0009",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Moje zbiry przyłączą się do ciebie, za określoną cenę...",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112LO0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Pułapka syreny",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112LO0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zdarzenie 1-1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112LO0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zdarzenie 1-2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112LO0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zdarzenie 1-3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112LO0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zdarzenie 1-4",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112LO0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zdarzenie 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112LO0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zdarzenie 4",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112LO0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zdarzenie 6-1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112LO0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zdarzenie 6-2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112LO000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Cmentarz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112LO000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Krasnoludzki strażnik",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112LO000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Krasnoludzki strażnik 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112LO000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Krasnoludzki strażnik 3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112LO000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Krasnoludzki strażnik 4",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112LO000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Pułapka chłopa",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112LO0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Cel chłopa.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112LO0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zbir cienia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112LO0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Pułapka cienia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112LO0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ogr1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112LO0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ogr2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112LO0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ucieczka zbira",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112LO0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Pułapka cienia nieumarłych",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112RU0000",
+      "ID_STRING": "TITLE",
+      "TEXT": "Zburzona placówka",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112LO0017",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ruch cienia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112RU0001",
+      "ID_STRING": "TITLE",
+      "TEXT": "Kerthin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112LO0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ostrzeżenie Imperium",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112RU0002",
+      "ID_STRING": "TITLE",
+      "TEXT": "Antyczna świątynia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112RU0003",
+      "ID_STRING": "TITLE",
+      "TEXT": "Kassel",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112LO0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Pod Hunnerią",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112RU0004",
+      "ID_STRING": "TITLE",
+      "TEXT": "Wieża strażnicza",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112RU0005",
+      "ID_STRING": "TITLE",
+      "TEXT": "Stara warownia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112RU0006",
+      "ID_STRING": "TITLE",
+      "TEXT": "Kassel",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112FT0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Grethan",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112FT0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Namuril",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112FT0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Fundhera",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112FT0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wunerioc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112FT0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Allanar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112FT0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Hunneria",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112FT000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ludevic",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112FT000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Venaril",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112FT000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Beruria",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S112SC0000",
+      "ID_OBJECT": "S112FT000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Methral",
+      "SEQ_NUM": 0
+    }
+  ]
+}

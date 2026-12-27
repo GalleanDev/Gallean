@@ -1,0 +1,30 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "ID": 2,
+      "TEXT": "L_MERCHANT",
+      "SCRIPT": null
+    },
+    {
+      "ID": 4,
+      "TEXT": "L_MAGE_TOWER",
+      "SCRIPT": null
+    },
+    {
+      "ID": 5,
+      "TEXT": "L_MERCENARIES",
+      "SCRIPT": null
+    },
+    {
+      "ID": 6,
+      "TEXT": "L_TRAINER",
+      "SCRIPT": null
+    },
+    {
+      "ID": 7,
+      "TEXT": "L_RESOURCE_MARKET",
+      "SCRIPT": "resourceMarketExchangeRates.lua"
+    }
+  ]
+}

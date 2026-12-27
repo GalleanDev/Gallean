@@ -1,0 +1,230 @@
+{
+  "AllowRetreatedUnitsToUpgrade": true,
+  "BattleItemAllowedTransformTypes": [
+    "Transform"
+  ],
+  "CapitalTerrainTilesPerTurn": 25,
+  "CityTerrainTilesPerTurnLevel1": 10,
+  "DoppelgangerLevelInheritance": {
+    "Type": "Level"
+  },
+  "EnableDoppelgangerImmunity": true,
+  "EnableDrainCriticalHit": true,
+  "EnableGiveAdditionalAttackToRetreating": true,
+  "EnableScenarioBuildings": true,
+  "ItemSummonLevelInheritance": {
+    "Type": "Level"
+  },
+  "LeaderExportItemLimit": 6,
+  "MarketExchangeRates": [
+    {
+      "PlayerResource": "Gold",
+      "MarketResource": "Yellow",
+      "PlayerAmount": 100,
+      "MarketAmount": 25
+    },
+    {
+      "PlayerResource": "Gold",
+      "MarketResource": "Orange",
+      "PlayerAmount": 100,
+      "MarketAmount": 25
+    },
+    {
+      "PlayerResource": "Gold",
+      "MarketResource": "White",
+      "PlayerAmount": 100,
+      "MarketAmount": 25
+    },
+    {
+      "PlayerResource": "Gold",
+      "MarketResource": "Red",
+      "PlayerAmount": 100,
+      "MarketAmount": 25
+    },
+    {
+      "PlayerResource": "Gold",
+      "MarketResource": "Blue",
+      "PlayerAmount": 100,
+      "MarketAmount": 25
+    },
+    {
+      "PlayerResource": "Yellow",
+      "MarketResource": "Gold",
+      "PlayerAmount": 25,
+      "MarketAmount": 25
+    },
+    {
+      "PlayerResource": "Yellow",
+      "MarketResource": "Orange",
+      "PlayerAmount": 50,
+      "MarketAmount": 25
+    },
+    {
+      "PlayerResource": "Yellow",
+      "MarketResource": "White",
+      "PlayerAmount": 50,
+      "MarketAmount": 25
+    },
+    {
+      "PlayerResource": "Yellow",
+      "MarketResource": "Red",
+      "PlayerAmount": 50,
+      "MarketAmount": 25
+    },
+    {
+      "PlayerResource": "Yellow",
+      "MarketResource": "Blue",
+      "PlayerAmount": 50,
+      "MarketAmount": 25
+    },
+    {
+      "PlayerResource": "Orange",
+      "MarketResource": "Gold",
+      "PlayerAmount": 25,
+      "MarketAmount": 25
+    },
+    {
+      "PlayerResource": "Orange",
+      "MarketResource": "Yellow",
+      "PlayerAmount": 50,
+      "MarketAmount": 25
+    },
+    {
+      "PlayerResource": "Orange",
+      "MarketResource": "White",
+      "PlayerAmount": 50,
+      "MarketAmount": 25
+    },
+    {
+      "PlayerResource": "Orange",
+      "MarketResource": "Red",
+      "PlayerAmount": 50,
+      "MarketAmount": 25
+    },
+    {
+      "PlayerResource": "Orange",
+      "MarketResource": "Blue",
+      "PlayerAmount": 50,
+      "MarketAmount": 25
+    },
+    {
+      "PlayerResource": "White",
+      "MarketResource": "Gold",
+      "PlayerAmount": 25,
+      "MarketAmount": 25
+    },
+    {
+      "PlayerResource": "White",
+      "MarketResource": "Yellow",
+      "PlayerAmount": 50,
+      "MarketAmount": 25
+    },
+    {
+      "PlayerResource": "White",
+      "MarketResource": "Orange",
+      "PlayerAmount": 50,
+      "MarketAmount": 25
+    },
+    {
+      "PlayerResource": "White",
+      "MarketResource": "Red",
+      "PlayerAmount": 50,
+      "MarketAmount": 25
+    },
+    {
+      "PlayerResource": "White",
+      "MarketResource": "Blue",
+      "PlayerAmount": 50,
+      "MarketAmount": 25
+    },
+    {
+      "PlayerResource": "Red",
+      "MarketResource": "Gold",
+      "PlayerAmount": 25,
+      "MarketAmount": 25
+    },
+    {
+      "PlayerResource": "Red",
+      "MarketResource": "Yellow",
+      "PlayerAmount": 50,
+      "MarketAmount": 25
+    },
+    {
+      "PlayerResource": "Red",
+      "MarketResource": "Orange",
+      "PlayerAmount": 50,
+      "MarketAmount": 25
+    },
+    {
+      "PlayerResource": "Red",
+      "MarketResource": "White",
+      "PlayerAmount": 50,
+      "MarketAmount": 25
+    },
+    {
+      "PlayerResource": "Red",
+      "MarketResource": "Blue",
+      "PlayerAmount": 50,
+      "MarketAmount": 25
+    },
+    {
+      "PlayerResource": "Blue",
+      "MarketResource": "Gold",
+      "PlayerAmount": 25,
+      "MarketAmount": 25
+    },
+    {
+      "PlayerResource": "Blue",
+      "MarketResource": "Yellow",
+      "PlayerAmount": 50,
+      "MarketAmount": 25
+    },
+    {
+      "PlayerResource": "Blue",
+      "MarketResource": "Orange",
+      "PlayerAmount": 50,
+      "MarketAmount": 25
+    },
+    {
+      "PlayerResource": "Blue",
+      "MarketResource": "White",
+      "PlayerAmount": 50,
+      "MarketAmount": 25
+    },
+    {
+      "PlayerResource": "Blue",
+      "MarketResource": "Red",
+      "PlayerAmount": 50,
+      "MarketAmount": 25
+    }
+  ],
+  "MaxArmor": 95,
+  "MaxAttackDamage": 500,
+  "MaxLeaderAbilities": 20,
+  "ModifierStacking": {
+    "MaxMovement": "Chain",
+    "VisionRadius": "Chain",
+    "Hitpoints": "Chain",
+    "RegenerationPercent": "Sum",
+    "Armor": "Chain",
+    "Initiative": "Chain",
+    "Damage": "Chain",
+    "Accuracy": "Chain",
+    "DrainPercent": "Sum",
+    "PurchaseDiscountPercent": "Sum",
+    "Heal": "Chain",
+    "ExperienceKilled": "Chain",
+    "ExperienceNextLevel": "Chain"
+  },
+  "PoisonCityDamagePercent": 20,
+  "PoisonStackDamagePercent": 15,
+  "ReduceDamagePercentLevel2": 35,
+  "ShatterAttackCanMiss": true,
+  "SummonLevelInheritance": {
+    "Type": "Level"
+  },
+  "ThiefProtectionCityLevel1": 30,
+  "TransformSelfLevelInheritance": {
+    "Type": "Level"
+  }
+}

@@ -1,0 +1,1335 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108LO0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "předat jednotku",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108LO0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Událost 6",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108LO0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Událost 5",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108LO0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Událost 4",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108LO0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Událost 3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108LO0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Událost 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108LO0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Událost 7",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108LO0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Archanděl",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108LO000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Bílý čaroděj",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108LO000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "volný čaroděj",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108LO000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kmenový diplomat",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108LO000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Varování",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108LO000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Bláznivý mudrc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108LO000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Čarodějův dům",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108RU0000",
+      "ID_STRING": "TITLE",
+      "TEXT": "Perthin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108RU0001",
+      "ID_STRING": "TITLE",
+      "TEXT": "Ztracený chrám",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108RU0002",
+      "ID_STRING": "TITLE",
+      "TEXT": "Opuštěná věž",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108RU0003",
+      "ID_STRING": "TITLE",
+      "TEXT": "Starodávný chrám",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108RU0005",
+      "ID_STRING": "TITLE",
+      "TEXT": "Doupě Velké huby",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108RU0006",
+      "ID_STRING": "TITLE",
+      "TEXT": "Ztracený chrám",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108RU0007",
+      "ID_STRING": "TITLE",
+      "TEXT": "Zřícená věž",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108RU0008",
+      "ID_STRING": "TITLE",
+      "TEXT": "Prastará věž",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108FT0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Calumptiop",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108FT0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kuntzaf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108FT0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Uškamelská Tvrz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108FT0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Thruge'sh",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108FT0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Hundtoll",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108FT0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Pudivilimus",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108FT0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Alinadan",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108FT0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Garken",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108FT0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Hoolbarr",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108FT000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Malharon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108TM0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Merlot",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108TM0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Barbarský náčelník",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108TM0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vlkodlak",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108TM0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kmenový diplomat",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wolfgar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gaugerik",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Hazky'la",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mistrovský lupič",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108PL0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Neutrální muž",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108PL0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Žádný popis",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108PL0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Hatton",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108PL0001",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Tento mocný pán se zamlada samojediný postavil armádě pekelné a jednou rukou ji zničil, neboť zapečetil bránu, jež vojska na tento svět přiváděla. Poté se stal nezávislým vládcem říše.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Nekromant",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108PL0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Woterim",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108PL0002",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Tento nejvyšší z trpasličích pánů si získal věhlas díky nesmírné síle v boji a odvaze tváří v tvář nesmírné přesile. Jednou po celých sedm dní a nocí bojoval s mocným rudým drakem Arfuruzonem, než nad ním konečně zvítězil.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108PL0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kahath",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108PL0003",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Každé dítě se třese, zaslechne-li toto neblahé jméno - tento vládce pekel totiž proslul nezřízenou krvežíznivostí. Na jedné hostině, pořádané na počest Bethrezena a jeho vítězství nad královstvím světla, prý pozřel 1000 otroků.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN0046",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Barbar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN0048",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Titán",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN004f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mořská panna",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN005c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Velký skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN005e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN0060",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN0064",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN006a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN006f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN0073",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zlobr",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN008e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mistrovský lupič",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN008f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vesničan",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN009b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Argoah",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN009d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lední medvěd",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN009f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mistrovský lupič",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN00a6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kopcový obr",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN00a7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zlobr",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN00a9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ještěran",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN00ab",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lupič",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN00af",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kamenný obr",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN00b1",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kraken",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN00b2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Titán",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN00b3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kopcový obr",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN00b5",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kopcový obr",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN00c3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lupič",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN00c9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN00ca",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN00ce",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN00d0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lupič",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN00d4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Velký skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN00d7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN00d8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lupič",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN00d9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lupič",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN00db",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lupič",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN00de",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lupič",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN00df",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lupič",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN00e0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lupič",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN00e1",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lupič",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN00e5",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lupič",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN00e9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lupič",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN00ea",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lupič",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN00ec",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lupič",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN00ed",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mistrovský lupič",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN00f6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN00fa",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN0100",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN0102",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN010a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mistrovský lupič",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN011e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Alchima",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN0124",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Bláznivý mudrc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN012c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN013a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mistrovský lupič",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN013d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Čaroděj Tiorek",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN0143",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lupič",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN0144",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lupič",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN0146",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mistrovský lupič",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN014d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mistrovský lupič",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN0150",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Čaroděj Horek",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN0160",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kamenný obr",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN0163",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mistrovský lupič",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN0166",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lupič",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN0169",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lupič",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN0186",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN018b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mořská panna",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN018e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN0195",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vlk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN019a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ještěran",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN01a0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Velký skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN01b4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zlobr",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN01b8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN01ba",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN01bc",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zehura",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN01c3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombie",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN01c6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spektra",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN01c9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Upír",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN01d3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Obrovský pavouk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN01da",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lupič",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN01db",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lupič",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN01e6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Trol",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN01ec",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lupič",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN01f1",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Barbarský náčelník",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Událost 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Kopcový obr\n\"Na našem území nemůžeš zůstat, pidižvíku, povídám, že musíš odejít!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zpráva T7",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Hraničář\n\"Drž se podél řeky a jdi na sever. Tam narazíš na město zvané Thrugre'sh. Naši zvědové hlásí, že Slookarijj byl uvězněn právě tam!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Událost 4",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV0008",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Hraničář\n\"Byli jsme přepadeni! Ti zrádní nemrtví si na nás počíhali. Musíme použít svých čarodějných sil, abychom těm stvůrám jejich řádění zatrhli!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN027d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Alchima",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Událost 5",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Hraničář\n\"Objevili jsme svatou půdu! Je to místo, kde je pohřben hrdina, který se neohroženě bil v Prvních velkých válkách. Jeho statečný duch nás ochrání.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN027e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Bláznivý mudrc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Událost 6",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Tiorek\n\"Povídal jsem, že se nemáš přibližovat! Přiveď mi mého bratra Horka, nebo příště nebudu už tak milosrdný!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Text města 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nekromant\n\"Áááááááááááágrrrrrrrr! Tuhle bitvu jsme sice prohráli, ale válka ještě neskončila! Mortis zná spoustu způsobů, jak zničit takové, jako jsi ty!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Text města 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Hraničář\n\"Už jsme blízko, můj pane! Slookarijje najdeme na východ odsud. Musíme si pospíšit!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Text města 4",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Barbar\n\"Zrádný útok! Jak se opovažuješ vpadnout do našeho města? Už nebudeš mít čas, abys toho litoval!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Uther T28",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Kněžka\n\"Musíme se spojit s horskými kmeny, chceme-li k nám opět přivést Uthera. Všichni tvrdí, že je naším spasitelem, a tak nám Nejvyšší otec požehná!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Archanděl",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Alchima\n\"Děkuji ti za vysvobození! Mudrc si myslel, že může získat nesmrtelnost, když se napije mé krve. Ráda se k tobě připojím a pomohu ti ve tvém poslání!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Bláznivý mudrc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV0019",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Bláznivý mudrc\n\"Ne, nééééééééé! Jak jsi mě našel?! Myslíš, že nevím, po čem jdeš? Nikdy ji nepropustím! Nikdy! Krev archanděla mi dodá božskou sílu! Ha, ha, ha, ha!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV001a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Připojení čaroděje",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Horek\n\"Děkuji ti za záchranu! Můj bratr Tiorek ti bude velmi vděčný, pokud mne k němu dovedeš. Náš domov leží na severozápadě.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Horek\n\"Prosím, doveď mne k mému bratrovi.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV001b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Čarodějova odměna",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV001b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Horek\n\"Bratře! Jsem zpátky! Tito lidé mne zachránili! Prosím, odměň je za to, že mne vyrvali ze spárů lupičů!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV001b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Tiorek\n\"Ano! Za to, že jsi zachránil mého bratra, ti věnuji nápoj živého stříbra, což je naše rodinná specialita. Pošlu jej do tvého hlavního města. Ještě jednou díky, příteli!.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV001b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Horek\n\"Sbohem, přátelé.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV001c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zvěsti o Utherovi T5",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV001c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Učedník\n\"Slyšel jsi, co ti vesničané vyprávějí? Mluví o spasiteli, jenž očistí země a osvobodí Říši lidí. Zajímalo by mne, kdo to má být!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV001d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zvěsti o Utherovi T15",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV001d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Hraničář\n\"Císařův syn Uther byl nalezen! Dorazil sem trpasličí posel, který tvrdí, že Uthera nalezli hluboko v horách. Jak ale mohl pouhý chlapec přežít deset let v takovém prostředí? Určitě je to ten spasitel, kterého mágové očekávali!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV001f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mrtvý čaroděj",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108SI0000",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Reddenův krám",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108SI0000",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Koukni na mé zboží, možná tě něco zaujme.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV0021",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Nový mrtvý čaroděj",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108SI0001",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Allarův krám",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108SI0001",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Mé zboží ti může v tvém poslání pomoci.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108SI0002",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Gunnerova věž",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108SI0002",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Mám tu jistá mocná kouzla, jež by tě mohla zajímat.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108SI0003",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Furrenův obchod",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108SI0003",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Vše, co mám, prodám.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV0024",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vítězství ve scénáři",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV0024",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Rytíř na Pegasovi\n\"Slookarijj, diplomat horských kmenů, je volný! Nyní můžeme vyjednávat s jeho lidem, můj pane! Mrzí nás však, že Uthera stále postrádáme, přes všechnu snahu...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV0025",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zpráva T1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV0025",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Hraničář\n\"Zvědové nám sdělili, že diplomata horských kmenů musíme hledat kdesi v těchto krajinách. Zajali ho, právě když se s námi přicházel setkat! Osud celé naší říše je nyní ve tvých rukou. Diplomat Slookarijj musí být osvobozen!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV0025",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Hraničář\n\"Naši nepřátelé mají mnoho spojenců, určitě se nám budou snažit naše pátrání všemožně překazit!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV0026",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Varování",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV0026",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Tiorek\n\"Už se víc nepřibližuj, nebo pocítíš mou sílu! Nejsi zde vítán. Avšak pokud mi přivedeš mého bratra Horka, odměním se ti. Unesla ho totiž banda lupičů!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV0027",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zuřiví zelení",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV0029",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Bláznivý mudrc 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV0029",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Hraničář\n\"Ten trpaslík je šílený, pane! Tvrdí, že zajal archanděla. Co máme dělat?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV0029",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Bláznivý mudrc\n\"Nechte mne o samotě, hlupáci! Vaše nicotné starosti mě ani trochu nezajímají - budu totiž žít navěky!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV002a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zpráva T2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV002a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Lučištník\n\"Jen tiše, můj pane! Tohle území je plné zelených - zaútočí v okamžiku, kdy se kolem nich pokusíš projít.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV002b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zehurův tah T25",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV002c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mořská panna 1",
+      "SEQ_NUM": 0
+    }
+  ]
+}

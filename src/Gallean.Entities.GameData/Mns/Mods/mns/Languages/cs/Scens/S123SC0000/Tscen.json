@@ -1,0 +1,2469 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123UN026d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Tefas",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Intro Text",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Gelma'ar \n\"Skloňte své zbraně, lidé. Potřebujeme vaši pomoc!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Emry z Abrisselu  \n\"Elfové u mých bran? Co to má znamenat?\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Millu \n\"Časy jsou teď těžké pro děti Galleana, navrátiv se k nám. Náš lid, bez královny, je huben Mortisinou armádou nemrtvých. Naše zbylá města jsou jimi okupovaná.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Emry z Abrisselu \n\"Kdo vám tedy vládne? Co když je tohle jen past?\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Millu \n\"Nám již nikdo nevládne, ale... provází nás. Prorok Lachla'an, předstoupiv s hlasem Galleanovým. Spatřil nadcházející události, viděl lidi po boku elfů bojujíce v společných bitvách. Vy nám pomůžete... takový je osud.\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Emry z Abrisselu \n\"Kde se nachází ten váš prorok? S potěšením se setkám s elfem, který vidí do budoucnosti. Je-li pravda, co říkáte.\"",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Millu \n\"Lachla'an touží po tomtéž. Předpověděl tvé úsilí usednout na trůn a pomůže tobě, pomůžeš-li nám. Tři z našich velkých měst na jihu jsou v držení nemrtvých. Potřebujeme tvé armády..\"",
+      "SEQ_NUM": 7
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Emry z Abrisselu  \n\"S Mortisinými hnijícími vojáky tak blízko našich hradeb je velice riskantní podniknout takové kroky. Zavedete naše zvědy k vašim městům. Mluvíte-li pravdu, setkám se s prorokem a projednáme podmínky spojenectví.\"",
+      "SEQ_NUM": 8
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Millu \n\"Chvála bohu! Nasměruji tvého zvěda a počkám na jeho návrat. Neobávej se o mou maličkost; než se rozhodne, utábořím se i s doprovodem zde v lese.\"",
+      "SEQ_NUM": 9
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Emp Lose Kill Elves",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Emry z Abrisselu  \n\"Hlupáci! Elfové přinesli naději míru a vy je pozabíjíte? Zrádci Říše!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Intro Text day 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Okknor \n\"Pane, je to pravda. Ušel jsem sotva půl dne cesty na jih a objevil stopy po nemrtvých. Jsou tu a přibližují se.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Emry z Abrisselu \n\"Proklatě! Možná, že když odstraním tuhle havěť z okolí, dokážu tak, že mám na královský majestát. Dobrá, pomůžu vám elfové, ale nebudu bojovat sám. Očekávám podporu tvých lidí!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Millu \n\"Stalo se, člověče. Elfové očekávají tvůj příjezd. Rozhodnutí bylo předpovězeno, jsme tedy již připraveni.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Emry z Abrisselu  \n\"Haha! Líbíš se mi, elfko! Neříkám, že ti plně důvěřuji, ale líbíš se mi!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Millu \n\"Gelma'ar a naši učenci ti pomohou, ale očekávám ochranu z tvé strany. Bude-li zabit, ze spojenectví sejde.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Emp Loc Intro to Crowley",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Emry z Abrisselu \n\"Nesmysl, nic takového neudělám. Jak jen mě může takový radikál takhle pomlouvat?\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Emry z Abrisselu  \n\"Moji věrní společníci, byli byste tak laskaví a vyčistili můj dvůr od tohoto konince?\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Emp Meet Ambrielle text",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Emry z Abrisselu  \n\"Co? Jak si se sem dostal? Tak snadno mě neodpravíš, vrahu!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Císařský vrah \n\"Kdybych tě chtěl zabít, zemřel bys hned po večeři. Nesu zprávu od paní Ambrielle.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Emry z Abrisselu  \n\"Další vzkaz? Proč se musím neustále vypořádávat s takovým prostřeníkem? Pověz, co si vévodkyně z Verzilliny ode mě přeje?\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Císařský vrah \n\"Zajisté víš, že milostpaní ma rozsáhlou síť špiónů věrných Demosthenovi. Nyní po jeho smrti je zcela přirozené, že ti s nejvyšší informativností o říši by měli obnovit a nastolik pořádek.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Emry z Abrisselu   \n\"Takže ona taky usiluje o královský trůn? Jak smutné, doufal jsem, že se bitvě vyhneme, ale mír se mi jaksi poslední dobou vyhýbá. Vyříď prosím vévodkyni, že to spolu projednáme na slavnostní recepci.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Císařský vrah  \n\"...na recepci?\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Emry z Abrisselu  \n\"Správě, slyšíš dobře. A prosím, o pohoštění se postarají moji lidé...\"",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Emp Win",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Millu \n\"U Galleana, vize nelhaly! Dokázal jsi to!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Emry z Abrisselu  \n\"Ale samozřejmě! Pochybovali jste snad někdy?\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Millu \n\"Vlastně...ne, ne...\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Emry z Abrisselu \n\"Ha ha ha ha!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Millu \n\"Nadešel čas setkat se s Lachla'anem. Zůstanu se svým lidem v Tristi'ilu a pomohu jej opravit, ukáži ti cestu k našemu prorokovi.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Emp Ambrielle dinner text",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Sir Doriáš  \n\"Pane...vévodkyně dorazila s ozbrojeným doprovodem. Prý přišla...na večeři?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Emry z Abrisselu  \n\"Uveď ji přece, chlapče! Zjistěme, je-li paní Ambrielle stejně tak půvabná jako nebezpečná.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Lady Ambrielle \n\"Zdravím tě, Emry. Přišla jsem prodiskutovat svůj nástup na královský trůn. Tvý muži velice přispěli mé Říši a ty jsi úctyhodný vévoda. Přidej se ke mně.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Emry z Abrisselu  \n\"Je pro Tebe běžné projednávat obchod před hostinou? Pojď, připravil jsem pro nás velkolepu recepci.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "O několik hodin později...",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Emry z Abrisselu \n\"Nejvyšší otče stůj při mně, Ty jsi ale tvrdohlavá! Neukázal jsem snad dobrou vůli pro vyjednávání? Ani pohostinctví? Nepodrobím se pravidlům pod verzillinskou vlajkou, ať jsou Tvé záměry ušlechtilé, jak chtějí!\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Lady Ambrielle \n\"Naše další setkání již nebude u sklenky vína, Emry. Říše málem propadla Demosthenovým zákonům. Nedovolím, aby se to opakovalo jen kvůli dvěma válečníkům lačných po území!\"",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Emry z Abrisselu \n\"Zatraceně. Tahle ženská má největší šanci sjednotit Říši. Její krása si rozhodně nezadá s její schopností rozdávat rány.\"",
+      "SEQ_NUM": 7
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Emp Capture Sanimos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Emp Capture Vorems",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV000a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Millu \n\"Jaká škoda. Vorems schraňoval jedny z nejlepších uměleckých děl našeho lidu. Vidíte, jak pouhá přítomnost Mortisiny armády je zcela rozložila?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Emp Capture Me'ellis",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Elfí pán   \n\"Nikdo nepřežil.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Millu  \n\"Vidím spouty přeživších...oslepl jsi?\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Elffí pán  \n\"Raději by ses měla podívat pozorněji, Mullu. Jsou nemocní a umírají. Do příštího ročního období nepřežijí.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Millu \n\"Nesmysl! Bojovali jsme a nevzdáme se naděje!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Emp Capture Tristi'il",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Millu  \n\"V Tristi'ilu jsem se narodila. Strašný pohled vidět jej zničený. Nicméně jsme vašimi velkými dlužníky, že jste nám jej navrátili, lidé.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Emp Approach Sanimos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV000f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Inkvizitor  \n\"Rychle, k branám! Hříšníci přicházejí!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Emp Capture  Evenshade",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Rytíř  \n\"Prolitá krev nezůstane nepovšimnuta, neznabozi!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Emp Lose triggerer",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0011",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Emry z Abrisselu  \n\"Ne! Když tihle elfové zemřeli, nedostane se nám pomoci od jejich lidu! Nemůžeme vkročit na území elfů poskvrněni jejich krví!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Emp Found Crowley Spy tex",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Jillins \n\"Pane, toho jsme objevili před tvými komnatami.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Špeh \n\"...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Emry z Abrisselu \n\"Bezpochyby verzilliánský špeh vyslaný Lady Ambrielle. Mám pravdu?\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Špeh \n\"...\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Emry z Abrisselu  \n\"Chápu. Odveďte tohoto kavalíra do pokoje pro hosty, než se rozhodne se s námi bavit, ano?\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Jillins \n\"Jasně, do kobek s ním\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Emp Scout to Elves loc te",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Okknor \n\"Pane, moji muži pronikají hloub na Mortisina území. Byli tam elfové, ale...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Millu \n\"Ale co? Něco nového z Tristi'ilu?\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Okknor \n\"Elfové ze tří měst, kteří nejsou pod zámkem, se potulují po okolí. Nereagují na naše pozdravy a útočí, když se k nim přiblížíme. Jejich těla jsou poseta boláky.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Emry z Abrisselu  \n\"To jsem už viděl. Moji muži přežili útok od bezbožné příšery, ale pomalu bláznili. Z našich druhů nic nezbylo...museli jim dopomoct k věčnému spánku.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Millu \n\"Naneštěsí ani moji lidé neznají lék. Jsme si jista, že někteří elfové uvnitř hradeb tomuto moru odolali. Pospěšme si!\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Emp Lose",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Emp Capture Agustelle",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Emp Capture Jaffesbrim",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Skřet  \n\"Synové získaj tyhle země zpátky. Nás se nikdy nezbavíte!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Dresdon \n\"Můj pane, proč se dál takhle bezvýznamě honíme? Zaměřme se na elfská města! S takovou chátrou jen ztrácíme čas.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0017",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Emp Capture Blegg",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Dresdon \n\"Odejděte. Hned..\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Dresdon \n\"Stráže! Pošlete tu špínu na šibenici!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Emp Capture Ebonshere",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Emp Loot Crulsevere",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0019",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Dresdon \n\"Obři? Co tu pohledávají?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0019",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Zera \n\"Z jejich talismanů usuzuji, že vzívají stejnou bohyni přírody jako barbaři. Měli bychom se mít na pozoru.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV001a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Emp Loot Akjeda",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Zera \n\"Ten Krkavčí zrádce! Povolal draka proti nám! Kdo ví, koho dalšího zaměstná, aby nás zpomalil!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV001b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Emp Loot Gress Manor",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV001b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Natell \n\"Odporné! Pavouci vylučují takový zápach. Možná bychom se mohli vyhnout jejich doupatům?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV001c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Emp Loot Dermick's Watch",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV001c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Průzkumník  \n\"Už toho máme dost! O vaší zradě jsme informovali svůj rod v horách! Přetnou vás jako shnilý poleno!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV001d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Emp Loot Sacred Vaults",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV001d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Natell \n\"Jeskyně. Jsou tak krásně! Perfektní místo pro uchování vzácných artefaktů. Kdybychom se tu chvilku zdrželi, neměl bych nic proti.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV001d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Zera \n\"Opatrně Natelli, může to být jen trpasličí vábnička, aby se v dolech pracovalo snáz. Taky to cítím.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV001e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Emp Capture Horrill",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV001e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ještěran \n\"To je naššše...držžžte ssse dál!  Na to nemáte právo! Nemáte!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV001f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Emp Loot Orc Trading Post",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV001f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Stráž  \n\"Není tu vážně nic, co by stílo za záchranu, milostpane, všechno je prostě hrozné - nic pro lidi.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0020",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Emp Loot Cathek Tower",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0020",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Natell  \n\"Ubohá zvířata. Kdysi hrdí Páni nebes museli zešílet bez svých mistrů. Krutost nemrtvých se nedotýká jen elfů.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0021",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Emp Loot Gravehaunt",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0021",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Zera \n\"Nejvyšší otče. Očistili jsme tyto země a překazili zlovlné oslavy. Nechť se tato zem očistí.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123SI0000",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Vessikova výzkumná stanice",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123SI0000",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Nevidíte, že pracuji?",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0022",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Emp Loot Iseude",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0022",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Dresdon \n\"Milostpane, jdeme špatně. Musíme jít na západ, chceme-li se dostat k území nemrtvých včas! Elfové na nás spoléhají!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123SI0001",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Premnin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123SI0001",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Síly přírody se dají ovládnout pouhým gestem. Dokážu vám to.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123SI0002",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Tealino zboží",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123SI0002",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Jen pojďte, chlapci. Stará Teali má přesně to, co potřebujete!",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0024",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Emp Loc Horrill",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123SI0003",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Gursenovi chaloupky",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123SI0003",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Jsme manželky rytířů vyslaných do války. Koupíte-li si od nás něco, nakrmíte tak naše rodiny.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0025",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Day 15 Set Orders",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123SI0004",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Gideonovi zásoby",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123SI0004",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Co?",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0026",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loc Dwarves",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0026",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Okknor \n\"Milostpane, počítám, že se budeme držet od trpaslíků co nejdál. Prý jsou mimořádně nebezpeční a zběhlí v umění války!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123SI0005",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Samsonovi zásoby",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123SI0005",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Pivo už není, ale máme spoustu jiných užitečných věcí!",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123SI0006",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Mertrinův areál",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123SI0006",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Hledáš dobré vojáky. U mě to nebude nadlouho.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123SI0007",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Fresserův tábor",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123SI0007",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Přetvořím tvé muže v pochodující stroje se zbraněmi.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0002",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Hora",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0003",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elfské obydlí",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0004",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elfské obydlí",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0007",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Kostlivec",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0008",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Kostlivec",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0009",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Usedlost nemrtvých",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM000a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Usedlost nemrtvých",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM000b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Usedlost nemrtvých",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM000c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Usedlost nemrtvých",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM000d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Usedlost nemrtvých",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM000e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Usedlost nemrtvých",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM000f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Usedlost nemrtvých",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0010",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Usedlost nemrtvých",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0011",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Císařské obydlí",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0012",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Císařské obydlí",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0013",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Císařské obydlí",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0014",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Císařské obydlí",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0016",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Císařské obydlí",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0017",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Císařské obydlí",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0018",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Císařské obydlí",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0019",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Císařské obydlí",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM001e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Zeď",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM001f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Zeď",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0020",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Zeď",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0021",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Zeď",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0022",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Kostlivec",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0023",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Kostlivec",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0024",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Kostlivec",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0025",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Kostlivec",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0026",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Kostlivec",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0027",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Kostlivec",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0028",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Hora",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0029",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Hora",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM002a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Hora",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM002b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Hora",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM002c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Hora",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM002d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Obydlí",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM002e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Obydlí",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM002f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Obydlí",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0030",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Svah",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0031",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Svah",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0032",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plošina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0033",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plošina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0034",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plošina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0036",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plošina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0037",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plošina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0038",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plošina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0039",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plošina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM003a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plošina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM003b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plošina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM003d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plošina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM003e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plošina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM003f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plošina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0040",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plošina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0041",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plošina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0042",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plošina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0043",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plošina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0044",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plošina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0045",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plošina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0046",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plošina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0047",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plošina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0048",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutrální obydlí",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0049",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutrální obydlí",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM004a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutrální obydlí",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM004b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutrální obydlí",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM004c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutrální obydlí",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM004d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Studna",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM004e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Hřbitov",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM004f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Hora",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0050",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Hora",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0051",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Hora",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0052",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Hora",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0053",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Hora",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0054",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Hora",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0055",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Hora",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0056",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Hora",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0057",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Chaluha",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0058",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Chaluha",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0059",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Chaluha",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM005a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Chaluha",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM005b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Chaluha",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM005d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Chaluha",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM005e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Chaluha",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0061",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Chaluha",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0062",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Chaluha",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0063",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Chaluha",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0064",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Chaluha",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0065",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Chaluha",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0066",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Chaluha",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0067",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Chaluha",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0068",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Císařské obydlí",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0069",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Císařské obydlí",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM006a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Císařské obydlí",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM006b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Císařské obydlí",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM006c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Zeď",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM006d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Zeď",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM006e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Zeď",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM006f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Zeď",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0070",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Zeď",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0072",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Císařské obydlí",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0073",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Věž",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0074",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Věž",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0075",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Věž",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0076",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Věž",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0077",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Fontána",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0078",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Obydlí",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0079",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Obydlí",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM007a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutrální obydlí",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM007b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutrální obydlí",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM007c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutrální obydlí",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM007d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutrální obydlí",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM007e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutrální obydlí",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM007f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Obydlí",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0080",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Obydlí",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0081",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Obydlí",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0082",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Císařské obydlí",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0083",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Usedlost kmenů",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0084",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Usedlost kmenů",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0085",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Usedlost kmenů",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0086",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Usedlost kmenů",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0087",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Hora",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0088",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Obydlí",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0089",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Obydlí",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM008a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Obydlí",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM008b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutrální obydlí",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM008c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutrální obydlí",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM008d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutrální obydlí",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM008e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutrální obydlí",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM008f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutrální obydlí",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0090",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutrální obydlí",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0091",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Kostlivec",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0092",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Usedlost nemrtvých",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0093",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Usedlost nemrtvých",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0094",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Usedlost nemrtvých",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0095",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Usedlost nemrtvých",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0096",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Usedlost nemrtvých",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0097",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Usedlost nemrtvých",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0098",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Usedlost nemrtvých",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM0099",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Usedlost nemrtvých",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM009a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Usedlost nemrtvých",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM009b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Usedlost nemrtvých",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM009c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Usedlost nemrtvých",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM009d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Usedlost nemrtvých",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM009e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Kostlivec",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM009f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Kostlivec",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM00a0",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Kostlivec",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM00a1",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Usedlost nemrtvých",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM00a2",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Usedlost nemrtvých",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM00a3",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Usedlost nemrtvých",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM00a4",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Usedlost nemrtvých",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM00a5",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Usedlost nemrtvých",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM00a6",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Usedlost nemrtvých",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM00a7",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Usedlost nemrtvých",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM00a8",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Usedlost nemrtvých",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM00a9",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Probodnutý kostlivec",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM00aa",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Probodnutý kostlivec",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM00ab",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Probodnutý kostlivec",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM00ac",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Probodnutý kostlivec",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM00ad",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Probodnutý kostlivec",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM00ae",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Kostlivec",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM00af",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Kostlivec",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM00b0",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Kostlivec",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM00b1",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Kostlivec",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM00b2",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Hřbitov",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM00b3",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Hora",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM00b4",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Studna",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM00b5",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutrální obydlí",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM00b6",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutrální obydlí",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM00b7",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutrální obydlí",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM00b8",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutrální obydlí",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM00b9",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutrální obydlí",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM00ba",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Císařská socha",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM00bb",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Císařská socha",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM00bc",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Kříž",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM00bd",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Kříž",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM00be",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Led",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123MM00bf",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Led",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123LO0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Věštkyně",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123LO0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Intro to Crowley",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123LO0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Krieghild",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123LO0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Sanimos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123LO0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gelm",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123LO0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dermick stráž",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123LO0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Horrill",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123LO0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Trpaslíci",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123RU0000",
+      "ID_STRING": "TITLE",
+      "TEXT": "Dermikova hlídka",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123RU0001",
+      "ID_STRING": "TITLE",
+      "TEXT": "Posvátné hrobky",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123RU0002",
+      "ID_STRING": "TITLE",
+      "TEXT": "Skřetí obchodní stanice",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123RU0003",
+      "ID_STRING": "TITLE",
+      "TEXT": "Strašidelný hrob",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123RU0004",
+      "ID_STRING": "TITLE",
+      "TEXT": "Věž Cathek",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123RU0005",
+      "ID_STRING": "TITLE",
+      "TEXT": "Gresské panství",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123RU0006",
+      "ID_STRING": "TITLE",
+      "TEXT": "Iseude",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123RU0007",
+      "ID_STRING": "TITLE",
+      "TEXT": "Akjeda",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123RU0008",
+      "ID_STRING": "TITLE",
+      "TEXT": "Crulsevere",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123RU0009",
+      "ID_STRING": "TITLE",
+      "TEXT": "Horrill",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123FT0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gullingham",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123FT0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Muluckh",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123FT0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vorems",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123FT0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Tristi'il",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123FT0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Me'ellis",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123FT0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Jaffesbrim",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123FT0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Blegg",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123FT0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ebenitín",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123FT0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Stínkov",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123FT0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Sanimos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123FT000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Challeroi",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123FT000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Agustelle",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123SR000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Armáda hraběte z Krkavcova",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123SR000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Nemrtvá stráž",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123SR000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Nakažení elfové",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123SR000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Trpaslíci",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123TM0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Witeric",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123UN0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gelma'ar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123PL0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Neutrální",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123PL0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Bez popisu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123PL0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Medreic",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123PL0001",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Tento mocný pán se zamlada samojediný postavil armádě pekelné a jednou rukou ji zničil, neboť zapečetil bránu, jež vojska na tento svět přiváděla. Poté se stal nezávislým vládcem říše.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123PL0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ucrumeth",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123PL0002",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Tento pán svého času proslul jako nejmocnější z adeptů černého umění. Jeho hrůzovládě sice učinil přítrž inkvizitor Vorgel, který ho zabil, avšak nyní zloduch opět povstal coby nemrtvý, sžírán neutuchající touhou podrobit každého smrtelníka své vůli.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123UN001a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Šerif z Krkavcova",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123UN0172",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Nakažený kentaur",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123UN0173",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Strašlivý wyrm",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123UN0179",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Nakažený kentaur",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123UN017f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Nakažený elfí pán",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123UN0189",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Nakažený elfí pán",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123UN0191",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Nakažený elf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S123SC0000",
+      "ID_OBJECT": "S123EV0002",
+      "ID_STRING": "OBJECT_TXT",
+      "TEXT": "Osvoboď elfská města Vorems, Me'ellis aTristi'il.",
+      "SEQ_NUM": 0
+    }
+  ]
+}

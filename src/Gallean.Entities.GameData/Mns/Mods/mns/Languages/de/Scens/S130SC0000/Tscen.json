@@ -1,0 +1,2140 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130UN0398",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Savary",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130UN03af",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Godefroy",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130SI0000",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Jolan's Turm",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130SI0000",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Ich habe einige neue mächtige Zaubersprüche, die Euch interessieren dürften!",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130SI0001",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Under's Laden",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130SI0001",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Seht Euch meine Waren an. Ich könnte etwas haben, das Euch interessiert.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130SI0003",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Ebhon's Laden",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130SI0003",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Alles, was ich besitze, steht zum Verkauf.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130SI0005",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Ebhon's Lager",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130SI0005",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Ihr werdet das Land in kürzester Zeit einnehmen.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130SI0007",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Grimli's Lager",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130SI0007",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Ich habe viele Kreaturen, um deinen Feind zu vernichten.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130SI0008",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Furren's Laden",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130SI0008",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Seht Euch meine Waren an. Ich könnte etwas haben, das Euch interessiert.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130SI000a",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Thurin's Laden",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130SI000a",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Alles, was ich besitze, steht zum Verkauf.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130SI000b",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Vidal's Turm",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130SI000b",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Ich denke, meine magische Bibliothek kann Euch behilflich sein.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130LO0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zeremonie Gelände",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130LO0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Hermit 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130LO0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Hermit 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130LO0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Hermit 3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130LO0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Hauptstadt der Berg Clan's",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130LO0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "loremaster 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130LO0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loremaster 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130LO0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loremaster 3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130LO0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loremaster 4",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130LO0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loremaster 5",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130LO000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loremaster 6",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130LO000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loremaster 7",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130LO000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loremaster 8",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130LO000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loremaster 9",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130LO000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "elf avatar appears",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130LO000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "nosferat appears",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130LO0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "banshee appears",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130LO0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "specter appears",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130LO0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "elf appears",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130LO0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zeremonielle Feinde",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130LO0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Empire spawn",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130LO0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "spawn undead",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130RU0000",
+      "ID_STRING": "TITLE",
+      "TEXT": "Abandoned Mine",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130RU0001",
+      "ID_STRING": "TITLE",
+      "TEXT": "Bären Lager",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130RU0002",
+      "ID_STRING": "TITLE",
+      "TEXT": "Meregrynn",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130RU0003",
+      "ID_STRING": "TITLE",
+      "TEXT": "Turm von Pru'ushiq",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130RU0004",
+      "ID_STRING": "TITLE",
+      "TEXT": "Plinarg",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130RU0005",
+      "ID_STRING": "TITLE",
+      "TEXT": "Alte Mühle",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130RU0006",
+      "ID_STRING": "TITLE",
+      "TEXT": "Alter Aussichtspunkt",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130RU0007",
+      "ID_STRING": "TITLE",
+      "TEXT": "Trafer Turm",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130RU0008",
+      "ID_STRING": "TITLE",
+      "TEXT": "Turm von Tarin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130RU0009",
+      "ID_STRING": "TITLE",
+      "TEXT": "Gargol",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130RU000a",
+      "ID_STRING": "TITLE",
+      "TEXT": "Exerelle",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130RU000b",
+      "ID_STRING": "TITLE",
+      "TEXT": "Turm von Trinda",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130RU000c",
+      "ID_STRING": "TITLE",
+      "TEXT": "Elf Siedlung",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130FT0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vinusi",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130FT0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Otzwall",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130FT0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Felsenburg",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130FT0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Griggnarth",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130FT0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Furstadia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130FT0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Noordargg",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130FT0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Allantyr",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130FT0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kenoshann",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130FT0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Suldon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130FT0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Taura",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130FT000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Runia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130FT000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Margylla",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130FT000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Rhian's  Feste",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130FT000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Aragor",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130FT000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Protogg",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130SR000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wissenshüter",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130TM0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Grimpeak",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130TM0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Hillrust",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130TM0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Greenflint",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130TM0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dark Lachla'an",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130TM0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Prinzessin Yataa' Halli",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130TM0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wissenshüter Wolkenhüter",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130TM0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wissenshüter Greyhelm",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130TM0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wissenshüter Flinthide",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130TM0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wissenshüter Cragwell",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130TM0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wissenshüter Springfrost",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130TM000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wissenshüter Skymine",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130TM000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wissenshüter Sevendusk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130TM000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wissenshüter Fogfell",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130TM000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wissenshüter Cloverhorn",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130TM0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Tifhas",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130TM0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Aurangzeb",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130TM0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Huun'reh",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130TM0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Waldelf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130TM0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Clovis",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130TM0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Efrahel",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130UN0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Tuedon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130UN0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zythaar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130UN0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zythaar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130UN0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Konrad",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130PL0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Neutrale",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130PL0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Keine Volksbeschreibung",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130PL0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Isuel",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130PL0001",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "In ihrer Jugend stand diese mächtige Fürstin einst gegen eine Armee aus der Hölle und besiegte sie im Alleingang, indem sie das Tor versiegelte.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130PL0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leif",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130PL0002",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Als oberster der Zwergenfürsten ist er für seine Stärke im Kampf und seine Tapferkeit angesichts schlechter Chancen bekannt. Einst kämpfte er sieben Tage und Nächte gegen den mächtigen Roten Drachen ARFURUZON, um ihn schließlich zu besiegen.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130PL0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Aurangzeb",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130PL0003",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Zur Lebzeiten galt sie als mächtigste aller Adepten der Schwarzen Künste, bis sie von Inquisitor Vorgel erschlagen wurde. Nun wurde sie als Untote wieder belebt und beabsichtigt, jeden einzelnen Sterblichen ihem Willen zu unterwerfen.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Tag 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wissenshüter Flinthide \r\n\"Es gibt jemanden, der Wotan's Ritual immer noch durchführen kann...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wissenshüter Fogfell \r\n\"Alas? Er ist aber nicht unserer Meinung. Seit den ersten großen Kriegen Spricht er nicht mehr mit uns. Er hat den Orden aus Protest verlassen.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wissenshüter Flinthide \r\n\"Nach so langer Zeit wird er uns zuhören und uns helfen... schließlich ist auch viel Zeit vergangen und vieles hat sich geändert. Auch er kann den Ruf von Wotan nicht ignorieren?\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Druidin \r\n\"Ich war Greenflints Schülerin, bis er beschloss, den Orden zu verlassen. Er lebt nördlich dieser Städte. Bitte, lasst  mich zu ihm gehen. Er misstraut dem Hohen Rat sicher immer noch, doch mir wird mir zuhören.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Hermit 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Greenflint \r\n\"Mein liebes Mädchen! Sie wärmen das gefrorene Herz eines alten Mannes! Wie lange ist es her, seit ich dich nicht mehr gesehen habe?\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Druidess \r\n\"Viele - viele Jahre... leider, bin ich aber nicht hier wegen den alten Zeiten. Ich komme im Auftrag von Wotan zu dir. Wir haben ein ernstes Problem, das dein großes Wissen erfordert.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Greenflint \r\n\"So? Warum sollten deine großen Wissenshüter meine Weisheit benötigen, Die Weisheit, die ich damals zu tage brachte wurde auch einst verachtet?\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Druidin \r\n\"Meister... wo soll ich anfangen? Es hat sehr viele Tragödien gegeben. Du hast so viel verpasst. Bitte, ich werde es auf dem Weg erzählen.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Greenflint \r\n\"Hmmmm... Ich werde dir folgen aber auch nur um meine Neugierde zu befriedigen und denke nicht dass ich damit einverstanden bin Euch zu helfen!\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Hermit Green to Capital",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wissenshüter Flinthide \r\n\"Willkommen zu Hause Wissenshüter Greenflint!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Greenflint \r\n\"Zuhause? Es stimmt, es ist schön, die weißen Hügel des Zwergenreichs wieder zu sehen, aber ich halte diese Stadt nicht für mein Zuhause.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wissenshüter \r\n\"Ja... Wir hatten unsere Differenzieren. Vergesst das jetzt mal. Es gibt eine Angelegenheit die wir mit dir besprechen müssen. Wir haben sonst niemanden, an den wir uns wenden können!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Greenflint \r\n\"Dann werde ich mal zuhören. Während wir Reden ess ich was.....\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Hermit accepts mission",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Greenflint \r\n\"Ich muss diese Texte studieren ... Du sagst, dass die Wölfe behaupteten, seien gesandte von Wotan? Interessant!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Greenflint \r\n\"Wir werden noch zwei weitere Meister brauchen, um diese Zeremonie durchzuführen. Ich bin über den Tod meiner alten Freunde Darkstone, Thunderhammer und Ironhill sehr traurig. Viele Geheimnisse sind mit ihnen gestorben.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Greenflint \r\n\"Zwei meiner Brüder werden uns bei dieser Aufgabe helfen. Sucht den Einsiedler und Wissenshüter Hillrust südlich von hier. Grimpeak. Er ist schwerer zu finden und weniger Freundlich! Ich hörte, dass er die südlichen Eisfelder studierte.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Hermit 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Hillrust \r\n\"Also Greenflint?! Der will was von mir? Komisch ... Ich dachte, er hegt einen Groll gegen den Orden. Ich war nie einer  der die Weisheit dieses Zwerge damals ignorierte. Nun gut, ich werde meine Ausrüstung vorbereiten.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Hermit 3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Grimpeak \r\n\"Greenflint! Oh - Ja, er hat meinen tiefsten Respekt. Er hat mir alles beigebracht, was ich über diese Welt weiß ... und noch mehr. Für Greenflint werde ich in die Hauptstadt zurückkehren.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Hermit 2 premature",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0008",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Einsiedler \r\n\"Grüße Euch! Ich sucht den Einsiedler Greenflint? Nun... ich hörte dass er sich nicht zu weit von zu Hause entfernt hat, weil er sich an das nördliche Klima gewöhnt hat!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Hermit 3 premature",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Einsiedler \r\n\"Ich sucht den Einsiedler Greenflint? Ich habe diesen Namen schon ewig nicht mehr gehört und in letzter Zeit sowieso nicht. Verschwindet ich habe noch sehr viel zu erledigen...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Königliche Wache \r\n\"Könnt ihr uns nicht helfen, ihn zu finden? Wir benötigen die Fähigkeiten eines erfahrenen Wissenshüter für eine große  Zeremonie. Der Mächtige Wotan hat um eine Audienz bei den Wissenshüter gebeten! Die Wissenshüter wollen ihn.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Einsiedler  \r\n\"Das klingt für mich ganz nach den alten Wissenshüter. Sie habe sich kein Stück verändert. Arrogant... Selbst gerächt! Greenflint kann jedoch für sich selbst entscheiden. Das tut er immer! So..\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Königliche Wache \r\n\"Also kennt ihr doch seinen Aufenthaltsort?\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Einsiedler \r\n\"Oh! Was? Nein... Natürlich - nicht! Viel Glück dann noch....!\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "LOSE Greenflint Dies",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wissenshüter Greyhelm \r\n\"Ohne die Erfahrung von dem Wissenshüter Greenflint ist die Zeremonie unmöglich!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wissenshüter Grimpeak \r\n\"Es wird Jahre dauern! Verzeih uns, Wotan! Das wir versagt haben.....\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "LOSE Hillrust Dies",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wissenshüter Greyhelm \r\n\"Ohne die Erfahrung von dem Wissenshüter Hillrust ist die Zeremonie unmöglich!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wissenshüter Grimpeak \r\n\"Es wird Jahre dauern! Verzeih uns, Wotan! Das wir versagt haben.....\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "LOSE Grimpeak Dies",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wissenshüter Greyhelm \r\n\"Ohne die Erfahrung von dem Wissenshüter Grimpeak ist die Zeremonie unmöglich!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wissenshüter Greenflint  \r\n\"Es wird Jahre dauern! Verzeih uns, Wotan! Das wir versagt haben.....\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Loremasters 3 Found",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wissenshüter Flinthide \r\n\"Die Wissenshüter sind vollzählig. Alles Zwölf sind anwesend. Der heilige Kreis kann geschlossen werden!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Königin Yataa'Halli \r\n\"Die Zeremonie kann beginnen!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Ceremony Ambushed 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Greenflint \r\n\"Heute versammeln wir uns, um mit Wotan in Kontakt zu treten. Wir haben sowohl Neue alte Wissenshüter gewonnen als auch den Verlust unserer ehemaligen Wissenshüter überwunden. Lasst uns diesen Tag zu einem Wunder machen!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Dunkelelf Lachla'an \r\n\"Geht beiseite, Zwerge! Eure Arbeit ist erledigt!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Grimpeak \r\n\"Was? Flieht! Nimmt die Runen zur Sicherheit mit!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Dunkelelf Lachla'an \r\n\"Gallean! Komm! Dein Kind erwartet deine Ankunft!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Greenflint \r\n\"Zu spät! Der heilige Kreis wurde entweiht... wir besitzen keine Kontrolle mehr darüber!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Dunkelelf Lachla'an \r\n\"Seht her! Deine perfekte Schöpfung, Vater! Mutter Mortis hat mir neues Leben geschenkt! Zusammen werden wir die Elfen unseren Weg zeigen! Ist - es - nicht - eine - schöne - Sache?\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Altehrwürdiger Krieger \r\n\"Gallean? Mortis? Was...? Wir wurden arglistig getäuscht! Die Nachricht kam nie von Wotan! Zwerge! Zu den Waffen!\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "WIN",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Zwerg \r\n\"Dieses Geschöpf! Es sah wie ein Elf aus, hatte aber den Gestank von etwas, das schon lange tot ist! Wie könnte das irgendein Kind des Elfengottes sein?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wissenshüter \r\n\"Mortis? Die Untoten wussten irgendwie von unserer Zeremonie, sie wussten, dass wir Wotan anriefen... sie haben unseren heiligen Kreis benutzt, damit Gallean auf die Erde kommt!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Zwerg \r\n\"Welchen sinn hätte es Gallean zu holen?\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wissenshüter \r\n\"Ich würde nicht versuchen wollen, den Verstand dieser verdrehten Göttin zu verstehen. Ich sah aber das etwas aus dem Kreis flüchtete. Es war riesig und verschwand im Wald. Was auch immer es ist, die Elfen werden es auch kommen sehen!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Hillrust to Capital",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Königin Yataa'Halli \r\n\"Willkommen zurück, Alter - Wissenshüter Hillrust!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wissenshüter Hillrust \r\n\"Ah! Ich habe von deinen legendären Gesetzen gehört, meine Königin.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wissenshüter Hillrust \r\n\"Du bist sicherlich angenehmer anzusehen als der alte Wolkenhüter - möge seine Seele zu Ruhm finden. Dann werde ich Greenflint bei der Zeremonie für Wotan helfen.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Hermit Grim to Capital",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wissenshüter Grimpeak \r\n\"Das diese Sache schnell geht. Eure Zwerge haben mich weit von meiner Arbeit weggebracht...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Königin Yataa'Halli \r\n\"Ja, Wotan hat unserem Volk eine heilige Aufgabe gegeben! Wissenshüter Greenflint schwört auf deine Fähigkeiten, und du ehrst uns mit deiner Gegenwart.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wissenshüter Grimpeak \r\n\"Ich werde bei der Zeremonie awesend sein. Aber ich diene Wotan - nicht der Krone. Erwarte nicht, dass ich mich dem Orden wieder anschließe.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0017",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Own Griggnarth",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Alchimist \r\n\"Das kann nicht wahr sein... Gallean ist zurückgekehrt?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Alchimist \r\n\"Er wurde doch vor vielen Jahren von Wotan getötet. Mir wurde gesagt, dass Götter nicht sterben können, aber er wurde doch sicherlich durch Feuer geschleift!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Own Noordargg",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Novize \r\n\"Ich erinnere mich an den Wissenshüter Greenflint. Er war ein sehr sturer Geselle!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Novize \r\n\"Er widersprach doch damals in allen Punkten. Er hatte immer eine andere Meinung als die anderen Wissenshüter. Ich frage mich, wie sie sich jetzt fühlen werden da er hier ist?\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Own Allyntyr",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0019",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Druidin \r\n\"Ich kann es kaum erwarten den Wissenshüter Greenflint zu wider zu sehen! Er hatte immer eine glühende Leidenschaft zu Wotan.. es ist nur eine Schande, dass er niemals mit dem Orden zusammen arbeiten konnte.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV001a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Own Suldon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Zartfüßin \r\n\"Ich frage mich ... Worum stritten Wotan und Gallean?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Erzdruidin \r\n\"Wotan hatte Gallean's Forderung nach Land nicht akzeptiert. Gallean's Elfen waren gierig und waren nicht zufrieden mit ihrer Heimat. Sie wären mit Sicherheit in unser Land eingefallen. Wotan beschützte einfach seine Kinder.",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV001b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Own Furstadia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV001b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Bauer \r\n\"Ihr wollt uns regieren - Halbe Männer? Der Graf Crowley hat uns ungerecht regiert. Die meisten unserer Leute sind weg, aber einige hatten sich entscheiden zu bleiben. Wir beten, dass Sie freundliche Herren sind.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV001b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Königliche Wache \r\n\"Dieser Mensch Crowley ist ein Problem für die Königin. Wir haben nichts als Ärger durch ihn. Seine Heldentaten zeugen von großer Feigheit! Vielleicht werden wir eines Tages diesen Mann im Kampf noch herausfordern!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV001c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Own Taura",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV001c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Veteran \r\n\"Ich frage mich... warum die Barbaren diese schöne Bibliothek intakt halten? Welchen Respekt haben sie schon vor Wissen und Weisheit?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV001c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Alchimist \r\n\"Vielleicht unterschätzen wir sie, sie scheinen die Kraft der Worte wohl zu verstehen. Hier! Dieses Band beschreibt wie man die Kontrolle über die Elemente behält! Ein seltener Fund! Suchen wir die Bibliothek nach weiteren Schätzen ab.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV001d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Own Margylla",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV001d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Flammenwerfer \r\n\"Graf Crowley war hier! Es ist eine Schande, dass wir ihn bei unserer Eroberung dieser Stadt nicht angetroffen haben. Er hat viel zu verantworten.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV001d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Zwerg \r\n\"Ich hörte, dass diejenigen, die seine Inquisition nicht unterstützen, Häretiker... Ketzter sind und von seiner Armee hart bestraft werden!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV001e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Own Rhian's Keep",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV001e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Altehrwürdiger Krieger \r\n\"Obwohl ich die Menschen als unehrenhaft empfinde, tun sie mir direkt leid. Sie so zu sehen wie Crowley diese wehrlosen Bauern als seine Untertanen missbraucht tun wir wirklich was gutes, indem wir seine Armeen vernichten.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV001f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Own Aragor",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV001f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Erzdruidin \r\n\"Dieser Talisman Leuchtet irgendwie trübe. Ich kann seine Kraft direkt spüren! Er wird uns dabei helfen unsere Feinde zu vernichten!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0022",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Loremasters spawn",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0023",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loot Abandoned Mine",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0023",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Krieger \r\n\"Zeiten waren das... Diese alte Mine hat einmal unser Volk mit rohen Erz beliefert!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0024",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Hermit Greenflint Phil",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0024",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wissenshüter Greenflint \r\n\"Ich hätte nie gedacht dass ich wider dahin gehen werde... und dann solle ich noch bei einem Ritual behilflich sein! Vielleicht ist mein Verstand zusehends gealtert...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0024",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Druidin \r\n\"Vergiss die Vergangenheit. Die Zwerge haben aus ihren Fehlern sicherlich gelernt. Vielleicht hätten sie früher schon auf dich gehört und dabei was gelernt. Wenn du nur nicht von uns gegangen wärst.. \"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0025",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loot Gargol",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0025",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Runenmeister \r\n\"Dieser Tempel gehörte Gallean und Salonielle! An einem Tag hatte Wotan Gallean das Herz aus der Brust gerissen und in die Sonne geworfen. Salonielle war verschwunden, ist aber als die Göttin Mortis mit einem Heer Untoten zurückgekehrt!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0025",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Runenmeister \r\n\"Durch den Tod Gallean's waren die Elfen allein... Salonielle, also Mortis hatte nicht den Willen, sie zu führen. Sie war nur noch darauf versessen ihren verlorenen Geliebten zurückzugewinnen.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0025",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Runenmeister \r\n\"So haben die Elfen im letzten Jahrhundert die geistliche Hilfe eines Gottes verloren. Ihre Volk ist zerstreut und schwach.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0025",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Druidin \r\n\"Ein exzellente Darstellung. Vielleicht hättest du Wissenshüter werden sollen!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0025",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Runenmeister \r\n\"Danke, Mädchen.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0026",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Disable Loot Furstadia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0027",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Disable Own Taura",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0028",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Disable Own Margylla",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0029",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Disable Own Rhian's Keep",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV002a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Disable Own Aragor",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV002b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Spawn Stack Empire",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV002c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Spawn Undead",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV002d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Enable Hint Hillrust",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV002e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Enable Hint Grimpeak",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV002f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Hint Hillrust",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV002f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Königin Yataa'Halli \r\n\"Wir haben eine Nachricht über den Aufenthaltsort von Hillrust bekommen... Er lebt in der Nähe der Elfen Siedlung südlich von hier.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0030",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Hint Grimpeak",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0030",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Königin Yataa'Halli \r\n\"Wir haben Neuigkeiten von Grimpeak... sucht ihn in der Nähe der Eisfelder - Südlich von hier.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0031",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Loremasters ownership",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130UN0259",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Konrad",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Talder's Altar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0001",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Springbrunnen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0005",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wasserfall",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0007",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0024",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Bewohntes Land des Imperiums",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0026",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Bewohntes Land des Imperiums",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0027",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Bewohntes Land des Imperiums",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM002a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Bewohntes Land des Imperiums",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM002b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Bewohntes Land des Imperiums",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM002d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Bewohntes Land des Imperiums",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM002e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Bewohntes Land des Imperiums",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM002f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Bewohntes Land des Imperiums",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0033",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Bewohntes Land des Imperiums",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0035",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wasserfall",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM003e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM003f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0040",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0041",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0043",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0049",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM004a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM004b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM004c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM004d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM004e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM004f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0051",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0052",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Haus des Bergclans",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0053",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutraler Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0054",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutraler Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0055",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutraler Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0057",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Mauer",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM005a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Mauer",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM005d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Turm",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM005e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Turm",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0064",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Bewohntes Land des Imperiums",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0066",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Bewohntes Land des Imperiums",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0068",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Berg",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0069",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Eis",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM006a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Eis",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM006b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Eis",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM006c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Eis",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM006d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Eis",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM006e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Hütte der Bergclans",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM006f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Hütte der Bergclans",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0070",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Hütte der Bergclans",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0071",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Statue der Berg Clan's",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0072",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutraler Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0073",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutraler Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0074",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutraler Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0075",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutraler Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0076",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Stätte der Untoten",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0077",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Stätte der Untoten",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0078",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Stätte der Untoten",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0079",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Stätte der Untoten",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM007a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Stätte der Untoten",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM007b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Stätte der Untoten",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM007c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Stätte der Untoten",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM007d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Turm",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM007e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Haus der Elfen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM007f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Haus der Elfen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0080",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Haus der Elfen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0087",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Skelett",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0088",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Turm",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0089",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Turm",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM008a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Turm",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM008b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Turm",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM008c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Turm",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM008d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Turm",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM008f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Statue des Imperium",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130UN0320",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Huun'reh",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0091",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seegras",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0092",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seegras",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0093",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seegras",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0094",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seegras",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0095",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seegras",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0096",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elfen Stadt",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130UN0326",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Konrad",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0097",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elfen Stadt",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0098",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Haus der Elfen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0099",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elfen Stadt",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM009a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM009b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM009c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM009d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0005",
+      "ID_STRING": "OBJECT_TXT",
+      "TEXT": "Finde die Einsiedler und Wissenshüter Hillrust und Grimpeak.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0010",
+      "ID_STRING": "OBJECT_TXT",
+      "TEXT": "Bringt die Wissenshüter Grimpeak, Hillrust und Greenflint zum Zeremonie Gelände",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0013",
+      "ID_STRING": "OBJECT_TXT",
+      "TEXT": "Besiege den Dunkelelfen Lachla'an.",
+      "SEQ_NUM": 0
+    }
+  ]
+}

@@ -1,0 +1,1055 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Godefroy",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Huun'reh",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN0021",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Speerträger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "City Alderin text",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Leichnam-Königin\n\"Wirrr sssind nahe derrr Hauptssstadt desss Imperiumsss, Meissster. Wirrr müsssen nun schnell die Bibliothek finden, bevorrr sssie unsssere Pläne durchschauennn.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "City Cuneria text",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Bauer \n\"Tut uns nichts, denn sonst wird Euch der Magier Zunther vernichten! Wartet nur ab! Demosthene wird uns vor Euch Kreaturen des Schreckens schützen!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Empire territory",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Erzmagier \n\"Was?! Untote Kreaturen? Verfluchte wandelnde Leichen!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Erzmagier \n\"Wir wissen nicht, warum Ihr zurück seid, und wir kennen Mortis' finstere Absichten nicht... Seid versichert, dass Demosthene Eurer Gegenwart gewahr werden wird!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Todesritter \n\"Sssie werden ihre Bemühungen gegen unsss verdoppeln! Wir müssen unsss beeilen, die Bibliothek zzzu erreichen, bevor sie die Pläne zerssstören, die wir benötigen.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Bibliothekswächter",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Speerträger \n\"Zu den Waffen! Wir werden von  den Untoten Horden angegriffen. Ruft die Truppen zusammen!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nosferatu \n\"Meissster, die Bibliothek desss Imperiumsss steht unsss nun offen. Wir müssen die Pläne findennn, die unsss zeigen, wo das Kind gefangen issst. Mortisss befiehlt esss!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "In der Nähe des Dorfs",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nosferatu \n\"Wir betreten nunnn dasss Gebiet desss Imperiumsss. Wir müssen vorsssichtig seinnn. Da vorn isst Rauch, deerrr vonnn einer kleinennn Ssstadt kommt.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Message T1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nosferatu \n\"Die Geissster haben unsss hierher geführt. Die Pläne von Timmorias Minen befinden sich in diesssem Land in einer Bibliothek. Wir müssennn sie unbedingt in unssere Gewalt bringen!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gewinnen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nosferatu \n\"Wirrr haben die Dokumennnte gefundennn, Meissster. Mortisss wirrrd erfreut seinnn, zu erfahrennn, wo sssich die Timmoria-Minen befindennn.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nosferatu \n\"Wirrr müssen diessse Lande verlassennn, bevorrr dasss Imperium ssseine Truppen ausschickt, um unsss aufzuhaltennn. Noch können wir ihnen keinenn Widerssstand leisssten!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Thief Hint",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0008",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Schläger \n\"Seid gegrüßt, Untote! Wir sind uns Eurer Aufgabe in diesen Landen bewusst. Vielleicht können wir Euch helfen.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0008",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nosferatu \n\"Und wie würdet ihr lääächerlichen Sterbliiichen dies tuuun? Was könntet ihr wohl tun, um unssss zu helfen?\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0008",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Schläger \n\"Ich bin mir sicher, dass Mortis Euch für Eure Weisheit, uns zuzuhören, belohnen würde.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0008",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nosferatu \n\"Sssprich schnell, Lebewesssen.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0008",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Schläger \n\"Eine einfache Aufgabe. Athron der Schwarze ist mit seiner unwürdigen Bande in unser Gebiet eingedrungen. Befreit das Land von diesem Gesetzlosen, und als Gegenleistung werden wir Euch helfen.\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Thief Athron Killed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nosferatu \n\"Wirrr haaaben Athronnn den Schwarzen getötet. Lassst unsss sehen, ob diessse wertlosssen Gesetzlosssen ihr Wort haltennn.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Thief Ynngrel killed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nosferatu \n\"Ynngrel der Schnelle wurrrde getötet. Wir können keine Hilfe mehrrr erwartennn.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Schläger Ronon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ronon \n\"Ynngrel schickte mich, damit ich Euch danke.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Todesritter \n\"Sssprich schneller. Mortisss verssschwendet nicht gern ihre Zzzeit.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ronon \n\"Das Imperium steht kurz vor dem Niedergang. Überall im Reich ist das Recht von der Korruption verdrängt worden. Selbst der Kaiser Demosthene ist zu schwach, um dem entgegen zu wirken. Viele sagen, dass er er nicht mehr lange zu leben habe.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Todesritter \n\"Dasss Imperium interesssiert unsss nicht. Mortisss verlangt nur von unsss, herausssszufinden, wo dieTimmoriaminen sssind.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ronon \n\"Die Informationen, die Ihr sucht, befinden sich in dieser Bibliothek. Seid auf der Hut. Ein mächtiger Magier namens Zunther bewacht sie.",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Thug Ronon 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ronon \n\"Wir werden Euch helfen, den Magier Zunther zu besiegen. Wenn Ihr bei ihm antrefft, werden wir bei Euch sein.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ronon \n\"Wir haben das Imperium unterwandert. Hubert de Lalye, der Ratgeber des Kaisers, ist unser Anführer! Unsere Armee nennt sich die \"Schattenwölfe\". Wir werden uns wiedersehen, Untote. \"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zunther Near Library",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Zunther der Magier\r\"Halt! Im Namen des Demosthene! Ihr habt die Länderein des Imperiums entweiht. Geht oder sterbt!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zunther Near Library 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Schläger \n\"Im Namen der Schattenwölfe! Wir werden Euch helfen, diesen Zunther zu besiegen. Gebt Eure Anweisungen.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Library Guard 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0011",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Todesritter \n\"Dasss Imperium hat unsss umssstellt, Herr. Wir müssssen kämpfen, um die Bibliothek zzzu erreichen!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Hollar's Laden",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Händler\n\"Untote!?! Was wollt Ihr hier? Bleibt mir fern! Für Euch ist hier kein Platz!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Todesritter \n\"Bauer, hängsssst du nicht an deinem Leben? Du wirssst mit unsss handeln oder einesss fürchterrrlichen Todesss sterben.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Händler\n\"...\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Todesritter \n\"Beeilung! Mortissss wird euer kümmerlichessss Leben diesessss Mal verschonen, wenn ihr unssss eure Waren verkauft.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Händler\n\"J-ja, natürlich! Imm-immerhin seid i-ihr auch nicht schlimmer als die Schläger, die sich hier breit gemacht haben. Verflucht seien diese Schattenwölfe; sie überziehen das Land wie eine Seuche.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Message T 34",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ritter Thurin \n\"Das Imperium wird die Diener der Mortis nicht dulden! Eure finsteren Ziele kümmern uns nicht. Geht, oder wir werden Euch zerschmettern!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Leichnam-Königin\n\"Leerrre Drrrohungen. Mortisss hat unsss verrraten, dasss Trrruppen zu weit entferrrnt sssind, um unsss noch aufzuhalten, Mensch.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ritter Thurin \n\"Wenn Ihr dies wisst, dann müsst Ihr auch von den Truppen wissen, die hierher unterwegs sind! Ihr seid gewarnt worden.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Pestgeist Prusheen \n\"Er ssspricht die Wahrheit! Ein kleiner Trupp Kaiserlicher Sssoldaten issst hierher unterwegsss. Doch sssie sssind noch viele Tagesssmärsche von hier entfernt. Wir müsssen unssser Ziel erreichen, bevor sssie hier eintreffen.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN0036",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Empire Troops T65",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nosferatu \n\"Die Verssstärkungennn des Imperiumsss sind angekommen, Meissster! Wir dürrrfennn nicht scheitern; Mortisss würde dasss nicht zulassennn.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Win 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Schattenwolf-Schläger \n\"Untotes! Meine Meisters wünschen Euch bei der Erfüllung Eurer Aufgabe zu helfen. Um was auch immer es geht.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Leichnam-Königin\n\"Mortisss befiehlt unsss, euerrr Angebot anzuhörrren. Jetzt aberrr müsssen wir diessse Lande verrrrlasssen. Wirrr trrreffen unsss wiederrr.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Bauer flieht",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Bauer \n\"Aaaahhhhhh!! Un-Untote! Wir werden alle sterben! Rennt!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Todesritter \n\"Diessse Bauern sssind im Weg. Wir sssollten diesssesss Dorf dem Erdboden gliechmachen, bevor sssie andere warnen können.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0017",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Message T1-2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Pestgeist Prusheen \n\"Mortisss flüsstert unsss zzzu.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Leichnam-Königin\n\"Wass verrrlangt sssie von unsss?\"\nPrusssheen?\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Pestgeist Prusheen \n\"Sssi musss die Timmoria-Minen finden. Wirrr haben mit der Wiedergeburt einesss Gottesss begonnen.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Leichnam-Königin\n\"Ihrrre Befehle werden ausssgeführrrt werrrden.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Message T17",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Pestgeist Prusheen \n\"Mortisss hat zzzu mir geflüssstert.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Leichnam-Königin\n\"Wass verrrlangt sssie von unsss?\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Pestgeist Prusheen \n\"Die Truppe desss Imperiumsss issst zzzu weit entfernt, um unsss jetzzzt noch aufhalten zzzu können. Noch aber gibt esssTruppen in diesssen Landen, und ssso müsssen wir unsss beeilen, bevor sssie um Hilfe nachsssuchen können.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Leichnam-Königin\n\"Wirrr werrrden gehorrchen.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Empire Hate",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN0085",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ynngrel der Flinke",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109FT0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kulderia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109FT0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Shindar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109FT0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Alderin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109FT0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Cuneria",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109FT0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Frenien",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN008f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN0097",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN009c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Speerträger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN009f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Schläger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN00a0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Schläger Ronon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN00a6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN00aa",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN00b0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN00ba",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN00c3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gespenst",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN00c5",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Schläger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN00ca",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Schläger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN00cd",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Speerträger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN00d8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN00dd",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN00e2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN00fc",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Speerträger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN0102",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN0105",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Schläger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN010d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN011d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Knappe",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN012b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zunther",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN012f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Schläger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN0131",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Schläger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN0137",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Athron der Schwarze",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN013f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Schläger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN0150",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Schläger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN0158",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Speerträger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109TM0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Schlägerbote",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109TM0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Speerträger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109TM0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Godefroy",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN015f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN0163",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ardobert",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN016d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN0173",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Bauer",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN0188",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN018c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN0192",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN01aa",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Schläger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109RU0000",
+      "ID_STRING": "TITLE",
+      "TEXT": "Perthin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109RU0001",
+      "ID_STRING": "TITLE",
+      "TEXT": "Verschollene Mastaba",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109RU0002",
+      "ID_STRING": "TITLE",
+      "TEXT": "Bibliothek",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109RU0003",
+      "ID_STRING": "TITLE",
+      "TEXT": "Zerfallener Handelsposten",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109SR000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Athrons Diebe",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109SR000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Schattenwolf-Schläger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109LO0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Event 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109LO0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Bibliothek betreten",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109LO0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Event 4",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109LO0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Event 5",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109LO0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dieb Hinweis",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109LO0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dieb Belohnung",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109LO0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Bibliothek",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109LO0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zunther trap",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109LO0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ronon back",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109LO0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Empire Troops",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109LO000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Peasants Flee",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109LO000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Peasant Flee2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109SI0000",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Werric's Laden",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109SI0000",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Ich verkaufe euch alles, gegen einen gewissen Preis.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109SI0001",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Hollar's Laden",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109SI0001",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Alles, was ich besitze, steht zum Verkauf.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109PL0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Edwin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109PL0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dieser mächtige Fürst hat in seiner Jugend einst gegen eine Höllenarmee standgehalten und sie ganz alleine besiegt, indem er das Tor versiegelte, aus dem sie kamen. Er wurde anschließend der Herrscher seines Reiches.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109PL0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zythaar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109PL0001",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Zur Lebzeiten galt er als mächtigster aller Adepten der Schwarzen Künste, bis er von Inquisitor Vorgel erschlagen wurde.Nun wurde er als Untoter wieder belebt und beabsichtigt, jeden einzelnen Sterblichen seinem Willen zu unterwerfen.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109PL0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Neutraler Spieler",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109PL0004",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutraler Spieler",
+      "SEQ_NUM": 0
+    }
+  ]
+}

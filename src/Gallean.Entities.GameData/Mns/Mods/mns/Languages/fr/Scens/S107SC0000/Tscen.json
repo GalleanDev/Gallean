@@ -1,0 +1,670 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107UN0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Hatton",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107UN0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Baal",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107UN0020",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gobelin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Texte Milonia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Paysan\n\"Vous avez toute notre gratitude pour la libération de notre ville ! Les gobelins ne cessaient de piller nos terres et de fouler aux pieds nos récoltes... Il vaut mieux que vous soyez informés, ils sont très nombreux, plus au sud.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Texte Tanscroul",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ecuyer\n\"Merci de nous avoir libérés ! La justice avait fui ces terres avant votre venue... Ils obéissaient tous à Erhog et nous étions obligés de la servir !\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Texte Agreban",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mage\n\"La famille Ammennir régnait sur ces terres avant qu'Hubert de Lalye ne l'accuse d'hérésie. Depuis cette époque, c'est le chaos qui règne en maître...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Texte Port Jaignes",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Lancier \n\"Hubert de Lalye, le conseiller personnel de l'empereur, est venu maintes fois visiter cette cité... Pourquoi ne nous aide-t-il pas à contrer Erhog ? L'empereur se préoccupe peu de ces terres, je le crains !\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Erhog devant ville",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Erhog la ténébreuse\n\"Ne soyez pas si confiant. Rappelez-vous, la Mort est ma maîtresse ! Je la servirai en vous tuant... Ne soyez pas idiots, fuyez tant que vous le pouvez encore...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Evénement2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ranger\n\"Je sens l'odeur âcre du soufre ! Avançons prudemment, nul doute que des démons sont présents dans les parages...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Evénement3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ranger\n\"Regardez ! Les hérétiques ont tout brûlé...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Message T15",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV0008",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Grand prêtre\n\"L'empereur a été empoisonné ! Des nobles corrompus à la solde d'Erhog ont tenté de l'assassiner. Il vit encore, mais il ne tiendra pas longtemps si personne ne trouve un antidote au poison d'Erhog !\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Evénement5",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ranger\n\"Nombreux sont les paysans qui nous ont mis en garde contre Castel Hasser. Ils disent que c'est le refuge des âmes sans repos...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Message T3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV000a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Grand prêtre\n\"Seigneur, de nombreux aristocrates ont fui la capitale... Erhog et ses disciples maléfiques sont sûrement derrière tout ça ! Soyez prudent !\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Evénement7",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ranger\n\"Un homme de valeur réside dans cette ville. Il s'appelle Wolfgar. Il désire se joindre à nous et combattre pour notre cause...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Evénement8",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mage\n\"Nous avons trouvé des symboles cabalistiques dans cette ruine ! Un puissant poison a été concocté à cet endroit, et récemment ! Je me demande pourquoi...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Message T20",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mage\n\"Seigneur, les étoiles nous parlent d'un sauveur qui viendra à notre secours ! Il sera de sang royal...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107UN0031",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Adepte",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Erhog T35",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV0011",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Erhog la ténébreuse\n\"Pourquoi vous opposer à moi ? Votre sort est déjà scellé, laquais du Haut-Père ! Ah ah ah ah !\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Orque\n\"GHOOOOAAR ! Vous tomber dans piège orque ! Vous combattre moi pour passer montagnes !\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Victoire scénario",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Alors qu'Erhog disparaissait sous les décombres de sa tour, elle s'écria : \"Nous nous reverrons, suppôts du Haut-Père !\"  \nDans les ruines fut trouvé l'antidote dont l'empereur Démosthène avait tant besoin. Il lui fut envoyé au plus vite.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "DoubleEvénement",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ranger\n\"Redoublons de prudence... Il semble que les terres sous nos yeux soient celles des Légions des Damnés !\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "StartEvent",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Grand prêtre\n\"Enfin, seigneur ! Erhog et sa secte maléfique ont la mainmise sur la région... Les rares qui ont osé élever la voix ont mystérieusement disparu. Son temple se trouve quelque part au sud. Vous devez mettre un terme à cette folie !\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107UN0039",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lancier",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "SousQuêteEvénement",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "SousQuête2Evénement",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV0019",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ranger\n\"L'Anneau de pierre d'Ammennir s'adapte parfaitement au doigt de la statue ! Regardez, seigneur, une porte secrète vient de s'ouvrir... Là, un vieux livre !\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV001a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Message T8",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Duc \n\"Quittez ces terres, humains... Mort cruelle et souffrances sans fins seront les seules récompenses de ceux qui osent s'opposer aux Légions des Damnés.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Archimage \n\"Ne faiblissez pas, seigneur ! Rien ne sert de paniquer... même s'il semble qu'Erhog se soit alliée à ces êtres démoniaques !\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Duc \n\"Vous avez été prévenus, mortels ! Nous brûlerons vos terres et écorcherons vos cadavres...\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107UN0051",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Adepte",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107UN0052",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Adepte",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107UN0077",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Sirène",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107UN0079",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Brigand",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107UN007c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gobelin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107UN0083",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Démon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107UN0084",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Erhog la ténébreuse",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107FT0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Fort Tarn",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107FT0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Quesnel",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107FT0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Temple d'Erhog",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107FT0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Milonia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107FT0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Argreban",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107FT0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Tanscroul",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107UN00a8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Brigand",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107UN00a9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Brigand",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107FT0021",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Port Jaignes",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107UN00af",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107UN00b0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Brigand",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107UN00b7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gobelin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107UN00cd",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gobelin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107TM0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wolfgar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107TM0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Justin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107RU0000",
+      "ID_STRING": "TITLE",
+      "TEXT": "Tour en ruines",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107RU0001",
+      "ID_STRING": "TITLE",
+      "TEXT": "Temple en ruines",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107RU0002",
+      "ID_STRING": "TITLE",
+      "TEXT": "Castel Athlok",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107RU0003",
+      "ID_STRING": "TITLE",
+      "TEXT": "Vielle place-forte",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107LO0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Evénement1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107LO0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Evénement2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107LO0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Evénement3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107LO0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Evénement4",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107LO0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Evénement5",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107LO0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Evénement7",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107LO0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Evénement ?",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107LO000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Entrée d'Erhog",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107LO000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "DoubleEvénement",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107LO0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "SousQuêteDestin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107LO0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "EvénementStatuePierre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107SI0002",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Tour de Gunner",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107SI0002",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "J'ai de nombreux sorts magiques.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107SI0003",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Ehoppe de Thurin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107SI0003",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Mes marchandises peuvent vous être d'une grande utilité dans votre quête.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107PL0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Justin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107PL0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dans sa jeunesse, ce puissant seigneur repoussa, seul, une armée des Enfers jusqu'à la faille dont elle avait jailli. Il devint ainsi le souverain de ces terres.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107PL0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ydrazel",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107PL0001",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Chaque enfant tremble à la simple mention de son nom. Ce seigneur des Enfers est connu pour son appétit sanguinaire et insatiable. Il aurait englouti 1000 esclaves à un banquet donné par Bethrezen.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107PL0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Joueur neutre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107PL0004",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Joueur neutre",
+      "SEQ_NUM": 0
+    }
+  ]
+}

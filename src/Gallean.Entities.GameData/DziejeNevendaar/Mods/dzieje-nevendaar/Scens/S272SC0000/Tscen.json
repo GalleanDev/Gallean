@@ -1,0 +1,4961 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272SR000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mountain Clans",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272SR000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Marauders",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272SR000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Legions of the Damned",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272SR000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spiders",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272TM0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Khagrael",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272TM0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skeleton Champion",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272TM0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skeleton",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272TM0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Occultist",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272TM0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Doomdrake",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272TM0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spearman",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272TM0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Titan",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272TM0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Elf Queen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272TM0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dwarf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272TM0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Polar Bear",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272TM000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Snow Wolf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272TM000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lizard Man",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272TM000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ranger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272TM000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Renard",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272TM000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Grewyll",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272TM000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Giant Spider",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272TM0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Tiamath",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272TM0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Onyx Gargoyle",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272TM0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Demon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272TM0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Crossbowman",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272TM0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Calderic",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272TM0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Sikkim",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272TM0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orissia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272TM0017",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Huun'reh",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Hoddur Firehearth",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Arkon Darkspirit",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ela'ach",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mermaid",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dagaric",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272PL0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Neutrals",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272PL0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "No race description",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN0017",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goderic",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272PL0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gloran the Stormy",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272PL0001",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Highest lord of the dwarf lords, he is known for his intensity in battle and his courage in the face of overwhelming odds. He once fought seven days and nights against the mighty red dragon ARFURUZON to finally defeat him.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272PL0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vasnith the Dark",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272PL0002",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Known in his times as the mightiest of all adepts of the black art, this lord was slain by the inquisitor Vorgel who ended his reign of terror. He is now resurrected as an undead with the intention to subjugate every mortal to his will.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272PL0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kaprielle",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272PL0003",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "A veteran in the struggle to reclaim Elven glory, nobody enters the forest without her knowledge.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN0020",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Hemar Flaskbuckle",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN0032",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Drogon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN0034",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Woterim",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN006b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Umbolg",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN0079",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Alderic",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN007c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc Champion",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN0080",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN0083",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN0088",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ogre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN0095",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dark Elf Gast",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN0097",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN00ad",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Doomdrake",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN00b3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skeleton Champion",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN00bc",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Polar Bear",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN00bd",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Polar Bear",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN00bf",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Polar Bear",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN00c9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Werewolf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN00cc",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Necromancer",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN00d0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc Champion",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN00d4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN00d9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wolf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN00dc",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Giant Black Spider",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN00dd",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Giant Black Spider",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN00df",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Troll",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN00e3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kraken",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN00e6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Cagneric",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN00ec",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Demon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN00ed",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Demon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN00ee",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Onyx Gargoyle",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN00f4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Giant Spider",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN00fb",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Green Dragon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN00ff",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Giant Black Spider",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN0100",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Giant Spider",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN0101",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Giant Black Spider",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN0103",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spider Queen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN0109",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ogre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN010a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ogre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN010b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ogre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN010c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ogre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN0111",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Troll",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN0118",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Primitive Giant",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN011e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Troll",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN011f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc Champion",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN0124",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc Champion",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN0128",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN012e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ogre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN0132",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Giant Black Spider",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN0137",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Deathdragon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN0138",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Doomdrake",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN013a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Rock Giant",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN0143",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spirit Wolf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN014b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Tifhas",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN015e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kraken",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN0160",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mermaid",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN0165",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Titan",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN016a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Master Thug",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN0170",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Renard",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN0181",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Imperial Assassin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN0188",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Green Dragon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN018f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Demon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN0190",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Demonologist",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN0198",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Thug",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN01a2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Demon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN01a6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Demon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN01aa",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ujken'ra",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN01ae",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Onyx Gargoyle",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN01b2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Demon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN01b7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gerbenius",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN01be",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Titan",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN01c5",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Godefroy",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN01ce",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lofemyr",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN01d3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Demon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN01db",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Giant Black Spider",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN01df",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ogre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN01e2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Cyclops",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN01e6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dwarf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN01ea",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Crossbowman",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN01ef",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Effroy",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN01f4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN01f6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Giant Black Spider",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN01fb",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Primitive Giant",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN01fd",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Primitive Giant",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN0200",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kraken",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN0203",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Thug",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN0211",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Drogon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN0216",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Brown Bear",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN0219",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Anti-Paladin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN021e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Bishop",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN021f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ogre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN0221",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ice Wolfhound",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272UN022c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Necromancer",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "001Gloran do miasta orkow",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "002 Normalnie",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "003 Ataki Gasta",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "004 Dzien 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Acquisitor Tauroneas \nImpossible! How? How could you let this happen? The very best, specially trained, taught to recognize danger and to deal with it! Because of you, the demons have taken our rulers!\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Grewyll, Elite Guard \n...\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Allurea \nDemons! Just across the lake! The earth is boiling, the air stinks of brimstone, and they are roaring for blood!\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Acquisitor Tauroneas \nWhose? What more do they want from us?! You will get away with it this time, but you are the ones who will fight those demons!\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "005 Dzien 3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Valerie \nThis is all your fault! You care only for yourselves! The elves are doomed if our most important people are not properly protected! I'll feel far safer at the side of the Lamenting Star.\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Valerie \nIf Gallean were really alive, he'd never have allowed this. I have no one to count on here but myself, and it's the same for so many other elves.\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Elf \nValerie is right! You don't care about us! We'll find someone better to lean on than you, and we'll find Gallean and save him ourselves. We don't believe you'll ever get to the truth!\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Elf \nWe're left without an oracle, without a queen, without a leader. The elves are falling apart.\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Acquisitor Tauroneas \nYou cannot...\r \n*His subjects ignore his words and walk away*\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "006 Dzien 6",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Acquisitor Tauroneas \nIt seemed we were slowly climbing out of our stupor. Perhaps the High Priest of Alkmaar could have explained those brazen prophecies of the demons. And now such blows... first the abductions, then the flight of Sara's daughter and so many of our brothers.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "007 2 Demony zabite",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Allurea\nAh, if only the oracle Sara were here with us! She would surely tell us what to do...",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "008 +1 do Demony stolica",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "009 +1 do Demony stolica",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "010 +1 do Demony stolica",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "011 Dzien 10",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV000a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Acquisitor Tauroneas \nWe must find the queen, the oracle and the leader and bring them back, whatever the cost! Without them, and with our forces scattered, we will never overcome these troubles.\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV000a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Allurea \nWhy not ask the Clans for help? We have been on good terms for years, thanks to our trade. Once they learn of our troubles, they will surely put their weapons at our service.\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV000a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Acquisitor Tauroneas \nPerhaps you are right, but we have other priorities. Our warriors may be fewer, but they are still able, and they will manage. I believe in them!\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV000a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Acquisitor Tauroneas \nThe worst of it is that we do not know where to look for our rulers, or whether they are even alive... Let us hope that Gallean and Solonielle still watch over us and will set us on the right path.\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV000a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Adept \nI fear those are empty hopes... Perhaps the demons know more than we do... It was for them that Bethrezen was reborn. Perhaps the Gods are fighting one another and cannot help us...\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "012 Dzien 11",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Scout \nAcquisitor, we bring word from our scouting. I couldn't believe my own eyes when I saw what was there...\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Acquisitor Tauroneas \nOnly do not tell me that they are... dead...\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Scout \nI can't say for certain, but most likely they're alive, if we can believe the wandering merchants I overheard.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Scout \nFrom what they said, our rulers are being held captive, tortured and questioned by the overlords of that merchant band.\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Scout \nBut as I searched the area I came upon... well, that's just it. By everything I've been taught I should call them Alkmaarians, but one thing doesn't fit.\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Scout \nThe Alkmaarians are known for tending the bodies of their dead and honoring them. But surely they don't bury people alive, and yet here and there I saw them, walking about like puppets.\r \n",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Scout \nI feared for my life, so I didn't go any closer. I saw no need to draw attention. Ah... and one more thing... The entrance to the monastery where the High Priest most likely resides is shut.\r \n",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Acquisitor Tauroneas \nThe news you bring is almost past belief. But then, this world is drowning ever deeper in evil and corruption, so I cannot deny that even such unlikely things may happen.\r \n",
+      "SEQ_NUM": 7
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Acquisitor Tauroneas \nIt was a relief to hear you say that the oracle, the queen and the leader are alive. But where are we to look for them now?!\r \n",
+      "SEQ_NUM": 8
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Scout \nOur spy, Limtus, knows more of the details.\r \n",
+      "SEQ_NUM": 9
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "013 Dzien 11",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Acquisitor Tauroneas \nLet him come in.\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Limtus \nAcquisitor, I managed to have a word with the merchants. They said they belong to a band called the Marauders. They were deep in their cups, which made them all the more generous with what they knew.\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Limtus \nOne of them bragged that their overlords had caught, as he put it, \"some fancy long-ears.\" Word is, they're being held captive and tortured. \r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Limtus \nBefore long they mean to start dealing in slaves, and to win themselves fortunes and influence beyond belief.\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Limtus \nI pretended to be delighted, and very interested in their services. They told me to go north, beyond the hills.\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Acquisitor Tauroneas \nAh, Gallean watches over us! I thought we would never find them, let alone alive. Now we know where to go. There is no time to lose. Let us be off!\r \n",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "014 Pod Vinusi",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Allurea \nGreetings, honorable Alkmaarians! We would like to speak with your high priest. Do you know...\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Zombie \nGive us braaaaains!\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nosferat \nFresh meat, at laaaast!\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Acquisitor Tauroneas \nWell, here is more trouble! To arms!\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "015 Pod Vinusi",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "016 Zabicie Nosferata",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "What happened here? What has become of the Alkmaarians? This whole land is nothing but ashes! ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Allurea \nIt seems we are seeing some kind of necromancy at work. Perhaps an adept of the magic arts has strayed from the path and taken up black magic.\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Scout \nBut how are we to reach the High Priest now?\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Acquisitor Tauroneas \nThere must be a way. Before we go to their rescue, we have to find out what is going on here. We do not know how far this evil will spread, and we cannot march knowing that someone is working black magic behind our backs.\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "017 Vinusi",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0011",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Whew, at least we are rid of some of these walking dead. But there is not a necromancer in sight... So who is behind this?",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0011",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Allurea \nThis is no time to look for answers. We have to reach the High Priest somehow. Search this city, and be quick about it. The stench is unbearable.\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0011",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Limtus \nGot it! There's a key lying here.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0011",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Allurea \nLet us hope it opens the entrance. It could just as well be the key to the city gates.\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "018 Kryjowka nie-їycia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Acquisitor Tauroneas \nAnd what good did it do our brothers to run? They went looking for a better tomorrow and walked straight into the heart of black magic.\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "What makes you think that other elves came this way?",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Acquisitor Tauroneas \nThe look of this building. Elves must have lived here once. This dead tree used to take one's breath away with its majesty, and now... it is an abomination. What loathsome things these madmen create!\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "019 Otwarcie gуr",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Here! There is a hole in this rock. Perhaps this is where the key goes?",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "The ways to open a passage grow stranger and stranger... Well, never mind. Let us go and learn the truth about our God.",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "020 Rozmowa z Ashganem",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Allurea \nHigh Priest, how good it is to see you! Thank goodness you have come to no harm. Something strange has befallen your people. They have been struck by some uncanny plague.\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Allurea \nWe would like to know whether there is any truth in the words of the demons, who claim that our God Gallean \"looks on from the corridor of nothingness.\"\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ashgan \nThey are right, my children. Gallean is no more. Wotan, the God of your erstwhile friends, the Mountain Clans, tore out Gallean's heart and hurled him straight into the sun.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ashgan \nVengeance must be taken upon the Clans, in the name of your God. But do not trouble yourselves. Our Lady will destroy the dwarves.\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Allurea \nSo it is true after all... And what of Solonielle? \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ashgan \nSolonielle? She is still with us, but she no longer bears that name. I would be glad, though, to acquaint you with what she has become.\r \n",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ashgan \nBut first...\r \n",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ashgan \nKnow who stands before you! I am Ashgan, guardian of the heart of the Undead Hordes. Your goddess, lately Solonielle and now Mortis, Lady Death, has commanded me to take charge of the seat of her faithful servants!\r \n",
+      "SEQ_NUM": 7
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ashgan \nShall we get to know each other better, hm? Or perhaps you will join us? Together we will find Gallean and make him return to us!\r \n",
+      "SEQ_NUM": 8
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "021 Rozmowa z Ashganem",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Allurea \nYou! You vile creature! How could you!\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ashgan \nShe who was your Lady, and now is mine, gave new life to me and to thousands of Alkmaarians, so that we might do her will! Join us, and we will cause you no pain.\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Allurea \nNever! Whoever you are, you and your Lady, and even if your words are true, we will not yield to you!\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ashgan \nThen rise from your graves, children of Mortis!\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "022 Atak Szkieletu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0017",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "023 3 dni Po Ashganie",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Forest Elf \nBut... but tell me it isn't true! Gallean can't have died, Solonielle can't have left us! It's impossible!\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Forest Elf \nThey're only saying it to frighten us. Yes, that must be it... Ah... I wish I could believe that. \r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Allurea \nIf we can just free the oracle, we will learn the whole truth. I understand your fear, but we must not give in to worry. It will get us nowhere.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Acquisitor Tauroneas \nStop sniveling, elf! You must stand and fight, like the few others who are left!\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Sylph \nNo! Can you not see, Acquisitor, that forcing him to fight in this state will do more harm than good? I will take him back to the capital, and the other priestesses and I will try to ease his troubled mind.\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Acquisitor Tauroneas \nOh no! Out of the question! This is no time for rest! There are very few of us here, and we cannot afford losses!\r \n",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Acquisitor Tauroneas \nIf this goes on, we will all pass into oblivion! Without the queen and the oracle we are doomed! Can none of you grasp that?!\r \n",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Acquisitor Tauroneas \nDo you understand, elf, what that means?! Pull yourself together and fight! For your own good, and for the whole elven race. These times are not easy for me either, but I cannot afford to brood. Chin up!\r \n",
+      "SEQ_NUM": 7
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "024 Licznik po ashganie",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "025 Zabicie Czempiona Sz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0019",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Allurea \nI do not know what to think. On the one hand, even the undead priest confirms what the demons say. On the other... how can I take their word for it?\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0019",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Allurea \nPerhaps it is all a ploy to divide us, to make us believe that Gallean is dead, and to sow doubt that he hears us and guides us.\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0019",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Acquisitor Tauroneas \nIt was no accident that the oracle and the rulers were taken. With their great knowledge, they might have been able to reach our god. \r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0019",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Acquisitor Tauroneas \nWhatever the facts may be, we must find them and rescue them at any cost! Without them we are utterly lost.\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV001a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "026 u Maruderуw",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Renard, Servant of the Marauders \nJust as we thought! Steal one piece of merchandise, and the next comes to you of its own accord! A genius, that Master of mine, truly! Ahem... how may I be of service?\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Allurea \nSpare me your games. And do not pretend you know nothing. Rumors travel fast, certainly faster than you think.\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Renard, Servant of the Marauders \nMy dear elf, I have no idea what you mean. What rumors? Who is spreading them?\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Allurea \n*furious*\r \nThe ones that say quite plainly that you are to blame for the abduction of our leader, our queen and our oracle!\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Renard, Servant of the Marauders \nNow, why so hostile?\r \n*cries for help ring out*\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Allurea \nWell? Do you still not know what I mean? I know those voices! It is you who are holding our rulers!\r \n",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Renard, Servant of the Marauders \nSplendid! Then we have found their kin! If you think we commit some sort of atrocities here, you are gravely mistaken! We help careless travelers who have fallen, say, into the hands of demons, as in this very case.\r \n",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Renard, Servant of the Marauders \nIf not for us, who knows... you might be meeting the lady on the road right now, possessed, in the service of the demons.\r \n",
+      "SEQ_NUM": 7
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Gorand \nMaster, the torture tools are ready, and the table will be here soon. The horses are on their way!\r \n*claps a hand over his mouth as he notices Limtus and recognizes him*\r \n*Renard's face betrays confusion, anger and fear*\r \n",
+      "SEQ_NUM": 8
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV001b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "027 u Maruderуw",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV001b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Limtus \nHa! You again! And for the second time you have given your Master away! That little lie didn't live long!\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV001b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Renard, Servant of the Marauders \nGuards! Seize them! And get the mercenaries here too!\r \n*Renard flees into the city*\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV001c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "028 Atak strazy Maruderow",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV001d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "029 Atak Tytana",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV001e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "030 Zniewolenie Renarda",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV001e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "You are coming with us, scoundrel! You will answer for all your crimes, and you will tell us whom you serve, and why, and how, and for how much! This time you will not get away!",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV001e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Acquisitor Tauroneas \nLet us try to free those who are imprisoned in this city, but be ready for a fight as well. Limtus! Find our rulers and the oracle and set them free!\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV001f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "031 Zdobycie Nefarious",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV001f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Queen Taladrielle \nTauroneas! Allurea! We are so grateful to you! A little longer and they would have begun to torture us cruelly, like so many before us... The horrors we have seen...\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV001f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Queen Taladrielle \nRelease the oracle. I saw that even through the pain she managed to draw knowledge and visions of the future from the depths of her mind.\r",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV001f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Queen Taladrielle \n*seeing the dead dragon* \nPoor creature! It could have served us, but those barbarians had enslaved it utterly. Such a loss...\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV001f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Acquisitor Tauroneas \nThis time you will have a proper escort, and we will see you safely back to the capital. You must also hear what has happened. Limtus, free all the prisoners!\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0020",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "032 Ucieczka najemnikow",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0021",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "033 Ucieczka najemnikow",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0021",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Acquisitor Tauroneas \nAnd you are coming with us. You will answer for everything in our capital.",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272SI0000",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Ebhon's Shop",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272SI0000",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "How may I help you, stranger?",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0022",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "034 Zabicie Renarda",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0022",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Allurea \nWhat are you doing? Why did you kill him? He may have been our only chance to find out who these Marauders are!\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272SI0001",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Lergem's Shop",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272SI0001",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "I sell everything... for a price.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0023",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "035 Renard pod Stolica",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0023",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Renard \nAnd what will you do to me? Kill me? By all means, go ahead. But if you're bright enough, you'll see that a dead man won't breathe a word to you. Not that it matters. You'll get nothing out of me alive either!\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0023",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Limtus \nLet's see what you say to this!\r \n*Pours hot oil over Renard's legs*\r \nI doubt you'll be needing those legs anymore, not in working order anyway. But perhaps a bucket of hot oil has perked you up and put you in the mood to talk?\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0023",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Renard \n*screams and curses in pain*\r \nYou know nothing about proper torture! I won't tell you a word! I swore loyalty to my Master. The death of one of his men, even a painful one, makes no difference, but what I know could change far too much.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0023",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Sardas \nTorture him until he talks! Sooner or later his stubbornness will break.\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272SI0002",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Purthen's Camp",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272SI0002",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Are you in need of recruits?",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0024",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "036 7 dni po Renardzie",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0024",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Limtus \nMy lord, the prisoner has finally begun to talk.\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0024",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Sardas \nAnd what did he say? Is there any truth in it? Perhaps the pain has him ready to say anything, so long as we leave him be and kill him at last.\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0024",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Limtus \nI don't think so. He's already lied to us several times, with wild tales he thought we'd swallow. But we did learn a few things.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0024",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Limtus \nHe claims to serve a Master who has never told anyone his name, and he stuck to it through more torture. I thought it better to draw out something of more use than a name that means nothing.\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0024",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Limtus \nWord is, the Marauders have a great web of underlings in various parts of Nevendaar. They carry off creatures of every kind or, to put it more gently, lure them with the illusion of a better life, and in the end hire them out to anyone with the coin.\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0024",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Sardas \nAnd you came here to tell me what anyone could guess?! Ahh, the man is rotten to the core, but you have to grant these Marauders one thing: loyalty to their master. Kill him, and end his suffering. \r \n",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272SI0003",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Tralar's Shop",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272SI0003",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "My magic scrolls will help you in battle.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0025",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "038 Licznik dialogu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272SI0004",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Unhira's Tower",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272SI0004",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "I have some powerful new spells that might interest you.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272SI0005",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Werric's Market",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272SI0005",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "I sell everything... for the right price.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0026",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "037 wlacz licznik dialogu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272SI0006",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Thurin's Market",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272SI0006",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "I think I can be of some help to you.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0027",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "039 8dni po uwolnieniu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0027",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Queen Taladrielle \nHear me, all of you! Leave what you are doing. The Oracle has grave tidings to share.\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0027",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Oracle Sara \nMy dear ones, what happened not long ago is a blow straight to our hearts. None of the Gods are with us anymore, neither Gallean nor Solonielle. Wotan, the God of the Mountain Clans, killed Gallean and hurled him toward the Sun. \r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0027",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Oracle Sara \nSolonielle managed to save only his heart from the flames. When she understood what had happened, emptiness took hold of her. She could not bear to suffer alone, and in her thirst for vengeance she sent a terrible plague upon the people of Alkmaar. \r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0027",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Oracle Sara \nFrom their bodies rose the Undead Hordes, and the High Priest of Alkmaar was chosen as the guardian of her foul capital. Alas, everything you heard from Ashgan was true...\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0027",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Oracle Sara \nThe Mountain Clans and Wotan are to blame for it all, and to think that for so long we made common cause with them. If not for Wotan's anger and Gallean's death, the Undead would never have arisen.\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0027",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Oracle Sara \nThe conclusion is simple. You must deal the Clans a painful blow. \r \n",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0027",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Queen Taladrielle \nUmbolg guards the only way from this land into the heart of Nevendaar. It is a fine chance to strike that painful blow, and the only way to find our scattered elves. Our forces are still not great.\r \n",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0028",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "040 11 dni po uwolnieniu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0028",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Oracle Sara \nAcquisitor, what has become of my daughter, of Valerie? Is she...\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0028",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Acquisitor Tauroneas \nNo, no one killed her, at least not while she was still with us. Like many other elves, she lost faith that our mission could succeed.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0028",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Acquisitor Tauroneas \nMany also felt that no one was guiding them anymore, that Gallean was no longer among us. They decided to find him on their own. \r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0028",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Queen Taladrielle \nAnd with danger on every side... Why did you not stop them?\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0028",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Acquisitor Tauroneas \nDo you think I did not try, my lady? They do not heed me as they heed you. Many were frightened. No doubt they will come back to us when they see what a mistake they made.\r \n",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0028",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Queen Taladrielle \nI pray it is so, for scattered elves are easier to destroy. And now that the Hordes have risen and the Legions still attack, Nevendaar has become a deadly place.\r \n",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0028",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Queen Taladrielle \nDefeat Umbolg, and then we will try to gather the scattered elves once more.\r \n",
+      "SEQ_NUM": 7
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0029",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "041 2 dni po uwolnieniu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV002a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "042 Miasto paj№kуw",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV002a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Spider Queen \nYou will never enslave my spiders, accursed Marauders! My magic will live on even after I die, and you will regret what you have done, hahaha!\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV002a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "My lord, was this attack necessary? We have troubles enough already! We cannot allow our comrades to die for nothing!",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV002a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Grewyll, Elite Guard \nLook, over there! Spiders are crawling out of the lair!\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV002a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Acquisitor Tauroneas \nWell, let that bungler Grewyll and his friends die in the spiders' poisoned web. It will be the best punishment for failing to guard our rulers!\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV002a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "My lord, this is madness! Let us flee before it is too late!",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV002b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "043 Uwolnienie Grewylla",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV002b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Grewyll, are you all right?",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV002b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Grewyll \nThank you! Thank you, brothers! I don't know if I deserve such mercy. You're wonderful!\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV002b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Acquisitor, I insist that you give Grewyll a chance after all. We cannot afford losses! And those are your own words!",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV002b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Acquisitor Tauroneas \nLosses, losses... Ugh, so be it. But I warn you, I will be keeping a very close eye on you!\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV002c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "044 +1 do demonow",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Clans Wall",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV002d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "045 +1 do demonow",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0001",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Clans Wall",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV002e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "046 +1 do demonow",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0002",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Clans Tower",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV002f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "047 +1 do demonow",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0003",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Clans Tower",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0030",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "048 +1 do demonow",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0004",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0031",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "049zabicie trzech demonow",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0031",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "There are still many demons to deal with here. Our recent victory and our escape from the burning forests did not end their invasion.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0031",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Allurea \nWhat do you want from us, creatures of Hell?",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0031",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Demon \nWe want to free Nevendaar from the evil wrought by the envious Angels of the Highfather. It was their hand that bred in mankind the very thing you see in us.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0031",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Demon \nYour resistance only delays what will come regardless. Nevendaar will be cleansed of those who had a part in its corruption. The Highfather will answer for punishing the wrong Angel!\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0031",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Allurea \nUnheard of! A Demon, filled to the brim with hatred for all that lives, speaks of cleansing Nevendaar of evil! Madness!\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0031",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Acquisitor Tauroneas \nYou will not beguile us with cheap tricks! You marched into our forests without mercy, and you will remember their wrath for thousands of years to come!\r \n",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0005",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0032",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "050 Timoria",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0032",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Allurea \nAnd yet this infernal knight was once a servant of the Highfather. He did not have the good fortune to overcome the devil that possessed him. May the Highfather's light shine upon his soul.\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0032",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Acquisitor Tauroneas \nYou pity one who almost killed you? There was nothing human left in that demon! \r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0032",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Acquisitor Tauroneas \nIf there are any more demons here, get rid of them all! \r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0006",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Clans Landscape",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0033",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "051 Paіac",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0033",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Oracle Sara \nValerie! Daughter! Come here to me!\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0033",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Valerie \nMother! I thought they had killed you! When they took you... I was furious. It was the Acquisitor's fault! I couldn't forgive it!\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0033",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Valerie \nAnd I couldn't feel safe beside someone who can't properly protect the most important of the elves.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0033",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Oracle Sara \nEven so, you should not have done it. These are hard times for us all. I have forgiven the Acquisitor, and besides, he redeemed himself when he rescued us.\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0033",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Oracle Sara \nNo good comes of nursing anger. You will understand that one day, my little girl. Now come back to us, and we can be together again.\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0033",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Fabrice's Retainer \nPrincess Valerie, it is time for you to don the royal crown of the Highland Republic and wed the paladin Fabrice. The horses are ready. Let us set out!\r \n",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0033",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Oracle Sara \nSurely you do not mean to tell me that...\r \n*the deep sorrow in Valerie's eyes gives Sara her answer*\r \n",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0033",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Valerie \nI'm afraid so, Mother. The Republic gave me safety. Here, at last, I felt respected, and together with the Lamenting Star we will cleanse Nevendaar of evil. I will remember you, Mother!\r \n",
+      "SEQ_NUM": 7
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0033",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Oracle Sara \n*with tears in her eyes*\r \nMy little girl, nooo!\r \n",
+      "SEQ_NUM": 8
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0033",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Sardas \nOracle, there is nothing more we can do. We are not going to take her back by force! Better that she is in the hands of a friendly human kingdom than under torture among the Marauders.\r \n",
+      "SEQ_NUM": 9
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0007",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Clans Landscape",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0034",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "052 Posiadanie krolowej",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0008",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Clans Landscape",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0035",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "053 +1 do miasta klanow",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0009",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Clans Landscape",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0036",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "054Warownia(bez krolowej)",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0036",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Segeric \nYou vile traitors! We made a trade pact, we even stood by each other in battle, and now you stab us in the back?!\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0036",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Allurea \nWhat have you done?! We were supposed to rescue our rulers and the oracle, and here we are, murdering like the worst of barbarians!\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM000a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Clans Landscape",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0037",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "056 Brama 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0037",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Acquisitor Tauroneas \nWhere are you going?! These are Clan lands. We have no business here. We must deal with our troubles ourselves.\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0037",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Grewyll \n*in secret, to the other elves*\r \nWhat if we went in, slaughtered the Dwarves and took this castle?! Look at these riches! There's enough for all of us! And then we go our separate ways, far from the Acquisitor. Without the queen there's nothing for us here.\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM000b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Clans Landscape",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0038",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "057 Brama 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0038",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Acquisitor Tauroneas \nWhere are you going?! These are Clan lands. We have no business here. We must deal with our troubles ourselves.\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0038",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Grewyll \n*in secret, to the other elves*\r \nWhat if we went in, slaughtered the Dwarves and took this castle?! Look at these riches! There's enough for all of us! And then we go our separate ways, far from the Acquisitor. Without the queen there's nothing for us here.\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM000c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elven House",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0039",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "058 Brama na 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM000d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elven House",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV003a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "055 Warownia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV003a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Segeric \nYou vile traitors! We made a trade pact, we even stood by each other in battle, and now you stab us in the back?!\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV003a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Queen Taladrielle \nTraitors?! How dare you call us that, knowing what your God has done! It was not enough that Wotan killed Gallean for reasons known only to himself. Now Solonielle has left us too, and takes her revenge on Nevendaar by raising armies of corpses!\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV003a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Queen Taladrielle \nFor what you have done, the wrath of the forest awaits you! Now let Wotan watch his beloved dwarves depart this world!\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM000e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elf City",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV003b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "059 Przegrana",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM000f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elf City",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV003c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "060 Straznica klanow",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0010",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elf City",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV003d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "061 Straznica klanow",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV003d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Crossbowman \nAlarm! The elves have destroyed our watchtower! And in the distance I saw armies of demons as well!\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV003d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Demon \nThe End of Wotan has come! Oho! And what might elves be doing here?! Without their miserable little god? We really should thank Wotan, but we are only Demons, and noble deeds are not in our nature!\r \n",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0011",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elven House",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV003e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "062 Atak Demona",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0012",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elven House",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV003f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "063 Garothmuk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV003f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Warrior \nSage, run! Your life is worth more than mine, or the guards'! We will slow their attack!\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0013",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elven House",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0040",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "064 Garothmuk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0014",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elven House",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0041",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "065 Hemar Flaskbuckle",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0041",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Hemar Flaskbuckle \nThey will all avenge my death. The other Clans will hear of your crimes!\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0015",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Fall",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0042",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "066 Dzien 15",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0042",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Forest Elf \nO Gallean, why?! We were peaceful. We lived in our forests, we traded with the Clans and called them friends. What did we do to deserve such evil?\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0042",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Channeler \nAlas, the judgments of the Gods are beyond our knowing. They had their scores to settle, and we are the victims of their quarrels. Many of us will suffer, but Gallean will not allow it to end so. He will protect us!\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0042",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Forest Elf \nI wish I could believe the way you do, and talk about it so calmly. My peace and safety were taken from me in a single moment.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0042",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Forest Elf \nI can't sleep a wink, and every loud sound fills me with dread that the demons are coming. No one can live like this.\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0016",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Fall",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0043",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "067 Zabicie Umbolga",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0043",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mortis \nHow good it is to see that my children still worship me. I did not ask for help, and yet you offered it yourselves. Thanks to you, my army will conquer all of Nevendaar! One day I will thank you properly, hahaha!\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0017",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Fall",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0044",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "068 Wygrana",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0018",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0045",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "071 Warownia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0019",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0046",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "072 Warownia2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM001a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0047",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "073 Warownia3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM001b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0048",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "069 Renard",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM001c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0049",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "070 Renard licznik",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM001d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM001e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV004b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "074 Nie ma sojuszu Hordy",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV004c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "075 Nie ma sojuszu Klany",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0022",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Fall",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM002a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Blockade",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM002b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Blockade",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM002c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Blockade",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM002d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Blockade",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM002e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Bridge",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM002f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Bridge",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0030",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Tree House",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0032",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Building Remains",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0034",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Frozen Lake",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0036",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Stones",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0050",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Undead Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0051",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Undead Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0052",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Undead Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0053",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Undead Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM005b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Fountain",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM005c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM005d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM005e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM005f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0060",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0061",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0062",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0063",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0064",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0065",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0066",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0067",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0068",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Clans Statue",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0069",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Clans Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM006a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Clans Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM006b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Clans Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM006c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Clans Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM006d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Clans Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM006e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Old Tower",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM006f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Old Tower",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0070",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Mountain Clans House",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0071",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Mountain Clans House",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0072",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Homestead",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0073",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Homestead",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0076",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Building Remains",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0077",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Building Remains",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0079",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Impaled Skeleton",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM007a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Impaled Skeleton",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM007b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Impaled Skeleton",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM007c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Impaled Skeleton",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM007d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Impaled Skeleton",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM007e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Undead Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM007f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Skeleton",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0080",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Skeleton",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0081",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Impaled Skeleton",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0082",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Impaled Skeleton",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0083",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Impaled Skeleton",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0084",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Impaled Skeleton",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0085",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Impaled Skeleton",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0086",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Impaled Skeleton",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0087",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Impaled Skeleton",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0088",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Impaled Skeleton",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0089",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Impaled Skeleton",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM008a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ice",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM008b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ice",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM008c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ice",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM008d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ice",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM008e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ice",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM008f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ice",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0091",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ice",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0092",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ice",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0093",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Mountain",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0094",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seaweed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0095",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seaweed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0096",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Fall",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0097",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Gray Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0098",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Gray Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0099",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Walls",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM009a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Walls",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM009b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Walls",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM009c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Tower",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM009d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Tower",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM009e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM009f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00a0",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00a1",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Gray Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00a2",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Gray Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00a3",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Gray Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00a4",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Gray Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00a5",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Gray Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00a6",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Hordes Tower",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00a7",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Hordes Tower",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00a8",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00a9",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00aa",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Building Remains",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00ab",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Fall",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00ac",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elven House",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00ad",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elven House",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00ae",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elven Wall",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00af",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elven Tower",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00b0",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elven Wall",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00b1",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elven Tower",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00b2",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elven Wall",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00b3",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Fall",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00b4",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Gray Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00b5",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Gray Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00b6",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Gray Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00b7",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Gray Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00b8",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Gray Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00b9",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Gray Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00ba",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Gray Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00bb",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Gray Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00bc",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Gray Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00bd",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Gray Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00be",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Gray Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00bf",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Gray Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00c0",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Homestead",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00c1",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Walls",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00c2",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Walls",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00c3",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Walls",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00c4",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Walls",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00c5",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Tower",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00c6",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Tower",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00c7",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Tower",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00c8",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00c9",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00ca",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00cb",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00cc",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "(N) Hordes City",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00cd",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Blockade",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00ce",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Blockade",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00cf",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Blockade",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00d0",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Clans Wall",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00d1",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Clans Wall",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00d2",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Clans Tower",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00d3",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Clans Tower",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00d4",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Overgrown Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00d5",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Overgrown Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00d6",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00d7",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00d8",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00d9",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00da",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00db",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elven House",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00dc",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elven House",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00dd",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elven House",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00de",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elven House",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00df",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Skeleton",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00e0",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Skeleton",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00e1",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Skeleton",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00e2",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00e3",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00e4",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00e5",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "House",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00e6",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Bridge",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00e7",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Bridge",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00e8",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Bridge",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00e9",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Bridge",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00ea",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Bridge",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00eb",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00ec",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00ed",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00ee",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00ef",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00f0",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00f1",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00f2",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00f3",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00f4",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00f5",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00f6",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00f7",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00f8",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00f9",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00fa",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00fb",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00fc",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Clans Tower",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00fd",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "House",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00fe",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "House",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM00ff",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "House",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0100",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0101",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0102",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0103",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Cross",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0104",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Cross",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0105",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Cross",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0106",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Cross",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0107",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Cross",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0108",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Fountain",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0109",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seaweed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM010a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seaweed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM010b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seaweed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM010c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seaweed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM010d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seaweed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM010e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seaweed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM010f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seaweed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0110",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seaweed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0111",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seaweed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0112",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seaweed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0113",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seaweed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0114",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seaweed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0115",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seaweed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0116",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seaweed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0117",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seaweed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0118",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seaweed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0119",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seaweed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM011a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seaweed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM011b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seaweed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM011c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seaweed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM011d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seaweed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM011e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seaweed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM011f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seaweed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0120",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seaweed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0121",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seaweed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0122",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seaweed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0123",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Cross",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0124",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Cross",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0125",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Cross",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0126",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Wall",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0127",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Snowy Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0128",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Snowy Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0129",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Clans Wall",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM012a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Clans Wall",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM012b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Clans Tower",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM012c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Clans Tower",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM012d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Clans Tower",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM012e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "(N) Waterfall",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM012f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Pit",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0130",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Pit",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0131",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Pit",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0132",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Pit",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0133",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Pit",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0134",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Blockade (Mountain)",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0135",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Spider Lair",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272MM0136",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Clans Landscape",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272LO0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Bron Klany",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272LO0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gast",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272LO0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Miasto Hord",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272LO0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gory Hordy",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272LO0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Z Kluczem",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272LO0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Rozmowa z Ashganem",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272LO0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Szkielet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272LO0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Obr Ashgana1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272LO0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Obr Ashgana2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272LO0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Obr Ashgana3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272LO000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "U Maruderуw",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272LO000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Straz Maruderow",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272LO000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Straz Maruderow2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272LO000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ucieczka najemnikow",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272LO000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ucieczka najemnikow znika",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272LO000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Pod Stolica elfow",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272LO0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Renard",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272LO0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Grewyll",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272LO0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Paj№k",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272LO0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Brama1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272LO0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Brama2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272LO0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Demon1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272RU0000",
+      "ID_STRING": "TITLE",
+      "TEXT": "Bear",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272LO0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Demon2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272RU0001",
+      "ID_STRING": "TITLE",
+      "TEXT": "Clans Watchtower",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272LO0017",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Demon3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272RU0002",
+      "ID_STRING": "TITLE",
+      "TEXT": "Lair",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272LO0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Teren Legionow",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272RU0003",
+      "ID_STRING": "TITLE",
+      "TEXT": "Ssysol",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272LO0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kusznik",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272RU0004",
+      "ID_STRING": "TITLE",
+      "TEXT": "Old Tumulus",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272LO001a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Stolica kLany",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272RU0005",
+      "ID_STRING": "TITLE",
+      "TEXT": "Hideout of the Undead",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272LO001b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Calderic",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272RU0006",
+      "ID_STRING": "TITLE",
+      "TEXT": "Haunted Halls",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272LO001c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Teren Hord",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272RU0007",
+      "ID_STRING": "TITLE",
+      "TEXT": "Ruined Tower",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272LO001d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Horda1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272RU0008",
+      "ID_STRING": "TITLE",
+      "TEXT": "Library",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272LO001e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Horda2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272RU0009",
+      "ID_STRING": "TITLE",
+      "TEXT": "Haunted Tower",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272LO001f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Horda3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272RU000a",
+      "ID_STRING": "TITLE",
+      "TEXT": "Hideout",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272LO0020",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Znikaja Hordy",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272RU000b",
+      "ID_STRING": "TITLE",
+      "TEXT": "Hideout",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272LO0021",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Czar Vinusi",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272FT0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Moderic Fortress",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272FT0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Alzonia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272FT0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gallamyr",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272FT0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Garothmuk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272FT0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vinusi",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272FT0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Indrus Keep",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272FT0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Timoria",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272FT0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kenoshann",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272FT0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Nefarious Castle",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272FT000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gerbenius's Palace",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV000c",
+      "ID_STRING": "OBJECT_TXT",
+      "TEXT": "Go north.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0010",
+      "ID_STRING": "OBJECT_TXT",
+      "TEXT": "Search the city and find the way to the High Priest of Alkmaar.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0019",
+      "ID_STRING": "OBJECT_TXT",
+      "TEXT": "Rescue the Queen, the Leader and the Oracle.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0027",
+      "ID_STRING": "OBJECT_TXT",
+      "TEXT": "Destroy Umbolg.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S272SC0000",
+      "ID_OBJECT": "S272EV0029",
+      "ID_STRING": "OBJECT_TXT",
+      "TEXT": "Await further instructions from Oracle Sara.",
+      "SEQ_NUM": 0
+    }
+  ]
+}

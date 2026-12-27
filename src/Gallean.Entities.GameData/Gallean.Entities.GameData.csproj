@@ -1,26 +1,26 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <_GameDataDirectory>Common</_GameDataDirectory>
-    <_GameDataArchiveName>Common.galleandata</_GameDataArchiveName>
-    <_GameDataArchivePath>$(MSBuildProjectDirectory)\$(BaseIntermediateOutputPath)$(_GameDataArchiveName)</_GameDataArchivePath>
-    <_GameDataFileListPath>$(MSBuildProjectDirectory)\$(BaseIntermediateOutputPath)$(_GameDataArchiveName).files</_GameDataFileListPath>
+    <EnableDefaultNoneItems>false</EnableDefaultNoneItems>
+    <_GameDataArchiveDirectory>$(MSBuildProjectDirectory)\$(BaseIntermediateOutputPath)</_GameDataArchiveDirectory>
   </PropertyGroup>
 
   <ItemGroup>
-    <None Remove="$(_GameDataDirectory)\**" />
-    <_GameDataFile Include="$(_GameDataDirectory)\**\*.*" />
-    <Content Include="$(_GameDataArchivePath)" Link="$(_GameDataArchiveName)" CopyToOutputDirectory="PreserveNewest" />
+    <_GameDataDirectory Include="Common;DziejeNevendaar;Mns" />
+    <Content Include="@(_GameDataDirectory->'$(_GameDataArchiveDirectory)%(Identity).galleandata')" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <Target Name="WriteGameDataFileList">
-    <WriteLinesToFile File="$(_GameDataFileListPath)" Lines="@(_GameDataFile)" Overwrite="true" WriteOnlyWhenDifferent="true" />
+    <ItemGroup>
+      <_GameDataFile Include="%(_GameDataDirectory.Identity)\**\*.*" ArchivePath="$(_GameDataArchiveDirectory)%(_GameDataDirectory.Identity).galleandata" SourceDirectory="%(_GameDataDirectory.Identity)" />
+    </ItemGroup>
+    <WriteLinesToFile File="%(_GameDataFile.ArchivePath).files" Lines="@(_GameDataFile)" Overwrite="true" WriteOnlyWhenDifferent="true" />
   </Target>
 
-  <Target Name="PackGameData" BeforeTargets="AssignTargetPaths" DependsOnTargets="WriteGameDataFileList" Inputs="@(_GameDataFile);$(_GameDataFileListPath)" Outputs="$(_GameDataArchivePath)">
-    <ZipDirectory SourceDirectory="$(_GameDataDirectory)" DestinationFile="$(_GameDataArchivePath)" Overwrite="true" />
+  <Target Name="PackGameData" BeforeTargets="AssignTargetPaths" DependsOnTargets="WriteGameDataFileList" Inputs="@(_GameDataFile);%(_GameDataFile.ArchivePath).files" Outputs="%(_GameDataFile.ArchivePath)">
+    <ZipDirectory SourceDirectory="%(_GameDataFile.SourceDirectory)" DestinationFile="%(_GameDataFile.ArchivePath)" Overwrite="true" />
     <ItemGroup>
-      <FileWrites Include="$(_GameDataArchivePath);$(_GameDataFileListPath)" />
+      <FileWrites Include="%(_GameDataFile.ArchivePath);%(_GameDataFile.ArchivePath).files" />
     </ItemGroup>
   </Target>
 

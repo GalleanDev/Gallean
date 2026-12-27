@@ -1,0 +1,29 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "BELONGS_TO": "G001UM0092",
+      "MODIF_ID": "g201um0091",
+      "TYPE": "All",
+      "CONDITIONS": [
+        {
+          "TYPE": "Hitpoints",
+          "COMPARE": "Greater",
+          "VALUE": 0
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "G001UM0091",
+      "MODIF_ID": "g201um0092",
+      "TYPE": "All",
+      "CONDITIONS": [
+        {
+          "TYPE": "Hitpoints",
+          "COMPARE": "Greater",
+          "VALUE": 0
+        }
+      ]
+    }
+  ]
+}

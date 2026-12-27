@@ -1,0 +1,1286 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104LO0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zdarzenie 7",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104LO0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zdarzenie 9",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104LO0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Prymitywny olbrzym",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104LO0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Nadejście prym",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104LO0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Olbrzymy T35",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104LO0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "T1 Asteroth",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104LO0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "T1 Asteroth 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104LO0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Anioł Bethrezena",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104LO0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ziemie nieumarłych",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104LO0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Pułapka nieumarłych",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104LO000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Okultysta",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104RU0000",
+      "ID_STRING": "TITLE",
+      "TEXT": "Zrujnowana wieża",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104RU0001",
+      "ID_STRING": "TITLE",
+      "TEXT": "Stara chata",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104RU0002",
+      "ID_STRING": "TITLE",
+      "TEXT": "Wieża",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104RU0003",
+      "ID_STRING": "TITLE",
+      "TEXT": "Kryjówka",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104RU0004",
+      "ID_STRING": "TITLE",
+      "TEXT": "Opuszczona świątynia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104RU0005",
+      "ID_STRING": "TITLE",
+      "TEXT": "Zrujnowana wieża",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104RU0006",
+      "ID_STRING": "TITLE",
+      "TEXT": "Nawiedzona Wieża",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104FT0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ikvannir",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104FT0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Viizack",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104FT0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Runokieł",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104FT0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dwór Tunnsena",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104FT0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mallorin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104FT0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Stollgeth",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104FT0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Shrrakha",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104FT0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Sullonia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104FT0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Davonnin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104TM0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Grunnen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104TM0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Alderic",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104TM0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Woterim",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104TM0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Prymitywny olbrzym",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104TM0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Anioł",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104TM0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Onyksowy gargulec",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Renard",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lofemyr",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Eraric",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104PL0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Weroc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104PL0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "W czasach młodości ten wielki władca stanął samotnie przeciw wojsku piekieł i pokonał je zapieczętowując bramy, które je wypluwały. Następnie objął suwerenną władzę nad swoim królestwem.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104PL0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Baal",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104PL0001",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Jego imieniem straszy się dzieci. Ten pan piekieł słynie ze swej krwiożerczości. Mówi się, że kiedyś, w czasie bankietu wdanego przez Bethrezena z okazji zwycięstwa nad królestwem światłości, pożarł tysiąc niewolników.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104PL0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Segeric",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104PL0002",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Najwyższy z władców krasnoludów, znany jest ze swej zaciętości w bitwie i odwagi w obliczu niesprzyjających okoliczności. Kiedyś przez siedem dni i nocy walczył z wielkim smokiem ARFURUZONEM, by wreszcie go pokonać.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104PL0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gracz neutralny",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104PL0004",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Gracz neutralny",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN0055",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zbir",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN0058",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wódz zbirów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN0060",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Chłop",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN0079",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Cagneric",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN007e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Asteroth",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN0083",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Widmo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN0085",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombi",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN0088",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Czempion szkieletów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN009b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombi",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN009d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombi",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN00a0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombi",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN00a3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombi",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN00aa",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wilk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN00b4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Czempion orków",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN00b5",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ogr",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN00b6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN00c0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN00c6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wilk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN00c7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Tytan",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN00e5",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Anioł",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN0114",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Widmo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN0116",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombi",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN0118",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Smok zagłady",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN011d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Smok śmierci",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN011e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lisz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN0121",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wampir",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN0125",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Czempion szkieletów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN0132",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wilk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN0155",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombi",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN015d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN0177",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombi",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN017d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Nekromanta",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN0187",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN0194",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN019e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Anioł",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN01a0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Anioł",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN01ac",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombi",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN01b1",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN01bd",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN01c0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN01c3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ogr",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN01c8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN01cf",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Czempion orków",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN01d2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wilk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN01d4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wilk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN01d6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wilk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN01dd",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wilk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN01e3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ogr",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN01e9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN01ec",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ukkhenga",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN01ef",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Prymitywny olbrzym",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN01f2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Prymitywny olbrzym",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN01f4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Prymitywny olbrzym",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN01f6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Prymitywny olbrzym",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN01f8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN01fb",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN0207",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Anioł",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN0221",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Okultysta",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Miasto Tunnsen - tekst",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Przodek \n\"Jak to możliwe... Tunsen... Tunsen Potężny poległ... Cóż to za nieczysta magia?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Miasto Mallorin - tekst",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Druidka \n\"Drzewo przodków przepowiedziało twój upadek... Niech Wotan ześle na ciebie siedem wichrów!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Miasto Sullonia - tekst",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Doradca \n\"Miasto Sullonia jest nasze, panie!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Miasto Davinnin - tekst",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Włócznik\n\"Po co ta przemoc! Czego szuka wasz lud?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Miasto Stollgeth - tekst",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Doradca \n\"W górach na północy słychać echo głosów olbrzymów... Muszą być naprawdę potężne!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Asteroth zabity",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Czarnoksiężnik \n\"Panie! Asteroth umknął do jednego z piekielnych planów zanim został zabity. Żyje gdzieś tam...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Asteroth T25",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Asteroth \n\"Nie jesteś mym prawdziwym panem! Sam zadbam o swój los... Skoro już uwolniłem się z pułapki zastawionej przez Klany, nikt nie oprze się mej władzy!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Czarownica \n\"Asteroth wyrwał się spod kontroli! Nie damy mu rady! Uciekajmy!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Asteroth T30",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Bethrezen \n\"Nie jesteś jeszcze gotów samemu objąć władzy! Pokłoń mi się, głupcze! Jestem twym panem...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Asteroth \n\"Tak, mistrzu Bethrezenie... Błagam o wybaczenie! Twa siła mnie zniewala!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Bethrezen \n\"Nie obawiaj się! Ja władam tą bestią! Zostanie ukarany za swe czyny...\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wygraj Misję",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Arcyczart\n\"Zabezpieczyliśmy północną granicę, panie! Te ziemie są nasze!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Przejście olbrzymów T35",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Antypaladyn\n\"Olbrzymy znalazły przejście przez góry! Strzeżmy się, panie, uderzą na nas!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Posiłki T40",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Książe \n\"Z północy nadciągają posiłki Górskich Klanów! Strzeżcie się, przybywa z nimi wielki bohater imieniem Grunnen, który brał przed dziesięcioma laty udział w Pierwszych Wielkich Wojnach!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Prymitywny olbrzym",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Doradca\r\"Strzeż się, panie. W tej okolicy zaginęło wielu zwiadowców. Ktoś musiał ich zgładzić, parwdopodobnie nieumarli... Musimy poruszać się bardzo ostrożnie...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Książe \n\"Panie! Z południa nadciągają olbrzymy!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Nadejście prym",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wiadomość T1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Bethrezen \n\"Musimy umocnić naszą pozycję na tych terenach... Rozesłać demony!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Asteroth \n\"Tak, mistrzu Bethrezenie...\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Asteroth \n\"Kohorty! Aby objąć władzę nad tymi ziemiami, musimy zdobyć miasta Sullonia, Dwór Tunnsena i Mallorin. Naprzód!\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wiadomość T6",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0011",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Opętany\n\"Panie, sprzymierzeni wysłali do nas posła!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0011",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Czcigodny wojownik \n\"Zapłacicie za swe zbrodnie, demony! Zebraliśmy siły, których nigdy nie pokonacie! Wróćcie do ognistych otchłani, z których przybyliście...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0011",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Asteroth \n\"Ha ha ha! Nie zadzierajcie z nami, półludzie! Nic z tego... Stoicie nam na drodze do celu, więc odstąpcie lub gińcie!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Anioły T30",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Książe \n\"Strzeż się, panie! Wszechojciec pomaga Imperium, w pobliżu stolicy widziano potężne światło...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wiadomość T1-1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Asteroth \n\"Co takiego?! O czym ty mówisz? Bethrezen jest teraz wśród nas!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Bethrezen \n\"Kohorty, tracimy cenny czas! Zgładzić zdrajcę... \"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Asteroth \n\"Tak, mistrzu! Zostanie zgładzony!\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wiadomość T1-2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Onyksowy gargulec\n\"Zapłacicie za swą zdradę... Klnę się na Bethrezena!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0017",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wiadomość T14",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Czcigodny wojownik \n\"Dlaczego wciąż usiłujecie nas zniszczyć? Nasze połączone siły będą nie do pokonania...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Bethrezen \n\"Wkrótce twe ciało spłonie w naszym wiecznym ogniu, śmiertelniku...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Czcigodny wojownik \n\"Może i jesteśmy z krwi i ciała, ale wygnamy was z tego śmiertelnego królestwa...\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Bethrezen \n\"A jakże miałbyś mnie powstrzymać? Przecież już jesteś martwy...\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zatrzymaj przyb prym",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Doradca \n\"Król olbrzymów został pokonany, panie! Od tej chwili olbrzymy już na zawsze będą się lękać naszego gniewu!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ziemie nieumarłych",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0019",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Doradca \n\"Cały czas nieumarli... Są wszędzie! Czego od nas chcą? Czego szuka ich przeklęta bogini Mortis?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV001a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Pułapka nieumarłych",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Koszmar \n\"Daj nam chłopca! Moritsss przysssłała nasss po niego...\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Demonolog \n\"Chłopiec! Czego chcą od niego nieumarli? Ścigacie nas tyle czasu, by odebrać nam wodza? To szaleństwo, nie pokonacie go...\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Koszmar \n\"Potrzebujemy tego małego chłopca. On nam wyssstarczy! A czy wy jesssteście gotowi ssstracić życie w jego obronie, czy wolicie się ratować?!\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV001b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wiadomość T45",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV001b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Bethrezen \n\"Naprzód, demony! Nasze siły słabną przez te niepotrzebne potyczki... Zniszczyć ich raz na zawsze!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN028f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Rollon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV001c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Przymierze",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV001d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ruch Cloderica",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV001e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Cagneric T15",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV001f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Okultysta",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV001f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Okultysta \n\"Czy niczego się nie nauczyliście? Wasza nieczysta krew zrosi te bitewne pola!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0020",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wiadomość T8",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0020",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Okultysta \n\"Wystarczająco długo się nam wymykałeś, synu demonów... Nie spoczniemy, póki cię nie dopadniemy!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0020",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Asteroth \n\"Nim tkniesz Bethrezena, będziesz miał ze mną do czynienia...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104EV0020",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Okultysta \n\"Przyjdzie pora i na was... Nasz władca zniszczy was wszystkich!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104SI0000",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Sklep Tralara",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104SI0000",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Sprzedam wszystko, co posiadam.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN0296",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leif",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104SI0001",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Sklep Lergema",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104SI0001",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Sprzedam wszystko, co posiadam.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104SI0002",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Sklep Kilgena",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104SI0002",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Moje towary są najlepsze w całym królestwie.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104SI0003",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Wieża Unhiry",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104SI0003",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Mam kilka potężnych czarów, które mogą cię zainteresować.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN02c7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Bertin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S104SC0000",
+      "ID_OBJECT": "S104UN02d8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leif",
+      "SEQ_NUM": 0
+    }
+  ]
+}

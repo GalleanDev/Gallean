@@ -324,4 +324,35 @@ public sealed class GameLoaderTests
 
         Assert.That(FormatMods(gameLoaders), Is.EqualTo(["Original game", "renegades | Renegades | 1.2"]));
     }
+
+    [Test]
+    public void LoadDefaultTest()
+    {
+        IReadOnlyList<GameLoader> gameLoaders = GameLoader.LoadDefault(new RandomProvider(0), NullLog.Instance);
+
+        Assert.That(FormatMods(gameLoaders), Is.EqualTo(["Original game", "dzieje-nevendaar | Dzieje Nevendaar - Zwiastun Mroku | 4.9", "mns | MNS | 1.44a"]));
+
+        (IReadOnlyList<GameCampaign> dziejeCampaigns, _, _, _) = gameLoaders[1].LoadCampaigns(Language.English);
+        (IReadOnlyList<GameCampaign> mnsCampaigns, _, _, _) = gameLoaders[2].LoadCampaigns(Language.English);
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(FormatCampaigns(dziejeCampaigns), Is.EqualTo([
+                "C000CC0201 | Song of the Starless Night | S263SC0000, S264SC0000, S265SC0000, S266SC0000",
+                "C000CC0202 | Relics of Mortis | S267SC0000, S268SC0000, S269SC0000, S270SC0000",
+                "C000CC0203 | Saga of the Sacred Lands | S271SC0000, S272SC0000, S273SC0000, S274SC0000"
+            ]));
+            Assert.That(FormatCampaigns(mnsCampaigns), Is.EqualTo([
+                "C000CC0002 | Disciples II - Dark Prophecy campaign | S107SC0000, S108SC0000, S095SC0000, S096SC0000, S097SC0000, S098SC0000, S099SC0000",
+                "C000CC0003 | Disciples II - Dark Prophecy campaign | S116SC0000, S117SC0000, S118SC0000, S119SC0000, S120SC0000, S121SC0000, S122SC0000",
+                "C000CC0004 | Disciples II - Dark Prophecy campaign | S100SC0000, S101SC0000, S102SC0000, S103SC0000, S104SC0000, S105SC0000, S106SC0000",
+                "C000CC0005 | Disciples II - Dark Prophecy campaign | S109SC0000, S110SC0000, S111SC0000, S112SC0000, S113SC0000, S114SC0000, S115SC0000",
+                "C000CC0006 | Disciples II - Elven Alliance campaign | S135SC0000, S136SC0000, S137SC0000, S138SC0000, S139SC0000, S140SC0000, S141SC0000, S142SC0000",
+                "C000CC0012 | Disciples II - Guardians of the Light campaign | S123SC0000, S124SC0000, S125SC0000",
+                "C000CC0013 | Disciples II - Guardians of the Light campaign | S129SC0000, S130SC0000, S131SC0000",
+                "C000CC0014 | Disciples II - Servants of the Dark campaign | S126SC0000, S127SC0000, S128SC0000",
+                "C000CC0015 | Disciples II - Servants of the Dark campaign | S132SC0000, S133SC0000, S134SC0000"
+            ]));
+        }
+    }
 }

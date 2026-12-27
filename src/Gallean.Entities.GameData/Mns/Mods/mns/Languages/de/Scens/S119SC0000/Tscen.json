@@ -1,0 +1,1076 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0170",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Schläger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0172",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0173",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0176",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0179",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kaiserlicher Assassine",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN017b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Meisterschläger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN017e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN017f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0181",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0183",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "day 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Clanrat\r\"Wir stehen Euch zur Verfügung, Euer Hoheit. Als Ratgeber Demosthenes wissen wir, wie man das Reich regiert...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Yataa'Halli\r\"Das ist wahr, doch ich war auch hinter dem Thron nicht ohne Einfluss. Nun bin ich Königin. Ich weiß, dass wir nur wenige sind, und dass uns Wotan nicht beschützen kann - die Runen sind im Großen Krieg verloren gegangen.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wissenshüter\n\"Die Runen sind nicht nur verschollen, sondern auch geschwächt! Wir wissen nicht, warum. Wir müssen den Rest der Runen finden! Und dann müssen wir bei unserem Gott Rat holen, bei ihm, den wir seit dem Großen Krieg vergessen haben!",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Yataa' Halli\r\"Seit dem Krieg haben wir nichts mehr von der Clansstadt Grauhelm gehört. Nehmt erneut mit ihr Verbindung auf, damit wir unser Reich ausweiten können! Ich will die Runen wieder vereinen, damit wir Wotan wieder angemessen verehren können.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Yataa'Halli\r\"Und weiter. Wir müssen diesen Krieg mit dem Imperium beenden. Ich habe einen Boten ausgeschickt, um das Imperium um Frieden zu bitten. Im Gegensatz zu meinem Vater plane ich ein Bündnis mit dem Imperium.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "e enter greyhelm",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Pionier\r\"Endlich Hilfe! Wir waren seit dem Großen Krieg nicht mehr in der Lage, den König zu erreichen. eine Lawine blockierte das Tal. Jahrelang haben wir geschuftet, um den Weg freizuräumen, aber ihr habt uns jetzt zuerst erreicht!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Zwerg\r\"Was geschieht hier? Ich höre ...Kriegslärm!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Pionier\r\"Ja! Ihr müsst helfen, unsere Truppen können den Unholden nicht länger widerstehen! Sie greifen uns mit mächtigenZaubern an. Unsere Truppen stehen Euch zur Verfügung, denn wir haben niemanden, der uns führen könnte!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Szenario gewinnen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Yataa'Halli\r\"Clanleute, die Nation ist wieder geeint. Es ist 10 lange Jahre her, dass alle Großen Clans an einer Ratsversammlung teilgenommen haben. Damit schließt sich ein Kapitel unserer Geschichte, und ein neues, glücklicheres kann beginnen!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wissenshüter\r\"Und mehr noch, nun, da die Clans im Besitz aller 12 Runen sind, müssen wir Wotan mit einer besonderen Zeremonie ehren. Wir haben in den Wirren der letzten Jahre den Dienst an unserem Gottviel zu lange vernachlässigt.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Yataa'Halli\r\"Wir werden dieses Unrecht wieder gut machen! Lass uns feiern!\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "e cast greyhelm mess",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Alchimist \n\"Woher weht dieser böse Wind?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wissenshüter\n\"Das ist kein einfacher Wind, mein Sohn! Das ist die Magie der Clanzauber! Wer hat sie nur gezaubert?\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "e why greyhelm",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wächter des Königs\r\"Warum seid ihr angegriffen worden? Habt ihr sie irgendwie bedroht?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Pionier\r\"Wir kennen den Grund für diese Belagerung nicht. Im Morgengrauen vor drei Tagen kamen die ersten Feinde zu den Ruinen im Norden. Seitdem greifen sie uns ohne Unterlass an. Sie sind geradezu versessen, uns zu vernichten!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "e cast greyhelm 3 mess",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wissenshüter\n\"Wer zieht diesen Sturm auf uns? Wer befehligt das Wetter mit den Zaubern der Clans?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Grauhelm besitzen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0011",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Zwerg\r\"Die Krieger sagten us, dass wir die Rune auf einem Steinaltar finden würden.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Likos plündern",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wächter des Königs\r\"Das ist Siebendämmerung, einst eine Clansstadt, doch jetzt nur noch ein Trümmerhaufen. Es scheint, dass die Krieger kürzlich hierher gezogen sind.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wissenshüter\r\"Seht nur, Braggis Schlachtenrune ist imemr noch da. Glaubt man diesen Pergamenten, so waren unsere Feinde gerade dabei, die Geheimnisse der Runenschrift zu enträtseln. Zum Glück konnten sie nur einige sehr einfache Zauber entschlüsseln.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Alchimist\r\"Nun, wir sind jetzt im Besitz von Braggis Schlachtenrune! In Elevil sind uns auch menschliche Magier begegnet, die die Weisheit der Runen suchen. Es ist fürwahr ein Segen, dass die Clans jetzt alle Runen besitzen!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wächter des Königs\n\"Yataa'Halli wird hoch erfreut sein. Architekt, begebt euch zur Hauptstadt und bringt Yataa'Halli die freudige Botschaft! Wir kommen nach, nachdem wir den Bewohnern von Grauhelm geholfen haben, ihre Stadt wieder aufzubauen.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wächter des Köngs\n\"Doch wer sind diese Männer? Vielleicht hatte Morok in Bezug auf das Imperium doch recht?",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "e close to likos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Zauberer\r\"Unsere Arbeit hier ist noch nicht getan. Ihr müsst warten! Solch mächtigen Zaubern könnt Ihr nicht entgehen, Zwerge!",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "own asmara",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Zwerg\r\"Hrmpf! Diese Halunken plündern seit Jahrzehnten die Umgebung. Es wird Zeit, dass sie jemand aufhält!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0017",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "e dangerous waters",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Pionier\r\"Vorsicht, mein Lehnsherr! Die Knochen größerer Beute als wir liegen hier im Wasser!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Zwerg \n\"Ja, aber in diesen Wassern sind auch Schätze verborgen! Die Ladungen vieler Schiffe sind hier untergegangen.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "das Versteck der Diebe plündern",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wächter des Königs\r\"Welch Reichtümer! Dieser Männer haben so manchen Reisenden überfallen.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Bellia plündern",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0019",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wissenshüter\r\"Ah! Der geheimnisvolle Schädelreif der Drachen! Ich erkenne die Schädelinsignien an seiner Seite wieder. Wer immer den Reif trägt, kann sich seines Schutzes gewiss sein.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV001a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Aragnok plündern",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Zwerg\r\"Bah! An diesem muffigen Ort kann man ja nicht mal atmen! Ideal für Grünhäute. Sie haben ja auch irgendwie keine Besitztümer. Obwohl, diese Schriftrolle - ich frage mich, ob sie von Nutzen sein könnte? Die Schrift darauf schaut sehr böse aus!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV001d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "e cast greyhelm3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV001e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zauberer tot",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119SI0000",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Vidal's Turm",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119SI0000",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Ich denke, meine magische Bibliothek kann Euch behilflich sein.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119SI0002",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Furren's Laden",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119SI0002",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Wie kann ich Euch helfen, Fremder?",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119LO0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "greyhelm1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119LO0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "greyhelm2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119LO0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "enter greyhelm",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119LO0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "enter greyhelm2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119LO0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "In der Nähe des Zauberers Likos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119LO0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "in likos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119LO0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gefährliche Gewässer",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119LO000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Nebel über Grauhelm lichten",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119LO000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Yataa'Halli",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119LO000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "cap 3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119LO000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "wizard retreats",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119LO000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "greyhelm 3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119RU0000",
+      "ID_STRING": "TITLE",
+      "TEXT": "Aragnoc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119RU0001",
+      "ID_STRING": "TITLE",
+      "TEXT": "Bellia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119RU0004",
+      "ID_STRING": "TITLE",
+      "TEXT": "Versteck der Diebe",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119RU0005",
+      "ID_STRING": "TITLE",
+      "TEXT": "Sevendusk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119FT0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Felsenburg",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119FT0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Feste Izmira",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119FT0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Khazan Feste",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119FT0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Asmara",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119FT0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Grauhelm",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119SR000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Likos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119TM0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Calderic",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119TM0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Marileif",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119TM0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Segeric",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119TM0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Brodulf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119TM0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Prinzessin Yataa' Halli",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Athaloc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dragog",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Speerträger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Speerträger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119PL0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Neutrale Gruppe",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119PL0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Keine Volksbeschreibung",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Speerträger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN001b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Speerträger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119PL0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Golgah",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119PL0009",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Als oberste der Zwergenfürsten ist sie für ihre Stärke im Kampf und ihre Tapferkeit angesichts schlechter Chancen bekannt. Einst kämpfte sie sieben Tage und Nächte gegen den mächtigen Roten Drachen ARFURUZON, um ihn schließlich zu besiegen.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119PL000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ekrezem",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119PL000a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Jedes Kind erschaudert bei der Erwähnung dieses Namens. Dieser Höllenfürst ist für seinen Blutdurst bekannt, und es heißt, er hätte einmal 1000 Sklaven bei einem Bankett verschlungen, das Bethrezen nach einem Sieg über das Königreich des Lichts gab.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0029",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zauberer",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN002a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Schläger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN002c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Schläger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN002f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Schläger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN003b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Schläger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN003c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Schläger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN003d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Schläger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0054",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Barbarenhäuptling",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0059",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Titan",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN005c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Meisterschläger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0064",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Krake",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0065",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Krake",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0067",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Krake",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0068",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Krake",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0069",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Troll",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN006e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Speerträger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0073",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0076",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork-Champion",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0077",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN007d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Troll",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN007e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0083",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Oger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0084",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Krake",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0092",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Schläger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0099",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Grüner Drache",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN009a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Grüner Drache",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN009b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Alderic",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN009e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Segeric",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN00a2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Eraric",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN00a8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Balderic",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN00c0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Barbarenhäuptling",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN00c3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Barbarenhäuptling",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN00ce",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Meisterschläger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN00d8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Meisterschläger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN00df",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Schläger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN00e4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Schläger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN00e6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Schläger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN00f1",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Speerträger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN00f7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kaiserlicher Assassine",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN00fd",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Speerträger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0102",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork-Champion",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0108",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN010d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0113",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Oger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0114",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork-Champion",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0118",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN011c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN011e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0120",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork-Champion",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0122",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Troll",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0125",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN0128",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Meisterschläger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN013a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Schläger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119UN013e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Schläger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S119SC0000",
+      "ID_OBJECT": "S119EV0006",
+      "ID_STRING": "OBJECT_TXT",
+      "TEXT": "Vertreibt die Feinde aus den Ruinen nördlich von Grauhelm.",
+      "SEQ_NUM": 0
+    }
+  ]
+}

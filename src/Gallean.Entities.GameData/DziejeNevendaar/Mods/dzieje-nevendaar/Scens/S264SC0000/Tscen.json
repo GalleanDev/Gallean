@@ -1,0 +1,5080 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264TM0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Servant of Hell",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264TM0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Varnek the Traitor",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wolfgar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Baal",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zythaar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264PL0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Neutrals",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264PL0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "No race description",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264PL0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Rainon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264PL0001",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "In his youth, this mighty lord once stood fast against an army from hell and single-handedly defeated them by sealing the gateway that spew them. He then became sovereign of his realm.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264PL0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Xhmaah",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264PL0002",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Every child trembles at the hearing of this most infamous name. This lord of hell is known for her blood thirsts. It is said that she once ate 1000 slaves at a banquet given by Bethrezen for a victory against the kingdom of light.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264PL0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Pendjash",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264PL0003",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Known in her times as the mightiest of all adepts of the black art, this lord was slain by the inquisitor Vorgel who ended her reign of terror. She is now resurrected as an undead with the intention to subjugate every mortal to her will.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN0024",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Hill Giant",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN002a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Hill Giant",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN002d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc Champion",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN003d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Green Dragon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN006a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Thug",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN006e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Master Thug",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN0072",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skeleton Champion",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN0075",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kraken",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN0082",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Master Thug",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN0088",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Giant Black Spider",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN008a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Squire",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN008f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Thug",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN0093",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Master Thug",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN0094",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Master Thug",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN0099",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN009d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wolf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN009e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Thug",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN00a2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN00a4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dwarf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN00ab",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dwarf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN00ae",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Hill Giant",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN00b3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Athaulf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN00b6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Hill Giant",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN00b9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Rock Giant",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN00ba",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Crossbowman",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN00be",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dwarf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN00c4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN00c8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ogre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN00cc",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN00d1",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Titan",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN00d3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spearman",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN00d9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombie",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN00df",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Specter",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN00e5",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Doomdrake",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN00e6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Werewolf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN00ed",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Swamp Dragon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN00ee",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lizard Man",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN00f1",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lizard Man",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN00f5",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Master Thug",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN00fa",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc Champion",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN00fc",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Troll",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN00fe",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc Champion",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN0103",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN0105",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN0109",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Cyclops",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN010c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN0111",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Troll",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN0114",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc Champion",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN0119",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc Champion",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN0121",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ogre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN0122",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN0128",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc Champion",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN012b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Troll",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN012e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN0132",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kraken",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN0134",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mermaid",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN0139",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Titan",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN013d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spearman",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN0141",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Inquisitor",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN0146",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Titan",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN0149",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Bishop",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN014d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ogre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN014e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc Champion",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN0152",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Imperial Assassin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN0158",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wizard",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN015c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Titan",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN0160",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Inquisitor",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN0165",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN016a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc Champion",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN016c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Angel",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN016d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ogre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN0171",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN0173",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc Champion",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN0178",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Troll",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN017f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN0183",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wolf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN0186",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spearman",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN018b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Imperial Assassin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN018f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Deathdragon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN0191",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombie",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN0195",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Necromancer",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN0199",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mermaid",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN019c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ogre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN01a0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Elder Vampire",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN01a5",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skeleton Champion",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN01a9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zythaar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN01ad",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Troll",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN01b0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ogre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN01b4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skeleton Champion",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN01b6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Brown Bear",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN01b9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Troll",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN01bd",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Doomdrake",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN01c0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Troll",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN01c4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombie",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN01ca",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN01ce",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Primitive Giant",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN01d1",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Deathdragon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN01d4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skeleton",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN01db",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spearman",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN01dd",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Titan",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN01df",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Troll",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN01e5",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombie",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN01eb",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Deathdragon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN01f1",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Troll",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN01f3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc Champion",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264UN0200",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vampire",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "001 Dzien 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Narrator \nMist crawls low over the ground, heavy with the smell of iron. Roots of thorn slither out of the earth like vipers, coiling around stones and bones. Archduke Narghul stands on a hill where the black banners of the Legions rustle in the damp wind. ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Behind him, half in shadow, stand Morghel and Alserin - his advisors, each staring into the gloom ahead. At the foot of the hill two camps can already be seen, the cultists of chaos in one, the undead in the other, and over them both drifts the faint, bitter song of the thorns.",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Archduke Narghul \n*gazing at the crossroads, his voice cool and calm, hands clasped behind his back*\rThe thorns are growing faster than I expected. The obelisks must have cracked by now. Do you hear? The Abyss whispers louder than it did yesterday. It knows that we are near.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Morghel \n*clears his throat, his wings twitching, his eyes glinting red*\rNot just the Abyss, Narghul. This land remembers too. And it's not pleased. The obelisks... their seals have been here since the days when Hell was still crawling on all fours.",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Alserin \nDo not speak so, Morghel. What we feel here is no threat - it is a homecoming. The Mother of Thorns was here before anyone. She was banished by cowards who feared her power. Every thorn that rises now is a call to those who have not forgotten her.",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Archduke Narghul \n*turns his head slightly, measuring Alserin with a hard stare*\rYour fanatical faith will not change the facts, Alserin. The thorns make no distinction between worshipper and foe. They cut everyone alike.\r \n",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Morghel \nNarghul, what do you mean to do about the cultists who want to feed the thorns with blood, and the prophet of the Hordes who's said to know her true name? They're waiting for your command. And no doubt each side thinks it's the one you'll choose. Fools.\r \n",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Archduke Narghul \nBoth sides will pay, Morghel. The only question is which will pay later. And which we let the thorns tear apart first. For I do not intend to serve the Mother, nor her parasites. It is the thorns that will serve me.\r \n",
+      "SEQ_NUM": 7
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Alserin \n*softly, almost in a whisper, as if to herself, her fingers clenched so tightly around an amulet that blood runs from beneath her nails*\rPerhaps it is already too late, Archduke... Perhaps you already serve the thorns, and simply do not know it yet.\r \n",
+      "SEQ_NUM": 8
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "002 szopa",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Stone steps lead down into the earth beneath the black citadel of the Legions. The narrow passage reeks of damp, mold and blood. Torches cast a ruddy light on the cracked walls. Thieves have been hiding here for months, living on scraps and robbing the Legion's convoys. ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Archduke Narghul \n*looks around the passage, his step sure and his voice calm*\rThey did not think I would come here in person. A nest of rats beneath my own throne.\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Morghel \n*grimaces, touching a smear of blood on the wall*\rRats have been swarming under your throne for ages, Narghul. These ones just happened to be stupid enough to get caught.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Alserin \n*runs her hand over a spiked pillar, her eyes gleaming, her lips twisted in a smile*\rRats or not, their blood will feed the thorns. Everything rots faster underground.\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Archduke Narghul \n*stops before a heavy bolted door and lays his palm on the wood, hearing whispers behind it*\rThe Abyss says that they are afraid. Their fear tastes of rust. Open it.\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "003 spldrowanie",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Morghel \n*walks in slowly, eyeing the thieves with contempt*\rLook at them. Even now they think they have a choice.\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Alserin \n*follows Morghel in, kneels beside one of the wounded thieves, strokes his face with her nails*\rEveryone has a choice. The thorns, or the void.\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Archduke Narghul \n*stands over the nearest thief and looks him in the eye until the man turns his gaze away*\rChoice... is an illusion. You will die, and your bodies will feed this land. That will be the greatest service you ever do the Legions.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Narrator \nThe thief tries to scream, but the Legions are already raising their weapons. The silence of the hideout fills with the ring of steel and the rustle of thorns, squeezing through the cracks in the wall to drink the blood of the slain.",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "004 zrujnowana wieza",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Narrator \nThe air in the hideout is thick with torch smoke and the smell of blood. The body of the witch lies in a corner, and the thorns slowly wind around it, dragging it into the cracks. Morghel kicks one of the chests, smashes the lid and looks inside.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Alserin \n*comes closer, her face lit with sickly rapture, and touches the cloth as if it were holy*\rThis banner. The Mother's sign. Her worshippers have been here already. Even beneath your throne, Narghul.\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Archduke Narghul \n*takes the banner and slowly unfurls it, looking at the bloody thorns that weave chaos into a circle*\rThis is no accident. The imps were only a cover. The cultists are hiding deeper, where the eyes of the Legion do not reach.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Morghel \n*suspiciously, with a note of anger in his voice*\rOr maybe they were in it together. Maybe your fanatic is right. Maybe they've been growing under the ground for ages, and we only feed them.\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Alserin \n*in a whisper, almost dreamily, stroking her own arm, which bears a tattoo of thorns*\rThey were always here. Always waiting. And now, at last, we hear them again.\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Archduke Narghul \n*frowns, folds the banner and throws it to the legionaries*\rTake this. Burn the rest. When night comes, we go deeper. To where the true roots are hidden.\r \n",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "005 teren klanw",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Narrator \nThe Legions march on across the cracking earth. The path leads them to a sunken valley where the remains of the walls of an old dwarven city still stand. The towers are riven, the bridges fallen, and heat still rises from the embers deep within the ruins. ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Narrator \nShadows move among the stones - the last survivors of the bearded folk. Suddenly, from one of the bastions, come an angry shout and the thunder of steel boots.",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Baldrek Ironmace \n*steps out onto the wall with a runic cannon braced against his hip, his eyes red with fury, his beard bound with barbed wire*\rYou, foul sons of Hell! Come to finish the job at last? Thought there was nobody left here, did you?!\r ",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Archduke Narghul \n*halts and looks up coldly, his voice echoing across the ruins*\rWe did not come for you, dwarf. We came for what lies beneath you. Out of the way.\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Baldrek Ironmace \n*laughs bitterly, spits on the stone, his fingers tightening on the cannon's trigger*\rThere's naught beneath us now but ash and the blood of my brothers! Any man who thinks he'll pass this way without paying had best lie down in his grave right now!\r ",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Alserin \n*tilts her head, looking at Baldrek as if he were an animal in a cage, her voice full of contempt and a touch of admiration*\rTheir anger is a spark in a field of thorns. It will soon burn itself out.\r \n",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "006 Karak Thal",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Baldrek Ironmace \n*roars as he reloads the cannon, his face ablaze with rage*\rFor Karak Thal! For the blood of our fathers!\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Archduke Narghul \n*in a cold voice, walking calmly forward while bolts and shot shatter against the shields of the Legion*\rFor the Legions and the Mother of Thorns.\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Narrator \nThe Legions finish off the last defenders. The bastions burn, and the red light of the torches glistens in pools of blood. Baldrek is dragged into the thorns, which close around him like a coffin. ",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "007 kopalnia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Narrator \nThe Legions smash open chests, tear down dwarven pennants, throw wide the heavy gates to the chambers below. Morghel and Alserin follow Narghul as he makes for the most richly decorated hall - the old royal armory. ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Morghel \n*runs his hand over a wall carved with runic patterns, stares at the floor strewn with dust and ash*\rI can feel it... there's something still alive in here. Not blood. Power.\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Alserin \n*bends over a cracked pedestal with a broken hammer jutting from it; beside it, on a stone slab, lies a runestone flickering with golden light*\rThis is it. Their prayer, locked in stone. A battle rune.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Archduke Narghul \nBraggi. Their patron of war and song. Even now they sing his name... though their throats have fallen silent.\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Morghel \n*frowns, making no secret of his distaste*\rYou're no dwarf, Narghul. You don't know what this ritual really is.\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Narrator \nNarghul lifts the rune, and the light pulses more strongly. The stone is cool, yet heavy with power. As he holds it, he feels his muscles harden; the blades of his warriors seem to shine brighter, and their steps grow heavier and more certain.",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Archduke Narghul \n*looks at his companions, his eyes faintly golden with the light of the rune*\rSince Wotan's servants could not guard his gifts, let the song of Braggi sound for us.\r \n",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "008 pod m orkow",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "The Legions reach a vast cavern where an underground city of orcs and goblins roars with shrieks and pounding drums and reeks of burnt meat. The greenskins start yelling and brandishing their weapons, but they plainly shrink back as the thorns crawl toward their feet.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Goblin Elder \n*steps out before the ranks and spreads his bony fingers; a clumsy bolt of fire sputters from them and bursts on Narghul's black armor without leaving a mark*\rGo away, demons! This OUR city! OUR meat! OUR loot!\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Archduke Narghul \n*looks down at the goblin, his voice as cold as stone*\rNot anymore.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Goblin Elder \n*takes a step back but keeps on screaming, waving a stick hung with skulls*\rMe call Spirit of Fire! He BURN you! BURN YOU!\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Morghel \n*studies the little flame on the goblin's stick and raises a pitying eyebrow*\rSpirit of Fire...? That's a candle in a storm.\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Alserin \n*draws her fingers across the goblin's brow, and he freezes as if the breath had been torn out of him*\rAnd now it is out.\r \n",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "009 Dels",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0008",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Narrator \nThe city falls in a few hours. Orcs perish, goblins drag themselves along the ground, their bodies sinking into the thorns. A black gleam flickers through the underground stronghold as the banner of the Legions rises on its walls. ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0008",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Morghel \n*touches a coat of arms with a hand still smeared with blood, frowns*\rThe Empire. What were they doing here, among these beasts?\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0008",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Alserin \n*is already pulling the doors open; cold air and the smell of parchment pour out, and her voice is a fascinated whisper*\rThis was no common hiding place. This was their eye in the Abyss.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0008",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "They step inside. The chamber is full of shelves, scrolls and chests of documents. On one of the lecterns lies an open tome, its pages covered with drawings of thorns and of a woman with three pairs of wings, surrounded by the burning figures of angels and demons.",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0008",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Archduke Narghul \n*takes the tome in his hands and slowly reads out a passage written in golden ink*\r\"The Mother of Thorns. Cursed for her pride. Imprisoned for her treason. Her roots will reach wherever blood is spilled.\"\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0008",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Morghel \n*looks at the pages over Narghul's shoulder, plainly uneasy*\rThe Empire knew about her. Watched her... studied her. And still didn't stop her.\r \n",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0008",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Alserin \n*closes her eyes, lays her hand on the parchment, smiles gently*\rBecause one does not stop her. One serves her.\r \n",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0008",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Archduke Narghul \n*shuts the tome and hides it beneath his armor, his eyes flashing red*\rThis city was only a veil. Now we know the way onward. Down.\r \n",
+      "SEQ_NUM": 7
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0008",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Narrator \nThe Legion spreads through the chamber, filling chests with documents and seals. The thorns are already twining over the walls of the archive as well, as if impatient to tear open more secrets.",
+      "SEQ_NUM": 8
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "010 podm nieum",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Narrator \nThe air grows cold and heavy. The walls of the passages are wet with black dew, and tangled thorns and bones hang from the ceiling. The tunnels lead deeper and deeper, until at last they open into a chamber like a catacomb. ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Morghel \n*breaks the silence, looking down at the undead, his voice surprisingly quiet*\rAt last. The ritual. The roots feed on death... and grow deeper.\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Alserin \n*her eyes shining with ecstasy, she reaches out toward the tangle of thorns and corpses*\rThis is what true prayer to the Mother looks like. From blood and silence, eternity grows.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Archduke Narghul \n*watches the ritual without emotion, his gaze fixed on its center, where the roots entwine a heap of corpses whose eyes still glow, as if they still felt pain*\rEternity is an illusion. But power... this power is real.\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Narrator \nThe undead begin to sing, and their voices spread in trembling echoes. The elder acolyte, a half-transparent lich in a purple cloak, notices the Legion and raises his hands, finishing the incantation. ",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Narrator \nThe roots surge outward, piercing the bodies of the undead, which burst apart. Their power seems to soak into the thorns, now flickering with a bloody light.",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Lich Prophet \n*his voice rebounds from the walls, hoarse and mighty*\rYou have come in vain, demons! The Mother already wakes Her roots! We are Her nourishment, and you shall be Her thorn!\r \n",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Morghel \n*spits on the ground, raising a staff from which blood begins to seep*\rHer thorn... or the hammer that clears Her path.\r \n",
+      "SEQ_NUM": 7
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Morghel \n*to Narghul, over the grating of steel and the hiss of magic*\rIf we let this thing finish... there may be no one left who can control it.\r \n",
+      "SEQ_NUM": 8
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Archduke Narghul \nAnd if we stop it, we will never learn what truly lies hidden in the roots.\r \n",
+      "SEQ_NUM": 9
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "011 Newcastle",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV000a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Narrator \nThe catacombs drown in screams and the crack of splintering bone. In the center of the square the Lich raises his arms, repeating his spells, and the roots pulse faster and faster, devouring body after body. The air smells of brimstone and cold, and of the cloying sweetness of rotting roses.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV000a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Archduke Narghul \n*cuts a skeletal knight in half, his eyes locked on the prophet*\rEveryone on the lich. The rest is mere scenery.\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV000a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Lich Prophet \n*foaming at the mouth, hisses at Narghul*\rYou will not stop Her! She is already waking... She sees you, demon!\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV000a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Archduke Narghul \n*drives his blade into the Lich's skull, and the body bursts into clouds of ash*\rThen let Her watch you vanish. Her thorns will swallow everyone, even the ancient mages of Mortis.\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV000a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Narrator \nThe moment the Prophet dies, the roots go still. Their pulsing stops, and the undead slump lifeless to the ground. A deathly silence settles over the catacombs, broken only by the hiss of dying thorns.",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "012 noc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Narrator \nThis night brings Narghul a vision. In the darkness, shadows of thorns appear on the walls, crawling and weaving themselves into the shape of a woman with wings of roots and rosebuds. Her voice is soft as velvet, but the chill of a knife runs through it.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mother of Thorns \n*her shadow glides along the wall, her eyes shining red and green*\rNarghul.\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Archduke Narghul \n*does not turn around, but looks straight ahead, into the dark*\rAt last you speak.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mother of Thorns \n*thorns embrace his shadow, winding about his shoulders as if to hold him close*\rYou tore out a root that fed me. And yet... you carry me onward. I grow in you.\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Archduke Narghul \n*half closes his eyes, feeling her voice pierce his thoughts*\rAnd what would you have me do about it?\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mother of Thorns \n*laughs softly, balefully, and rose petals fall from her wings and turn at once to ash*\rFeed me. With blood. With fear. Break more roots, so that I may bloom.\r \n",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mother of Thorns \n*falls silent for a moment, then speaks again, closer to his ear, like the whisper of a lover*\rThen... I will let you taste a Hell that even you have never seen.\r \n",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "013 +1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "014 +1 teren Imperium",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "015 teren Imperium",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV000f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Narrator \nThe Legions cross the border hills. Before them lie the wide plains of the Empire, wrapped in morning mist. The walls of the first cities loom on the horizon, and between them stretch tilled fields and roads patrolled by guards. ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV000f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Narrator \nNo one here has ever seen a demon - the people go about their daily business, sure of their safety behind the walls. The company halts on a hill from which the lights of the first Imperial city can be seen. ",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV000f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Archduke Narghul \n*his gaze fixed on the city, his voice calm, as if speaking to himself*\rThey are drowsy. Trusting. That is their greatest weakness.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV000f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Morghel \n*wrinkles his nose, looking over the fields and the black lines of the roads*\rThey're not completely off their guard, though. They've got scouts, they've got alarm bells. One bell, and the whole Empire wakes up in flames.\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV000f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Archduke Narghul \n*after a long silence, calmly, with a hint of amusement*\rAll roads lead to blood and fire. The only question is how much blood we wish to spill before the sun comes up.\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "016 +1 miasto imperium",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "017+1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "018 Pod m imperium",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Narrator \nThe Legions roll like a dark wave toward the nearest settlement. The mist has not yet fully lifted when the first human screams carry across the fields. Guards run in panic for the bells, but the darkness and the thorns choke them before they can sound the alarm. ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "019 +1 m imperium",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "020 +1 miasto imperum",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "021 pierwsze miasto imper",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Narrator \nDoors slam and roofs burn as the demons break down the gates and force their way in. In moments the city is subdued: the market square is heaped with corpses, and the war cries of the Legions ring out among the ruins.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Archduke Narghul \n*stands on the steps of the town hall, watching the streets burn*\rThat... was too easy.\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Morghel \n*wipes the blood from his staff with a scornful grimace*\rTheir guards were shepherds dressed up in tin. Nothing more.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Alserin \n*walks across the market square, her bare feet leaving prints of greenish light in the blood*\rBut the smell of fear was real. Sweet. This city already belongs to the Mother.\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Archduke Narghul \n*coldly, without emotion*\rWe do not stop here. Before the second city comes to its senses, we will be at its gates.\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "022 drugie miasto",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Narrator \nThe second settlement was quickly taken. The startled, terrified people surrendered as soon as the gates cracked under the onslaught of the Legion. The bells did not toll for long - their sound soon drowned in screams and the crackle of burning towers. ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Archduke Narghul \n*among the ruins, his voice calm, as if speaking to himself*\rThe second jewel torn from their crown.\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Morghel \n*treads on the broken shield of an Imperial soldier, chuckling bitterly*\rHow many have they got left before the whole crown falls off?\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Alserin \n*looks at the burning houses, the fire reflected in her eyes*\rIt will not fall. Rotten flowers drop on their own when you water them with blood.\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Archduke Narghul \n*his eyes narrow as they pass over the fields and the distant walls*\rOnward. We will not let them catch their breath. Before the sun rises, they will be only a memory.\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0017",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "023 Kultysci",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Prophet of the Cult \n*with arms spread wide, his voice deep and hoarse from smoke*\rYou have come at last, Narghul. We... have seen you already. In dreams. In sacrifices. In the thorns.\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Archduke Narghul \n*slowly comes closer, his gaze hard and cold*\rIf you have seen me, then you also know that I do not like to wait.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Prophet of the Cult \n*laughs quietly, splashing the altar with blood from the skull he holds*\rIt was worth the wait. Now... we can offer you our blades. Our screams. Our souls. So long as the Mother blooms.\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Morghel \n*leans toward Narghul, in an icy whisper*\rDon't trust them. Their blades rust faster than their tongues.\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Alserin \n*studies the ritual paintings, her eyes shining, her voice full of rapture*\rBut their blood... flows to Her like a river. Perhaps it is they who should feed Her.\r \n",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Prophet of the Cult \n*steps forward, holding out his hands in a gesture of submission*\rAccept us, and the Empire will crumble sooner than you can imagine. Reject us... and we will become a thorn in your side.\r \n",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "024 c.d",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Narrator \nSilence falls in the cave. The cultists kneel, awaiting the verdict. Morghel stands by with an icy smirk, and Alserin laces her fingers on her breast as if in prayer to the Mother. ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Narrator \nNarghul looks at the Prophet, tasting blood and smoke in the air, and in his head the soft whisper of the Mother sounds once more: \"Break them, or sow fear among them. They will bloom all the same...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "025",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV001a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "026 SPotkanie z horda",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Narrator \nIn the middle of a dead forest, not far from a graveyard, a delegation of the Horde is waiting. Their banners rustle in the wind, their dead horses snort, and the Prophet of the Horde himself sits on an ornate throne of bone set atop a pile of skulls. ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Narrator \nHis face is hidden by a mask, and beneath it there is only the cold glint of his eye sockets. As the Legions enter the clearing, the air thickens with the magic of death. For a while both sides are silent, until the Prophet speaks.",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Prophet of the Horde \n*his voice rasping, slow, with a note of irony*\rSo here he is. Archduke Narghul. You came... sooner than we expected.\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Archduke Narghul \n*a step forward, his voice cold and unmoved*\rI am not in the habit of wasting time. Least of all on empty talk.\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Prophet of the Horde \n*a quiet chuckle, his hands folded on his knees*\rAnd yet here you are. In a place where words can be sharper than blades.\r \n",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Archduke Narghul \n*coldly*\rTo the point.\r \n",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Prophet of the Horde \n*tilts his head slightly, looking straight at Narghul*\rWe did not come here to frighten or to threaten. We came to understand... how far you are willing to go.\r \n",
+      "SEQ_NUM": 7
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Prophet of the Horde \n*rises slowly from the throne, straightening to his full, ghastly height*\rI am listening, then, Archduke. What have we to offer one another? Apart from scowls and pretty threats.\r \n",
+      "SEQ_NUM": 8
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV001b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "027 c.d",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV001b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Narrator \nAll around is quiet. On both sides, nothing but dead stares and watchful hands on hilts. Tension hangs in the air as before a storm.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV001b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Archduke Narghul \nYou want to know what we have to offer one another? Patience. Reason. And common enemies.\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV001b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Archduke Narghul \nYour hordes and my legions can destroy each other... or, for a while, they can march together.\rDestroy those who still breathe. Burn their cities, break their faith.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV001b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Archduke Narghul \nAnd then... when there is nothing left to conquer... the time will come to settle who truly deserves the earth.\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV001b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Prophet of the Horde \n*silence, then a slow, hollow laugh, as if something creaked inside him*\rHa... ha... ha. A pragmatist. That is what I expected. And that is what I feared.\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV001b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Prophet of the Horde \nSo be it, then. For now. Let your demons and my corpses together crush the Empire, the Elves and the Clans. But remember, Archduke...\r \n*his tone suddenly cold, full of warning*\rWe never forget when someone promises us \"for now.\"\r \n",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV001b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Archduke Narghul \n*takes his hand in a hard grip, without a smile*\rNeither do I.\r \n",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV001b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Narrator \nBoth sides draw back. The alliance with the Horde is sealed - for now. The Legion and the dead turn from one another and go their separate ways, each already planning when to plunge the dagger into the other's back.",
+      "SEQ_NUM": 7
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV001c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "028 zadanie",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV001d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "029 wlacz spotkanie",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV001e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "030 po spotkaniach",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV001e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Archduke Narghul \n*looks to the horizon, his voice stern*\rThe cultists... and the Hordes. Two plagues. Each ready to devour everything once let off its chain.\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV001e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Morghel \n*muttering, with his arms crossed*\rThe first bunch reeks of fanaticism. The second... rots in the wind. I don't know which I despise more.\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV001e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Alserin \n*gazes thoughtfully, with a faint smile*\rYet both these plagues... are useful to the Mother. For now, at least.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV001e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Archduke Narghul \n*turns away from them, resolutely*\rEnough of these games and smiles. We return to the capital. There we will decide who lives, and who has outlived his usefulness.\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV001e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Narrator \nThe Legions set out for the capital. Behind them, the wind carries the whispers of the dead and the prayers of the cultists... ",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV001f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "031 zdrajcy",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV001f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Narrator \nWhen Narghul returns to the throne room, a band of armed cultists stands before him. At their head is a traitor, who throws back his hood to reveal a malicious smile. It is Varnek, once their \"faithful Prophet,\" now a rebel in arms.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV001f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Varnek the Traitor \n*spreading his arms theatrically*\rArchduke... you are back just in time to see your pride come to its end. The Mother has spoken to me, not to you. It is I who will lead the Legions to glory.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV001f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Archduke Narghul \n*icily, without moving from the spot*\rYou heard only your own shrieking. Not Her whispers.\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV001f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Varnek the Traitor \n*pointing at Narghul in fury*\rLiar! Oppressor! The Mother of Thorns demands blood! Your blood!\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV001f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Narrator \nMorghel spits on the stone floor. Alserin only smiles her baleful smile. Varnek's cultists draw their weapons, and the Legions answer in the same instant. A brutal fight erupts in the throne room.",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0020",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "032 Wygrana",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0020",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Narrator \nVarnek lies dead at Narghul's feet, run through by a demonic blade. What is left of his followers is already crawling away to the catacombs, begging for a mercy no one will show them. ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0020",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Narrator \nNarghul stands over the traitor's corpse, his icy gaze fixed on the black altar. Out of the silence comes the soft, velvet whisper of the Mother of Thorns, sounding in his head alone.",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0020",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mother of Thorns \n*a whisper, like wind among branches*\rMy prince... now you will truly bloom. Their blood... their treason... it all feeds my roots. Go on... there is still so much ahead of us.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0020",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Archduke Narghul \n*in a whisper, to himself, looking at Varnek's corpse*\rStill so much ahead of us.\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV0020",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Narrator \nThe light in the throne room dies, and the Legions of the Damned stand ready for the next steps of their campaign. The mission has ended in triumph, but the seed of future treason has already been sown...",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264SI0000",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Kilgen the Alchemist",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264SI0000",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "My wares can help you in your quest.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264SI0001",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Yggar's Shop",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264SI0001",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Everything I possess is for sale.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264SI0002",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Furren's Shop",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264SI0002",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "My wares can help you in your quest.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264SI0003",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Luther's Camp",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264SI0003",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "My soldiers are the most formidable in the land.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264SI0004",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Nibor's Tower",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264SI0004",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "I have potent spells at a reasonable price.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264SI0005",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Luggen's Camp",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264SI0005",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "My soldiers are the finest in the region.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0001",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0002",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0003",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0004",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0005",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0006",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0007",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0008",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0009",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM000a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM000b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM000c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Fall",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM000d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Fall",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM000e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Fall",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM000f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Fall",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0010",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Fall",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0011",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Fall",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0012",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Fall",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0013",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0014",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0015",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0016",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0017",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0018",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0019",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM001a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM001b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM001c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM001d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM001e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM001f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0020",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Fall",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0021",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Mountain",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0022",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Mountain",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0023",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Mountain",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0024",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Mountain",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0025",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Legions Mountain",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0026",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Legions Mountain",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0027",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Legions Mountain",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0028",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Legions Mountain",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0029",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Legions Mountain",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM002a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Legions Mountain",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM002b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Legions Mountain",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM002c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Legions Mountain",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM002d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Legions Mountain",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM002e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Legions Mountain",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM002f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Legions Mountain",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0030",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Pit",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0031",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Pit",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0032",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Pit",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0033",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Pit",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0034",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Pit",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0035",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Pit",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0036",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Pit",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0037",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Pit",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0038",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Pit",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0039",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Pit",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM003a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seaweed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM003b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seaweed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM003c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seaweed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM003d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seaweed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM003e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seaweed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM003f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seaweed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0040",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seaweed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0041",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seaweed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0042",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seaweed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0043",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seaweed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0044",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seaweed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0045",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seaweed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0046",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seaweed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0047",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Hordes Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0048",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Hordes Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0049",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Hordes Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM004a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Undead Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM004b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Undead Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM004c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Undead Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM004d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Undead Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM004e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Undead Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM004f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Undead Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0050",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Undead Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0051",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Undead Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0052",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Undead Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0053",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Undead Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0054",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Undead Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0055",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Undead Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0056",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Undead Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0057",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Undead Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0058",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Undead Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0059",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Undead Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM005a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Undead Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM005b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Undead Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM005c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Undead Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM005d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Hordes Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM005e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Hordes Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM005f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Undead Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0060",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Hordes Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0061",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Hordes Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0062",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Hordes Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0063",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Undead Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0064",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Undead Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0065",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Undead Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0066",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Undead Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0067",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Undead Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0068",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Undead Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0069",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Undead Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM006a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Undead Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM006b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Undead Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM006c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Undead Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM006d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Undead Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM006e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Undead Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM006f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Undead Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0070",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Undead Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0071",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Hordes Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0072",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Statue",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0073",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Statue",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0074",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Statue",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0075",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Statue",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0076",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Statue",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0077",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Statue",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0078",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Cemetery",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0079",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Cemetery",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM007a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Cemetery",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM007b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Building Remains",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM007c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Building Remains",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM007d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Impaled Skeleton",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM007e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Impaled Skeleton",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM007f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Impaled Skeleton",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0080",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Impaled Skeleton",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0081",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Impaled Skeleton",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0082",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Impaled Skeleton",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0083",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Impaled Skeleton",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0084",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Impaled Skeleton",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0085",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Impaled Skeleton",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0086",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Impaled Skeleton",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0087",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Impaled Skeleton",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0088",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Impaled Skeleton",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0089",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Impaled Skeleton",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM008a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Impaled Skeleton",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM008b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Impaled Skeleton",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM008c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Impaled Skeleton",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM008d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Impaled Skeleton",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM008e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Impaled Skeleton",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM008f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Impaled Skeleton",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0090",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Impaled Skeleton",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0091",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Impaled Skeleton",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0092",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Impaled Skeleton",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0093",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0094",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0095",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0096",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0097",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0098",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0099",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM009a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM009b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM009c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM009d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM009e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM009f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00a0",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00a1",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00a2",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00a3",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00a4",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00a5",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00a6",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00a7",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00a8",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00a9",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00aa",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00ab",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00ac",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00ad",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00ae",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00af",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00b0",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00b1",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00b2",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00b3",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00b4",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00b5",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00b6",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00b7",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00b8",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00b9",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00ba",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00bb",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00bc",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00bd",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00be",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00bf",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00c0",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00c1",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00c2",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00c3",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00c4",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00c5",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00c6",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00c7",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00c8",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Statue",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00c9",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Statue",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00ca",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Statue",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00cb",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Flower Bed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00cc",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Flower Bed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00cd",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Flower Bed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00ce",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00cf",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Fountain",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00d0",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Fountain",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00d1",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Fountain",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00d2",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Fountain",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00d3",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00d4",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00d5",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00d6",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00d7",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00d8",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00d9",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00da",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00db",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00dc",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00dd",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00de",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00df",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00e0",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Cross",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00e1",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Cross",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00e2",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Cross",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00e3",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Legions Tower",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00e4",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Legions Tower",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00e5",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Legions Tower",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00e6",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00e7",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00e8",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00e9",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00ea",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00eb",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00ec",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00ed",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00ee",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00ef",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00f0",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00f1",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00f2",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00f3",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00f4",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00f5",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00f6",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00f7",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00f8",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00f9",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00fa",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00fb",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00fc",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00fd",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00fe",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM00ff",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0100",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0101",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0102",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0103",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0104",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0105",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0106",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0107",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0108",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0109",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM010a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM010b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM010c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM010d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM010e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM010f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0110",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0111",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0112",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0113",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0114",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0115",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0116",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0117",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0118",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0119",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM011a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM011b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM011c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM011d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM011e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM011f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0120",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0121",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0122",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0123",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0124",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0125",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0126",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0127",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0128",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0129",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM012a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM012b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM012c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM012d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM012e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM012f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0130",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0131",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0132",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0133",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0134",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0135",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0136",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0137",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0138",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0139",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM013a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM013b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM013c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM013d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM013e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM013f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0140",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0141",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0142",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0143",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0144",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0145",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0146",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0147",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0148",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0149",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM014a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM014b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM014c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM014d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM014e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM014f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0150",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0151",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0152",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0153",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0154",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0155",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0156",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0157",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0158",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0159",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM015a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM015b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM015c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM015d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM015e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM015f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0160",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0161",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0162",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Legions Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0163",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Legions Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0164",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Legions Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0165",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Legions Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0166",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Legions Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0167",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Legions Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0168",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Legions Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0169",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Legions Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM016a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Legions Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM016b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Legions Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM016c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Legions Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM016d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Legions Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM016e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Legions Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM016f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Legions Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0170",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0171",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Hordes Tower",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0172",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Hordes Tower",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0173",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Hordes Tower",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0174",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Hordes Tower",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0175",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Undead Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0176",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Undead Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0177",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Undead Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0178",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Undead Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0179",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Undead Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM017a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "House",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM017b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Legions Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM017c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Hordes Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM017d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Skeleton",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM017e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Skeleton",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM017f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wall",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0180",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wall",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0181",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0182",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0183",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Legions Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0184",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Legions Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0185",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Legions Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0186",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Legions Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0187",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Legions Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0188",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Legions Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM0189",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Legions Tower",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM018a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Magic Source of Fire",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM018b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Obelisk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264MM018c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Obelisk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264LO0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Szopa",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264LO0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Trern klanw",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264LO0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Miasto orkow",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264LO0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Miasto nieumarlych",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264LO0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Teren Imperium",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264LO0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Teren imperium2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264LO0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "miasto imperium1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264LO0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "miasto imperium2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264LO0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kultysci",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264LO0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spotkanie z hordami",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264LO000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Varnek zdrajca",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264RU0000",
+      "ID_STRING": "TITLE",
+      "TEXT": "Ruined Tower",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264RU0001",
+      "ID_STRING": "TITLE",
+      "TEXT": "Chapel",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264RU0002",
+      "ID_STRING": "TITLE",
+      "TEXT": "Hideout",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264RU0003",
+      "ID_STRING": "TITLE",
+      "TEXT": "Collapsed Mine",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264RU0004",
+      "ID_STRING": "TITLE",
+      "TEXT": "Kassel",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264RU0005",
+      "ID_STRING": "TITLE",
+      "TEXT": "Ruined Temple",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264RU0006",
+      "ID_STRING": "TITLE",
+      "TEXT": "Rigel Ruins",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264RU0007",
+      "ID_STRING": "TITLE",
+      "TEXT": "Old House",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264RU0008",
+      "ID_STRING": "TITLE",
+      "TEXT": "Skull of Decay",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264RU0009",
+      "ID_STRING": "TITLE",
+      "TEXT": "Shed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264RU000a",
+      "ID_STRING": "TITLE",
+      "TEXT": "Spider Grotto",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264RU000b",
+      "ID_STRING": "TITLE",
+      "TEXT": "Odense",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264RU000c",
+      "ID_STRING": "TITLE",
+      "TEXT": "Ruined Tower",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264FT0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Khazan Keep",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264FT0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Turania",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264FT0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Fort Kurn",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264FT0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Rock Castle",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264FT0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Isha Castle",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264FT0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Karak Thal",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264FT0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Delos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264FT0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Newcastle",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S264SC0000",
+      "ID_OBJECT": "S264EV001c",
+      "ID_STRING": "OBJECT_TXT",
+      "TEXT": "Return to the capital.",
+      "SEQ_NUM": 0
+    }
+  ]
+}

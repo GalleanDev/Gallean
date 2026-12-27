@@ -1,0 +1,663 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107UN0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Hatton",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107UN0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Baal",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107UN0020",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Text města Milonia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Vesničan\n\"Děkuji, že jsi zachránil naše město! Goblini plenili naši zemi a ničili nám úrodu. Rád bych tě ale varoval - na jihu je jich ještě spousta.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Text města Tanscroul",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Páže\n\"Děkuji ti, že jsi nás osvobodil! Než jsi sem přišel, nebyla tu nikde žádná spravedlnost, všichni následovali Erhog - byli jsme donuceni jí sloužit!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Text města Agreban",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mág\n\"Těmto krajům vládla rodina Ammenirů, nežli je Hubert de Lalye nakazil svým odpadlictvím. Od té doby se celou říší šíří chaos.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Text města Přístav Jaignes",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Kopiník\n\"Hubert de Lalye, císařský rádce, toto město často navštěvoval. Proč nám tedy nepomohl proti Erhog? Obávám se, že císař už tyto země opustil!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Před městem Erhog",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Erhog Temná\n\"Nebuď tak sebevědomý. Pamatuj, že mou paní je sama Smrt! A prokážu jí velkou službu, když tě zničím. Pokud nejsi blázen, odejdi, dokud můžeš!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Událost 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Hraničář\n\"Cítím dusivý zápach síry! Postupuj opatrně, neboť tyto země obývají démonické bestie!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Událost 3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Hraničář\n\"Podívej! Kultisté spálili všechno v dohledu.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zpráva T15",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV0008",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nejvyšší kněz\n\"Císař byl otráven! Pokusili se ho otrávit šlechtici, které podplatila Erhog! Útok sice přežil, ale brzy zahyne, jestliže nenajdeme patřičný protijed!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Událost 5",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Hraničář\n\"Před Athlokovou tvrzí nás mnoho vesničanů varovalo. Buď obezřetný, můj pane! Prý tam obcházejí ztracené duše.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zpráva T3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV000a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nejvyšší kněz\n\"Pane, mnoho šlechticů opustilo hlavní město. Za tím dozajista vězí Erhog a její následovníci! Buď opatrný!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Událost 7",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Hraničář\n\"V tomto městě jsme objevili významného muže, jenž si říká Wolfgar. Hodlá bojovat na naší straně.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Událost 8",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mág\n\"V těchto zříceninách jsme nalezli kabalistické symboly! Nedávno tu někdo vařil nějaký prudký jed. Zajímalo by mne, proč...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zpráva T20",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mág\n\"Můj pane, hvězdy mi napovídají, že nám přijde na pomoc spasitel! A bude pocházet z královské krve!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107UN0031",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kultista",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Erhog T35",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV0011",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Erhog Temná\n\"Proč se mě ještě stále pokoušíš zabít? Tvůj osud je už zpečetěn, služebníku Nejvyššího otce! Cha, cha, cha, cha!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Skřet\n\"GROOOOÁÁÁÁR! Vy prdli skřetům do pasti. Vy teď se mnou bůjovat o průchod přes chóry!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vítězství ve scénáři",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Když Erhog mizela pod troskami bortící se věže, vykřikla: \"Ještě se setkáme, vy psi Nejvyššího otce!\" V sutinách jsi pak objevil protijed na uzdravení císaře Demosthena a okamžitě jsi mu jej poslal.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dvojnásobná událost",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Hraničář\n\"Měli bychom využít situace. Myslím, že před námi leží území Legií zatracenců!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Počáteční událost",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nejvyšší kněz\n\"Konečně jsi dorazil, můj pane! Tyto krajiny ovládá Erhog Temná a její zlá sekta. Těch několik, kteří se proti ní postavili, zmizelo. Její chrám leží kdesi na jihovýchodě. Musíme učinit přítrž tomuto šílenství!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107UN0039",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kopiník",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Událost podružného úkolu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Událost podružného úkolu 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV0019",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Hraničář\n\"Ammenirův kamenný prsten perfektně padne na ruku této sochy! Podívej, pane - otevřelo to tajné dveře, a za nimi je jakási prastará kniha!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV001a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zpráva T8",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Vévoda\n\"Opusť tyto končiny, lidské plémě! Všechny, kdo se postaví Legiím zatracenců, čeká utrpení a smrt!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Arcimág\n\"Nesmíme váhat, pane můj! Neboj se, i když to vypadá, že se nyní Erhog spojila s těmito démonickými tvory!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Vévoda\n\"Byli jste varováni, smrtelníci! Spálíme celou zemi, a s ní i vaše těla!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107UN0051",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kultista",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107UN0052",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kultista",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107UN0077",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mořská panna",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107UN0079",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lupič",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107UN007c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107UN0083",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Démon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107UN0084",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Erhog Temná",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107FT0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Tarnská Tvrz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107FT0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Quesnel",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107FT0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Chrám Erhog",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107FT0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Milonia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107FT0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Argreban",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107FT0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Tanscroul",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107UN00a8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lupič",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107UN00a9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lupič",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107FT0021",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Přístav Jaignes",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107UN00af",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107UN00b0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lupič",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107UN00b7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107UN00cd",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107TM0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wolfgar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107TM0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Justin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107RU0000",
+      "ID_STRING": "TITLE",
+      "TEXT": "Polorozpadlá věž",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107RU0001",
+      "ID_STRING": "TITLE",
+      "TEXT": "Zřícený chrám",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107RU0002",
+      "ID_STRING": "TITLE",
+      "TEXT": "Athlokova tvrz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107RU0003",
+      "ID_STRING": "TITLE",
+      "TEXT": "Stará pevnost",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107LO0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Událost 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107LO0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Událost 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107LO0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Událost 3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107LO0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Událost 4",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107LO0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Událost 5",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107LO0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Událost 7",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107LO0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Událost ?",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107LO000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vstup Erhog",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107LO000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dvojnásobná událost",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107LO0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zhoubný podružný úkol",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107LO0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Událost kamenné sochy",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107SI0002",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Gunnerova věž",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107SI0002",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Mám tu spousty čaromocných kouzel.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107SI0003",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Thurinovo zboží",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107SI0003",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Moje zboží ti může na tvých cestách pomoci",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107PL0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Justin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107PL0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Tento mocný pán se zamlada samojediný postavil armádě pekelné a jednou rukou ji zničil, neboť zapečetil bránu, jež vojska na tento svět přiváděla. Poté se stal nezávislým vládcem říše.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107PL0001",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Každé dítě se třese, zaslechne-li toto neblahé jméno - tento vládce pekel totiž proslul nezřízenou krvežíznivostí. Na jedné hostině, pořádané na počest Bethrezena a jeho vítězství nad královstvím světla, prý pozřel 1000 otroků.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107PL0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Neutrální hráč",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S107SC0000",
+      "ID_OBJECT": "S107PL0004",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutrální hráč",
+      "SEQ_NUM": 0
+    }
+  ]
+}

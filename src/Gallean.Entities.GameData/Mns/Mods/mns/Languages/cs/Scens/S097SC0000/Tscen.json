@@ -1,0 +1,978 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097TM0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombie",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097TM0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spektra",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097TM0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Nekromant",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097TM0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Elitní kostlivec",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097TM0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Upír",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097TM0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Upír",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dagar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Tefas",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Daquel",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kentauří kopiník",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097PL0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Neutrální",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097PL0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Žádný popis",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097PL0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Konrád",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097PL0009",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Tento mocný pán se zamlada samojediný postavil armádě pekelné a jednou rukou ji zničil, neboť zapečetil bránu, jež vojska na tento svět přiváděla. Poté se stal nezávislým vládcem říše.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097PL000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gangrén",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097PL000a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Tento pán svého času proslul jako nejmocnější z adeptů černého umění. Jeho hrůzovládě sice učinil přítrž inkvizitor Vorgel, který ho zabil, avšak nyní zloduch opět povstal coby nemrtvý, sžírán neutuchající touhou podrobit každého smrtelníka své vůli.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN0021",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lesní elf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097PL000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Begrezen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097PL000b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Každé dítě se třese, zaslechne-li toto neblahé jméno - tento vládce pekel totiž proslul nezřízenou krvežíznivostí. Na jedné hostině, pořádané na počest Bethrezena a jeho vítězství nad královstvím světla, prý pozřel 1000 otroků.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN002f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN003e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zlobr",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN0041",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Démonolog",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN0055",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zuřivý válečník",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN005a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Démon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN006e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Démon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN007c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN007e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN0086",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Démon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN0090",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mrtvý drak",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN0092",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Titán",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN0094",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kopiník",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN0098",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kopiník",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN009c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN00a0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN00a2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vlkodlak",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN00a7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vlkodlak",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN00ab",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lupič",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN00b6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN00bb",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN00c2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lesní elf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN00c6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lesní elf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN00e6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ještěran",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN00e8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ještěran",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN00ea",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lupič",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN00f7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombie",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN00fc",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombie",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN0100",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zuřivý válečník",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN0107",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mořská panna",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN010d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Daquel'ka",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN0123",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zythaar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN0128",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spektra",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN0148",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN014c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN0150",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN0158",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ještěran",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN01d2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lollena Greenlief",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097UN01d4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Elfí pán Hyllia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Daquel'ka T10 příkaz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zythaar T 15 pohyb",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Poslání splněno",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Rytíř na Pegasovi\n\"Lyf byl zabit! Blahopřeji ti, můj pane - přemohli jsme Mortisina temného anděla...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zpráva T1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Střelec\n\"Konečně jsme dorazili, můj pane! Musíme si pospíšit! Elfové jsou ve velkém nebezpečí. Jejich město leží západně odsud!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vyvolání nemrtvých T10",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vyvolání nemrtvých T25",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Elfí město",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Elfí pán\n\"Buďte pozdraveni, lidé! Vítáme vaši pomoc! Obléhá nás prokletý elf jménem Lyf se svou armádou nemrtvých! Víme, že za tím musí vězet Mortis...\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mág\n\"Prokletý elf? Jak je to možné? K tomu musela být použita velmi mocná magie! Kdo je tak nadaným mágem?\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Elfí pán\n\"Naši věštci nám sdělili, že v tuto zrůdu Lyfa proměnila samotná Mortis... a dokonce mu dala moc ovládat její služebníky! Pomůžeme ti ho zničit - ale prosím, nevstupuj do elfího města, tam vejít nemůžeš!\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lyf T12",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0008",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Temný elf Lyf\n\"Co si myslíte, že děláte, lidé? Do mých činů vám nic není - ztraťte se!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lyf T25",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Temný elf Lyf\n\"Vy si pořád myslíte, že mě zastavíte? Mortis už vaši přítomnost nebude dále tolerovat! Toto je poslední varování - buďto odejdete, nebo zahynete...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lyf T45",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV000a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Temný elf Lyf\n\"Obávám se, že už víc nebudete pokoušet mou trpělivost! Modlete se, k čemu chcete, teď už vás nezachrání ani ten váš Nejvyšší otec...\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Město Ugghekk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Gobliní lučištník\n\"Ty zabójet nas. Chcííííííp!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Posel T20",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Akolyta\n\"Můj pane, elfí posel žádá o slyšení. Přináší novinky z elfího města!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Elfí posel\n\"Ti proklatí nemrtví prolamují naše obranné síly! Naši vojáci se už celé dny nevyspali - nepřátelé na nás bez ustání útočí! Prosím, pospěšte si, než bude příliš pozdě!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Příjezd posla",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lyfovo varování",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Hraničář\n\"Dorazili jsme na opravdu podivné místo, můj pane... V těchto pustinách nic neroste. Musíme být obezřetní! A pozorně se rozhlížet po podivných tvorech, jimiž tato země může oplývat!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Temný elf Lyf\n\"Ano, varování je dobré uposlechnout... ale teď je už příliš pozdě! Ty podivné bytosti už vás hledají! Ha! Varoval jsem vás, že mne nemáte obtěžovat... Tentokrát Mortis nabídnu vaše těla! Ha, ha, ha!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Text města Gromdamu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Démonolog\n\"Bojujte si, jak chcete, človíčkové! Bethrezenovo zrození se blíží! Už je příliš pozdě a všichni budete po celá tisíciletí trpět v bolestech...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Text Lišáckého Městce",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Text města Brisburgu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Bojovník\n\"Jak se opovažuješ na nás útočit! Mortis tě promění, tak jako to učinila s elfem Lyfem!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Text města Hrad Avonia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mág\n\"Toto bývalo starobylé elfí město... Pohlédni sem! Tyto obrazy zpodobňují, jak Mortis proměnila Lyfa v temného elfa! Elfové neměli na vybranou - po jeho proměně museli město opustit... Je to nebezpečný nepřítel!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Připojuje se mořská panna",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mořská panna\n\"Vítejte, lidé! Elfové mne vyslali, abych vám pomohla. Ochráním vás, dokud nedosáhnete elfího území, jež se nachází na ostrově západně odsud v Ullguthově jezeře.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0017",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Hylliova smrt",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Hraničář\n\"Elfové byli poraženi, můj pane. Teď už mezi námi a Zástupy nemrtvých nestojí vůbec nic! Mají ohromnou přesilu!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Elf T33",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Lollena Greenlief\n\"O útocích nemrtvých už jsem toho slyšela dost. Teď s tímto problémem skoncuji!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Elfí pán Hyllia\n\"Počkej, Lolleno, to je bláznovství - ještě stále jsou daleko silnější než naše vojska!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Lollena Greenlief\n\"Ne! Elfy nikdo neporazí! Už nebudu déle čekat, musím splnit tento úkol! Nemrtví musí být zničeni!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Elfí pán Hyllia\n\"Jak chceš, Lolleno. Tvým přáním se nemohu vzpírat! Ale buď opatrná, elfí národ tě potřebuje...\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Elfí město 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV001a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Posel T10",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Lesní elf\n\"Musíme si pospíšit, moji lidští přátelé. Elfí město leží na západ odsud, na ostrově. Netuším, jak dlouho ještě vydrží...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097SI0000",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Mathemorova věž",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097SI0000",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Má kouzla ti mohou pomoci v tvém poslání.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097SI0001",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Kilgenův krámek",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097SI0001",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Mrkni se na mé zboží - snad ti něco padne do oka.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097SI0002",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Werrikův kvelb",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097SI0002",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Podívej se na mé zboží a možná tě něco zaujme.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097SI0003",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Furrenův obchod",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097SI0003",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Mohu ti prodat cokoliv... za patřičnou cenu.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097SI0004",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Purthenův tábor",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097LO0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kentaur",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097LO0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Strážný démon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097LO0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vlkodlak 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097LO0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vlkodlak 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097LO0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lyfovo povolání",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097LO0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Elfí zpráva",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097LO0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Erhog",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097LO0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mořská panna se připojuje",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097RU0000",
+      "ID_STRING": "TITLE",
+      "TEXT": "Opuštěný hrad",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097RU0001",
+      "ID_STRING": "TITLE",
+      "TEXT": "Perthin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097RU0002",
+      "ID_STRING": "TITLE",
+      "TEXT": "Zříceniny chrámu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097RU0003",
+      "ID_STRING": "TITLE",
+      "TEXT": "Zřícená tvrz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097RU0004",
+      "ID_STRING": "TITLE",
+      "TEXT": "Ztracená mastaba",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097RU0005",
+      "ID_STRING": "TITLE",
+      "TEXT": "Ztracená mastaba",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097RU0006",
+      "ID_STRING": "TITLE",
+      "TEXT": "Starý chrám",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097FT0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Hrad Alba",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097FT0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Venušín",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097FT0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Indrusova Tvrz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097FT0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Grošín",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097FT0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ugghekk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097FT0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Suldon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097FT0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Taura",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097FT0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lišácký Městec",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097FT0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gromdam",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097FT0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Hrad Avonia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097FT000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Brisburg",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S097SC0000",
+      "ID_OBJECT": "S097EV0007",
+      "ID_STRING": "OBJECT_TXT",
+      "TEXT": "Zneškodnit temného elfa Lyfa ještě předtím, než zničí elfy. Hyllia nesmí zahynout.",
+      "SEQ_NUM": 0
+    }
+  ]
+}

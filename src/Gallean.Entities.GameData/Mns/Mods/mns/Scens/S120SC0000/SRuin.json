@@ -1,0 +1,93 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "NO_SCEN": "S120SC0000",
+      "RUIN_ID": "S120RU0000",
+      "IMAGE": 4,
+      "POS_X": 20,
+      "POS_Y": 43,
+      "CASH": "G0045:R0000:Y0000:E0000:W0000:B0000",
+      "ITEM": "G001IG0100",
+      "LOOTER": null,
+      "AIPRIORITY": 3
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "RUIN_ID": "S120RU0001",
+      "IMAGE": 4,
+      "POS_X": 1,
+      "POS_Y": 16,
+      "CASH": "G0064:R0000:Y0000:E0000:W0000:B0000",
+      "ITEM": "G001IG0257",
+      "LOOTER": null,
+      "AIPRIORITY": 3
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "RUIN_ID": "S120RU0002",
+      "IMAGE": 0,
+      "POS_X": 61,
+      "POS_Y": 1,
+      "CASH": "G0089:R0000:Y0000:E0000:W0000:B0000",
+      "ITEM": "G000IG0002",
+      "LOOTER": null,
+      "AIPRIORITY": 3
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "RUIN_ID": "S120RU0003",
+      "IMAGE": 2,
+      "POS_X": 68,
+      "POS_Y": 21,
+      "CASH": "G0259:R0000:Y0000:E0000:W0000:B0000",
+      "ITEM": "G001IG0270",
+      "LOOTER": null,
+      "AIPRIORITY": 3
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "RUIN_ID": "S120RU0004",
+      "IMAGE": 1,
+      "POS_X": 53,
+      "POS_Y": 33,
+      "CASH": "G0035:R0000:Y0000:E0000:W0000:B0000",
+      "ITEM": "G001IG0261",
+      "LOOTER": null,
+      "AIPRIORITY": 3
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "RUIN_ID": "S120RU0005",
+      "IMAGE": 3,
+      "POS_X": 30,
+      "POS_Y": 67,
+      "CASH": "G0600:R0000:Y0000:E0000:W0000:B0000",
+      "ITEM": "G000IG9002",
+      "LOOTER": null,
+      "AIPRIORITY": 3
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "RUIN_ID": "S120RU0006",
+      "IMAGE": 5,
+      "POS_X": 27,
+      "POS_Y": 1,
+      "CASH": "G0278:R0000:Y0000:E0000:W0000:B0000",
+      "ITEM": "G000IG9017",
+      "LOOTER": null,
+      "AIPRIORITY": 0
+    },
+    {
+      "NO_SCEN": "S120SC0000",
+      "RUIN_ID": "S120RU0007",
+      "IMAGE": 1,
+      "POS_X": 1,
+      "POS_Y": 60,
+      "CASH": "G0000:R0000:Y0000:E0000:W0000:B0000",
+      "ITEM": "G000IG7008",
+      "LOOTER": null,
+      "AIPRIORITY": 2
+    }
+  ]
+}

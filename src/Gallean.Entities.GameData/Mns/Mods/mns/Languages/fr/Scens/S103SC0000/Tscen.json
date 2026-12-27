@@ -1,0 +1,1076 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103RU0000",
+      "ID_STRING": "TITLE",
+      "TEXT": "Vieille maison",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103RU0001",
+      "ID_STRING": "TITLE",
+      "TEXT": "Tour en ruines",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103RU0002",
+      "ID_STRING": "TITLE",
+      "TEXT": "Ruines de Rigel",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103RU0003",
+      "ID_STRING": "TITLE",
+      "TEXT": "Kassel",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103RU0004",
+      "ID_STRING": "TITLE",
+      "TEXT": "Avant-poste abandonné",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103RU0005",
+      "ID_STRING": "TITLE",
+      "TEXT": "Vieux donjon nain",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103RU0006",
+      "ID_STRING": "TITLE",
+      "TEXT": "Vieille maison",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103FT0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Thurzen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103FT0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ageric",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103FT0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Nyceril",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103FT0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Bhaalu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103FT0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kellara",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103FT0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Nvenn",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103FT000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Passe du marteau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103FT000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gameric",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103FT000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Salle de Pender",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103FT000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Luferin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103UN0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Baalhu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103UN0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Baldaric",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103UN0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombie",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103PL0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Belfegor",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103PL0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Chaque enfant tremble à la simple mention de son nom. Ce seigneur des Enfers est connu pour son appétit sanguinaire et insatiable. Il aurait englouti 1000 esclaves à un banquet donné par Bethrezen.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103PL0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Radulf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103PL0001",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Grand seigneur des Nains, il est connu pour sa férocité au combat et son courage face à des rapports de force très défavorables. Il combattit une fois sept jours et nuits d'affilée contre le puissant dragon rouge Arfuruzon, pour enfin le vaincre.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103PL0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Joueur neutre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103PL0004",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Joueur neutre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103UN001c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Drogon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103UN0028",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Nain",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103UN002e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Géant des collines",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103UN0032",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spectre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103UN0040",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Titan",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103UN005d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Homme-Lézard",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103UN006a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spectre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103UN006e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombie",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103UN0072",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dragon de Ruine",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103UN0077",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Champion squelette",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103UN007e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vampire",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103UN0081",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dragon de Mort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103UN008b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Sirène",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103UN008e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kraken",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103UN0099",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spectre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103UN009c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dragon de Ruine",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103UN009e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Champion squelette",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103UN00aa",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ours polaire",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103UN00ae",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Asteroth",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103UN00bd",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ours polaire",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103UN00cc",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loup",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103UN00fd",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ours polaire",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103UN012a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Géant des pierres",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103UN0147",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Brodulf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103UN014a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Alderic",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103UN0153",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lancier",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103UN0162",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gobelin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103UN0166",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103UN016b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103UN016f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gobelin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103UN0186",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dragon de Mort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103UN0195",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombie",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103UN01a5",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loup",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103UN01a7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Chef de bande",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103UN01ac",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loup",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103UN01b2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Segeric",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103UN01b8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103UN01c1",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Troll",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103UN01c5",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103UN01c9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Calderic",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103UN01d3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103UN01d7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Géant des pierres",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103UN01de",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vieux loup",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103UN01e6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103UN01ec",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ogre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103UN01f1",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Troll",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103UN01fa",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Géant des pierres",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103UN0208",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loup",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103UN020b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loup",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103UN020f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103UN022c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombie",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103UN0233",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Occultiste",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103UN0239",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Nain",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103UN023c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Nain",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103EV0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Texte Nyceril",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Conseiller \n\"Leurs défenses sont faibles... Il est clair que ces terres ont vu de nombreux combats !\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103EV0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Texte Bhaalu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Invocateur \n\"Je sens la présence d'Asteroth en ces lieux...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103EV0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Texte Gameric",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Géant des pierres \n\"Sans la Clef Runique, tous vos efforts resteront vains ! Ah ah ah !\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103EV0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Texte Passe du marteau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Vétéran \n\"Par la barbe de Wotan ! Cette intrusion ne restera pas impunie...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103EV0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Texte Nvenn",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nain \n\"Nous n'avons aucune relation avec le clan Gardenuages... Le Haut-Roi est devenu fou suite à la mort de son fils !\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103EV0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Texte Pender",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Géant des collines \n\"C'est impossible ! Le Ragnarok entrevu par les Maîtres-Sages ? Non, nous vous anéantirons !\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103EV0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Texte Kellara",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Conseiller \n\"Cette ville est exsangue, maître...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103EV0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Clef runique",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Démonologue \n\"Nous avons trouvé le Portail, maître ! Mais il nous faut utiliser la Clef Runique pour l'ouvrir...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Conseiller \n\"Nous avons trouvé l'ouverture, maître ! Asteroth ne doit plus être loin !\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103EV000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Victoire quête",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103EV000a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Asteroth\n\"Des démons, ici ? Comment êtes-vous parvenus en ces lieux ?\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103EV000a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Démonologue \n\"Bethrezen nous a envoyé vous libérer... Les exilés des Enfers se rassemblent une fois encore !\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103EV000a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Asteroth \n\"BETHREZEN ! Libre ?\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103EV000a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Démonologue \n\"Bien... Il est libre, mais il s'est passé quelque chose...\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103EV000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Près d'Asteroth",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Invocateur \n\"Asteroth est proche... Une atmosphère maléfique enveloppe ce lieu.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Invocateur\n\"Cet endroit semble être l'épicentre, l'endroit où la présence d'Asteroth se fait le plus ressentir... Peut-être est-ce l'entrée ? Vous devons y amener la Clef Runique...\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103EV000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Avertissement ruines",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Archidémon \n\"Ces ruines antiques suscitent en moi un étrange malaise... Que peuvent-elles bien receler ? Je crains que de puissants gardiens ne veillent sur elles...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103EV000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Entrée des Nains",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Géant des pierres\n\"Ces terres sont interdites à ceux de votre engeance, ignobles créatures !\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Bethrezen\n\"Nous revendiquons ces terres, demi-homme... Le magma bouillonnant les recouvrira bientôt et vous périrez tous !\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Géant des pierres\n\"Essayez donc, pauvre inconscient... Je vais réduire votre arrogance en poussière, tout comme votre pitoyable enveloppe charnelle, et ce de mes propres mains !\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103EV000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Message T1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Lancier \n\"Quittez ces terres, viles créatures ! Si vous persistez dans cette attitude, vous ne verrez pas le prochain lever de soleil... compagnie, chargez !\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103EV0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Roc 1 mort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103EV0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Message T7",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103EV0011",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Démonologue \n\"Maître, ces terres ont vu de nombreux combats, c'est évident ! L'influence d'Asteroth s'est faite sentir jusqu'ici !\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103EV0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Piège mort-vivants",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nécromancien \n\"Donnez-nous Uther... Mortis le réclame ! Cet enfant-démon doit nous être livré.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Conseiller \n\"Les morts se lèvent et sortent de la terre... C'est un piège !\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103EV0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Trouver clef",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Invocateur \n\"Maître ! La clef est ici, enveloppée dans cet ancien habit de cérémonie. Nous avons trouvé la Clef Runique ! Nous pouvons désormais libérer Asteroth de sa prison. Allons-y !\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103EV0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Piège des Mort-Vivants",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Duc \n\"Sonnez la retraite ! Des hordes de morts vivants approchent par ce passage ! Préparez les cohortes au combat !\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103EV0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Avertissement des mort-vivants",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Invocateur \n\"On dirait que tous les habitants de la région sont morts, maître... Les Mort-vivants cherchent toujours à s'en prendre à Bethrezen !\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103EV0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Message T11",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Conseiller \n\"De nombreux Mort-vivants ont été repérés dans la région ! Cette maudite Mortis a su profiter du chaos qui règne en ces lieux !\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103EV0017",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Message T16",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103EV0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Message T4",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103EV0019",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Conseiller \n\"Maître, des rumeurs concernant un nouveau culte courent dans les royaumes... Ces religieux se nommeraient les Occultistes et seraient entourés de créatures qu'ils invoquent. Qui peut bien mener cette secte ?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103EV001a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mouvement des occultistes",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Occultiste\n\"Vous vous êtes trop approchés de l'ennemi, pauvres fous ! Mortis va vous écraser et prendre de vous ce qu'elle désire !\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103EV001b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Alderic T20",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103SI0000",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Tour de Jolan",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103SI0000",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Mes sorts sont les plus puissants de la région.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103SI0001",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Echoppe de Redden",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103SI0001",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Je crois que je pourrais vous être utile.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103SI0002",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Echoppe d'Under",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103SI0002",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Mes marchandises peuvent vous être d'une grande utilité dans votre quête.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103SI0003",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Echoppe de Tralar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103SI0003",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Jetez un coup d'oeil à mes marchandises, j'ai peut-être quelque chose qui vous intéressera.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103LO0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Evénement 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103LO0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Evénement 1-1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103LO0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Evénement 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103LO0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Evénement 3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103LO0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Evénement 4",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103LO0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Evénement 5",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103LO0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Evénement 6",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103LO0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "T1 Mouvement",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103LO0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Piège mort-vivants",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103LO0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Piège mort-vivantsv",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103LO000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Avertissement des mort-vivants",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S103SC0000",
+      "ID_OBJECT": "S103LO000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Occulte",
+      "SEQ_NUM": 0
+    }
+  ]
+}

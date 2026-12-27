@@ -1,0 +1,1384 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111SR000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Schattenwolfgruppe",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111TM0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Geldwin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111TM0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Melwin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111TM0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Winfrid",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Magneric",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Tefas",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111PL0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Neutraler Mann",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111PL0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Keine Volksbeschreibung",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111PL0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Clovis",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111PL0001",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dieser mächtige Fürst hat in seiner Jugend einst gegen eine Höllenarmee standgehalten und sie ganz alleine besiegt, indem er das Tor versiegelte, aus dem sie kamen. Er wurde anschließend der Herrscher seines Reiches.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN0017",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zwerg",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111PL0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Magneric",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111PL0002",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Als oberster der Zwergenfürsten ist er für seine Stärke im Kampf und seine Tapferkeit angesichts schlechter Chancen bekannt. Einst kämpfte er sieben Tage und Nächte gegen den mächtigen Roten Drachen ARFURUZON, um ihn schließlich zu besiegen.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111PL0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gangren",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111PL0003",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Zur Lebzeiten galt er als mächtigster aller Adepten der Schwarzen Künste, bis er von Inquisitor Vorgel erschlagen wurde.Nun wurde er als Untoter wieder belebt und beabsichtigt, jeden einzelnen Sterblichen seinem Willen zu unterwerfen.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN001b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Armbrustschütze",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN0021",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Millard",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN0043",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Schläger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN0049",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Titan",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN004d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Meisterschläger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN006c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Krake",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN006d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Meerjungfrau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN0076",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Schläger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN007c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Oger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN0096",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN009e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Oger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN00a6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zwerg",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN00b0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN00b3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN00b6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN00bc",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN00bf",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN00c8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Oger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN00cc",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wolf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN00d3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Eisbär",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN00d8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zwerg",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN00de",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Hügelriese",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN00e0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Felsenriese",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN00e2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Eisbär",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN00e3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zwerg",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN00e9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Bestienwärter",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN010c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Schläger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN011b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Schläger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN0126",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zwerg",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN0134",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Speerträger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN013f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Schläger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN014d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork-Champion",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN015f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN017c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Schläger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN01a0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Speerträger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN01aa",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN01c6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Armbrustschütze",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN01cd",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Felsenriese",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN01d8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN01df",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN01e3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN01e7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN01eb",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN01ee",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN01f5",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN01f9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN01fd",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN0201",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN0204",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Schläger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN0209",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN020d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Schläger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN0215",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN0224",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Slookarijj",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN0229",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mantikor",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN0232",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Bestienwärter",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN0250",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gerbert",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN025c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Rainon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN0260",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lothaire",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN0264",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Glaubenskrieger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN0268",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Glaubenskrieger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN026c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Glaubenskrieger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN0270",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Glaubenskrieger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN0274",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Godefroy",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "City Fhindar text",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Bögenschütze \n\"Das ist unmöglich... Ihr könnt diese Stadt nicht erobert haben! Bitte verschont unser Leben ...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "City Hillgerin text",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Schattenwolf-Schläger \n\"Ihr habt unsere Stadt erobert, Untote. Warum habt Ihr uns verraten? Hubert de Lalye wird das zu Ohren bekommen.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN0278",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Merlot",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "City Burick text",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Veteran \n\"Ihr habt einen fürchterlichen Fehler begangen, indem Ihr uns angegriffen habt! Wotan wird Euch bestrafen! Morok Wolkenhüter wird sein Heer zum Gegenschlag aussenden!",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Todesritter \n\"Essss wäre sssicher nett, euren Hohen König zzzu zzzerssstören. Essss hat unsss grossse Freude bereitet, vor zzzehn Jahren Sssturmir Donnerhammer zzzu töten.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Veteran\r\"Wir besitzen nun schon fast alle Runen. Wenn der Runenkreis erst geschlossen ist, werden wir Euch und Euresgleichen zurück in Helas Reich treiben!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "City Genran text",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Schläger \n\"Nehmt meine Schätze, doch lasst mir dafür mein Leben. Auf dem Friedhof habe ich eine Kiste vergraben. Ihr könnt daraus nehmen, was Ihr wollt.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Kämpfer \n\"Wir haben die Juwelen, von denen die Schläger sprachen, gefunden. Sie sind in dieser Stadt, Herr.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "City Khaana text",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Templer\n\"Wir haben die Stadt von Orks gesäubert, Meister. Doch seid auf der Hut! Einige könnten zurückschlagen wollen.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "City Bhagu text",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Near Fhindar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nosferatu \n\"Vorsicht, Meissster. Wir sssind der Stadt Fhindar zu nahe gekommen! Die Trrruppen des Imperiums sind in derrr Nähe. Sie sind zu stark für unsss.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Pestgeist Prusheen\r\"Keinen Schritt weiterrr, Untote! Ihr werrrdet unsss vernichten, wenn Ihr Euch Fhindar nähert! Dasss Heer desss Imperiumsss wartet dort. Wenn esss unssserer Anwesssenheit gewahr wirrrd, wirrrd esss unsss alle verrrnichten.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "In der Nähe der Hauptstadt des Imperiums",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV000a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nosferatu \n\"Wir sssind der Hauptssstadt desss Imperiumss nahe, Meissster. Wir sssolltennn vorsssichtig ssseinnn.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Aufgabe erfolgreich beenden",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Todesritter\r\"Wir haben Slookarijj,den Boten der Bergklanssss, vernichtet! Dassss Bündnisss zwischen dem Imperium und den Bergklanssss ist jetzt in weite Ferne gerückt!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Oger-Warnung",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nosferatu \n\"Dasss Gebiet wimmelt nur ssso von Grünhäutennn, Meissster. Unsssere Kundschafter haben auch viele Oger entdeckt.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Message T9",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Schattenwolf-Schläger \n\"Untotes! Noch wissen die Clans nichts von Eurer Anwesenheit. Wir werden weiterhin für Euch die Region überwachen.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Todesritter \n\"Warum helft ihr unsss, Ssschläger? Wasss hat dasss zzzu bedeuten?\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Schattenwolf-Schläger\n\"Sagen wir einfach, unser Anführer, Hubert de Lalye, sieht keinerlei Vorteil in einer Allianz zwischen dem Imperium und den Bergclans.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Pestgeist Prusheen \n\"Mortisss hat zzzu mir geflüssstert. Sssie sssagt, Hubert plane, den Kaiser Demosssthene zzzu ssstürzen. Hubert möchte den Thron für sssich.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Schattenwolf-Schläger\n\".Nun. Das mag so sein.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN0282",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Glaubenskrieger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Message Clans T20",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wächter des Königs\n\"Wir sind uns Eurer Anwesenheit bewusst, Gefolgsleute der Mortis. Ihr seid im Gebiet der Bergstämme nicht willkommen. Unsere Äxte werdn euch erschlagen!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Todesritter \n\"Wir sssind in der Tat vorbereitet. Wir sssehen unsss auf dem Ssschlachtfeld, Clansss.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Message Clans T30",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV000f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wächter des Königs\r\"Beim Barte Wotans! Ihr werdet uns nicht überraschen, so wie es Euch beim Angriff auf Sturmirs Feste gelungen ist. Diesmal werden wir die Nordmänner zu Hilfe rufen!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Clans Territory",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Felsenriese\n\"Häh!?! Was ist das für ein Geruch? Wohl ein Tier, das im Wald verendet ist.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Felsenriese\n\"Jetzt 'mal langsam. Untote! Das könnte nur Untote sein. Wir konnten den gleichen Gestank wahrnehmen, als sie uns während des Großen Krieges angriffen. Aber wie konnten sie zurück kehren?\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Slookarijj Move T70",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV0011",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Schattenwolf-Schläger \n\"Slookarijj ist unterwegs! Er ist auf dem Weg nach Fhindar. Ihr müsst ihn aufhalten!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Message T1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Pestgeist Prusheen \n\"Mortisss hat zu mirrr geflüsterrrt.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Leichnam-Königin\n\"Wasss erwarrrrtet sssie von unsss \"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Pestgeist Prusheen \n\"Die Clansss sssenden einen Abgesssandten namensss Ssslookarijj zzzu einem Treffen mit dem Imperium. Wenn die beiden Reiche sssich vereinen, issst unsssere Aufgabe bedroht! Mortisss befiehlt unsss, den Zzzwerg zzzu vernichten.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Leichnam-Königin\n\"Ssso sssei esss.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN0288",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gunther",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Schläger-Botschaft",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Schattenwolf-Schläger\n\"Ich komme im Namen der Schattenwölfe! Hütet Euch. In den umliegenden Landen wimmelt es von Grünhäuten!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nosferatu \n\"Mortisss hat unsss befohlennn, einen Clanbotschafterrr namensss Slookarijj auszulöschen.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Schattenwolf-Schläger \n\"Der Zwerg, den Ihr sucht, ist auf dem Weg nach Fhindar. Seid beruhigt, wir werden versuchen, den Zwerg aufzuhalten. Unser Meister hat das Zusammentreffen schon oft verhindert.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Schattenwolf-Schläger \n\"Wir werden Euch auf dem Laufenden halten. Trefft uns bei unserer Stadt Hügelgrins. Wir kennen viele Geheimnisse, die Euch bei der Erfüllung Eurer Aufgabe helfen könnten. Wir sehen uns wieder, Untotes.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Near Thug City",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Schattenwolf-Schläger\r\"Willkommen in unserem Verstecke, ihr Untoten. Ihr möget eintreten!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Schattenwolf-Schläger \n\"Wir sind in der Lage, dem Imperium schwersten Schaden zuzufügen.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN028c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Geldwin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Near Thug City",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nosferatu \n\"Wassss sssollen wir mit der Bessstie tunnn?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Schattenwolf-Schläger \n\"Die Wachen füttern den Mantikor mit vergiftetem Futter, damit die Bestie schlummert. Sobald Ihr die Wachen ausgeschaltet habt, wird der Mantikor erwachen und alles vernichten, das sich ihm in den Weg stellt.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nosferatu \n\"Habt nochmalsss Dank, Schattenwölfe. Mortisss wird sich Eurer Tatennn errrinnern.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Schattenwolf-Schläger\n\"Dem Untoten viel Glück.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Berserker-Mantikor",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV0019",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nosferatu \n\"Die Wächter desss Mantikors sind tot, Meissster. Der Mantikor sssollte nun ausss seinem Schlaf erwachen!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV001a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Verfluchter Wald",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nosferatu \n\"Meissster, unsssere Kundschafterrr haben unsss vor dem Wald da vorn gewarnt. In diesen verfluchten Landennn lauern viele Bessstien. Habt Acht!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV001b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lose Near Fhindar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV001b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Waldläufer\n\"Zu den Waffen! Die Unoten sind nahe!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111UN0290",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Godefroy",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV001c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lose Near Fhindar 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV001c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Pestgeist Prusheen \n\"Ihr habt unsss alle der Vernichtung anheim gegeben. Dasss Imperium wird unsss vernichten! Mortisss issst nicht erfrrreut.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV001d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Millard Move",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV001e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Grünhäute",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV001e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nosferatu \n\"Güüünhäuteeee. Hier wimmelt es nur ssso von ihnennnn. Meissster, wir raten zur Vorsicht.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV001f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ihr verliert die Aufgabe",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV001f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Todesritter \n\"Slookarijj hat Findar, erreicht, Herrr! Sssie werden ihre Streitmächte verbünden gegen unssss. Esss issst allesss verloren für die Horden!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV0020",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Clans Capture Hillgrin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111SI0000",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Under's Laden",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111SI0000",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Meine Sachen sind die besten im ganzen Reich.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111EV0021",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Clans Hate Undaed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111SI0001",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Unhira's Turm",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111SI0001",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Ich besitze viele Zaubersprüche.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111SI0002",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Furren's Laden",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111SI0002",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Alles, was ich besitze, steht zum Verkauf.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111SI0003",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Thurin's Laden",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111SI0003",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Alles, was ich besitze, steht zum Verkauf.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111SI0004",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Ebhon's Laden",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111SI0004",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Ich denke, ich kann euch behilflich sein.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111LO0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Event 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111LO0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Event 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111LO0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Stadt der Schläger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111LO0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Verfluchter Wald",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111LO0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dieb Warnung",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111LO0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Clangebiet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111LO0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Fhindar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111LO0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Thug destination",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111LO0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Thug Flee",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111LO000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Thug city 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111LO000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Thug city 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111LO000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Master Thug destination",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111LO000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mantikor",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111LO000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Imperiumstruppen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111LO000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Greenskin Warning",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111RU0000",
+      "ID_STRING": "TITLE",
+      "TEXT": "Spukfeste",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111RU0001",
+      "ID_STRING": "TITLE",
+      "TEXT": "Verlassene Kapelle",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111RU0002",
+      "ID_STRING": "TITLE",
+      "TEXT": "Zerfallener Turm",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111RU0003",
+      "ID_STRING": "TITLE",
+      "TEXT": "Alte Bibliothek",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111RU0004",
+      "ID_STRING": "TITLE",
+      "TEXT": "Verlassenes Fort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111RU0005",
+      "ID_STRING": "TITLE",
+      "TEXT": "Altes Anwesen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111RU0006",
+      "ID_STRING": "TITLE",
+      "TEXT": "Zerfallener Handelsposten",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111FT0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Allumeria",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111FT0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Umeric",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111FT0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Haalsu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111FT0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Hillgerin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111FT0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Genran",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111FT0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Khaana",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111FT0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Bhagus Stadt",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111FT0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Burick",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S111SC0000",
+      "ID_OBJECT": "S111FT000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Fhindar",
+      "SEQ_NUM": 0
+    }
+  ]
+}

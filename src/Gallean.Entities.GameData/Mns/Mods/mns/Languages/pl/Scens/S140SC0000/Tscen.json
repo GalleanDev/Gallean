@@ -1,0 +1,838 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140UN0072",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Syrena",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140UN0084",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kraken",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140UN0085",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wąż morski",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140UN0087",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ciernie",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140UN0088",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Imperialny zabójca",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140FT0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Edras",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140FT0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Faktoria Banthera",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140FT0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kuźnia Shadya",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140FT0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Diabelskie Gniazdo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140FT0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lemminnes",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140UN0094",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Włócznik",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140UN00ce",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Włócznik",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140UN00d7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zbir",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140UN00d9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Włócznik",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140UN00dd",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140UN00eb",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Tytan",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140UN010f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wódz zbirów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140TM0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Thom Woodworth",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140TM0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mercantile East Squad",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140TM0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mercantile East Squad",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140TM0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mercantile East Squad",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140TM0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mercantile South Guard",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140TM0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mercantile South Guard",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140TM0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mercantile South Guard",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140TM0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mercantile North Guard",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140TM0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mercantile North Guard",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140TM0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mercantile North Guard",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140TM000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Strażnik tendera floty",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140TM000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Strażnik tendera floty",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140RU0001",
+      "ID_STRING": "TITLE",
+      "TEXT": "Zrujnowana świątynia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140RU0002",
+      "ID_STRING": "TITLE",
+      "TEXT": "Waląca się wieża",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140RU0003",
+      "ID_STRING": "TITLE",
+      "TEXT": "Perthin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140RU0004",
+      "ID_STRING": "TITLE",
+      "TEXT": "Ollus",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140LO0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "THOM-spawn",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140LO0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "EMPIRE - SPAWN2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140LO0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "EMPIRE - SPAWN1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140LO0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "EMPIRE - SPWAN3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140LO0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "EMP-SPAWN3 - DEST",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140LO0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "EMP-SPAWN1 - DEST",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140LO0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "EMP-SPAWN2 - DEST",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140LO0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "TENDER_Defense",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140LO0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "TENDER - help1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140LO0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "TENDER - help2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140LO000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "TENDER_MEETING",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140MM0001",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutralny krajobraz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140MM0004",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutralny krajobraz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140MM0005",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutralny krajobraz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140MM0006",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutralny krajobraz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140MM0007",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutralny krajobraz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140MM0008",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dom elfów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140MM000b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Równina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140MM000c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutralny krajobraz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140MM000d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Posąg Imperium",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140SI0000",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Sklep Yggara",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140SI0000",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Moje towary są najlepsze w całym królestwie.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140SI0002",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Targ niewolników Thoma",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140SI0002",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Świeże i młode, specjalnie dla ciebie. Kup, a będziesz mógł z nimi robić, co ci się żywnie podoba. Nie zwracamy pieniędzy!",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140PL0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Neutralni",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140PL0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Brak opisu rasy",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140PL0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Isuel",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140PL0001",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "W czasach młodości ta wielka władczyni stanęła samotnie przeciw wojsku piekieł i pokonała je zapieczętowując bramy, przez które się wydostawały. Następnie objęła suwerenną władzę nad swoim królestwem.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140PL0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Cillen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140PL0002",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Weteranka wojny o odzyskanie chwały elfów - nikt nie wkroczy do lasu bez jej wiedzy.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140UN0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Virgile",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "- INTRO",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Serphis\n\"Przed nami znajduje się Temperance. Lecz jeśli chcemy zaatakować Fardale, najpierw musimy umocnić naszą kontrolę nad Morzem Kupieckim i zgromadzić siły zdolne pokonać wojska Imperium na ich własnym terenie.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Serphis\n\"Jak dotąd zwyciężaliśmy, choć nie było to łatwe. Z pewnością jest to oznaka boskiej łaskawości. Wiem, że nie jesteście marynarzami, ale Gallean pomoże nam wykonać to zadanie.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Centaur-lansjer\n\"I ty niby masz dowodzić centaurami? Szczerzę wątpię...\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Serphis\n\"Dlaczego ciągle kwestionujesz każdy nasz ruch?\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Centaur-strażnik\n\"A czy to nie jest oczywiste? Nie wypełniamy rozkazów 'szlachetnych'. Czemu niby mielibyśmy wypełniać twoje?\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Centaur-lansjer\n\"Nie chcesz oddać należytego szacunku Geintelowi. Zupełnie jakbyś nie lękał się śmierci!\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Serphis\n\"Co? Śmierć Geintela jest dla nas ciosem, to fakt. Ale nie mamy czasu na ceremonię pogrzebową, gdy codziennie ginie tak wielu naszych braci. Oddamy cześć zmarłym, gdy będzie już po wszystkim.\"",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Centaur-strażnik\n\"Jak możesz oczekiwać, że podążymy za tobą, skoro nie potrafisz uszanować tych, którzy giną u twego boku? Kto nas obroni?\"",
+      "SEQ_NUM": 7
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Serphis\n\"To Gallean rozkazuje, nie ja! Zapomnieliście już, co chcemy osiągnąć? Musimy jak najszybciej zniszczyć szlaki handlowe Imperium! Są tutaj trzy porty - zajmijcie je. Zniszczcie też tender ich floty.\"",
+      "SEQ_NUM": 8
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "ZDOBYTE DIABELSKIE GNIAZDO",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Thom Woodworth\n\"Co? Jakieś zmiany? Mnie to nie obchodzi tak długo, jak będę miał gdzie oferować swoje usługi. Nie zwiększajcie czynszu, a słowa nie powiem.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "\"Jakie usługi oferujesz?\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Thom Woodworth \n\"Interesuje cię to? Cóż, my zajmujemy się bardziej dyskretnymi rzeczami, jeśli wiesz, o co mi chodzi. Możemy dostarczyć wam różne towary, informacje, albo uciszyć niewygodnych ludzi. Wszystko to dzięki naszemu milczącemu towarzyszowi!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Greiss\n\"...\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "\"Heretyk! Słucha twych rozkazów?\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Thorn Woodworth\n\"Cóż, mamy taką specyficzną umowę: on słucha, a ja go żywię. Poza tym chyba podoba mu się całe to zabijanie i chaos.\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "ZDOBYTE - BANTHER",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Banther\n\"Łaaa... hej, ELFY!!! Dłuuuuuuugo nie widziałem tu nikogo z leśnego ludu, taaa... a co cię sprowadza do Banthera? Achh... potrzebne ci towary? Ohhhohoho, Banther ma WSZYSTKO!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "\"Nie, człowieku, teraz my tu zajmujemy się handlem!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Banther \n\"PRZEJMUJEMY??? Yaaah... och... Och!! Chodzi wam o to, że zastępujecie Imperium... DOBRZE!!! Te łajdaki niedobre... tylko biorą i biorą, i biorą, i... ten... po prostu biorą! Żaden to dobry interes.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Banther \n\"Ochh... HA! Możecie być pewni, że Banther wam pomoże - Banther widzi w tym tylko pożytek... Proszę! Czy nie jestem wspaniały? No jasne, że jestem!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "ZDOBYTE - SHADYA",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Bramdock\n\"A więc to prawda! W takim razie Yataa'Halli musiała zginąć! Wielka szkoda. W jej żyłach płynęła królewska krew... choć krasnoludy w tej okolicy niespecjalnie się nią przejmowały. A to pokój... a to negocjacje... Wotan by na to nie zezwolił!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "\"Tak... więc... przejmujemy kontrolę nad tymi szlakami handlowymi. Czym się tu zajmujecie?\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Bramdock\n\"Surowce! Wszelkie możliwe minerały, żelazo, skały i takie tam! I to nie tylko z krasnoludzkich kopalń - z całego Nevendaar. Jeśli tylko da się to wydobyć, to nie powinno być problemów z dostawą! I to po korzystnych cenach!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "\"Zachęcająca perspektywa, ale część z naszych zostanie z wami, by dopracować szczegóły. Nie macie żadnych oporów przed handlowaniem z elfami, prawda?\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Bramdock\n\"Złoto to mój jedyny prawdziwy przyjaciel. Cała reszta to zwykłe... jak to ująłeś... drobiazgi. Powinno się nam jakoś układać, tak długo, jak nie będzie ci przeszkadzało to, że jestem krasnoludem!\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140UN002d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Syrena",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Z - PLAYER WINS",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Zwiadowca \n\"Zniszczyliśmy tender floty Imperium i przejęliśmy kontrolę nad wszystkimi portami handlowymi na Morzu Kupieckim. Powiadom Serphisa, że możemy rozpocząć przygotowania do ataku na Fardale.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "ENC - EMP ALERT",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV000f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Gealia\n\"Doszły nas słuchy, że Imperium wie o naszej obecności. Bez wątpienia spróbują zająć wszystkie pozostałe porty!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV000f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Serphis\n\"Nie możemy do tego dopuścić! Jeżeli Imperium zdobędzie kontrolę nad wszystkimi portami, nie pokonamy ich. Będą zbyt silni. Musimy działać szybko - przejąć porty i bronić ich!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "SPAWN1 - EMP FORCES",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "SPAWN2 - EMP FORCES",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "SPAWN3 - EMP GUARD",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "EMPIRE - STARTS",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "ENC - ONE PORT CAPTURED",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "ENC - GUARD GO AGRO",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140UN0038",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Włócznik",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "TENDER ZNISZCZONY",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0017",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "SPAWN1 - defend",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "SPAWN2 - defend",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "SPAWN3 - defend",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140UN003d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Syrena",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV001a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Z - Player LOSSES",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Serphis\n\"Straciliśmy kontrolę nad tym obszarem. Imperium przysłało posiłki. Nasza misja nie powiodła się.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV001b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "ENC - TENDER MEET",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV001b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "\"To tender floty imperialnej! Gdy już się z nim uporamy, opanowanie Morza Kupieckiego będzie tylko kwestią czasu!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV001b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Tender floty\n\"Musicie być tymi głupcami, którzy zakłócają handel na Morzu. Nie widzicie, że to na nic? Cóż z was za żeglarze? Wracajcie do lasów!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140UN0053",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kraken",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140UN0054",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wąż morski",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV0000",
+      "ID_STRING": "OBJECT_TXT",
+      "TEXT": "Zdobądź trzy porty handlowe i zniszcz tender floty imperialnej.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S140SC0000",
+      "ID_OBJECT": "S140EV000f",
+      "ID_STRING": "OBJECT_TXT",
+      "TEXT": "Przejmij kontrolę nad wszystkimi portami i obroń się przed Imperium\n\nPokonaj tender floty Imperium\nNie dopuść, by Imperium przejęło kontrolę nad wszystkimi portami.",
+      "SEQ_NUM": 0
+    }
+  ]
+}

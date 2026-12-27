@@ -1,0 +1,3540 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134RU0000",
+      "ID_STRING": "TITLE",
+      "TEXT": "Diolvorg",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134RU0001",
+      "ID_STRING": "TITLE",
+      "TEXT": "Westspen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134RU0002",
+      "ID_STRING": "TITLE",
+      "TEXT": "Colmly",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134RU0003",
+      "ID_STRING": "TITLE",
+      "TEXT": "Croshweyn",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134RU0004",
+      "ID_STRING": "TITLE",
+      "TEXT": "Wieża Jennris",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134RU0005",
+      "ID_STRING": "TITLE",
+      "TEXT": "Rennelwym",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134RU0006",
+      "ID_STRING": "TITLE",
+      "TEXT": "Komnaty Drusen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134RU0007",
+      "ID_STRING": "TITLE",
+      "TEXT": "Frillocks",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134RU0008",
+      "ID_STRING": "TITLE",
+      "TEXT": "Kremelos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134RU0009",
+      "ID_STRING": "TITLE",
+      "TEXT": "Agrumver",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134RU000a",
+      "ID_STRING": "TITLE",
+      "TEXT": "Moldsend",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134RU000b",
+      "ID_STRING": "TITLE",
+      "TEXT": "Dorbuss",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134RU000c",
+      "ID_STRING": "TITLE",
+      "TEXT": "Inderdusk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134RU000d",
+      "ID_STRING": "TITLE",
+      "TEXT": "Werminor",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134FT0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Augrums",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134FT0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lume",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134FT0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Fourgutt",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134FT0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ghel Hrak",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134FT0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Serelli",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134FT0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Brollinbrooks",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134FT0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Porchester",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134FT0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Hulcae",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134FT0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Felltrot",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134FT000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Arieny",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134FT000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dolina Helling",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134FT000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Elgrimmis",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134FT000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wrenhollow",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134FT000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Peelshire",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134FT000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Iolle",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134FT0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Reskelm",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134SR000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mędrcy",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134TM0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Bestia Galleana",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134TM0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Eledrene",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134TM0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mantykora",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134TM0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orwymner",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134TM0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Miir",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134TM0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zaorish",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134TM0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Renard",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134TM0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Cloderic",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Priamor",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Jegger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Belzeneth",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Huun'reh",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Cloverhorn",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN001c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "wysoka studnia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN0022",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Greenflint",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN0023",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skymine",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN0024",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Hillrust",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN0027",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Grimpeak",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN002b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Bru",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN002c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gwone",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN002d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gnee",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN002e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Sevendusk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN002f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Greyhelm",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN0030",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wiosenny mróz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN0031",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Flinthide",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN0032",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Fogfell",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN0052",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kraken",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN0056",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Syrena",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN005e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Syrena",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN0062",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Syrena",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134PL0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Neutralni",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134PL0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Brak opisu rasy",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134PL0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Silosford",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134PL0001",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "W czasach młodości ten wielki władca stanął samotnie przeciw wojsku piekieł i pokonał je zapieczętowując bramy, które je wypluwały. Następnie objął suwerenną władzę nad swoim królestwem.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134PL0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Finnerswyk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134PL0002",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Najwyższy z władców krasnoludów, znany jest ze swej zaciętości w bitwie i odwagi w obliczu niesprzyjających okoliczności. Kiedyś przez siedem dni i nocy walczył z wielkim smokiem ARFURUZONEM, by wreszcie go pokonać.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134PL0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Insae",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134PL0003",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Jej imieniem straszy się dzieci. Ta pani piekieł słynie ze swej krwiożerczości. Mówi się, że kiedyś, w czasie bankietu wdanego przez Bethrezena z okazji zwycięstwa nad królestwem światłości, pożarła tysiąc niewolników.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134PL0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gangren",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134PL0004",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "W swoich czasach znany jako najpotężniejszy mistrz mrocznej sztuki, władca ten zabity został przez inkwizytora Vorgela, który położył kres jego bezeceństwom. Teraz jest wskrzeszony jako nieumarły i pragnie nagiąć do swej woli wszystkich śmiertelników.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN0090",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Przywódca elfów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN009b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Przywódca elfów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN00c0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leśny elf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN00e3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Przywódca elfów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN00eb",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Przywódca elfów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN00ef",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Przywódca elfów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN00fc",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Włócznik",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN0107",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Włócznik",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN0119",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Włócznik",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN011e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Imperialny zabójca",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN0121",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Chłop",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN0124",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Chłop",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN0129",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wódz zbirów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN012d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wódz zbirów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN0135",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zbir",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN0137",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kraken",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN0139",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Syrena",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN013d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Syrena",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN0142",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Biały czarodziej",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN0154",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Niedźwiedź polarny",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN0156",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Niedźwiedź polarny",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN0158",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Niedźwiedź polarny",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN015a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Niedźwiedź polarny",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN015d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Przywódca elfów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN0160",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leśny elf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN0164",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Centaur włócznik",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN0167",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Przywódca elfów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN016d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Przywódca elfów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN0173",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leśny elf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN0174",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Centaur włócznik",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN0175",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Przywódca elfów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN0178",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Przywódca elfów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN017b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Przywódca elfów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN0185",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Watażka barbarzyńców",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN018b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wilk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN0190",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wilk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN0195",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Watażka barbarzyńców",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN019a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wilk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN019f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Watażka barbarzyńców",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dzień pierwszy",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Przywódca elfów\n\"Przybyliśmy tu po szczątki Lachla'ana! Zwróćcie je nam natychmiast!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mroczny elf Lachla'an\n\"Bez obaw, dzieci. Już zostały zwrócone.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Przywódca elfów\n\"Mistrzu? Ty żyjesz?\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mroczny elf Lachla'an\n\"Żyję? Nie... ale przecież ty też nie.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Przywódca elfów\n\"Nie... nie rozumiem...\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Pieczęć 3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Upiór Prusheen\n\"Gotowe. Ten pierścień jessst zapieczętowany.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN01a4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Watażka barbarzyńców",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Pieczęć 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Upiór Prusheen\n\"Dossskonale. Pierścień zossstał zniszczony. Wkrótce będziemy w ssstanie ukraść czary krasssnoludów.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Pieczęć 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Upiór Prusheen\n\"Ten pierścień nie ochroni już krasnoludzkiej cssseremonii.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Pieczęcie zerwane",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Upiór Prusheen\n\"Wszyssstkie pieczęcie ochronne zossstały zdjęte. Możemy wysssłać Lachla'ana do uświęconej doliny. Tym razem Mortisss się zemści.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ostrzeżenie",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Upiór Prusheen\n\"Czekajcie! Nie wchodźcie jeszcze do tej uświęcsssonej doliny. Najpierw musimy zniszczyć chroniącssse ją kręgi.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Przegrana",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Pustelnik\n\"Stójcie! To zasadzka! Ratujmy się!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lachla'an umiera",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV0008",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mroczny elf Lachla'an\n\"I znowu śmierć...? Tak prędko? Matko... nie pojmuję...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lachla'an to Corruption",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mroczny elf Lachla'an\n\"Ojcze, powróciłem! Nie jesteś dumny, widząc, kim się stałem? A tak, prawda, matce poszczęściło się tam, gdzie ty zawiodłeś! Ale przecież to nie pierwszy raz zawiodłeś, czyż nie?",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mroczny elf Lachla'an\n\"Daj spokój, ojcze. Tylko na tyle cię stać? Gdzie podział się tamten potężny Gallean? Ciekawe, co stało się z jego mocą? Matka miała rację, naprawdę jesteś słaby! Bądź przeklęty, ty i twoja słabość!\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Upiór Prusheen\n\"Tak, atakuje własssnego Awatara! Posssmakował gniewu Mortisss! Zniszcz go, pokaż mu, że jest sssłabym, zapomnianym bogiem!\"",
+      "SEQ_NUM": 7
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Elf przypieczony",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mroczny elf Lachla'an\n\"Teraz na pewno.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Zwiadowca elfów\n\"Nie! Nasz mesjasz! Jak mogło do tego dojść?\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Upiór Prusheen\n\"Musimy dostarczyć Lachla'ana na krasssnoludzką cssseremonię. Porozmawia tam ze ssswym ojcsssem. Rezultaty powinny być... zadowalającssse.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Sheggrah\n\"Tak, krasssnoludzki rytuał pozwoli Klanom komunikować się z Wotanem. Nie można do tego dopuścić - musimy przechwycić tę mocsss i ssskierować ją na Galleana.\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Upiór Prusheen\n\"Mędrcsssy krasssnoludów rozpoczęli obrzędy ochronne z dala od rytualnych ziem. Znajdź pierścienie druidów i zabij Mędrcsssów.\"",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dzień drugi",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Upiór Prusheen\n\"Eledrene, Greypaw... powssstańcie. Będziemy wasss potrzebować...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Eledrene\n\"Chodź, mój miły. Musimy rozszerzać władzę Mortis.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Greypaw\n\"Tak... Mortisss... sssłużymy Ci...\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "MantykoraOTA",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN01b0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Watażka barbarzyńców",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Brollinbroken",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV000f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Sheggrah\n\"Ten człowiek był geniuszem. Potrafił wzywać niezwykłe bessstie i czynić je posssłusznymi. Może przessstudiujmy jego zapissski...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ostrzeżenie mantykory",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Sheggrah\n\"Pomiędzy naszymi siłami a miejssscem krasssnoludzkiej cssseremonii jessst się zamek potężnego czarownika. Powiadają, że nieco oszalał i już nie ma władzy nad ssswymi zaklęciami. Jego siedziby pilnują legendarne ssstwory, które sssam przyzwał.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Upiór Prusheen\n\"Może on poważnie zagrozić naszym planom. Musimy być bardzo ossstrożni, wkraczającsss na jego ziemie.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Nekros",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV0011",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nekromanta\n\"A więc słudzy Mortis odnaleźli nas po tych wielu latach. Tak... Musi was boleć to, że nie wszyscy czcimy wasze marne bóstwo, czyż nie? Nawet własny mąż nie mógł jej zaakceptować, a co dopiero my... Nie widzicie, że jesteście tylko pionkami?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zwycięstwo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Upiór Prusheen\n\"Pozwólmy Galleanowi cierpieć wiedzącsss, że przez chwilę jego ssserce było tak mroczne jak ssserce jego ukochanej! Elfy z pewnością zwątpią w ssswojego boga i powrócsssą do lasssu. Mortisss zwycięży!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Felltrot",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Centaur\n\"Czy ty naprawdę uważasz, że odbierając nam życie, uchronisz się przed sprawiedliwością Galleana? Rozwścieczysz go jeszcze bardziej!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mroczny elf Lachla'an\n\"Nie lekceważ potęgi mej matki, bydlaku. Wkrótce wszyscy zoba... och, umarliście. Cóż za strata.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Smoczy Znak",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Sheggrah\n\"Ssstrzeżcie się... Csssoś olbrzymiego krąży wewnątrz tych ruin. Nie ryzsssykujcie wojsssk Mortisss, by szukać ssskarbów, sssą pilniejsze rzeczy do zsssrobienia.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dzień ósmy",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mroczny elf Lachla'an\n\"Znów miewam wizje. Są tak zniekształcone... niespójne... widzę poruszające się lasy. Widzę siły życia i śmierci łączące się w jedno narzędzie zniszczenia.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN01b7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ogr",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Posłaniec",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV0017",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Posiłki",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Silt \n\"Doniesiono mi, że Imperium wysłało na północ posłańca z prośbą o posiłki. Niedługo powinien tędy przechodzić - zabijcie go, a będziemy mieli o jedno zmartwienie mniej.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zaopatrzenie",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Silt \n\"Widzę, że nie udało się wam zatrzymać posłańca Imperium. Północne miasta bez wątpienia przyślą liczne posiłki.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Miir zabity",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV0019",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Miir\n\"Modlę się za wasze dusze, trupy. Wiem, żeście jedynie bezwolnymi narzędziami w rękach waszej plugawej bogini. Modlę się też za mych ludzi... by do was nie dołączyli...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV001b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orwymner zgładzony",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV001b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Silt \n\"Świetnie. Po zabiciu tego posłańca żadne posiłki nie przybędą do Imperium.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV001c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Solare",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV001c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Sheggrah\n\"Zbliżamy się do imperialnych komnat Sssolare - biblioteki zawierającsssej potężną magię. Jeżeli tylko pokonamy jej obrońcsssów, będziemy mogli nabyć tam zaklęcia.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV001d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Moldsend",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV001d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Troll\n\"My tylko szukać jedzenie. Jedzenie nas zaatakować...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV001e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Drusen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV001e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Sheggrah\n\"Ciekawe, jak Hordy znalazły csssoś tak niezwykłego...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN01c0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Troll",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV001f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Croshweyn",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV001f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Niebieski smok\n\"Masz czelność atakować boską rasę? Nasza śmierć tylko przypieczętuje kres twego ludu!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV0020",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Frillocks",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV0020",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Pierwotny olbrzym\n\"Malutcy... kłują!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV0021",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Werminor",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV0021",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Meduza\n\"Possstawiłeś na ssswoim, tak... podejdź... besss ssstrachu... chcę ci csssoś powiedzieć.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV0021",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Sheggrah\n\"Nie patrzcie na nią, to podssstęp. Zabijcie ją.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV0022",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Odwiedź Solare",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV0022",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Biały Czarodziej\n\"Jak to zrobi...? Nieważne, mamy swoje zasady, ale skoro dotarłeś tak daleko, powiedz, jakiej wiedzy poszukujesz?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV0023",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mnygrael",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV0023",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Upiór Prusheen\n\"Mortisss wynagrodziła naszą lojalność. Potwór Nith znaleziony w wirze zwał się kiedyś Mnygrael. Jeżeli kiedykolwiek potęga Hordy będzie zagrożona, ten csssmentarny golem powssstanie, aby nasss chronić.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV0024",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spawn Empire",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV0025",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spawn Clans",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV0026",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spawn Legions",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV0027",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ostrzeżenie wodza",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV0027",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Upiór Prusheen\n\"Musimy być ossstrożni. Sssprowadzimy na siebie gniew sssyna elficssskiego boga. Musimy być przygotowani na odparcie tak zatrważającsssej siły.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV0027",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Upiór Prusheen\n\"Kupcsssy z tych ziem mogą dostarczać nam wiedzę tajemną i potężne eliksiry. Ta magia pomoże nam zmierzyć się z jego gniewem. Nasza czarna magia również wspomoże nasss w bitwie.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN01cb",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Troll",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN01d8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ogr",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN01e6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ogr",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN01eb",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Czempion orków",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN01f6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Olbrzymi pająk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN01f7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Olbrzymi pająk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN01fa",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Olbrzymi pająk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN01fd",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Olbrzymi czarny pająk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN0200",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Olbrzymi czarny pająk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN0201",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Olbrzymi czarny pająk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN0222",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zehura",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN023f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Przywódca elfów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN0242",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Przywódca elfów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN0245",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Przywódca elfów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN0248",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Przywódca elfów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN024e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Przywódca elfów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN025d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leśny elf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN025e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leśny elf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN0260",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leśny elf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN0261",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Przywódca elfów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN0264",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Przywódca elfów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN0267",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Przywódca elfów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN026a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Przywódca elfów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN0270",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Przywódca elfów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN0273",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Przywódca elfów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN0277",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leśny elf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN027c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Olbrzymi czarny pająk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN027f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Olbrzymi czarny pająk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN0285",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Przywódca elfów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lód",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0001",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lód",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0002",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lód",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0003",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ołtarz Taldera",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0004",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Krajobraz Legionów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0005",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Krajobraz Legionów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0006",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Krajobraz Legionów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0007",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Krajobraz Legionów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0008",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Krajobraz Legionów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0009",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Krajobraz Legionów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN0299",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Przywódca elfów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM000a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Krajobraz Legionów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM000b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Krajobraz Legionów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM000c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Krajobraz Legionów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM000d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Krajobraz Legionów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM000e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Krajobraz Legionów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM000f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Krajobraz Legionów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN02a1",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Centaur włócznik",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0012",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Obelisk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0013",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Obelisk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN02a4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leśny elf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0015",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Obelisk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0017",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Obelisk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN02a7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Przywódca elfów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0018",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Obelisk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0019",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Jama z lawą",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM001a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Jama z lawą",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM001b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Jama z lawą",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN02ab",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leśny elf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM001c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Jama z lawą",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM001d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Jama z lawą",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM001e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Siedziba Klanów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN02b0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Przywódca elfów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0022",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ściana",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0023",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ściana",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN02b3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leśny elf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0024",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ściana",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0025",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ściana",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0026",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ściana",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN02b6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leśny elf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0027",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ściana",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0028",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ściana",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0029",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ściana",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM002a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ściana",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN02ba",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Przywódca elfów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM002b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ściana",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN02bd",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leśny elf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM002e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ściana",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM002f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ściana",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN02bf",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Przywódca elfów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0031",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ściana",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0032",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ściana",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN02c2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leśny elf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0033",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ściana",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0034",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ściana",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0035",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ściana",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0036",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ściana",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0037",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ściana",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0038",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wieża",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN02c8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Centaur włócznik",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0039",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wieża",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM003a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wieża",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM003b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wieża",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN02cb",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Przywódca elfów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM003c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wieża",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM003e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wieża",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN02ce",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Centaur włócznik",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM003f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wieża",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0040",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wieża",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0041",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wieża",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0042",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wieża",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0043",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wieża",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN02d3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wódz zbirów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0045",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wieża",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0046",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wieża",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0047",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wieża",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0048",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wieża",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0049",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wieża",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM004a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wieża",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM004b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wieża",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN02db",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mantykora",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM004c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wieża",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM004d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wieża",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN02dd",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mantykora",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM004e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wieża",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN02de",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mantykora",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN02df",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mantykora",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0050",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Posąg Imperium",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0051",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Fontanna",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN02e1",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mantykora",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0052",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ściana",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0053",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ściana",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0054",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ściana",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN02e4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mantykora",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0055",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ściana",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0056",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ściana",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0057",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ściana",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0058",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wieża",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0059",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wieża",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM005a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Studnia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM005b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Osada Imperium",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN02eb",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Nekromanta",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM005c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Osada Imperium",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM005d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Osada Imperium",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM005e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Osada Imperium",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM005f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Osada Imperium",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0060",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Osada Imperium",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0061",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Osada Imperium",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0062",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Osada Imperium",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0063",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Osada Imperium",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0064",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Osada Imperium",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0065",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Osada Imperium",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN02f7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Nekromanta",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0069",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Osada Imperium",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM006a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Równina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM006b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Równina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM006c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Równina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM006d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Równina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0070",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Równina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0071",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Równina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0072",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Równina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0084",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Równina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN0317",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Jaszczolud",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN0319",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Jaszczolud",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM008c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Równina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN031c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Jaszczolud",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM008d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Równina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM008e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Równina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0091",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Równina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0093",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Równina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0094",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Domena nieumarłych",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0095",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Domena nieumarłych",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0096",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Domena nieumarłych",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0097",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Domena nieumarłych",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0098",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Domena nieumarłych",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM0099",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Domena nieumarłych",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN032a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Jaszczolud",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM009d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Domena nieumarłych",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN032e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Jaszczolud",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM009f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Domena nieumarłych",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00a0",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Szkielet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN0330",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wilk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00a1",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Szkielet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00a2",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Krajobraz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00a3",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Krajobraz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN0333",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wilk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00a4",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Krajobraz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00a5",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Krajobraz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00a6",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Krajobraz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN0336",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leśny elf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00a7",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Krajobraz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00a8",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Krajobraz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00a9",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wodorosty",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN0339",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leśny elf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00aa",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wodorosty",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00ab",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wodorosty",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00ac",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wodorosty",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00ad",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wodorosty",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00ae",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wodorosty",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00af",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wodorosty",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00b0",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wodorosty",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00b1",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wodorosty",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00b3",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wodorosty",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN0343",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leśny elf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00b4",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wodorosty",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00b5",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wodorosty",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN0345",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leśny elf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00b6",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wodorosty",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00b7",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wodorosty",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00b8",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wodorosty",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00b9",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wodorosty",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00ba",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wodorosty",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00bb",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wodorosty",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN034b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leśny elf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00bc",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wodorosty",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00be",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wodorosty",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00bf",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wodorosty",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00c0",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wodorosty",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN0350",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Przywódca elfów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00c1",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wodorosty",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00c2",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wodorosty",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00c3",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wodorosty",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00c4",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutralny krajobraz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00c5",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutralny krajobraz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00c6",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutralny krajobraz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00c7",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutralny krajobraz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00c8",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutralny krajobraz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00c9",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutralny krajobraz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN035a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Nekromanta",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00cb",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Góra",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00cc",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Góra",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00cd",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Góra",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00ce",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wodospad",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00cf",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutralny krajobraz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00d0",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutralny krajobraz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00d1",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutralny krajobraz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00d2",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutralny krajobraz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00d3",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutralny krajobraz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00d4",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutralny krajobraz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN0364",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Olbrzymi pająk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN0365",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Olbrzymi pająk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00d6",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Cmentarz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00d7",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Krzyż",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00d8",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Krzyż",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00d9",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Fontanna",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00da",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Równina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00db",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Równina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00dc",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Legowisko pająka",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00dd",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Legowisko pająka",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00de",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Szkielet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00df",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Szkielet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00e0",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Szkielet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00e1",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Szkielet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00e2",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Szkielet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00e3",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Szkielet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN0373",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mroczny elf Lachla'an",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00e4",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Szkielet na palu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00e5",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Szkielet na palu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN0375",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Cloverhorn",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00e6",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Szkielet na palu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00e7",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Fontanna",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00e8",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dom elfów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00e9",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dom elfów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00ea",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dom elfów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00eb",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dom elfów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00ec",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dom elfów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00ed",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dom elfów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00ee",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dom elfów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134MM00ef",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Jama",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN0397",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zwiadowca elfów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134UN045e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Eledrene",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134SI0000",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Pod Plecionym Bluszczem",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134SI0000",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Wyglądasz na zmęczonego, wędrowcze. Może mógłbym ci pomóc?",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134SI0001",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Sklep Urfetta",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134SI0001",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Tylko spróbujcie wyrugować mnie z mojego sklepu.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134SI0002",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Obóz cygański",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134SI0002",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Nie ufamy obcym. Kupcie, co potrzebujecie, i odjedźcie przed zmrokiem.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134SI0003",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Fort Ruinwera",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134SI0003",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Kiedyś było tu schronienie dla żołnierzy, ale teraz sprzedamy je za odpowiednią cenę.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134SI0004",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Gniazdo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134SI0004",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Jesteśmy czymś więcej niż tylko tawerną.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134SI0005",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Rynek Dubbin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134SI0005",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Jeśli tylko da się to wykonać, to chętnie się podejmiemy.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134SI0006",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Biczowanie",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134SI0006",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Czy aby na pewno jesteś gotowy na katusze, jakim cię poddamy?",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134SI0007",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Rękawica Morwena",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134SI0007",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Twoje wojska wyglądają obiecująco... Myślę, że nie będzie problemów, jeśli tylko macie zamiar zapłacić.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134SI0008",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Igła Enskeriosa",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134SI0008",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Widzę, że interesuje cię czarowanie! To dobrze, gdyż mogę nauczyć cię przywołać, cokolwiek zapragniesz.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134SI0009",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Komnaty Solare",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134SI0009",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Na tej magicznej wyspie możesz znaleźć bardzo potężne zaklęcia.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134SI000a",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Więzienie Gormeira",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134SI000a",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Zmusiłem te zielone niezdary, by były mi posłuszne. Ty też możesz spróbować...",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134LO0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Krąg 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134LO0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Krąg 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134LO0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Krąg 3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134LO0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ostrzeżenie",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134LO0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Przegrana",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134LO0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Corruption",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134LO0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Arissa",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134LO0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Cower1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134LO0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Cower2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134LO0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "PrzypieczenieElfa",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134LO000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Undead Spawn",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134LO000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "MantykoraOTA",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134LO000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Nekros",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134LO000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "GallBlast1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134LO000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "gallblast2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134LO000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Smoczy Znak",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134LO0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orwymner",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134LO0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Posiłki",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134LO0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "SolOstrzeżenie",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134LO0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wizguard",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134LO0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spawn Clans",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134LO0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spawn Empire",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134LO0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spawn Legions",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV0005",
+      "ID_STRING": "OBJECT_TXT",
+      "TEXT": "Dostarcz mrocznego elfa Lachla'ana do ostatniego kręgu druidów.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV0009",
+      "ID_STRING": "OBJECT_TXT",
+      "TEXT": "Zniszcz Spaczenie natury Galleana.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S134SC0000",
+      "ID_OBJECT": "S134EV000c",
+      "ID_STRING": "OBJECT_TXT",
+      "TEXT": "Odszukaj trzy pierścienie druidów i zabij każdego z otaczających je Mędrców i Pustelników.",
+      "SEQ_NUM": 0
+    }
+  ]
+}

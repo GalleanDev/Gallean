@@ -1,0 +1,1356 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108LO0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "give unit",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108LO0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Event6",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108LO0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Event5",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108LO0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Event4",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108LO0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Event3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108LO0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Event2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108LO0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Event7",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108LO0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "ArcAngel",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108LO000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "WhiteWizard",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108LO000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "freeWizard",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108LO000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Clans Diplomat",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108LO000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Warning",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108LO000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mad Loremaster",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108LO000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wizard House",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108RU0000",
+      "ID_STRING": "TITLE",
+      "TEXT": "Perthin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108RU0001",
+      "ID_STRING": "TITLE",
+      "TEXT": "Lost Temple",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108RU0002",
+      "ID_STRING": "TITLE",
+      "TEXT": "Abandoned Tower",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108RU0003",
+      "ID_STRING": "TITLE",
+      "TEXT": "Antique Temple",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108RU0005",
+      "ID_STRING": "TITLE",
+      "TEXT": "Big Mouth lair",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108RU0006",
+      "ID_STRING": "TITLE",
+      "TEXT": "Lost Temple",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108RU0007",
+      "ID_STRING": "TITLE",
+      "TEXT": "Ruined Tower",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108RU0008",
+      "ID_STRING": "TITLE",
+      "TEXT": "Ancient Tower",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108FT0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Calumptiop",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108FT0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kuntzaff",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108FT0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ushkamel Keep",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108FT0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Thrugre'sh",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108FT0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Hundtoll",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108FT0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Pudivilimus",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108FT0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Alinadan",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108FT0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Garken",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108FT0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Hoolbarr",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108FT000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Malharon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108TM0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Merlot",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108TM0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Barbarian Chieftain",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108TM0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Werewolf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108TM0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Clans Diplomat",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wolfgar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gaugeric",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Hazky'la",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Master Thug",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108PL0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Neutral Male",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108PL0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "No race description",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108PL0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Hatton",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108PL0001",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "In his youth, this mighty lord once stood fast against an army from hell and single-handedly defeated them by sealing the gateway that spew them. He then became sovereign of his realm.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Necromancer",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108PL0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Woterim",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108PL0002",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Highest lord of the dwarf lords, he is known for his intensity in battle and his courage in the face of overwhelming odds. He once fought seven days and nights against the mighty red dragon ARFURUZON to finally defeat him.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108PL0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kahath",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108PL0003",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Every child trembles at the hearing of this most infamous name. This lord of hell is known for his blood thirsts. It is said that he once ate 1000 slaves at a banquet given by Bethrezen for a victory against the kingdom of light.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN0046",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Barbarian",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN0048",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Titan",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN004f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mermaid",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN005c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc Champion",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN005e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN0060",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN0064",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN006a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN006f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN0073",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ogre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN008e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Master Thug",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN008f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Peasant",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN009b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Argoah",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN009d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Polar Bear",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN009f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Master Thug",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN00a6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Hill Giant",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN00a7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ogre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN00a9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lizard Man",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN00ab",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Thug",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN00af",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Rock Giant",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN00b1",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kraken",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN00b2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Titan",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN00b3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Hill Giant",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN00b5",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Hill Giant",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN00c3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Thug",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN00c9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN00ca",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN00ce",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN00d0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Thug",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN00d4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc Champion",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN00d7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN00d8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Thug",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN00d9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Thug",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN00db",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Thug",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN00de",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Thug",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN00df",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Thug",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN00e0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Thug",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN00e1",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Thug",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN00e5",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Thug",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN00e9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Thug",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN00ea",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Thug",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN00ec",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Thug",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN00ed",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Master Thug",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN00f6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN00fa",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN0100",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN0102",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN010a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Master Thug",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN011e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Alchima",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN0124",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Insane Loremaster",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN012c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN013a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Master Thug",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN013d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wizard Tiorek",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN0143",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Thug",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN0144",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Thug",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN0146",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Master Thug",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN014d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Master Thug",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN0150",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wizard Horek",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN0160",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Rock Giant",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN0163",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Master Thug",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN0166",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Thug",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN0169",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Thug",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN0186",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN018b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mermaid",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN018e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN0195",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wolf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN019a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lizard Man",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN01a0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc Champion",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN01b4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ogre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN01b8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN01ba",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN01bc",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zehura",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN01c3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombie",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN01c6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Specter",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN01c9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vampire",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN01d3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Giant Spider",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN01da",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Thug",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN01db",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Thug",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN01e6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Troll",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN01ec",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Thug",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN01f1",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Barbarian Chieftain",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN0244",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Clan Warrior",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Event2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Hill Giant\n\"You cannot stay on our lands, little one... I say, you must leave!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Message T7",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ranger\n\"Follow the river North. There, you will find the city Thrugre'sh... Our spies tell us that this is where Slookarijj has been imprisoned!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Event4",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV0008",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ranger\n\"We have been ambushed! The treacherous Undead Hordes were waiting for us... We must use our sorcery to vanquish these beasts!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN027d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Alchima",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Event5",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ranger\n\"We have discovered holy ground! A hero who fought during the First Great Wars is buried here. His brave spirit will aid us...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN027e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Insane Loremaster",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Event6",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Tiorek\n\"I told you not to approach... Bring back my brother Horek, or next time I will not be so generous!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "TextCity1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Necromancer\n\"Aaaaaaaarrrggggghhhhh! We lost this battle, but the war is not over yet! Mortis knows many ways to annihilate your kind!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "TextCity2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ranger\n\"We are near, Milord! Slookarijj is East of here. We must hurry!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN0281",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Tiorek",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Textcity4",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Barbarian\n\"A treacherous attack! How dare you invade our city? You will not live to regret this...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108UN0285",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Horek",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Uther T28",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Cleric\n\"We must ally with the Mountain Clans so we can retrieve Uther.  He is the savior all talk of, the Highfather has blessed us!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "ArcAngel",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Alchima\n\"Thank you for freeing me! The Loremaster thought he could gain immortality by drinking my blood... I will gladly join you in your quest!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Insane Loremaster",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV0019",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Insane Loremaster\n\"No nooooo! How did you find me?! Do not think that I don't know what you seek... I will never liberate her! Never! The Archangel's blood will grant me divine strength. Ha ah ah ha!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV001a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wizard Join",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Horek\n\"Thank you for saving me! My brother Tiorek will be generous if you escort me to him... Our home is to the Northwest.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Horek \n\"Please help me reach my brother...\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV001b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "RewardWizard",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV001b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Horek \n\"Brother! I am back! The Empire has saved me... Please, reward them for saving me from the thugs.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV001b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Tiorek\n\"Yes! For saving the life of my brother, I give you the Quicksilver Potion, a familiy specialty. It will be sent to your capital. Thanks again, friends...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV001b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Horek \n\"Farewell friends...\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV001c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Rumor UtherT5",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV001c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Apprentice\n\"Have you heard what the peasants have been saying? They talk of a savior who will cleanse the lands and free the Empire... I wonder if this will ever be!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV001d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "RumorUther T15",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV001d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ranger\n\"The Emperor's son Uther has been found! A dwarf messenger has come... He says that Uther was found deep in their mountainous territory. How could a mere boy survive ten years in the mountains? He is surely the savior foreseen by the mages!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV001f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Deadwizard",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108SI0000",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Redden's Shop",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108SI0000",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Take a look at my wares, I may have something of interest for you.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV0021",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Newdeadwizard",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108SI0001",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Allar's Shop",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108SI0001",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "My wares can help you in your quest.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108SI0002",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Gunner's Tower",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108SI0002",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "I have some powerful new spells that might interest you.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108SI0003",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Furren's Shop",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108SI0003",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Everything I possess is for sale.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV0024",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "WinScenario",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV0024",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Pegasus Knight\n\"Slookarijj, the Mountains Clans diplomat, has been freed! Negotiations with the Mountain Clans can start now, Milord.  \nWe regret to say that Uther is still missing, despite our best efforts...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV0025",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Message T1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV0025",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ranger\n\"Our scouts have informed us that the Mountain Clans diplomat is somewhere upon these lands. He was captured while coming to meet our party! The fate of the Empire is in our hands now... The diplomat Slookarijj must be freed!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV0025",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ranger \n\"Our enemies have many allies, they will surely try to hinder our efforts...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV0026",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Warning",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV0026",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Tiorek\r\"Approach no more or you will feel my might! You are not welcome here. However, if you bring me my brother Horek, I will reward you... He has been kidnapped by a band of thugs!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV0027",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "BezerkGreenskins",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV0029",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mad Lore2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV0029",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ranger\n\"The dwarf is mad, Milord! He claims to have captured an Archangel... What should we do?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV0029",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Insane Loremaster \n\"Leave me alone, fools! I have no need for your petty concerns - I shall live forevermore...\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV002a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Message T2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV002a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Archer\n\"Be stealthy, Milord! This area is infested with Greenskins, they become aggressive if you pass near them...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV002b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zehura Move T25",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S108SC0000",
+      "ID_OBJECT": "S108EV002c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mermaid 1",
+      "SEQ_NUM": 0
+    }
+  ]
+}

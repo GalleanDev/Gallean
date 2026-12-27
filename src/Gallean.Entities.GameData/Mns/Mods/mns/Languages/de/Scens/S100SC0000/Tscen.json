@@ -1,0 +1,754 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN00cf",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Armbrustschütze",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN00e1",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zwerg",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN00e6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Hügelriese",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN00e9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Hügelriese",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN00ef",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zwerg",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN00fe",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN0103",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN0104",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN0108",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100TM0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Bethrezen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100RU0000",
+      "ID_STRING": "TITLE",
+      "TEXT": "Festenruine",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100RU0001",
+      "ID_STRING": "TITLE",
+      "TEXT": "Verlassene Festung",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100RU0002",
+      "ID_STRING": "TITLE",
+      "TEXT": "Alter Tempel",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100RU0003",
+      "ID_STRING": "TITLE",
+      "TEXT": "Versteck",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100LO0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Event 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100LO0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Event 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100LO0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Event 3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100LO0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Event 4",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100LO0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Event 5",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100LO0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Event 7",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100LO0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dwarf Start",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100LO0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dwarf Flee 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100LO0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dwarf Arrival",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100LO000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Uther free",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100LO000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Uther move",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100LO000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zwergenwächter",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100SI0000",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Under's Laden",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100SI0000",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Ich verkaufe euch alles, gegen einen gewissen Preis.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100SI0001",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Malavien's Turm",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100SI0001",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Ich habe einige neue mächtige Zaubersprüche, die Euch interessieren dürften!",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100PL0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Begrezen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100PL0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Jedes Kind erschaudert bei der Erwähnung dieses Namens. Dieser Höllenfürst ist für seinen Blutdurst bekannt, und es heißt, er hätte einmal 1000 Sklaven bei einem Bankett verschlungen, das Bethrezen nach einem Sieg über das Königreich des Lichts gab.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100PL0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Athaulf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100PL0001",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Als oberster der Zwergenfürsten ist er für seine Stärke im Kampf und seine Tapferkeit angesichts schlechter Chancen bekannt. Einst kämpfte er sieben Tage und Nächte gegen den mächtigen Roten Drachen ARFURUZON, um ihn schließlich zu besiegen.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100PL0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Neutraler Spieler",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100PL0004",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutraler Spieler",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zaorish",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Alderic",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "City Inthuric text",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Zwerg \n\"Gymner Wolkenhüter ist der Sohn König Moroks. Wenn Ihr ihm etwas zu Leide tut, wird Morok Euch zerquetschen!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "City Dunera text",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Kultist \n\"Herr, wir müssen uns beeilen! Der Wissenshüter darf das Tor nicht verschließen. Wir müssen Bethrezen befreien!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gymner T30",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ratgeber \n\"Herr! Unsere Späher haben gesehen, wie Gymner sich dem Tor nähert. Er wird in Kürze die Zeremonie beginnen, die unser Schicksal besiegeln soll! Er muss aufgehalten werden!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN002a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leif",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Enter zone 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Hügelriese\n\"Wotan wird diese Blasphemie nicht tolerieren! Macht Euch gefasst, Eurem verfluchten Gott ins Jenseits zu folgen.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Enter zone 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0008",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Hügelriese \n\"Wotan wird Eure Gegenwart in unseren Länderein nicht dulden, Häretikerabschaum! Er wird uns gegen Eure Truppen zum Sieg führen.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Betrunkene Zwerge",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "WächterThurin \n\"Har! Warum schicken die Gymner hierher? Wir werden die Trolljagd in Gunthera verpassen.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Zwerg \n\"Ach,.wer weiß? Wir sollen Gymner für so eine Zeremonie bewachen. Immer haben andere das Vergnügen.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wächter Thurin \n\"Reich mir einfach das Bier rüber. Wir können uns ja wenigstens amüsieren, während wir dieses verdammte Tor bewachen!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Kultist \n\"Herr, wir haben die betrunkenen Zwerge belauscht. Sie bewachen den Gang, der zum Tor führt!!!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Aufgabe erfolgreich beenden 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Herzog \n\"Wir haben unseren Auftrag erledigt, Herr. Der Wissenshüter Gymner ist tot.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Gymner Wolkenhüter \n\"Ich.ich bin besiegt. Mei... Morok.wird meinen Tod rächen.Ihr wer-werdet den Zorn der Clans spüren!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Dämonologe\n\"Seht! Das Tor öffnet sich! Bethrezen wird endlich aus seinem höllischen Gefängnis befreit! Unser Herr kehrt zurück!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Dämonologe\n\"Wa...was ist das?!! Ein Junge? Wo ist der große Dämon, der ganze Truppen befehligte! Wo ist Bethrezen, wenn er nicht hier gefangen war? Hat unser Anführer, auf den wir so lange gewartet haben, uns verlassen?\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Undead Help",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Hexer \n\"Meister, die Untoten Horden haben ihre Zauberkräfte gegen Gymner eingesetzt. Helfen sie uns, Bethrezen zu befreien? Wie sind ihre Pläne?\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Gymner Wolkenhüter \r\"Eure Versuche, mich aufzuhalten, sind zwecklos! Die Clans lassen sich nicht ins Handwerk pfuschen. Euer verfluchter Gott wird auf ewig eingesperrt bleiben.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Hexer \n\"Gymner beginnt mit der Zeremonie. Jetzt müssen wir zuschlagen, es eilt!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "T1 Warning",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Zwerg\n\"Was? Dämonen - hier? Verlasst diese Ländereien, bevor wir euch zermalmen! Das ist BergClan-Gebiet. Verschwindet, solange ihr noch könnt.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Kultist\n\"Herr, sollen wir den Zwergenboten töten, bevor er die anderen vor uns warnen kann? Er muss aufgehalten werden!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dwarf Messenger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ratgeber\n\"Herr, der Zwergenbote ist an seinem Bestimmungsort angekommen. Ich fürchte, die Clans sind sich unserer Gegenwart jetzt bewusst!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Win Quest 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Bethrezen \n\"Erkennt Ihr mich nicht? Verneigt Euch vor dem Herrscher der Hölle ...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Destroy Guard 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0011",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ratgeber \n\"Wir haben einen Wächter gefangen genommen und ausgelöscht. Das Tor kann nicht weit sein! Wir müssen wachsam sein und auf Feinde achten; es ist sehr wahrscheinlich, dass wir auf mehr Widerstand treffen, je näher wir dem Tor kommen.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dwarf move",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Zwergenwächter \n\"Hinfort, Bestien! Böse Bestien von eurer Art sind hier unerwünscht! Verschwindet oder sterbt.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dwarf messenger killed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ratgeber \n\"Wir haben den Boten getötet, Herr! Wenn wir uns des Sohnes des Hohen Königs entledigen können, bevore er das Höllentor versiegelt, wird Bethrezen frei sein!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Freie Riesen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ihr verliert die Aufgabe T85",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Gymner Wolkenhüter \n\"Hahaha! Die Zeremonie ist vollbracht! Jetzt wird das Tor ein Jahrhundert lang versiegelt sein!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0017",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gymner  T40",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Kultist \n\"Hier! Eine Nachricht von Gymner kam gerade an!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Zwergenbote \n\"Verlasst diese Ländereien, dreckige Bestien! Ihr werdet es nie schaffen, Gymners Zeremonie zu stoppen. Bethrezens Schicksal ist bereits besiegelt.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Message T8",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ratgeber \n\"Herr, die minder bemittelten Zwerge scheinen uns nicht bemerkt zu haben. Wir sollten das für uns ausnutzen.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gymner T70",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0019",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Gymner Wolkenhüter \n\"Für euch ist alles verloren, Dämonen. Das Tor ist fast versiegelt. Ich werde mich um euch kümmern, sobald die Zeremonie vollbracht ist!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0019",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Kultist \n\"Beeilung, Herr! Wenn Gymner Erfolg hat, sind wir dem Untergang geweiht.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN004f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Meisterschläger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN0052",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Armbrustschütze",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN0064",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100FT0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Solliixa",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN008a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Speerträger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100FT0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Tellumor",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100FT0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dunera",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100FT0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Inthuric",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN008e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100FT0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Oghock",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN0091",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN00a5",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN00b8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Hügelriese",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN00ba",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Hügelriese",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN00be",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zwerg",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN00bf",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zwerg",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN00c0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN00c3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN00c8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN00cc",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gymner Wolkenhüter",
+      "SEQ_NUM": 0
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "ID": 0,
+      "TEXT": "L_FREQUENCY",
+      "INFO": null,
+      "BRIEF": null,
+      "DESCR": null
+    },
+    {
+      "ID": 2,
+      "TEXT": "L_LOCATION",
+      "INFO": null,
+      "BRIEF": null,
+      "DESCR": null
+    },
+    {
+      "ID": 3,
+      "TEXT": "L_ENTER_CITY",
+      "INFO": null,
+      "BRIEF": null,
+      "DESCR": null
+    },
+    {
+      "ID": 4,
+      "TEXT": "L_OWN_CITY",
+      "INFO": null,
+      "BRIEF": null,
+      "DESCR": null
+    },
+    {
+      "ID": 5,
+      "TEXT": "L_KILL_STACK",
+      "INFO": null,
+      "BRIEF": null,
+      "DESCR": null
+    },
+    {
+      "ID": 6,
+      "TEXT": "L_OWN_ITEM",
+      "INFO": null,
+      "BRIEF": null,
+      "DESCR": null
+    },
+    {
+      "ID": 7,
+      "TEXT": "L_LEADER_OWN_ITEM",
+      "INFO": null,
+      "BRIEF": null,
+      "DESCR": null
+    },
+    {
+      "ID": 8,
+      "TEXT": "L_DIPLOMACY",
+      "INFO": null,
+      "BRIEF": null,
+      "DESCR": null
+    },
+    {
+      "ID": 9,
+      "TEXT": "L_ALLIANCE",
+      "INFO": null,
+      "BRIEF": null,
+      "DESCR": null
+    },
+    {
+      "ID": 10,
+      "TEXT": "L_LOOT_RUIN",
+      "INFO": null,
+      "BRIEF": null,
+      "DESCR": null
+    },
+    {
+      "ID": 11,
+      "TEXT": "L_TRANSFORM_LAND",
+      "INFO": null,
+      "BRIEF": null,
+      "DESCR": null
+    },
+    {
+      "ID": 12,
+      "TEXT": "L_VISIT_SITE",
+      "INFO": null,
+      "BRIEF": null,
+      "DESCR": null
+    },
+    {
+      "ID": 14,
+      "TEXT": "L_LEADER_TO_ZONE",
+      "INFO": null,
+      "BRIEF": null,
+      "DESCR": null
+    },
+    {
+      "ID": 15,
+      "TEXT": "L_LEADER_TO_CITY",
+      "INFO": null,
+      "BRIEF": null,
+      "DESCR": null
+    },
+    {
+      "ID": 16,
+      "TEXT": "L_ITEM_TO_LOCATION",
+      "INFO": null,
+      "BRIEF": null,
+      "DESCR": null
+    },
+    {
+      "ID": 17,
+      "TEXT": "L_STACK_EXISTS",
+      "INFO": null,
+      "BRIEF": null,
+      "DESCR": null
+    },
+    {
+      "ID": 18,
+      "TEXT": "L_VAR_IN_RANGE",
+      "INFO": null,
+      "BRIEF": null,
+      "DESCR": null
+    },
+    {
+      "ID": 19,
+      "TEXT": "L_OWN_RESOURCE",
+      "INFO": "X160TA0058",
+      "BRIEF": "X160TA0059",
+      "DESCR": "X160TA0060"
+    },
+    {
+      "ID": 20,
+      "TEXT": "L_GAME_MODE",
+      "INFO": "X160TA0061",
+      "BRIEF": "X160TA0062",
+      "DESCR": "X160TA0063"
+    },
+    {
+      "ID": 21,
+      "TEXT": "L_PLAYER_TYPE",
+      "INFO": "X160TA0064",
+      "BRIEF": "X160TA0065",
+      "DESCR": "X160TA0066"
+    },
+    {
+      "ID": 22,
+      "TEXT": "L_VARIABLE_CMP",
+      "INFO": "X160TA0067",
+      "BRIEF": "X160TA0068",
+      "DESCR": "X160TA0069"
+    },
+    {
+      "ID": 23,
+      "TEXT": "L_SCRIPT",
+      "INFO": "X160TA0070",
+      "BRIEF": "X160TA0071",
+      "DESCR": "X160TA0072"
+    }
+  ]
+}

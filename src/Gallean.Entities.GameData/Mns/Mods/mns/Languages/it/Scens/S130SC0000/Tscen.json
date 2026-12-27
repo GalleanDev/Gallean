@@ -1,0 +1,2140 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130UN0398",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Savary",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130UN03af",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Godefroy",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130SI0000",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Torre del Mago",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130SI0000",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Ho dei nuovi incantesimi che potrebbero interessarti.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130SI0001",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Mercante",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130SI0001",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Dai un'occhiata, magari trovi qualcosa di interessante.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130SI0003",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Mercante",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130SI0003",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Tutto ciò che possiedo è in vendita.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130SI0005",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Accampamento mercenario",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130SI0005",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Il tuo esercito sarà invincibile con questi guerrieri.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130SI0007",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Accampamento mercenario",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130SI0007",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Ho qualsiasi tipo di temibile creatura",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130SI0008",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Mercante",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130SI0008",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Dai un'occhiata... Di sicuro ho qualcosa di interessante per te.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130SI000a",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Mercante",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130SI000a",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Ho di tutto e a prezzi stracciati.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130SI000b",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Torre del Mago",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130SI000b",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Nella mia biblioteca di magia troverai dei libri preziosi.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130LO0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Campo cerimoniale",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130LO0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Eremita 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130LO0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Eremita 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130LO0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Eremita 3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130LO0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Capitale dei clan",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130LO0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Guardiano del sapere",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130LO0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Guardiano del sapere 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130LO0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Guardiano del sapere 3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130LO0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Guardiano del sapere 4",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130LO0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Guardiano del sapere 5",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130LO000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Guardiano del sapere 6",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130LO000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Guardiano del sapere 7",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130LO000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Guardiano del sapere 8",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130LO000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Guardiano del sapere 9",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130LO000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "elf avatar appears",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130LO000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "nosferat appears",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130LO0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "banshee appears",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130LO0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "specter appears",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130LO0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "elf appears",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130LO0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ceremony enemies",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130LO0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Empire spawn",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130LO0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "spawn undead",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130RU0000",
+      "ID_STRING": "TITLE",
+      "TEXT": "Abandoned Mine",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130RU0001",
+      "ID_STRING": "TITLE",
+      "TEXT": "Tana d'orso",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130RU0002",
+      "ID_STRING": "TITLE",
+      "TEXT": "Meregrynn",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130RU0003",
+      "ID_STRING": "TITLE",
+      "TEXT": "Torre di Pru'ushiq",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130RU0004",
+      "ID_STRING": "TITLE",
+      "TEXT": "Plinarg",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130RU0005",
+      "ID_STRING": "TITLE",
+      "TEXT": "Vecchio mulino",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130RU0006",
+      "ID_STRING": "TITLE",
+      "TEXT": "Vecchia postazione di sorveglianza",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130RU0007",
+      "ID_STRING": "TITLE",
+      "TEXT": "Torre Trafer",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130RU0008",
+      "ID_STRING": "TITLE",
+      "TEXT": "Torre di Tarin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130RU0009",
+      "ID_STRING": "TITLE",
+      "TEXT": "Gargol",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130RU000a",
+      "ID_STRING": "TITLE",
+      "TEXT": "Exerelle",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130RU000b",
+      "ID_STRING": "TITLE",
+      "TEXT": "Torre di Trinda",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130RU000c",
+      "ID_STRING": "TITLE",
+      "TEXT": "Insediamento elfico",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130FT0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vinusi",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130FT0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Otzwall",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130FT0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Castello di pietra",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130FT0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Griggnarth",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130FT0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Furstadia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130FT0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Noordargg",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130FT0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Allantyr",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130FT0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kenoshann",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130FT0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Suldon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130FT0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Taura",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130FT000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Runia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130FT000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Margylla",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130FT000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Rocca di Rhian",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130FT000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Aragor",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130FT000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Protogg",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130SR000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Guardiani del sapere",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130TM0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Piccoscuro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130TM0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Minieraoscura",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130TM0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Verdeselce",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130TM0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lachla'an oscuro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130TM0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Principessa Yataa' Halli",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130TM0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Maestro Salvanuvole",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130TM0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Maestro Elmogrigio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130TM0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Maestro Cuoiotenero",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130TM0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Maestro Pozzo roccioso",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130TM0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Maestro Primabrina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130TM000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Maestro Minieraceleste",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130TM000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Maestro Settecrepuscolo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130TM000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Maestro Nubecrudele",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130TM000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Maestro Fogliainvernale",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130TM0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Tifhas",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130TM0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Aurangzeb",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130TM0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Huun'reh",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130TM0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Elfo dei boschi",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130TM0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Clovis",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130TM0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Efrahel",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130UN0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Tuedon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130UN0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zythaar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130UN0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zythaar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130UN0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Konrad",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130PL0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Neutrali",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130PL0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Nessuna descrizione di razza",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130PL0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Isuel",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130PL0001",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "In gioventù, questo potente signore respinse tenacemente l'esercito dell'inferno e senza l'aiuto di nessuno riuscì a sconfiggerlo sigillando il portale che lo scacciò. Fu allora che divenne sovrano di questo regno.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130PL0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leif",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130PL0002",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Supremo signore dei Clan dei nani, è noto per il suo valore in battaglia ed il suo coraggio nell'affrontare nemici più forti. Si narra che abbia combattuto per sette giorni contro il possente drago Arfuruzon, riuscendo in fine a sconfiggerlo.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130PL0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Aurangzeb",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130PL0003",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Nota ai suoi tempi per essere l'adepta più potente della magia nera, morì per mano dell'inquisitore Vorgel, che mise fine al suo regno di terrore. Adesso è tornata in vita in qualità di non morto per soggiogare alla sua volontà qualsiasi mortale.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Day 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Maestro Cuoiotenero\n\"C'è ancora qualcuno in grado di celebrare il rituale di Wotan.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Maestro Nubecrudele\n\"Si, ma non parla con i nostri maestri delle prime Grandi Guerre. Ha abbandonato l'ordine in segno di protesta.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Maestro Cuoiotenero\n\"Sono sicuro che sarà disposto ad aiutarci. È passato molto tempo ormai, sono cambiate molte cose. Chi può ignorare la chiamata di Wotan?\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Druidessa\n\"Io sono stata alunna di Verdeselce fin quando non abbandonò l'ordine. Vive a Nord della città. Lasciatemi cercarlo. Non si fida dell'Alto Consiglio, ma mi ascolterà.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Hermit 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Verdeselce\n\"Mia cara ragazza! Che piacere vederti! Quando è stata l'ultima volta che ci siamo visti?\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Druidessa\n\"Molti anni, maestro... Vengo in nome di Wotan. Abbiamo un dilemma e solo la sua sapienza potrebbe risolverlo.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Verdeselce\n\"Perché i maestri avrebbero bisogno del sapere che un tempo rifiutarono?\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Druidessa\n\"Maestro, da dove comincio? Sono successe cose terribili. Ti sei perso così tante cose... Accompagnami e ti racconterò tutto.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Verdeselce\n\"Ti seguirò per saziare la mia curiosità, ma non credere che vi aiuterò!\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Hermit Green to Capital",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Maestro Cuoiotenero\n\"Benvenuto a casa, maestro Verdeselce!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Verdeselce\n\"A casa? È vero che mi fa piacere vedere di nuovo le colline... Ma non sento che questa sia la mia casa.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Maestro del sapere\n\"Sì, c'è qualcosa di cui vogliamo parlarti. Sei l'unico a cui possiamo rivolgerci.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Verdeselce\n\"Ho saputo. Ne parleremo se mi offrite da mangiare.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Hermit accepts mission",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Verdeselce\n\"Devo studiare questo testo. Dite che i lupi sostengono di essere agenti di Wotan? Che interessante!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Verdeselce\n\"Si, avremo bisogno di altri due maestri per celebrare la cerimonia. Mi addolora sapere che tre dei miei vecchi amici sono morti. Sono molti i segreti che hanno portato con sé nella tomba.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Verdeselce\n\"Ho bisogno di due fratelli per realizzare questa missione. Cercate l'eremita Miniera cupa a Sud. Sarà più difficile trovare l'eremita Piccoscuro. L'ultima volta che ho avuto sue notizie stava studiando i campi gelati del Sud.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Hermit 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Eremita Miniera cupa\n\"Dunque Verdeselce mi sta cercando... E perché manda te come messaggero? Mi sembra strano; avevo capito che non parlava con quelli del tuo ordine. Comunque, non posso ignorare i saggi. Presto sarò pronto per partire.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Hermit 3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Eremita Piccoscuro\n\"Verdeselce! Si, lo ammiro e lo rispetto. Mi ha insegnato tutto ciò che so sulla vita. Per lui, tornerò nella capitale.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Hermit 2 premature",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0008",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Eremita Miniera cupa\n\"Salve, gente dei clan. L'eremita Verdeselce? Per quanto ne so io non è andato troppo lontano da casa. È abituato al clima del Nord!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Hermit 3 premature",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Eremita Piccoscuro\n\"L'eremita Verdeselce? È molto che non sento questo nome. Ti assicuro che questi blocchi di ghiaccio sono l'unica cosa che mi mantiene occupato.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Guardia Reale\n\"Puoi aiutarci a trovarlo? Abbiamo bisogno di un maestro del sapere esperto per celebrare un rituale. Wotan ha chiesto udienza con i maestri, e dobbiamo eseguire i suoi ordini!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Eremita Piccoscuro\n\"Ho l'impressione che i maestri non siano cambiati affatto. Continuano ad essere arroganti... Ad ogni modo, Verdeselce è in grado di decidere da solo. È quello che fa sempre!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Guardia Reale\n\"Dunque sai dove si trova?\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Eremita Piccoscuro\n\"Io? Macché! Ma vi auguro buona fortuna.\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "LOSE Verdeselce Dies",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Maestro Elmo Grigio\n\"Senza maestri esperti non possiamo celebrare la cerimonia.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Maestro Piccoscuro\n\"Dobbiamo formare un nuovo maestro, e ci metteremo degli anni!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "LOSE Miniera cupa Dies",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Maestro Elmo Grigio\n\"Senza maestri esperti non possiamo celebrare la cerimonia.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Maestro Piccoscuro\n\"Dobbiamo formare un nuovo maestro, e ci metteremo degli anni!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "LOSE Piccoscuro Dies",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Maestro Elmo Grigio\n\"Senza maestri esperti non possiamo celebrare la cerimonia.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Maestro Piccoscuro\n\"Dobbiamo formare un nuovo maestro, e ci metteremo degli anni!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Loremasters 3 Found",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Maestro Cuoiotenero\n\"Siamo già dodici maestri! Finalmente possiamo chiudere il cerchio sacro.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Regina Yataa'Halli\n\"Al campo cerimoniale, presto!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Ceremony Ambushed 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Verdeselce\n\"Oggi ci riuniremo per compiere la volontà di Wotan. Abbiamo superato la perdita dei nostri fratelli... Oggi è un giorno glorioso!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Lachla'an oscuro\n\"Sparite, nani! Il vostro lavoro è terminato!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Piccoscuro\n\"Fuggite! Portate le rune in un luogo sicuro!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Lachla'an oscuro\n\"Gallean, tuo figlio attende un segno di approvazione!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Verdeselce\n\"È troppo tardi! Il cerchio si è completato e non possiamo controllarlo...\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Lachla'an oscuro\n\"Vedi! La tua perfetta creazione, padre! Mia madre mi ha ridato la vita! Insieme mostreremo agli elfi il sentiero. Non è meraviglioso?\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Guerriero venerabile\n\"Gallean? Ci hanno ingannati! Il messaggio non è stato mai inviato da Wotan! Nani, alle armi!\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Win",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nano\n\"Quella creatura sembrava un elfo, ma aveva l'odore della morte! Come può essere figlio di un dio?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Maestro del sapere\n\"I non morti conoscevano la natura della nostra cerimonia e sapevano che avremmo chiamato gli dei... Hanno usato il nostro cerchio sacro per profanare Gallean usando suo figlio!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nano\n\"E cosa ne trarremmo provocando l'ira di Gallean?\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Maestro del sapere\n\"Non voglio neanche provare a capire quella malvagia regina. Ho visto qualcosa poco dopo che quella creatura parlasse con Gallean. Era enorme e si dirigeva verso il bosco.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Miniera cupa to Capital",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Regina Yataa'Halli\n\"Benvenuto, Miniera cupa!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Maestro Miniera cupa\n\"Ho sentito parlare molto di te, maestà.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Eremita Miniera cupa\n\"È un piacere conoscerti... E mi dispiace la perdita del maestro Salvanuvole. Spero che la sua anima trovi finalmente la pace.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Hermit Grim to Capital",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Maestro Piccoscuro\n\"I nani mi hanno interrotto...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Regina Yataa'Halli\n\"Si, ma solo perché Wotan ci ha affidato un compito sacro. Il maestro Verdeselce ci ha parlato di te.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Maestro Piccoscuro\n\"Si, sarò alla cerimonia. Ma servo a Wotan, non alla corona. Non ti aspettare che mi unisca di nuovo all'ordine.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0017",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Own Griggnarth",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Alchimista\n\"Non può essere... Gallean è tornato?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Alchimista\n\"Fu ucciso da Wotan anni fa. Io pensavo che gli dei non potessero morire, ma lui perì bruciato!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Own Noordargg",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Novizio\n\"Io ricordo il maestro Verdeselce. Un gran testone!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Novizio\n\"Non ero d'accordo con i maestri in molti punti. Mi chiedo come faranno a lavorare insieme adesso.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Own Allyntyr",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0019",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Druidessa\n\"Il maestro Verdeselce sentì sempre la chiamata di Wotan... È un peccato che non abbia mai simpatizzato con l'ordine.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV001a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Own Suldon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Piedemorbido\n\"Vorrei proprio sapere come mai Wotan e Gallean litigarono...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Arcidruidessa\n\"Gallean esigette a Wotan delle altre terre e questi non accettò. Gli elfi non si accontentavano dei boschi e senza dubbio avrebbero invaso le nostre terre. Wotan cercava solo di proteggere i suoi figli.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV001b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Own Furstadia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV001b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Contadino\n\"Il conte Crowley ci aveva sottomesso. Molti sono andati via, anche se altri hanno deciso di rimanere nonostante tutto. Speriamo che siate più giusti.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV001b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Guardia Reale\n\"Questo è argomento che dovrai trattare con la regina.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV001c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Own Taura",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV001c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Veterano\n\"Mi chiedo perché i barbari hanno lasciato questa biblioteca intatta. Non hanno alcun rispetto per il sapere?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV001c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Alchimista\n\"Forse li abbiamo sottovalutati. Pare capiscano il potere racchiuso dalle parole. Questo tomo parla del controllo degli elementi! Cerchiamo degli altri tesori...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV001d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Own Margylla",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV001d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Lanciafiamme\n\"Ho visto lo stendardo del conte Crowley! È un peccato non averlo incontrato. Ha molto da spiegarci.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV001d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nano\n\"Ho sentito che il suo esercito, capeggiato da inquisitori, punisce tutti quelli che non lo appoggiano, tacciandoli come eretici.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV001e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Own Rhian's Keep",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV001e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Guerriero venerabile\n\"È un peccato vedere gli umani in una situazione del genere. Crowley ha sottomesso i poveri contadini! Gli abbiamo fatto un favore facendo fuori il suo esercito.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV001f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Own Aragor",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV001f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Arcidruidessa\n\"Questo talismano ci permetterà di sconfiggere il nemico...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0022",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Loremasters spawn",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0023",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loot Abandoned Mine",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0023",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Guerriero\n\"Una volta, questa miniera era il mezzo di sostentamento di tutta la popolazione.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0024",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Hermit Verdeselce Phil",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0024",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Eremita Verdeselce\n\"Non avrei mai pensato che sarebbe tornato... E adesso sono coinvolto nello stesso rituale che causò la mia partenza. Credo che l'età cominci a farsi sentire...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0024",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Druidessa\n\"Maestro, la prego! Dimentica il passato. I nani hanno imparato dagli errori commessi... E avrebbero potuto farlo prima con il tuo aiuto.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0025",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loot Gargol",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0025",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Maestro delle rune\n\"In questo tempio si veneravano Gallean e Solonielle. Ma un giorno, Wotan strappò il cuore a Gallean e lo scagliò nel Sole. Solonielle scomparve... E fece ritorno trasformata in Mortis, dea dei non morti.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0025",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Maestro delle rune\n\"Solonielle non voleva più essere la dea degli elfi... Le interessava solo recuperare il suo amato consorte...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0025",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Maestro delle rune\n\"E fu così che gli elfi trascorsero l'ultimo secolo: senza un dio a proteggerli. La loro razza si è dispersa... Adesso sono molto più deboli.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0025",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Druidessa\n\"Grazie per la storia. Avresti dovuto essere un maestro del sapere!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0025",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Maestro delle rune\n\"Grazie\".",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0026",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Disable Loot Furstadia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0027",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Disable Own Taura",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0028",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Disable Own Margylla",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0029",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Disable Own Rhian's Keep",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV002a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Disable Own Aragor",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV002b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Spawn Stack Empire",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV002c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Spawn Undead",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV002d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Enable Hint Miniera cupa",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV002e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Enable Hint Piccoscuro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV002f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Hint Miniera cupa",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV002f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Regina Yatta'Halli\n\"Sappiamo dove si trova l'eremita Miniera cupa. Vive vicino l'insediamento elfico del Sud.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0030",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Hint Piccoscuro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0030",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Regina Yatta'Halli\n\"Sappiamo dove si trova l'eremita Piccoscuro... Cercatelo vicino i campi gelidi del Sud.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0031",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Loremasters ownership",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130UN0259",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Konrad",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Altare di Talder",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0001",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Fontana",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0005",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Cascata",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0007",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Altopiano",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0024",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora dell'Impero",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0026",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora dell'Impero",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0027",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora dell'Impero",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM002a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora dell'Impero",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM002b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora dell'Impero",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM002d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora dell'Impero",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM002e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora dell'Impero",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM002f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora dell'Impero",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0033",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora dell'Impero",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0035",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Cascata",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM003e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Altopiano",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM003f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Altopiano",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0040",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Altopiano",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0041",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Altopiano",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0043",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Altopiano",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0049",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Altopiano",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM004a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Altopiano",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM004b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Altopiano",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM004c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Altopiano",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM004d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Altopiano",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM004e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Altopiano",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM004f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Altopiano",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0051",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Altopiano",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0052",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Casa dei clan",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0053",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0054",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0055",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0057",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Muro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM005a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Muro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM005d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Torre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM005e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Torre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0064",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora dell'Impero",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0066",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora dell'Impero",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0068",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Montagna",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0069",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ghiaccio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM006a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ghiaccio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM006b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ghiaccio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM006c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ghiaccio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM006d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ghiaccio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM006e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora dei clan",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM006f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora dei clan",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0070",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora dei clan",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0071",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Statua dei clan",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0072",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0073",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0074",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0075",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0076",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora dei non morti",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0077",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora dei non morti",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0078",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora dei non morti",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0079",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora dei non morti",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM007a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora dei non morti",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM007b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora dei non morti",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM007c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora dei non morti",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM007d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Torre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM007e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Casa elfica",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM007f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Casa elfica",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0080",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Casa elfica",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0087",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Scheletro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0088",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Torre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0089",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Torre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM008a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Torre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM008b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Torre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM008c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Torre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM008d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Torre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM008f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dimora dell'Impero",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130UN0320",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Huun'reh",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0091",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0092",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0093",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0094",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0095",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Alga marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0096",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Città elfica",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130UN0326",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Konrad",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0097",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Città elfica",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0098",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Casa elfica",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM0099",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Città elfica",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM009a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Altopiano",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM009b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Altopiano",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM009c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Altopiano",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130MM009d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Altopiano",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0005",
+      "ID_STRING": "OBJECT_TXT",
+      "TEXT": "Trova gli eremiti Piccoscuro e Miniera cupa.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0010",
+      "ID_STRING": "OBJECT_TXT",
+      "TEXT": "Porta i maestri Piccoscuro, Miniera cupa e Verdeselce al campo cerimoniale.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S130SC0000",
+      "ID_OBJECT": "S130EV0013",
+      "ID_STRING": "OBJECT_TXT",
+      "TEXT": "Sconfiggi l'elfo oscuro Lachla'an.",
+      "SEQ_NUM": 0
+    }
+  ]
+}

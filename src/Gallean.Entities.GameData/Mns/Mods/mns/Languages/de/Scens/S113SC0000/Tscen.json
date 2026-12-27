@@ -1,0 +1,1391 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113LO0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Sea Warning",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113LO0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Event 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113LO0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Königin der Meerjungfrauen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113LO0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Event 4",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113LO0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Event 5",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113LO0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Event 5-1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113LO0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Change Owner",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113LO0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Königin der Meerjungfrauen von hinten",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113LO0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Prinzessin der Meerjungfrauen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113LO0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Botschaft der Meerjungfrauen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113LO000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wizard Warning",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113LO000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Queen go",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113LO000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Bone Lord's Warning",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113RU0000",
+      "ID_STRING": "TITLE",
+      "TEXT": "Verlassene Festung",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113RU0001",
+      "ID_STRING": "TITLE",
+      "TEXT": "Altes Fort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113RU0002",
+      "ID_STRING": "TITLE",
+      "TEXT": "Ruinen von Rigel",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113RU0003",
+      "ID_STRING": "TITLE",
+      "TEXT": "Verschollener Tempel",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113RU0004",
+      "ID_STRING": "TITLE",
+      "TEXT": "Zerfallener Bauernhof",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113RU0005",
+      "ID_STRING": "TITLE",
+      "TEXT": "Altes Kloster",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113RU0006",
+      "ID_STRING": "TITLE",
+      "TEXT": "Alter Turm",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113RU0007",
+      "ID_STRING": "TITLE",
+      "TEXT": "Turm des Knochenfürsten",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113FT0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Feklarin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113FT0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Xynlen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113FT0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Shaanderu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113FT0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mundian",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113FT0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Iikst",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113FT0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Eucmere",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113FT0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Iilsta",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113FT0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kanaran",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113FT0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Asgaaril",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113FT000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Sumeric",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113SR000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Armee des Knochenfürsten",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113SR000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Schattenwolfgruppe",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113UN0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Theodemis",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113UN0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Krynin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113UN0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Nigosh",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113PL0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Neutraler Mann",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113PL0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Keine Volksbeschreibung",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113PL0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Calderic",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113PL0001",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Als oberster der Zwergenfürsten ist er für seine Stärke im Kampf und seine Tapferkeit angesichts schlechter Chancen bekannt. Einst kämpfte er sieben Tage und Nächte gegen den mächtigen Roten Drachen ARFURUZON, um ihn schließlich zu besiegen.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113PL0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Hilmek'ru",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113PL0002",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Jedes Kind erschaudert bei der Erwähnung dieses Namens. Dieser Höllenfürst ist für seinen Blutdurst bekannt, und es heißt, er hätte einmal 1000 Sklaven bei einem Bankett verschlungen, das Bethrezen nach einem Sieg über das Königreich des Lichts gab.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113PL0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Nehru",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113PL0003",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Zur Lebzeiten galt er als mächtigster aller Adepten der Schwarzen Künste, bis er von Inquisitor Vorgel erschlagen wurde.Nun wurde er als Untoter wieder belebt und beabsichtigt, jeden einzelnen Sterblichen seinem Willen zu unterwerfen.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113UN0031",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wolf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113UN0033",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zwerg",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113UN0035",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Eisbär",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113UN003b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113UN0040",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113UN0048",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113UN0055",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dämon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113UN005b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kultist",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113UN005f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Schwarze Riesenspinne",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113UN0060",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Krake",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113UN0061",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Echsenmensch",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113UN0064",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Echsenmensch",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113UN0066",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Seeschlange",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113UN0067",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Berserker",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113UN006a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Onyx Gargoyle",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113UN006c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dämonologe",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113UN0070",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dämonologe",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113UN0074",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gespenst",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113UN007a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Werwolf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113UN0081",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombie",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113UN0087",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skelett-Champion",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113UN008e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Echsenmensch",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113UN0098",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goderic",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113UN00bb",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Todesdrache",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113UN00c7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113UN00cc",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Echsenmensch",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113UN00d0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Echsenmensch",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113UN00d5",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Seeschlange",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113UN00d7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Königin Tilligillasch",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113UN00dc",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gespenst",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113UN00e0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombie",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113UN00e7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Nekromant",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113UN00ed",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Nekromant",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113UN011c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Speerträger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113UN0120",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Speerträger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113UN0127",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zauberer",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113UN0133",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Echsenmensch",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113UN013a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Echsenmensch",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113UN0142",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skelett-Champion",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113UN014b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113UN0150",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113UN015c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113UN0160",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113UN0162",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombie",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113UN0169",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Schläger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113UN0173",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Echsenmensch",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113UN0177",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Echsenmensch",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113UN017e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113UN0183",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113UN0187",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113UN018b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Oger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113UN018d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113UN0191",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113UN0197",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Titan",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113UN01ca",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Meisterschläger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113UN01d0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Meisterschläger",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113UN01e1",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Erhog die Nekromantin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113UN01eb",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Eraric",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113UN01ef",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Krake",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113UN01f1",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Meerjungfrau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113UN01f6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Krake",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113UN01f8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Krake",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113UN01fc",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Unttilliggullish",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113UN01ff",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Calderic",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "City Sumeric text",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wächter des Königs\r\"Ihr werdet den Zorn der Clans zu spüren bekommen! Ihr Unwürdigen! Yataa'Halli wird das Land von Eurer unheiligen Art reinigen. Wir werden unseren verlorenen König rächen!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "City Mundian text",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nosferatu \n\"Esss gibt Gerüchte über einen mächtigen Gegenssstannnd in diesssen Landennn. Er wird \"Doragonsss Auge\" genannt. Einsst gehörte er einem altennn und verfluchtennn Gott.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "City Iikst text",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "City Iilsta text",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Leichnam-Königin\n\"Die Wände diessser Ssstadt werrrden von ssseltssamen Grrravuren gezierrrt.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Pestgeist Prusheen \n\"Diessse Schnitzzzereien wurden vor vielen Jahrunderten von Wesssen desss Meeresss angefertigt. Sssie ssstellen eine Ssstadt dar, die von einem Zzzwergenheer zzzerssstört wurde. Diesss könnten wir gegen die Bergclansss verwenden.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "City Eucmere text",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nosferatu \n\"Die Bauernnn haben unsss berichtet, dass esss in den Berrrgen südlich von hier einen geheimen Durchgang gibt. Man ssspricht von einem grrroßen Schatz, den Schläger der Schattenwölfe bewachennn.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "City Kanaran text",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Herzog\r\"Ihr werdet dafür in Bethrezens Feuern vergehen! Wir werden eure Länder verbrennen und alles zerstören!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "City Asgaaril text",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Schattenwolf-Schläger\n\"Bitte, schont mein Leben. Ich werde Euch alles erzählen, was ich weiß!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nosferatu\r\"Sssprich schnell, Gesssetzlossser. Ich hoffe fürrr dich, dasss deinnnn Wissen ausssreicht, deinnn armseeeligeees Lebennn zu rettennn.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Schattenwolf-Schläger\r\". Nun. Wir wurden dazu gezwungen, Euch zu bekämpfen! Hubert de Lalye, der Berater des Kaisers, ist dabei, die Macht im Imperium zu übernehmen.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Schattenwolf-Schläger\n\"Er verbündete sich mit einer Kreatur, die der Knochenfürst genannt wird. Diese Kreatur ist allmächtig und unsterblich! Der Knochenfürst kontrolliert die Untoten und hat zahllose Horden von Abscheulichkeiten unter seinem Befehl.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nosferatu \n\"Warum hat sssich diessser Knochenfürsst mit Hubert de Lalye verbünnndet? Wasss haben sssie vorrr?\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Schattenwolf-Schläger\r\"In Huberts Diensten steht eine mächtige Nekromantin namens Erhog. Sie ist die finsetere Herrescherin über eine böse Sekte, die \"Okkultisten\" genannt werden. Sie verehren die Untoten!\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Schattenwolf-Schläger\n\"Die Nekromantin Erhog  wartet auf Euch am Turm des Knochenfürsten. Seid auf der Hut! Der Knochenfürst kann nach Belieben Untote kontrollieren. Selbst Eure Truppen könnte er beherrschen!\"",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nosferatu\r\"Ich hoffe, dasss du die Wahrheit sssprichssst, Schlägerrr. Flieeehe, bevor wirrr dich tötennn. Komme unsss nie wieder in die Queeere.\"",
+      "SEQ_NUM": 7
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Schattenwolf-Schläger\n\".Habt Dank.\"",
+      "SEQ_NUM": 8
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Sea Warning",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nosferatu\r\"Im Wessstennn liegt einnnn großesss Meerrr. Nurrr weeenige Lebeweeesen begebennn sssich dorthinnn, und vieeele ahnungsssslossse Seemännerrr wurrrdennn von den Seehexen getööötet.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Bone Lord Trap",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV0008",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Knochenfürst \n\"Arrogante Wessssen! Ihr könnt mich nicht besiegen, denn ich bin unsterblich! Ihr werdet meinen Zzzorn ssspüren ... Erhog, töte sie!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV0008",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Erhog die Nekromantin \n\"Wie Ihr wünsssscht.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Doragon's Mountain",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nosferatu \n\"Wir habennn einen Weg gefundennn, Meister! Wir sollten die Gegend erforrrschen. Die Schattenwölfe verrrbargen etwas vonnn Werrrt.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Message T14",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV000a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Knochenfürst \n\"Für diesssen törichten Versuch, mich aufzzzuhalten, werdet ihr sssterben! Ich werde euch besssiegen und den Platzzz eurer Göttin einnehmen.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV000a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Todesritter \n\"Nichts kann Mortisss aufhalten. Sssie wird wieder einmal sssiegen. Ihr wurdet erssschaffen, ihr zzzu dienen, und wir werden sssicher ssstellen, dasss ihr gehorcht.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV000a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Knochenfürst\n\"Ich will endlichhh auf ihrrre mickrigen Truppen treffen. Meine Streitkräfte sind berrreit.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Change Owner",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Knochenfürst\n\"Ihr werdet meinen Befehlen gehorchen. Mortisss issst schwach, Ich bin euer neuer Herr ...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nekromant\n\"Meissster! Der Geissst des Knochenfürsssten issst zu ssstark. Wir haben die Kontrolle über unsssere Truppen verlorennn.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Near Tower",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Knochenfürst\r\"Untote, esss sssind Feinde in mein Land eingedrungen. Zzzerssstört sssie!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Skelett-Champion \n\"Jaaa, Meissster!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Botschaft Meervolk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nöck\n\"Halt! Wir bringen eine Botschaft unserer Königin.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nosferatu \n\"Waaas wooollt Iiihr, Meervolk?\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nöck\r\"Tilligillasch, unsere Königin, wünscht euch zu sehen. Hier!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nöck\n\"Ich hoffe sehr, dass Ihr Euch weigert, mit ihr zusammen zu treffen. Ich verabscheue Wesen Eurer Art.\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wizard Warning",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Zauberer\r\"Ihr haltet Euch unerlaubt in den Landen der Schattenwölfe auf. Zieht Euch zurück oder geht unter!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Own Doragon's Eye",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV0011",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Pestgeist Prusheen \n\"Ihr habt ein mächtigesss Arrrtefakt gefunden, Scherrrgen. Mortisss wünscht, dassss Ihr esss behaltet. Die in Doragonsss Auge gebundene Macht wird unsss noch nützzzlich sssein.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV0011",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Leichnam-Königin\n\"Ich werrrde die Horrrden entrsssprechend anweisssen, Prusssheen.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV0011",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Leichnam-Königin\n\"Horrrden, wir müsssen dasss Auge behalten. Mortisss hat vorherrr gesssehen, dasss wir ssseine Krrräfte zu einem wichtigen Zweck nutzen werrrden.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Rede der Königin der Meerjungfrauen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Königin Tilligillasch\r\"Ich benötige die Hilfe der Gottheit, die unser Volk einst verehrte. Ja, Mortis war unsere Göttin, bevor sie sich. veränderte.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nosferatu \n\"Was wollt Ihr vonnn unsss?\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Königin Tilligillasch\r\"Vor langer Zeit hieß Mortis noch Solonielle. Mit ihrem Partner Gallean herrschte sie über die Elfen. Dann führten sie Krieg gegen Wotan, den Gott der Bergclans. Wotan besiegte Gallean und warf seinen Körper in die Sonne.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Königin Tilligillasch\r\"Solonielle versuchte ihn zu retten und opferte ihre ewige Schönheit in den Flammen der Sonne. Sie konnte aber nur noch sein Herz retten. Sie veränderte sich, wurde düsterer, dunkler. Ihre Anbeter wandten sich von ihr ab.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Königin Tilligillasch\r\"Wir wissen, dass Ihr die Aufgabe habt, Gallean wiederzubeleben. Ich kann Euch vor den Kräften des Knochenfürsten schützen! Begleitet meine Tochter Unttilliggullisch durch das Gebiet der Bergclans, und ich werde Euch helfen.\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Pestgeist Prusheen \n\"Mortisss ssstimmt zzzu, Meeressswesssen. Sssie hat unsss angewiesssen, Eure Tochter zzzu beschützzzen.\"",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Königin Tilligillasch\r\"Ich bin Euch dankbar. Meine Tochter muss mit unserem Priester zusammentreffen, um an einem Ritual teilzunehmen! Die Bergclans jagen uns, um aus unseren Schuppen Waffen herzustellen und werden versuchen, Euch aufzuhalten.\"",
+      "SEQ_NUM": 7
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mermaid Queen speach 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Königin Tilligillasch\r\"Sie muss in dieses Gebiet reisen, um das Glunnera-Meer zu erreichen. Bitte beschützt sie auf ihrer Reise.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Leichnam-Königin\n\"Ssso sssei esss.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mermaid Reward",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Todesritter \n\"Wir haben esss gessschafft. Die Meeressskreatur issst sssicher.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Königin Tilligillasch\r\"Habt Dank, Untote. Ich habe einen Gegenstand in Eure Hauptstadt schicken lassen. Es ist ein Meerestalisman. Bringt ihn in die Nähe des Knochenfürsten, um dessen Kräfte aufzuheben.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Königin Tilligillasch\r\"Bitte nehmt die Unterstützung meiner Seeschlangen an. Sie können Euch helfen, Eure Feinde zu besiegen. Lebt wohl, Diener von Mortis.\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Meerestalisman",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Leichnam\n\"Der Meeressszauberrrr funktinierrrt, Meissster. Die Kräfte desss Knochenfürsssten sind schwächerrr geworrrden. Errr wird unsssere Trrruppen nicht mehrrr kontrrrollieren.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Princess Die",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Königin Tilligillasch\r\"Meine Tochter! Ihr habt sie getötet, Untote. Dafür werdet Ihr bezahlen!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV0017",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Message T4",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Bone Lord \n\"Smalll beingsss. You have trespasssed on my landsss. Sssooon we will meet and I will crusssh you.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Message T1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Pestgeist Prusheen \n\"Habt Acht, Horrrden! Mortisss hat mir Informationen über die Kräfte des Knochenfürsssten eingeflüssstert. Er issst mächtig, so ssseid vorsssichtig, wenn ihr ihm gegenübersssteht.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Aufgabe erfolgreich beenden",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV0019",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Todesritter \n\"Herr, wir haben den Knochenfürssssten besssiegt! Ich werrde die Rüssstung zzzurück in die Hauptssstadt bringen. Ssssie könnte unssss noch nützzzlich sssein.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV0019",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Pestgeist Prusheen \n\"Jaaa, Untote. Brrringt die Rüssstung zurück. Wir müsssen einen neuen Träger für die Rüssstung des Knochenfürsssten finden. Er wird Mortisss sssehr gut dienen.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV001a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Bone Lord Waring",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Todesritter \n\"Wir haben den Unterschlupf des Knochenfürsssten gefunden, Herr! Bereitet die Truppen auf den Kampf vorrr.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV001b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Aufgabe : Das Auge erfolgreich beenden",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113EV001b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Pestgeist Prusheen \n\"Mortisss issst zzzufrieden, Scherrrgen. Sssie hat vorausss gesssehen, dasss Doragonsss Auge eine große Rolle in unssserer Aufgabe der Wiederbelebung Galleansss ssspielen wird.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113SI0000",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Underik's Turm",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113SI0000",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Meine Zaubersprüche können euch bei Eurer Aufgabe helfen.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113SI0001",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Fraggin's Laden",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113SI0001",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Meine Waren können Euch bei Eurer Aufgabe helfen.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113SI0002",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Dennar's Lager",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113SI0002",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Meine Gesetzlosen sind die Furcht erregendsten in der Region.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113SI0003",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Furren's Laden",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113SI0003",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Alles, was ich besitze, steht zum Verkauf.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113SI0004",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Notralar's Shop",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S113SC0000",
+      "ID_OBJECT": "S113SI0004",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Ich denke, ich kann euch behilflich sein.",
+      "SEQ_NUM": 0
+    }
+  ]
+}

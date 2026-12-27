@@ -1,0 +1,1244 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN021b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lanciere",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN0227",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Scudiere",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN022f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Calderic",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Testo della città di Penuric",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nosferatu\n\r\"I Clannn nani vogliono impedirci di raggiungere il nossstro obiettivo! Abbiamo ssscoperto una pergamena che rivela gli ordini della lorrro regina.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nosferatu \n\"La perrrgamena parla di un'allenza con i barbari. Dobbiamo sssbrigarrrci a rrraggiungere le terre degli Elfi.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Testo della città di Ssemmar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Regina Lich \n\"Abbiamo trovato un libro antico in quesssta città. Parla di di un'antica creaturrra chiamata Dorragon. Era mezzo dio e mezzo dragone.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Regina Lich\n\r\"Doragon dominò i dragoni per un millennio prima di esssere ucciso. Dopo la sssua morte, i dragoni hanno causssato molta sssofferenza, e hanno combattuto tra di loro per trovare un nuovo capo.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Testo della città di Instar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Contadino\n\r\"I miei figli furono mangiati dalle bestie che minacciano le montagne... Spero che divorino anche te, Non Morto!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Cavaliere non morto\n\r\"Stupido fellone... Mortisss prevarrà nella sssua misssione di resuscitare Gallean. Nessssuna bessstia può fermarci.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Testo della città di Grumsh",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Barbaro\n\"Grumph! È quello che pensi... Ma i nani delle montagne ti uccideranno! La principessa Yataa è abbastanza forte per vincere...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Testo della città di Xundell",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Oracolo elfico \n\"Non porterete quel maledetto sangue di demone attraverso queste montagne! Non vi faremo passare!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Avvertimento barbaro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nosferatu\n\r\"Gli ssspiriti ci avvertono del perrricolo avanti. C'è una città occupata da barrrbari. Dobbiamo ssstare attenti a loro.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Esercito barbaro T36",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0008",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Spirito di Prusheen \n\"I Clan hanno asssssoldato mercenari Barbari per aiutarli a sssconfiggerci. Preparatevi, Orde, sssono vicini...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Avvertimento sentiero",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Iniziato \n\"Avvertiamo il puzzo immondo delle bestie davanti a noi... Prudenza, Padrone! Questo è l'unico passaggio per le terre degli Elfi.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nosferatu \n\"Padrone, quessste sssono le montagne proibite. Tutti coloro che vi sssono entrati sssono periti. Non dobbiamo deludere Mortisss; dobbiamo portare il sssangue di Uther con sssicurezza.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dragoni Liberi",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV000a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Cavaliere non morto \n\"Padrone! I dragoni sssi sssono liberati dell'incantesssimo. Non avvicinatevi, attaccheranno tutto quello che vedono!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Possiedi l'Occhio di Doragon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Spirito di Prusheen \n\"Mortisss è compiaciuta di vedere che sssei ssstato sssaggio abbasssstanza da portare l'Occhio.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Regina Lich \n\"Cosssa dobbiamo fare con quesssto?\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Spirito di Prusheen \n\"Pazienza ssservi, sssaprete a tempo debito...\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Trappola sentiero",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Spirito di Prusheen \n\"Attenti! Bessstie in avvicinamento. Vi attaccheranno...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Cavaliere non morto \n\"Alle armi! Orde, preparatevi per la battaglia!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Incantesimo dell'occhio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Spirito di Prusheen \n\"Orde, mettete l'occhio sulla ssstatua del dragone. Attiverà i poteri dell'occhio...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Regina Lich \n\"Sssì, Prusssheeen! Sarà fatto.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Regina Lich \n\"Padrone! I dragoni sssono ora sssotto controllo... l'arrrtefatto di Doragon funziona!\"",
+      "SEQ_NUM": 8
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Spirito di Prusheen \n\"Il potere dell'Occhio ci permette di controllare i draghi vicini. Ma l'incantesimo non è eterno...\"",
+      "SEQ_NUM": 9
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Incantesimo dell'occhio 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Suggerimento occhio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nosferatu \n\"Alla ssstatua del dragone manca un occhio, padrone.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Regina Lich \n\"Quesssta deve esssssere la ssstatua di Doragon di cui abbiamo sssentito parlare! Forssse potrebbe esssserci utile.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vittoria Missione",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nosferatu \n\"Abbiamo raggggiunto le terre degli Elllfi, padrone! L'obiettivo di Mortisss è vvvicino. Il rituale per rrresuscitare Gallean può inizzziare..\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Avvertimento elfo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Nano Dagaric",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Dagaric \n\"Alt!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Dagaric\n\r\"La regina Yataa'Halli mi ha mandato a fermarti... Preparati a morire...\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Cavaliere non morto \n\"Tu e la tua Regina non ci impedirete di far rinascere Gallean.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Dagaric\n\r\"Non ci interessa la tua missione! Bloccherò qualsiasi piano che tu e la tua dea maledetta possiate avere!\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Unione Signore delle ossa",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Signore delle ossa\n\"Ssseguitemi, ssservitori... Per la gloria di Mortisss.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Spettro \n\"Sssì padrone. Sssiamo al tuo ssservizio.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0017",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Messaggio T1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nosferatu \n\"Cosssa chiede Mortisss a noi, Prusssheeen?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Spirito di Prusheen \n\"Mortisss richiede che portiamo il sssangue del bambino demone nelle sssacre Terre degli Elfi.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Spirito di Prusheen \n\"Per aiutarti a compiere quesssta misssione, Mortisss ti offre il Signore delle ossa. Esssso obbedisce a Mortisss e farà il suo volere per aiutarvi...\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Signore delle ossa \n\"Sssono qui per ssservire Mortisss. Ordina e obbedirò...\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Spirito di Prusheen \n\"Attenti, Orde! Il passssaggio è sssorvegliato da antiche bessstie. La vossstra ssstrada sarà pericolosa, ma Mortisss ha bisogno che noi raggiungiamo comunque le terre degli Elfi.\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dragone Berzerk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nosferatu\n\r\"Quesssto sssembra un cimiterrro di Dragonnni. I Dragonnni hanno abitaaato quessste terre per molti sssecoli. Dovremmo essssssere prudenti...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Entra zona Clan",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV0019",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Spirito di Prusheen \n\"Attente, orde, i Clan ssstanno venendo dalle montagne. Sssono numerosi e ben armati...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV001a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Perdi Missione",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nosferatu \n\"Abbiamo perssso il Sssangue divino, padrone! I nostri nemici l'hanno dissstrutto...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV001b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Terre elfiche",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV001b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nosferatu \n\"Abbiamo raggiunto le terre elllfiche padrone. Dobbiamo porrrtare il sssangue.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV001c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Signore delle ossa distrutto",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV001c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Regina Lich \n\"Il Signore delle ossa è ssstato dissstrutto...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV001c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Spirito di Prusheen \n\"Non temete, orde. L'armatura gli permetterà di rigenerarsi. Tornerà ad aiutarvi in altre misssioni..\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV001d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Messaggio T7",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114EV001d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nosferatu\n\"Devono essssserci fiere creature in quessste terre... Nesssssuno dei nossstri esssploratori è tornato, Padrone. Che le voci su quessste bessstie siano vere?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114SI0000",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Mercante",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114SI0000",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Compro e vendo articoli di ogni tipo.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114SI0001",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Torre del Mago",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114SI0001",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Penso che la mia biblioteca magica possa esservi d'aiuto.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114SI0002",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Mercante",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114SI0002",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Posso esserti utile con le mie merci?",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114SI0003",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Mercante",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114SI0003",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Le mie merci sono le migliori di queste terre!",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114SI0004",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Mercante",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114SI0004",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Gli oggetti che ho in vendita sono i migliori del regno.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114LO0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Evento 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114LO0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Evento 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114LO0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Evento 2-1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114LO0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Evento 2-2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114LO0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Evento 4",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114LO0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ubicazione dell'Occhio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114LO0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Clan liberi",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114LO0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Terre degli Elfi",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114LO0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Avvertimento Nano",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114LO0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Stregone dell'Impero umano",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114LO000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Elfo 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114LO000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Attacco dei lupi",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114LO000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Entra nel territorio delle Legioni",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114LO000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Signore delle ossa",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114LO000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Trappola per bestie",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114LO000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Avvertimento elfo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114LO0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Signore delle ossa T1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114LO0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dragone Berzerk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114LO0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Trappola per clan liberi",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114LO0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Terre elfiche",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114RU0000",
+      "ID_STRING": "TITLE",
+      "TEXT": "Maniero crollato",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114RU0001",
+      "ID_STRING": "TITLE",
+      "TEXT": "Rovine di Keletha",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114RU0002",
+      "ID_STRING": "TITLE",
+      "TEXT": "Rocca abbandonata",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114RU0003",
+      "ID_STRING": "TITLE",
+      "TEXT": "Antico tempio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114RU0004",
+      "ID_STRING": "TITLE",
+      "TEXT": "Chiesa in rovina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114RU0005",
+      "ID_STRING": "TITLE",
+      "TEXT": "Kassel",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114RU0006",
+      "ID_STRING": "TITLE",
+      "TEXT": "Fattoria in rovina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114FT0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kenorum",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114FT0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Baalzhu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114FT0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Fhillen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114FT0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Henzador",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114FT0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Instar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114FT0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Grumsh",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114FT000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Xundell",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114FT000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ssemmar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114FT000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Penuric",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114TM0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Capo barbaro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114TM0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Capo barbaro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Hrolf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Sagoth",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zythaar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114PL0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Maschio neutrale",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114PL0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Nessuna descrizione della razza",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114PL0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Calderic",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114PL0001",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Supremo signore dei Clan dei nani, è noto per la sua forza in battaglia ed il suo coraggio di fronte a forze soverchianti. Una volta combattè sette giorni e sette notti contro il potente drago rosso Arfuruzon, fino a sconfiggerlo.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114PL0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gunrha",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114PL0002",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Qualsiasi bambino trema al sentire questo nome infame. Questo signore dell'inferno è noto per la sua sete di sangue e crudeltà. Si dice che una volta divorò 1000 schiavi ad un banchetto dato da Bethrezen per una vittoria contro il regno della luce.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114PL0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gangren",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114PL0003",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Noto ai suoi tempi come il più potente discepolo nelle arti oscure, fu ucciso dall'inquisitore Vorgel che pose fine al suo regno di terrore. Ora è risorto come non morto con l'intenzione di soggiogare alla sua volontà tutti i mortali.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN0023",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dragone blu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN0026",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dragone verde",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN0027",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dragone nero",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN0030",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dragone bianco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN0059",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Signore delle ossa",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN0060",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lanciere",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN0063",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Scudiere",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN008c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN0097",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Campione orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN009a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Tiamath",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN00a2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orso polare",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN00aa",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gigante delle colline",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN00af",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ragno gigante",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN00b0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lupo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN00c2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ragno rosso gigante",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN00de",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Capo barbaro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN00e1",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Capo barbaro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN00f4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goderic",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN00f9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gigante delle rocce",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN0111",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Capo barbaro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN011f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lupo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN0121",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lupo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN0124",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lupo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN0126",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lupo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN012d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Capo barbaro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN0134",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Capo barbaro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN0139",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dagaric",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN013b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Capo barbaro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN013f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ragno rosso gigante",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN0150",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Capo furfante",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN0154",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombie",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN0160",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombie",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN016f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Titano",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN0177",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spettro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN0185",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Scudiere",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN018a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orco selvaggio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN0191",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Capo barbaro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN019a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lupo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN01a4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN01aa",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lanciere",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN01ad",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lanciere",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN01be",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Capo barbaro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN01ce",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Troll",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN01d2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN01d9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN01df",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S114SC0000",
+      "ID_OBJECT": "S114UN01e9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    }
+  ]
+}

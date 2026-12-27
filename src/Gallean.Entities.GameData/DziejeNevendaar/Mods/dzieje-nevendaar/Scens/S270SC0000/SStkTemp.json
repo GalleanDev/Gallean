@@ -1,0 +1,36 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "NO_SCEN": "S270SC0000",
+      "ID": "S270TM0000",
+      "LEADER": "G000UU7050",
+      "LEADER_LVL": 20,
+      "OWNER": "S270PL0002",
+      "SUBRACE": "S270SR0002",
+      "UNIT_0": "G000UU7050",
+      "UNIT_0_LVL": 20,
+      "UNIT_1": "G000UU9109",
+      "UNIT_1_LVL": 15,
+      "UNIT_2": "G000UU9109",
+      "UNIT_2_LVL": 10,
+      "UNIT_3": "G000UU9158",
+      "UNIT_3_LVL": 22,
+      "UNIT_4": null,
+      "UNIT_4_LVL": 0,
+      "UNIT_5": null,
+      "UNIT_5_LVL": 0,
+      "POS_0": 1,
+      "POS_1": 1,
+      "POS_2": 3,
+      "POS_3": 0,
+      "POS_4": 2,
+      "POS_5": 2,
+      "ORDER": 2,
+      "ORDER_TARG": null,
+      "USE_FACING": true,
+      "FACING": 1,
+      "AIPRIORITY": 3
+    }
+  ]
+}

@@ -1,0 +1,4926 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Godefroy",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Alderic",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Nigosh",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Eboren",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kraken",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Serpiente marina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Sirena",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Sirena",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN001f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Grizzlespit",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN0030",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gumtik Bledwater",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN004e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orummell",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN004f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "De'elkil",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN0056",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Thuume",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN005d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kraken",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN0068",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Defensor de la fe",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN006e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lothaire",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN0074",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Konrad",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142PL0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Neutrales",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142PL0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ninguna descripción de raza",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142PL0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lothaire",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142PL0001",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "En su juventud, este poderoso señor se mantuvo firme contra un ejército de los infiernos y sin apoyo de nadie lo derrotó sellando la entrada que los arrojaba. Entonces se convirtió en soberano de este reino.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142PL0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Calderic",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142PL0002",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Supremo señor de los clanes enanos, es conocido por su fuerza en la batalla y su valor frente a enemigos superiores. Una vez luchó siete días con sus siete noches contra el poderoso dragón rojo Arfuruzún, a quién finalmente derrotó.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN007a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ángel",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142PL0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zythaar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142PL0003",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Conocido en sus tiempos por ser el discípulo más poderoso de la magia negra, murió a manos del inquisidor Vorgel, quien terminó con su reinado de terror. Ahora ha resucitado como no muerto para subyugar a todos los mortales a su voluntad.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142PL0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Aellos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142PL0004",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ninguna descripción de raza",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN0080",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ángel",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN008c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Titán",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN00a1",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Valquiria",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN00af",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gigante",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN00b2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Valquiria",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN00c1",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Calderic",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN00c7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ermitaño",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN00ee",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Asesino imperial",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN00f2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mago",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN0111",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dragón de muerte",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN0116",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Araña gigante",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN0117",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Araña gigante",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN0128",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lobo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN012b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lobo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN0132",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Espíritu de lobo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN014b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Titán",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN0152",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Asesino imperial",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN016c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ogro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN0188",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Cíclope",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "VALLEY OF JUDGEMENT",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "STRAIT OF SOLONIELLE",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Serphis\n\"Puede que los habitantes marinos sean hijos de Solonielle, pero no son nuestros amigos. Dudo que nos lo pongan fácil a la hora de atravesar sus aguas.\"",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "NORTHERN BEND",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Grizzlespit Armed to Gate",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Grizzlespit\n\"¡Con eso bastará! Veamos cuánto aguantan estas puertas. ¡Que todo el mundo se agache!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Tora'ach\n\"¡Ha funcionado! Enano, me has impresionado.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Grizzlespit\n\"¿Qué? ¡No oigo nada! ¡Me pitan los oídos!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Defensor de la fe\n\"¡Han entrado en el valle! ¡Que no pasen de aquí!\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Grizzlespit Collects Drag",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Grizzlespit\n\"Eso es justamente lo que necesitaba. Llevadme a las puertas del Valle de la Justicia. ¡Ya me encargo yo de volarlas por los aires!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Llave de las puertas Imperiales",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Fyrwenn\n\"¡Bien hecho! Estamos a un solo paso de la victoria... ¡Al ataque!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Tora'ach\n\"¡Justo lo que yo quería oír!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gumtik Defeated 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Gumtik Bledwater\n\"¡Una buena pelea, amigos! Creo que tendrán que ponerla a punto si quiere volver a combatir...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Tora'ach\n\"¿Ha desaparecido?\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Millu\n\"No, mirad: entró en esos túneles. ¿Habéis oído eso? ¿Qué demonios es?\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Tora'ach\n\"Yo diría que el enano ha sellado el otro extremo del túnel. Debemos dirigirnos a la ciudad a toda prisa antes de que huyan con la llave!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "SavageBringRightPendant",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "De'elkil\n\"¡Entonces es cierto! ¡Pensáis reclamar Templanza! ¿Cómo podemos obviar la llamada de nuestro dios?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "De'elkil\n\"Esto lo obtuvimos de un viajero que entró en nuestro bosque. Basta con sujetarlo para sentir como se apodera de ti una inmensa rabia. Queríamos deshacernos de ello de forma segura, pero puede que vosotros sepáis emplearlo.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "SavagePendantNeeded",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV000a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "De'elkil\n\"¿Tienes algo para nosotros? Entrégamelo. De lo contrario, marchaos.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "SavageBringWrongPendant",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "De'elkil\n\"¿Qué es esto? ¿Portáis el símbolo del enemigo en nuestra presencia? ¡Moriréis!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "SavagePendantKillGiver",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Illumielle\n\"¡Estúpidos! ¿Estos elfos os ofrecen ayuda y vosotros queréis matadlos?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "NobleBringRightPendant",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "NoblePendantKillGiver",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Illumielle\n\"¡Estúpidos! ¿Estos elfos os ofrecen ayuda y vosotros queréis matadlos? Así jamás lograremos vencer.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "NobleBringWrongPendant",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV000f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Orummell\n\"¿Portáis el símbolo de nuestro enemigo en nuestra presencia? ¡Pagaréis caro por este insulto!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "NoblePendantNeeded",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Orummell\n\"¿De la reina? ¿Lleváis algo que lo demuestre? Mostrádmelo.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "SeaStory",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0011",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Serphis\n\"No me gusta este sitio. Estamos demasiado confinados... Somos un blanco fácil y no tenemos adónde huir. Me sentiré afortunado si logramos encontrar otro bosque...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "ThuumeWarning",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Thuume\n\"¡Elfos! ¡Vuestro ataque sólo traerá la muerte de los vuestros! ¡Esta batalla no tiene sentido! ¿Por qué seguís adelante con esta locura? ¡Volved a los bosques! ¡No marcharéis sobre Templanza!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Serphis\n\"Ese mago puede suponer un problema. Intentará emplear sus poderes para mantenernos alejados... Tal vez deberíamos usar nuestra propia magia antes de intentar acercanos a él.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "ThuumeNukes",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Thuume\n\"¡Imbinus Maelos!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "ThuumeKilled",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Thuume\n\"¿Cómo...?\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "SpawnHeralds",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Guardia\n\"¡Mirad! ¡Los ángeles descienden del observatorio! Seguro que intentan arrebatarnos nuestras tierras aprovechando nuestra ausencia.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Day 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Explorador\n\"Mi señora, hay un pasaje que conduce directamente al corazón del territorio enemigo, pero no hemos podido cruzarlo. ¡Un enorme muro de hierro bloquea el paso!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Grizzlespit\n\"Hmm...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Illumielle\n\"¿Qué pasa, enano?\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Grizzlespit\n\"Un muro de hierro no será difícil de derribar si encuentro los elementos necesarios para hacerlo estallar. Me bastará con algunos residuos de la guarida de un dragón.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Illumielle\n\"¿Dragones? ¡No tenemos tiempo para esto! ¿Y a cuánto te refieres con 'algunos'? ¡Tenemos que avanzar antes de que el Imperio esté del todo preparado!\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Grizzlespit\n\"Dos. Conseguidme dos y me las apañaré. Me sirve cualquier clase de sal o baba. Cuando lo encontréis, traedlo. Yo prepararé una sorpresita para acabar con la puerta. ¡Pero no me hago responsable de lo que pueda ocurrir cuando esté derribada!\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "GateLocked",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Explorador\n\"¡Las puertas de Templanza están selladas!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nedrem\n\"Se forjaron dos llaves: una para los humanos y otra para los elfos. Cuando Emry abandonó Templanza, los humanos se quedaron con ambas.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Explorador\n\"Hemos visto a los enanos entrar en la ciudad con sus máquinas de asedio. No llevaban escolta humana.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nedrem\n\"¡Han debido de entregar nuestra llave a los enanos para acelerar la llegada de los refuerzos! ¡Nos han traicionado! Las fronteras de los clanes no tienen defensas... ¡debemos recuperar lo que nos pertenece!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Tendrenor Taken",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0019",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nedrem\n\"¡Hemos encontado la llave! ¡Esto abrirá las puertas de Templanza!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN01bb",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Hombre lagarto",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV001a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Day 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Illumielle\n\"¡Por fin alcanzamos las afueras de Templanza! Gallean nos ha guiado hasta aquí... Muchos han caído en el camino, pero otros se han unido a nuestra causa. ¡Incluso algunos hijos de Wotan luchan junto a nosotros!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Grizzlespit\n\"Siempre puedes fiarte de la palabra de un enano. Sólo estamos aquí para pagar nuestras deudas.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Illumielle\n\"Tal vez el oráculo tenga algo que decir antes de nuestra última batalla. Por favor, Millu, háblanos.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Millu\n\"No voy a mentiros. Desde el principio, mis visiones han mostrado numerosas pérdidas en esta batalla. Debemos creer que Gallean tiene un motivo para pedirnos esto. ¡Debemos confiar en que nuestro dios nos guíe hasta la prosperidad!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Millu\n\"Por un lado, nuestro dios llora por la masacre. Por otro, clama venganza... Los humanos nos han tratado de forma injusta. ¡Nuestro bastión de paz se ha mancillado por su avaricia! ¡Pero ahora Gallean nos ofrece la reconquista de Templanza!\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Illumielle\n\"¡A la carga, hermanos!\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV001b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Day 5",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV001b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Explorador\n\"El estrecho de Solonielle, situado al Sur de aquí, llega hasta los muros de Templanza. Aunque me temo que sus aguas están llenas de bestias.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV001b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Fyrwenn\n\"No me cabe duda de que el Imperio tiene bien protegida su orilla del estrecho.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV001b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Explorador\n\"O quizá eso es lo que quieren hacernos creer...\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV001c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Day 8",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV001c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Explorador\n\"Hay un camino al Norte que nos conducirá hasta las afueras de Templanza. No obstante, puede que nos obligue a atravesar la zona en la que se concentran los refuerzos enanos.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV001c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Grizzlespit\n\"No me gusta ese plan.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV001d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Grizzlespit Slain",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV001d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Grizzlespit\n\"Lo siento. Intentamos...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV001e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dwarf Reinforcements",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV001e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Guardia\n\"Los enanos esperan que hayamos dejado nuestras ciudades desprotegidas. ¡Debemos reforzar la seguridad de esas aldeas para evitar que nos ataquen por la retaguardia!\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV001f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Grizzlespit to EmpireGate",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV001f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Grizzlespit\n\"¡Bah! ¿Quién necesita una llave? ¡Apartaos!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV001f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Sir Allemon\n\"¡Han destruido las puertas! ¡Todo el mundo a sus puestos! ¡No dejéis que entren en la ciudad!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0020",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "DarkElfOwnership",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0021",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Peasant Warning",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0021",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Señor del bosque\n\"Los ciudadanos de esta región no permitirán que pasemos por sus tierras, pero tampoco estarán tan bien entrenados como los soldados del Imperio. Tal vez debamos dejar un escuadrón de vigilancia por si se rebelan...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0022",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "PeasantSpawn",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0023",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "SpiderSpawn",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0025",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Retwinness Conquered",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0025",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Murgres\n\"Espero que hayas dejado a tus heridos en un lugar seguro...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0026",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Day 30",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0026",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Sombra del bosque\n\"Mi señora, he investigado la lealtad de los elfos de esta región. Saben de nuestro avance y nos consideran una vergüenza para la raza. Quizá sería mejor evitarlos.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0026",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Illumielle\n\"No tenemos tiempo de obrar nuevos milagros para convencerles, pero no podremos evitarlos a todos. Aún tenemos el colgante que nos dieron... Tal vez nos ayude a encontrar aliados en la zona.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0026",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Sombra del bosque\n\"¿Y qué hacemos con aquellos que no se unen a nuestra causa?\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0026",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Illumielle\n\"Es su decisión interponerse en el camino de Gallean. No toleraremos más distracciones. Si un elfo se niega a colaborar, debe pagar por ello con su vida. Es triste, pero no nos queda otra alternativa.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0026",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Sombra del bosque\n\"Pronto los humanos les perseguirán también. No creo que tarden en declararle la guerra a nuestra raza.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0027",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Day 15",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0027",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Asesino imperial\n\"Esperad, venimos en son de paz. Hay alguien que quiere hablar con vosotros.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0027",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ambrielle\n\"Saludos, hermanastra.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0027",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Illumielle\n\"¡Ambrielle! Me habría gustado reencontrarme contigo en otras circunstancias. ¿Sabe Emry que estás aquí?\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0027",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ambrielle\n\"Por supuesto que no. El Rey se está preparando para la guerra, por eso estoy aquí. ¿Por qué sigues adelante con esta locura? ¿Por qué destruir todo aquello por lo que tanto luchamos? ¡Los ataques no tienen razón de ser!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0027",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Illumielle\n\"Tú, mejor que nadie, deberías conocer las injusticias que los habitantes de Templanza han cometido contra nuestra raza.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0027",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ambrielle\n\"¿Qué injusticias? ¿No permitir que los elfos formen parte del Consejo? Ambas sabemos que somos criaturas salvajes... ¿qué aportarían a Templanza? Los elfos deberían vivir en los bosques, no en las ciudades.\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0027",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Illumielle\n\"¿Cómo puedes decir eso? ¡Compartimos la misma sangre! ¿Cómo puedes ignorar la llamada de Gallean?\"",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0027",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ambrielle\n\"¿Es que no lo ves? ¡Gallean se ha vuelto loco! Yo sirvo a dos dioses. El Padre Celestial no ordena a los suyos que maten a otros... Por favor, ¡detén esta masacre! Eres la reina, ¡puedes hacerlo!\"",
+      "SEQ_NUM": 7
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0027",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Illumielle\n\"Tú también lo eres. Y ahora vete, antes de que llame a los centinelas.\"",
+      "SEQ_NUM": 8
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0028",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Shyllem Taken",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0028",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "\"Lo mismo podríamos decir nosotros.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0029",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ceremony Grounds Looted",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0029",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Troll\n\"¡Este no es lugar para ti! ¡Aquí adorar Gromdok!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0029",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "\"¿Gromdok? ¿Es ése el nombre de vuestra apestosa deidad?\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV002a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Empire Observatory Looted",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV002a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Centinela\n\"Encarnaciones divinas del Padre Celestial... Jamás pensé que vería alguna. Y ahora me veo obligado a matarla...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV002b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Primates",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV002b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Gigante\n\"¿Pensabais que podríais entrar y llevároslo sin más?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV002c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Urbodden Taken",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV002c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Trampero\n\"¡Entonces es cierto! Los elfos están invadiendo nuestras tierras. Esta no es una región segura para la tribu...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV002d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Fyrenbrenn Looted",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV002d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "\"Rápido, coged residuos de las paredes. Puede que el enano sepa sacarle provecho.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN01cf",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lobo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV002e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Crutchell Looted",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV002e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "\"Tomad muestras de las babas que hay en estos pantanos. El enano dijo que lo necesitaba. Tened cuidado, ¡os podéis quemar!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV002f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Johnuss Looted",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0030",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goramung Entered",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0030",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Rey orco\n\"¡No! ¡Mi castillo!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0030",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "\"Esto es asqueroso... Hay moscas y comida podrida por todas partes. ¿Cómo puede alguien vivir así?\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0031",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dimmeic Reinforcements1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0031",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Demmeic\n\"¡Ahí estás! Soy Demmeic, hermano de Grizzlespit. Tengo que darte las gracias por haberle recordado a los clanes que somos guerreros. Sin duda habrá una guerra civil, pero sé que es necesaria.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0031",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Tora'ach\n\"La política de los clanes nos trae sin cuidado. ¿Qué quieres?\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0031",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Demmeic\n\"¡Tranquilízate, elfo! ¡No trates así a tus aliados! Te estoy ofreciendo mi ayuda. Voy a reunirme con enanos que comparten mi visión de la situación. Estarán dispuestos a luchar junto a ti si lo deseas.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0032",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dimmeic to Urbress Train",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0032",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Demmeic\n\"¡Salid, amigos!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0032",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Gubber\n\"¡No me lo puedo creer! ¡Lo has conseguido! Venga, salgamos de aquí antes de que nos descubran.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0033",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Field Church Looted",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0033",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "\"¿Ahora atacamos iglesias? ¿De verdad seguimos la voluntad de Gallean?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0034",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Bersérker del Imperio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0035",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Day 20",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0035",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Guardia\n\"Su Majestad, hay un elfo anciano en los bosques que desea entrevistarse con usted. Dice que su nombre es Nedrem.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0035",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Illumielle\n\"¡Nedrem! Hace mucho que no oigo ese nombre. Traedle aquí de inmediato.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0035",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nedrem\n\"Traigo noticias de los bosques del Norte, mi reina. Tu mensaje ha llegado hasta el corazón de cada bosque de Nevendaar. Miles de elfos marchan ahora mismo hacia aquí.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0035",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Illumielle\n\"Es una buena noticia, pero no soy yo quien difundió el mensaje. Ambos sabemos quién nos da las instrucciones. Tienes buen aspecto, maestro. Echo de menos estudiar contigo.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0035",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nedrem\n\"Yo también, mi señora. Aunque sospecho que no tengo nada más que enseñarte. Te asombrarías ante el poder de los pequeños. Ante la presencia de Gallean están mucho más centrados.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0035",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Illumielle\n\"Por favor, quédate con nosotros por ahora. No quiero que te ocurra nada en el camino de regreso. Cuando esto acabe, nosotros te escoltaremos de vuelta a casa.\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0036",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Final Reinforcements Trig",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0036",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Explorador\n\"¡Por Gallean! ¡Mirad el camino que conduce a la entrada trasera de Templanza! ¡Hay un ejército que marcha hacia aquí! ¡Los refuerzos del Imperio no tardarán en llegar!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0037",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Final Reinforcement Spawn",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0038",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Uliemm Looted",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0038",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Serphis\n\"Dragones azules. En su día fueron los fieles sirvientes de Solonielle. Por eso toleran a los seres del mar.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0039",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Fulmennere Entered",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0039",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "\"¡Mirad a los demonios! ¡Se están muriendo! Espero que ocurra lo mismo en cada rincón de Nevendaar. ¿Estaremos ante el fin de Bethrezen?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV003a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Cyclops Lair Looted",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV003a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "\"Parece que estas bestias se han alimentado de los elfos de la región. Quemad este sitio maldito.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV003b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Win",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV003b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Sir Allemon\n\"¡Nos ha derrotado! ¿Dónde estaban los refuerzos?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV003b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Gumtik Bledwater\n\"¡El Rey ha huido! Vi cómo sus batallones se batían en retirada cuando los elfos traspasaron los muros. Hemos sido derrotados por la cobardía de los humanos.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV003b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Sir Allemon\n\"El Rey elige sus batallas, enano. Debió de darse cuenta de que iba a sacrificar la vida de sus hombres para nada. Y veo que tenía razón...\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV003b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Serphis\n\"Ejecutad a estos dos. Encargaos de los humanos restantes, pero no toquéis a los trabajadores. Necesitaremos mano de obra para reconstruir la ciudad.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV003b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Illumielle\n\"¿Y Millu? ¿Alguien ha visto al oráculo?\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN01dd",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Espíritu de lobo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV003c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "DaysGoBy",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV003d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Story1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV003d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ewollin el juglar\n\"Vostros sois los responsables de todo lo que está sucediendo. No os seré de gran ayuda en el campo de batalla, pero puedo entretener a vuestras tropas con mis historias. Cuando gustéis, volved y yo os contaré una leyenda.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN01df",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Espíritu de lobo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV003e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Story2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV003e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ewollin el juglar\n\"¡Habéis vuelto! ¿Queréis oír una historia, verdad? ¿Qué tal si os cuento los orígenes de Nevendaar?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV003e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ewollin el juglar\n\"El Padre Celestial estaba tan orgulloso de su primer ángel, Bethrezen, que decidió otorgarle el poder de la creación. Ávido de demostrar a su padre que el regalo sería bien aprovechado, Bethrezen se propuso crear un mundo perfecto.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV003e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ewollin el juglar\n\"Llamó a este mundo Nevendaar, una palabra sagrada en la lengua de los ángeles, y urgió a sus hermanos a ayudarle con la más apasionante de las tareas: poblar ese lienzo en blanco.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV003e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ewollin el juglar\n\"Primero llamó a los amantes, Solonielle y Gallean. Éste último perforó la tierra con sus manos y extrajo de ella enormes árboles que parecían ascender hasta el mismísimo cielo, declarando después su amor eterno a Solonielle.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV003e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ewollin el juglar\n\"Solonielle lloró y sus lágrimas llovieron sobre Nevendaar durante siglos. Así fue como se forjaron los océanos que hoy todos conocemos.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV003e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ewollin el juglar\n\"Después, los amantes poblaron el nuevo mundo con personas. De los árboles surgieron los elfos, guardianes de los bosques. Y de las aguas salieron los habitantes marinos.\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV003e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ewollin el juglar\n\"Wotan golpeó el mundo con su martillo, partiendo el suelo y formando las enormes montañas y cordilleras. Entonces creó a los enanos quienes, para su sorpresa, aprendieron a excavar túneles en esas mismas montañas.\"",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV003e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ewollin el juglar\n\"Bethrezen, ansioso de tener su propia raza, creó a los humanos y a los animales sobre la faz de Nevendaar. Los hombres resultaban fascinantes para los dioses: mostraban una independencia sin precedentes y eran imprevisibles.\"",
+      "SEQ_NUM": 7
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV003e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ewollin el juglar\n\"Todo cuanto querían les era ofrecido por su padre, y así el mundo se convirtió en un verdadero paraíso. No obstante, Bethrezen encargó a otros ángeles la supervisión de los humanos.\"",
+      "SEQ_NUM": 8
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV003e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ewollin el juglar\n\"Bethrezen decidió entonces mostrarle su creación al Padre Celestial y partió, dejando Nevendaar a cargo de sus celosos hermanos. Pero ésa es otra historia. Si queréis escucharla, regresad mañana.\"",
+      "SEQ_NUM": 9
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV003f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Story3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV003f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ewollin el juglar\n\"La historia de Bethrezen es triste; me alegra ver que alguien quiere escucharla. A continuación, relataré lo que llamo el 'Nacimiento de la Guerra'.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV003f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ewollin el juglar\n\"Los ángeles estaban celosos. Aprovechando la ausencia de Bethrezen, visitaron el mundo de los hombres, mostrándoles una nueva perspectiva de su existencia. Pronto la avaricia se apoderó de los hijos de Bethrezen.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV003f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ewollin el juglar\n\"Los humanos empezaron a anhelar riqueza y poder, lo que les llevó a declarar varias guerras. La belleza de Nevendaar resultaba insignificante al lado de las atrocidades que cometieron los hombres.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV003f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ewollin el juglar\n\"El Padre Celestial observó el mundo de Bethrezen con desdén. Semejante aberración debía ser castigada y así fue como Bethrezen fue condenado a vivir en el apestoso corazón subterráneo del mundo que él mismo había creado.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV003f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ewollin el juglar\n\"Incapaz de clamar venganza contra su propio Padre Celestial, el ángel caído creó una raza de demonios infernales cuyo objetivo sería ajusticiar a los humanos que habían destruido el paraíso.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV003f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ewollin el juglar\n\"Mientras aguardaban el debilitamiento de los humanos, los demonios atacaron a los elfos. Incendiaron sus bosques, obligando a los hijos de Gallean a huir hacia las cordilleras habitadas por los enanos.\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV003f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ewollin el juglar\n\"Ante la avalancha, los clanes tomaron las armas y mataron a miles de elfos. Gallean y Solonielle desafiaron entonces a Wotan. ¿Cómo podía permitir que sus hijos asesinaran de esa forma a los pacíficos elfos?\"",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV003f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ewollin el juglar\n\"Gallean exigió a Wotan castigar a sus hijos por la matanza. Ofendido ante la acusación, Wotan perforó el bosque con su puño, arrancó de cuajo el corazón de Gallean y lo arrojó al Sol.\"",
+      "SEQ_NUM": 7
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV003f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ewollin el juglar\n\"Horrorizada, Solonielle soportó las infernales temperaturas del astro rey para recuperar el corazón de su amado esposo. Sufrió numerosas quemaduras en el intento. Y aunque logró salvar el corazón de Gallean, éste no despertó del todo.\"",
+      "SEQ_NUM": 8
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV003f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ewollin el juglar\n\"Llena de ira, Solonielle juró venganza... ¡Pero, ya sabéis! Ésa es otra historia que gustosamente os relataré mañana.\"",
+      "SEQ_NUM": 9
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0040",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Story4",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0040",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ewollin el juglar\n\"¿Por dónde íbamos? ¡Ah, sí! Iba a contaros lo que yo llamo 'Edad de Venganza'.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0040",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ewollin el juglar\n\"El sufrimiento de su esposo volvió loca a Solonielle, convirtiéndola en Mortis, la diosa descarnada. Comenzó a masacrar ciudades enteras para después resucitar a sus habitantes, reclutándolos para su ejército de no muertos.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0040",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ewollin el juglar\n\"Primero mató al rey enano en venganza contra los actos de Wotan. Pero aquello no bastó para calmar su sed de venganza. Ella añoraba a Gallean. Juntos exigirían que Nevendaar pagara por el daño que ambos habían sufrido.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0040",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ewollin el juglar\n\"Entonces apareció un joven humano llamado Uther. Su sangre corrupta permitiría resucitar a Gallean: y así fue como el dios de los elfos regresó.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0040",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ewollin el juglar\n\"Pero cuando Gallean posó sus ojos sobre la pobre Mortis, sólo sintió lástima y vergüenza. Su amada esposa se había convertido en un monstruo... Así que Gallean la abandonó.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0040",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ewollin el juglar\n\"Nuestro padre había regresado. Muchos conocéis esta historia porque fuisteis testigos de lo que ocurrió. Volved mañana y os cuento el final...\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0041",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Story5",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0041",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ewollin el juglar\n\"Antes de empezar con una nueva historia, terminemos que la que habíamos empezado. Sí, hablo del regreso de Gallean.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0041",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ewollin el juglar\n\"Los elfos celebraron el regreso de su padre. Feliz de ver que sus hijos habían sobrevivido, Gallean envío a Nevendaar su encarnación, un avatar llamado Lachla'an. Él extendería un mensaje de paz y unidad entre las razas de Nevendaar.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0041",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ewollin el juglar\n\"Pero Mortis no estaba dispuesta a permitírselo. Ordenó el asesinato de Lachla'an y lo resucitó, convirtiéndole en un elfo oscuro. Después, le utilizó para provocar a Gallean...\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0041",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ewollin el juglar\n\"Iracundo, el dios de los elfos creó una aberración que asesinó a gentes de todas las razas. Por un momento, la ira de su esposa corrupta le había embriagado. Avergonzado por su comportamiento, Gallean decidió aislarse lejos de todo.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0041",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ewollin el juglar\n\"Y aquí estamos. Escribiendo la historia con cada paso. Ya sabéis: regresad mañana y os hablaré de los centauros.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0042",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Story6",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0042",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ewollin el juglar\n\"Veo que tengo público. Comencemos, pues. Los centauros, ¿no? ¡Nuestros nobles y fieles aliados! ¿Cómo fueron creadas estas magníficas criaturas?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0042",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ewollin el juglar\n\"Gallean no tardó en comprobar que los elfos tenían tendencia a dispersarse por los bosques en lugar de agruparse en las ciudades. Pronto crearon sociedades independientes con ideales y ambiciones muy diferentes.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0042",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ewollin el juglar\n\"Ese no era el deseo de Gallean, así que buscó una forma en la que pudieran comunicarse con cada rincón de los bosques. Con ayuda de Bethrezen, que había creado las bestias de Nevendaar, fabricó una criatura mucho más ágil.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0042",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ewollin el juglar\n\"Los centauros comenzaron a enviar mensajes entre los distintos bosques élficos. También protegían las zonas arboladas que rodeaban las aldeas de los elfos.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0042",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ewollin el juglar\n\"Y así fue como nació nuestra amistad con los centauros. Veo que hay alguno entre el público: vuestra presencia me honra. Volved mañana y os contaré otra historia. ¿Qué tal la de Gromdok?\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0043",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Story7",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0043",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ewollin el juglar\n\"Gromdok... Sí, conozco la historia de ese apestoso dios. No es una de las deidades originales y sólo los pieles verdes creen que existe.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0043",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ewollin el juglar\n\"Las leyendas que conozco apuntan a las bestias como formas originarias del dios. Cuando las razas inteligentes comenzaron a florecer, utilizando a los animales como fuente de alimento y abrigo, apareció una criatura llamada Gromdok.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0043",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ewollin el juglar\n\"Gromdok estaba furioso. Mientras los humanos y los enanos construían ciudades, las bestias no conseguían nada. Les instó a convertirse en seres diferentes, y así fue como transformó a algunos.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0043",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ewollin el juglar\n\"Si este Gromdok existió de verdad, debió de ser un poderoso hechicero. Si hubiese sido un dios, aparecería en las escrituras...\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0043",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ewollin el juglar\n\"Los suyos comenzaron a criar nuevas bestias, aumentando la inteligencia de dichas criaturas con cada nueva generación. Pero también las fue desfigurando... Y, como resultado, nacieron los pieles verdes que todos conocemos.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0043",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ewollin el juglar\n\"Es difícil de creer, pero divertido de escuchar, ¿no os parece? Bueno, ya he contado suficientes historias. Me temo que una gran batalla se avecina, una que algún día relataré...\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN01e5",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lobo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0044",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Primate Slain",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0045",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dimmeic Slain",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0045",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Demmeic\n\"Decidle a mi hermano que estuve a su lado hasta el final. Wotan le acogerá en su seno... Como ahora me acoge a mí.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0046",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "De'elkil Slain (Savage)",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0047",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orummell Slain (Noble)",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0048",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Move Gumtik",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0049",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gumtik Warning",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0049",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Gumtik Bledwater\n\"¡Pues sí que habéis tardado! Ya veo que no venís para charlar... ¡Preparad la máquina!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN01ec",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Hombre lagarto",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV004b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "TemplanzaWarning",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV004b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "\"¡Allí está! ¡Derribar las murallas!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV004b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Sir Allemon\n\"No sé qué os pasa a los elfos, ¡pero no permitiré que hagáis daño a ciudadanos inocentes! ¡Que vuestros campeones den un paso al frente! Quiero saber si aún os queda algo de honor...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV004b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Gumtik Bledwater\n\"¡Por Wotan! ¡Serás enterrado junto a estas murallas!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV004c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spearmen Move",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN01fb",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Araña gigante",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN01fe",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Araña gigante",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN0211",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Shagherul",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN0221",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Jefe bárbaro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN0227",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Trampero",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN0230",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Jefe bárbaro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN0236",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Jefe bárbaro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN023c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Chamán",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN0247",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Chamán",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN0250",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Trampero",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN025a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Trampero",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN0277",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN027a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN0280",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN0283",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Troll",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN0285",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN0287",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ogro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN028d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Cíclope",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN028e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Cíclope",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0012",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Meseta",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0013",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Meseta",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0014",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Meseta",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0015",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Meseta",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN02a6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Geldwin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM001b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Meseta",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM001e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Meseta",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN02b0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dormyn",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0022",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Meseta",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0023",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Meseta",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM002a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Meseta",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM002b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Meseta",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM002c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Meseta",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN02bc",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mago blanco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM002d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Meseta",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM002e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Meseta",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM002f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Meseta",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0030",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Meseta",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN02c2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Weroc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0034",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Meseta",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0037",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Meseta",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN02c7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Rollon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0038",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Meseta",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN02cb",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mago blanco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM003e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Meseta",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM003f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Meseta",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0040",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Meseta",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0041",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Meseta",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0042",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Meseta",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0044",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Muro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0045",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Torre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0046",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Torre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0047",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ciudad élfica",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0048",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ciudad élfica",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0049",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ciudad élfica",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM004a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ciudad élfica",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN02da",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ellamend",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM004b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ciudad élfica",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM004c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Casa élfica",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM004d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Casa élfica",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM004e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Casa élfica",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM004f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Casa élfica",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0050",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Casa élfica",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0051",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Casa élfica",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0052",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Muro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0053",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Muro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0054",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Muro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN02e4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Señor de los elfos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0055",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Muro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0056",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Muro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN02e7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Elfo de los bosques",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0058",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Muro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0059",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Muro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM005c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Muro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM005d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Muro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM005e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Muro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0061",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Muro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0066",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Muro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0067",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Muro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM006b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Muro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM006c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Torre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM006d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Torre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM006e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Torre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM006f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Torre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN02ff",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Centauro lancero",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0070",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Torre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0071",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Torre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0072",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Torre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0073",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Torre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0074",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Torre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0076",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Torre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0077",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Torre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0078",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Torre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN0308",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Thorne",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0079",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Torre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM007b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Torre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM007c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Torre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM007f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Torre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0083",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Muro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0086",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Torre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0087",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Torre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0089",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Torre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM008a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Muro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM008b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Muro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN031c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ime'el",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM008d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Torre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN0320",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Erispen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0091",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Muro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0093",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Muro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0094",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Muro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0095",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Torre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0096",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Torre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0097",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Torre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0098",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada del Imperio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0099",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada del Imperio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM009a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada del Imperio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM009b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada del Imperio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM009c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada del Imperio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM009d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada del Imperio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM009e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada del Imperio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00a8",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Fuente",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00aa",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Meseta",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00ab",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Meseta",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00ac",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Meseta",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00ad",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Meseta",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00ae",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Meseta",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00af",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Meseta",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00b0",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Meseta",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00b2",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Meseta",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00b3",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada de los clanes",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00b4",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada de los clanes",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00b5",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada de los clanes",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00b6",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada de los clanes",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00b7",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada de los clanes",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00b8",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada de los clanes",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00b9",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada de los clanes",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00bb",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada de los clanes",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00bc",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada de los clanes",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00bd",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Muro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN034e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Oso polar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00bf",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Muro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00c0",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Muro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN0350",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lobo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00c1",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Muro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00c2",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Muro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00c3",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Muro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN0354",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Espíritu de lobo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00c7",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Torre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN0357",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Espíritu de lobo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00c8",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Torre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00c9",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Torre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN0359",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lobo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00ca",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Torre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00cb",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Torre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN035c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Oso polar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00ce",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Muro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN035e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lobo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00d0",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Muro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00d1",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Montaña",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN0361",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Espíritu de lobo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00d2",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Montaña",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00d3",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Guarida de araña",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00d4",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Guarida de araña",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN0364",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Oso polar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00d5",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Montaña",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00d6",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Montaña",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN0366",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Chamán",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00d7",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Montaña",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00d9",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Montaña",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN0369",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Jefe bárbaro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00da",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Catarata",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00db",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Montaña",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00dc",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Catarata",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00dd",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Montaña",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN036d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Trampero",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00de",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Catarata",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00df",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada de no muertos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00e0",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada de no muertos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN0370",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Chamán",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00e1",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada de no muertos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00e2",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada de no muertos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00e3",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada de no muertos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN0373",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Jefe bárbaro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00e4",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada de no muertos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00e5",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada de no muertos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00e6",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada de no muertos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN0376",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Trampero",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00e7",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada de no muertos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00e8",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada de no muertos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00e9",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada de no muertos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN0379",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Chamán",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00ea",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada de no muertos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00eb",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada de no muertos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00ec",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada de no muertos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN037c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Trampero",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00ed",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada de no muertos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00ee",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada de no muertos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00ef",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Fuente",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN037f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lobo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00f0",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Cementerio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00f1",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Cementerio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00f2",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Cementerio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00f3",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Esqueleto",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00f4",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Esqueleto",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00f5",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Esqueleto",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00f6",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Esqueleto",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00f7",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Esqueleto",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00f8",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Esqueleto",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00f9",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Esqueleto",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00fa",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Esqueleto",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00fb",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Esqueleto empalado",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00fc",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Meseta",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00fd",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Estatua del Imperio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00fe",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Estatua del Imperio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN038e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gárgola de ónice",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM00ff",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Estatua del Imperio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0100",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Estatua del Imperio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN0393",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gárgola de ónice",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0105",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Casa élfica",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0106",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Casa élfica",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0107",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Casa élfica",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0108",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Casa élfica",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0109",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Casa élfica",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN0399",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Baalhu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM010a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Casa élfica",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM010b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Guarida de araña",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM010c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Guarida de araña",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN039c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Demonio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM010d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Esqueleto",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM010e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Esqueleto",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM010f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0110",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0111",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN03a1",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Thorne",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0112",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0113",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0114",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN03a4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Roble",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0115",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0116",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0117",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0118",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN03a8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Centauro lancero",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0119",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM011a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN03aa",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Señor de los elfos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM011b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM011c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM011d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM011e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN03ae",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Elfo de los bosques",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM011f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0120",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Esqueleto empalado",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0121",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Esqueleto empalado",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0122",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Esqueleto empalado",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0123",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Esqueleto empalado",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN03b3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Isnill",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0124",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0125",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0126",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0127",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0128",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN03b8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lancero",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0129",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM012a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM012b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM012c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Pozo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM012d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Esqueleto empalado",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM012e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Esqueleto empalado",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM012f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Esqueleto empalado",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0131",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Esqueleto",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0135",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Pozo de lava",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0136",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Meseta",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0137",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ciudad élfica",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN03c7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Campeón orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0138",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ciudad élfica",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0139",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ciudad élfica",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM013a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ciudad élfica",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM013b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Torre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM013e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Torre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN03ce",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Campeón orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0140",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Torre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0141",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Torre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0142",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Torre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0143",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Torre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN03d3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Cíclope",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142MM0145",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Morada del Imperio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN03d7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Troll",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN03de",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN03e2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ogro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN03e5",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN03e8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Nigel",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN03ec",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Escudero",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN03f0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Defensor de la fe",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN03f4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Defensor de la fe",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN03f8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Defensor de la fe",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN03fd",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gigante",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN03fe",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gigante",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN0401",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gigante",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN040a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skillerm",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN0413",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dimmeic",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN0418",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ferrembus",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN0419",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Udullom",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN0420",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ewollin el Juglar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN0421",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Bandido",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN0422",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Belfegor",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN0427",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Demonio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN0432",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Asesino elfo oscuro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN0562",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gumtik Bledwater",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN0568",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ellamend",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142UN05cf",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Thorne",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142SI0000",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Torre de Mago",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142SI0000",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Podemos enseñarte lo mejor de la magia negra.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142SI0001",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Torre de Mago",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142SI0001",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "¿Quieres aprender aquello que tardamos siglos en descubrir?",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142SI0002",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Campamento militar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142SI0002",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Trae a tus guerreros. No serán los mismos cuando salgan de aquí.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142SI0004",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Campo mercenario",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142SI0004",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Los encontré en el Norte... Son buenos si la paga es buena.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142SI0005",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Campo mercenario",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142SI0005",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Marcharemos junto a ti hasta Templanza por un módico precio.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142SI0006",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Mercader",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142SI0006",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Pareces tener ojo para el comercio. Negociemos los precios.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142SI0007",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Mercader",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142SI0007",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Aquí encontrarás todo lo que necesitas para mantener a tus tropas con vida.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142SI0008",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Mercader",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142SI0008",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Pueden parecer simples joyas, pero no te defraudarán en la batalla.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142SI0009",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Mercader",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142SI0009",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Pócimas de protección al mejor precio.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142SI000a",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Mercader",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142SI000a",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "¿Querías algo?",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142LO0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "VALLE DE LOS JUSTOS",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142LO0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "RECODO DEL NORTE",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142LO0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "MAR DE SOLONIELLE",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142LO0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gate",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142LO0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "EmpireGate",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142LO0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spawn Sir",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142LO0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "SIEGE",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142LO0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "NoblePendant",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142LO0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "NobleHelp",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142LO0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "SavagePendant",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142LO000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "SavageHelp",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142LO000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Savage1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142LO000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Savage2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142LO000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Savage3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142LO000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Noble1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142LO000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Noble2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142LO0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Noble3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142LO0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Naval1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142LO0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Naval2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142LO0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Naval3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142LO0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Thuume Warning",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142LO0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Thuume Nukes",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142LO0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "SeaTreasure",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142LO0017",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Heralds",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142LO0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "TriggerHeralds",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142LO0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "GateLocked",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142LO001a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "NorthReinforcements",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142LO001b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Snow",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142LO001c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dwarf1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142LO001d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dwarf2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142LO001e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dwarf3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142LO001f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "PeasantRebellion",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142LO0020",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "SpiderSpawn",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142LO0021",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "MurgresSpawn",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142LO0022",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Murgres Move",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142LO0023",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Primates",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142LO0024",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dimmeic",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142LO0025",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Urbress Dwarves",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142LO0026",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Final ReinforceTrig",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142LO0027",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Final ReinforceSpawn",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142LO0028",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Stories",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142LO0029",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gumtik Warning",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142LO002a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "TemplanzaWarn",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142LO002b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "NobleWarning",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142LO002c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "SavageWarning",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142RU0000",
+      "ID_STRING": "TITLE",
+      "TEXT": "Crutchell",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142RU0001",
+      "ID_STRING": "TITLE",
+      "TEXT": "Fyrenbren",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142RU0002",
+      "ID_STRING": "TITLE",
+      "TEXT": "Cullenyr",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142RU0003",
+      "ID_STRING": "TITLE",
+      "TEXT": "Atalaya",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142RU0004",
+      "ID_STRING": "TITLE",
+      "TEXT": "Atalaya",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142RU0005",
+      "ID_STRING": "TITLE",
+      "TEXT": "Observatorio del Imperio",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142RU0006",
+      "ID_STRING": "TITLE",
+      "TEXT": "Granja",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142RU0007",
+      "ID_STRING": "TITLE",
+      "TEXT": "Campo ceremonial",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142RU0008",
+      "ID_STRING": "TITLE",
+      "TEXT": "Ermita",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142RU0009",
+      "ID_STRING": "TITLE",
+      "TEXT": "Uliemm",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142RU000a",
+      "ID_STRING": "TITLE",
+      "TEXT": "Choza mugrienta",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142RU000b",
+      "ID_STRING": "TITLE",
+      "TEXT": "Iglesia en ruinas",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142RU000c",
+      "ID_STRING": "TITLE",
+      "TEXT": "Mennebris",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142RU000d",
+      "ID_STRING": "TITLE",
+      "TEXT": "Atalaya",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142RU000e",
+      "ID_STRING": "TITLE",
+      "TEXT": "Atalaya",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142RU000f",
+      "ID_STRING": "TITLE",
+      "TEXT": "Guarida del cíclope",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142FT0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vesembria",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142FT0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Omdurig",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142FT0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Illgesh",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142FT0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ellma'ar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142FT0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Tendrenor",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142FT0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Templanza",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142FT0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Fulmennere",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142FT0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Broggen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142FT0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lorusburg",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142FT0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Areemu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142FT000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Shyllem",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142FT000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goramung",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142FT000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Urbodenn",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142FT000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Edrass",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142FT000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Rettwinnes",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142FT000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Johnuss",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142SR000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Defensores de Emry",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142TM0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Elmenoch",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142TM0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Rewellen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142TM0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Onnellus",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142TM0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Rugugh",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142TM0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Prella'ach",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142TM0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Egammius",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142TM0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Agemestes",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142TM0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Iodellos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142TM0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vennovire",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142TM000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Heraldo del Padre Celestial",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142TM000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Magneric",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142TM000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Calderic",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142TM000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Charulf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142TM000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Murgres",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142TM000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lancero",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142TM0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Araña roja gigante",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142TM0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gubber",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142TM0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Meodenus",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142TM0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Divledich",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142TM0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Munng",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142TM0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Cuerpo de élite de Emry",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV0006",
+      "ID_STRING": "OBJECT_TXT",
+      "TEXT": "Derrota a Sir Allemon y a Gumtik Bledwater.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S142SC0000",
+      "ID_OBJECT": "S142EV001f",
+      "ID_STRING": "OBJECT_TXT",
+      "TEXT": "Derrota a Sir Allemon y a Gumtik Bledwater.",
+      "SEQ_NUM": 0
+    }
+  ]
+}

@@ -1,0 +1,754 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN00cf",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kušník",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN00e1",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Trpaslík",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN00e6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kopcový obr",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN00e9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kopcový obr",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN00ef",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Trpaslík",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN00fe",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN0103",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN0104",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN0108",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100TM0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Bethrezen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100RU0000",
+      "ID_STRING": "TITLE",
+      "TEXT": "Zřícená tvrz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100RU0001",
+      "ID_STRING": "TITLE",
+      "TEXT": "Opuštěná tvrz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100RU0002",
+      "ID_STRING": "TITLE",
+      "TEXT": "Starý chrám",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100RU0003",
+      "ID_STRING": "TITLE",
+      "TEXT": "Doupě",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100LO0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Událost 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100LO0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Událost 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100LO0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Událost 3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100LO0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Událost 4",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100LO0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Událost 5",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100LO0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Událost 6",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100LO0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Trpaslík začíná",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100LO0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Útěk trpaslíka 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100LO0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Příjezd trpaslíka",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100LO000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Osvobození Uthera",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100LO000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Pohyb Uthera",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100LO000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Trpasličí stráž",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100SI0000",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Underův kvelb",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100SI0000",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Za určitou cenu mám na prodej všechno.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100SI0001",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Malavienova věž",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100SI0001",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Mám tu jistá mocná kouzla, která by tě mohla zajímat.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100PL0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Begrezen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100PL0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Každé dítě se třese, zaslechne-li toto neblahé jméno - tento vládce pekel totiž proslul nezřízenou krvežíznivostí. Na jedné hostině, pořádané na počest Bethrezena a jeho vítězství nad královstvím světla, prý pozřel 1000 otroků.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100PL0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Athaulf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100PL0001",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Tento nejvyšší z trpasličích pánů si získal věhlas díky nesmírné síle v boji a odvaze tváří v tvář nesmírné přesile. Jednou po celých sedm dní a nocí bojoval s mocným rudým drakem Arfuruzonem, než nad ním konečně zvítězil.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100PL0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Neutrální hráč",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100PL0004",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutrální hráč",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zaorish",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Alderik",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Text města Inthuric",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Trpaslík\n\"Gymner Strážce oblak je synem Moroka, nejjasnějšího krále horských kmenů. Jestli mu ublížíš, Morok tě rozdrtí!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Text města Dunera",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Kultista\n\"Musíme si pospíšit, pane! Ten mudrc nesmí uzavřít bránu - musíme Bethrezena osvobodit!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gymner T30",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Rádce\n\"Pane! Naši zvědové zahlédli, jak se k bráně blíží Gymner! Každou chvíli zahájí obřad, který zpečetí náš osud! To se nesmí stát!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN002a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leif",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vstup do oblasti 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Kopcový obr\n\"Wotan nedopustí takové rouhání! Připravte se na cestu k vašemu proklatému bohu!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vstup do oblasti 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0008",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Kopcový obr\n\"Wotan nedopustí, abyste svou přítomností poskvrnili naše země, vy odpadlá verbeži! Povede nás k vítězství nad vašimi vojsky!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Opilí trpaslíci",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Strážce Thurin\n\"Ha! Proč sem posílají Gymnera? Takhle prošvihneme lov na troly v Guntheře...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Trpaslík\n\"Pche! Kdo ví? Máme prý Gymnera hlídat při nějakém obřadu. A ostatní se vždycky můžou bavit!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Strážce Thurin\n\"Tak mi ještě nalej! Můžeme si taky trochu užít, i když hlídáme tuhle zatracenou bránu!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Kultista\n\"Narazili jsme na opilé trpaslíky, pane. Střeží cestu, jež vede k bráně!!!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Poslání splněno",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Vévoda\n\"Splnili jsme svůj úkol, pane. Mudrc Gymner je mrtvý.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Gymner Strážce oblak\n\"Já... jsem poražen. Můj... Mo... Morok mne pomstí. Po... pocítíte hněv všech kmenů!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Démonolog\n\"Pohleď! Brána se otvírá! Bethrezen bude konečně volný! Náš pán se k nám vrací!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Démonolog\n\"Co... co je to?!! Chlapec? Kde je ten mocný démon, jenž velel armádám pekelným? Kam se poděl Bethrezen, když tu není uvězněn? Copak na nás náš pán za tu dobu, co jsme na něj čekali, zapomněl?\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Pomoc nemrtvých",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Temný čaroděj\n\"Pane, Zástupy nemrtvých použily na Gymnera své umění. Mají se pokusit pomoci nám zachránit Bethrezena? Co je jejich úkolem?\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Gymner Strážce oblak\n\"Marně se mne pokoušíte zastavit! Kmeny si nenechají zkřížit plány a váš proklatý bůh bude uvězněn navěky...\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Temný čaroděj\n\"Gymner už zahájil obřad! Musíme udeřit ihned - tlačí nás čas!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "T1 varování",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Trpaslík\n\"Cože to?! Démoni - a tady?! Táhněte odsud, než vás zničíme! Toto je území horských kmenů - opusťte je, dokud můžete!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Kultista\n\"Pane, zabijeme toho trpasličího posla, než varuje všechny ostatní a prozradí nás? Musíme ho zastavit!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Trpasličí posel",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Rádce\n\"Trpasličí posel už dorazil do cíle, pane. Obávám se, že kmeny o nás už ví!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Poslání splněno",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Bethrezen\n\"Copak mne nepoznáváš? Padni na kolena před vládcem pekel!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zničení stráže 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0011",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Rádce\n\"Chytili a zabili jsme stráž - brána už nemůže být daleko! Musíme si dávat pozor na nepřátele; čím víc se přiblížíme k bráně, tím spíš narazíme na odpor...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Trpasličí tah",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Trpasličí stráž\n\"Táhněte, netvoři! Zloduchové jako vy tudy nesmí projít! Zmizte, nebo zhyňte!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Trpasličí posel zabit",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Rádce\n\"Pane, podařilo se nám zabít posla! Jestli se zbavíme králova syna dřív, než stihne uzavřít pekelnou bránu, Bethrezen bude volný!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Osvoboď obry",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Poslání selhalo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Gymner Strážce oblak\n\"Ha, ha, ha! Obřad byl dokončen! Nyní brána zůstane uzavřena po celé další století!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0017",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gymner T40",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Kultista\n\"Tady! Došla zpráva od Gymnera!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Trpasličí posel\n\"Opusťte tuto zemi, podlé bestie! Nikdy se vám nepodaří zastavit Gymnerův obřad! Bethrezenův osud už je zpečetěn!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zpráva T8",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Rádce\n\"Ti zabednění trpaslíci o nás snad vůbec nemají potuchy, pane. Měli bychom využít situace!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gymner T70",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0019",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Gymner Strážce oblak\n\"Vše je pro vás ztraceno, démoni. Brána už je skoro uzavřena. Až dokončíme obřad, postarám se i o vás!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0019",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Kultista\n\"Pospěš, pane! Jestli se to Gymnerovi podaří, zahyneme!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN004f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mistrovský lupič",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN0052",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kušník",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN0064",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100FT0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Solliixa",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN008a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kopiník",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100FT0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Tellumor",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100FT0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dunera",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100FT0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Inthurik",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN008e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100FT0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Oghok",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN0091",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN00a5",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN00b8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kopcový obr",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN00ba",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kopcový obr",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN00be",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Trpaslík",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN00bf",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Trpaslík",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN00c0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN00c3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN00c8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN00cc",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gymner Strážce oblak",
+      "SEQ_NUM": 0
+    }
+  ]
+}

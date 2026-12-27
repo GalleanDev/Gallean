@@ -1,0 +1,6095 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "BELONGS_TO": "g000LR0001",
+      "MODIF_ID": "g000um4008",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x000tga008",
+      "DESC_TXT": "x000tga108",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0001",
+      "MODIF_ID": "g040um0154",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga006",
+      "DESC_TXT": "x000tga106",
+      "PRIORITY": 99
+    },
+    {
+      "BELONGS_TO": "g000LR0001",
+      "MODIF_ID": "g000um4009",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x000tga009",
+      "DESC_TXT": "x000tga109",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0001",
+      "MODIF_ID": "g000um4014",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x000tga014",
+      "DESC_TXT": "x000tga114",
+      "PRIORITY": 30
+    },
+    {
+      "BELONGS_TO": "g000LR0001",
+      "MODIF_ID": "g000um4012",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga012",
+      "DESC_TXT": "x000tga112",
+      "PRIORITY": 99
+    },
+    {
+      "BELONGS_TO": "g000LR0001",
+      "MODIF_ID": "g000um4020",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x000tga020",
+      "DESC_TXT": "x000tga120",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0002",
+      "MODIF_ID": "g000um4016",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x000tga016",
+      "DESC_TXT": "x000tga116",
+      "PRIORITY": 30
+    },
+    {
+      "BELONGS_TO": "g000LR0002",
+      "MODIF_ID": "g000um4022",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x000tga022",
+      "DESC_TXT": "x000tga122",
+      "PRIORITY": 90
+    },
+    {
+      "BELONGS_TO": "g000LR0002",
+      "MODIF_ID": "g000um4020",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x000tga020",
+      "DESC_TXT": "x000tga120",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0002",
+      "MODIF_ID": "g000um4014",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x000tga014",
+      "DESC_TXT": "x000tga114",
+      "PRIORITY": 30
+    },
+    {
+      "BELONGS_TO": "g000LR0002",
+      "MODIF_ID": "g000um4015",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga015",
+      "DESC_TXT": "x000tga115",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0002",
+      "MODIF_ID": "g000um4012",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x000tga012",
+      "DESC_TXT": "x000tga112",
+      "PRIORITY": 99
+    },
+    {
+      "BELONGS_TO": "g000LR0003",
+      "MODIF_ID": "g000um4020",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x000tga020",
+      "DESC_TXT": "x000tga120",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0003",
+      "MODIF_ID": "g000um4022",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x000tga022",
+      "DESC_TXT": "x000tga122",
+      "PRIORITY": 90
+    },
+    {
+      "BELONGS_TO": "g000LR0003",
+      "MODIF_ID": "g000um4014",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x000tga014",
+      "DESC_TXT": "x000tga114",
+      "PRIORITY": 30
+    },
+    {
+      "BELONGS_TO": "g000LR0003",
+      "MODIF_ID": "g000um4016",
+      "MIN_LEVEL": 7,
+      "NAME_TXT": "x000tga016",
+      "DESC_TXT": "x000tga116",
+      "PRIORITY": 30
+    },
+    {
+      "BELONGS_TO": "g000LR0003",
+      "MODIF_ID": "g000um4015",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x000tga015",
+      "DESC_TXT": "x000tga115",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0003",
+      "MODIF_ID": "g000um4012",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x000tga012",
+      "DESC_TXT": "x000tga112",
+      "PRIORITY": 99
+    },
+    {
+      "BELONGS_TO": "g000LR0004",
+      "MODIF_ID": "g000um4020",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x000tga020",
+      "DESC_TXT": "x000tga120",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0004",
+      "MODIF_ID": "g000um4016",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x000tga016",
+      "DESC_TXT": "x000tga116",
+      "PRIORITY": 30
+    },
+    {
+      "BELONGS_TO": "g000LR0004",
+      "MODIF_ID": "g000um4022",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x000tga022",
+      "DESC_TXT": "x000tga122",
+      "PRIORITY": 90
+    },
+    {
+      "BELONGS_TO": "g000LR0004",
+      "MODIF_ID": "g000um4014",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x000tga014",
+      "DESC_TXT": "x000tga114",
+      "PRIORITY": 30
+    },
+    {
+      "BELONGS_TO": "g000LR0004",
+      "MODIF_ID": "g000um4015",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x000tga015",
+      "DESC_TXT": "x000tga115",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0004",
+      "MODIF_ID": "g000um4012",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga012",
+      "DESC_TXT": "x000tga112",
+      "PRIORITY": 99
+    },
+    {
+      "BELONGS_TO": "g000LR0005",
+      "MODIF_ID": "g000um4020",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x000tga020",
+      "DESC_TXT": "x000tga120",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0005",
+      "MODIF_ID": "g000um4016",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x000tga016",
+      "DESC_TXT": "x000tga116",
+      "PRIORITY": 30
+    },
+    {
+      "BELONGS_TO": "g000LR0005",
+      "MODIF_ID": "g000um4022",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x000tga022",
+      "DESC_TXT": "x000tga122",
+      "PRIORITY": 90
+    },
+    {
+      "BELONGS_TO": "g000LR0005",
+      "MODIF_ID": "g000um4014",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x000tga014",
+      "DESC_TXT": "x000tga114",
+      "PRIORITY": 30
+    },
+    {
+      "BELONGS_TO": "g000LR0005",
+      "MODIF_ID": "g000um4015",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga015",
+      "DESC_TXT": "x000tga115",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0006",
+      "MODIF_ID": "g000um4012",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x000tga012",
+      "DESC_TXT": "x000tga112",
+      "PRIORITY": 99
+    },
+    {
+      "BELONGS_TO": "g000LR0006",
+      "MODIF_ID": "g000um4016",
+      "MIN_LEVEL": 7,
+      "NAME_TXT": "x000tga016",
+      "DESC_TXT": "x000tga116",
+      "PRIORITY": 30
+    },
+    {
+      "BELONGS_TO": "g000LR0006",
+      "MODIF_ID": "g000um4014",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x000tga014",
+      "DESC_TXT": "x000tga114",
+      "PRIORITY": 30
+    },
+    {
+      "BELONGS_TO": "g000LR0006",
+      "MODIF_ID": "g000um4015",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x000tga015",
+      "DESC_TXT": "x000tga115",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0006",
+      "MODIF_ID": "g000um4022",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x000tga022",
+      "DESC_TXT": "x000tga122",
+      "PRIORITY": 90
+    },
+    {
+      "BELONGS_TO": "g000LR0006",
+      "MODIF_ID": "g000um4020",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x000tga020",
+      "DESC_TXT": "x000tga120",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0007",
+      "MODIF_ID": "g000um4020",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x000tga020",
+      "DESC_TXT": "x000tga120",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0007",
+      "MODIF_ID": "g000um4022",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x000tga022",
+      "DESC_TXT": "x000tga122",
+      "PRIORITY": 90
+    },
+    {
+      "BELONGS_TO": "g000LR0007",
+      "MODIF_ID": "g000um4014",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x000tga014",
+      "DESC_TXT": "x000tga114",
+      "PRIORITY": 30
+    },
+    {
+      "BELONGS_TO": "g000LR0007",
+      "MODIF_ID": "g000um4015",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x000tga015",
+      "DESC_TXT": "x000tga115",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0007",
+      "MODIF_ID": "g000um4016",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x000tga016",
+      "DESC_TXT": "x000tga116",
+      "PRIORITY": 30
+    },
+    {
+      "BELONGS_TO": "g000LR0007",
+      "MODIF_ID": "g000um4012",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga012",
+      "DESC_TXT": "x000tga112",
+      "PRIORITY": 99
+    },
+    {
+      "BELONGS_TO": "g000LR0008",
+      "MODIF_ID": "g000um4022",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x000tga022",
+      "DESC_TXT": "x000tga122",
+      "PRIORITY": 90
+    },
+    {
+      "BELONGS_TO": "g000LR0008",
+      "MODIF_ID": "g000um4020",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x000tga020",
+      "DESC_TXT": "x000tga120",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0008",
+      "MODIF_ID": "g000um4015",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga015",
+      "DESC_TXT": "x000tga115",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0008",
+      "MODIF_ID": "g000um4016",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x000tga016",
+      "DESC_TXT": "x000tga116",
+      "PRIORITY": 30
+    },
+    {
+      "BELONGS_TO": "g000LR0008",
+      "MODIF_ID": "g000um4014",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x000tga014",
+      "DESC_TXT": "x000tga114",
+      "PRIORITY": 30
+    },
+    {
+      "BELONGS_TO": "g000LR0009",
+      "MODIF_ID": "g000um4020",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x000tga020",
+      "DESC_TXT": "x000tga120",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0009",
+      "MODIF_ID": "g000um4022",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x000tga022",
+      "DESC_TXT": "x000tga122",
+      "PRIORITY": 90
+    },
+    {
+      "BELONGS_TO": "g000LR0009",
+      "MODIF_ID": "g000um4014",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x000tga014",
+      "DESC_TXT": "x000tga114",
+      "PRIORITY": 30
+    },
+    {
+      "BELONGS_TO": "g000LR0009",
+      "MODIF_ID": "g000um4015",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x000tga015",
+      "DESC_TXT": "x000tga115",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0009",
+      "MODIF_ID": "g000um4016",
+      "MIN_LEVEL": 7,
+      "NAME_TXT": "x000tga016",
+      "DESC_TXT": "x000tga116",
+      "PRIORITY": 30
+    },
+    {
+      "BELONGS_TO": "g000LR0009",
+      "MODIF_ID": "g000um4012",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x000tga012",
+      "DESC_TXT": "x000tga112",
+      "PRIORITY": 99
+    },
+    {
+      "BELONGS_TO": "g000LR0010",
+      "MODIF_ID": "g000um4020",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x000tga020",
+      "DESC_TXT": "x000tga120",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0010",
+      "MODIF_ID": "g000um4012",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga012",
+      "DESC_TXT": "x000tga112",
+      "PRIORITY": 99
+    },
+    {
+      "BELONGS_TO": "g000LR0010",
+      "MODIF_ID": "g000um4016",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x000tga016",
+      "DESC_TXT": "x000tga116",
+      "PRIORITY": 30
+    },
+    {
+      "BELONGS_TO": "g000LR0010",
+      "MODIF_ID": "g000um4022",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x000tga022",
+      "DESC_TXT": "x000tga122",
+      "PRIORITY": 90
+    },
+    {
+      "BELONGS_TO": "g000LR0010",
+      "MODIF_ID": "g000um4014",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x000tga014",
+      "DESC_TXT": "x000tga114",
+      "PRIORITY": 30
+    },
+    {
+      "BELONGS_TO": "g000LR0010",
+      "MODIF_ID": "g000um4015",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x000tga015",
+      "DESC_TXT": "x000tga115",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0011",
+      "MODIF_ID": "g000um4016",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x000tga016",
+      "DESC_TXT": "x000tga116",
+      "PRIORITY": 30
+    },
+    {
+      "BELONGS_TO": "g000LR0011",
+      "MODIF_ID": "g000um4020",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x000tga020",
+      "DESC_TXT": "x000tga120",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0011",
+      "MODIF_ID": "g000um4022",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x000tga022",
+      "DESC_TXT": "x000tga122",
+      "PRIORITY": 90
+    },
+    {
+      "BELONGS_TO": "g000LR0011",
+      "MODIF_ID": "g000um4014",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x000tga014",
+      "DESC_TXT": "x000tga114",
+      "PRIORITY": 30
+    },
+    {
+      "BELONGS_TO": "g000LR0011",
+      "MODIF_ID": "g000um4015",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga015",
+      "DESC_TXT": "x000tga115",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0012",
+      "MODIF_ID": "g000um4016",
+      "MIN_LEVEL": 7,
+      "NAME_TXT": "x000tga016",
+      "DESC_TXT": "x000tga116",
+      "PRIORITY": 30
+    },
+    {
+      "BELONGS_TO": "g000LR0012",
+      "MODIF_ID": "g000um4020",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x000tga020",
+      "DESC_TXT": "x000tga120",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0012",
+      "MODIF_ID": "g000um4022",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x000tga022",
+      "DESC_TXT": "x000tga122",
+      "PRIORITY": 90
+    },
+    {
+      "BELONGS_TO": "g000LR0012",
+      "MODIF_ID": "g000um4012",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x000tga012",
+      "DESC_TXT": "x000tga112",
+      "PRIORITY": 99
+    },
+    {
+      "BELONGS_TO": "g000LR0012",
+      "MODIF_ID": "g000um4014",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x000tga014",
+      "DESC_TXT": "x000tga114",
+      "PRIORITY": 30
+    },
+    {
+      "BELONGS_TO": "g000LR0012",
+      "MODIF_ID": "g000um4015",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x000tga015",
+      "DESC_TXT": "x000tga115",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0005",
+      "MODIF_ID": "g000um4012",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x000tga012",
+      "DESC_TXT": "x000tga112",
+      "PRIORITY": 99
+    },
+    {
+      "BELONGS_TO": "g000LR0008",
+      "MODIF_ID": "g000um4012",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x000tga012",
+      "DESC_TXT": "x000tga112",
+      "PRIORITY": 99
+    },
+    {
+      "BELONGS_TO": "g000LR0011",
+      "MODIF_ID": "g000um4012",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x000tga012",
+      "DESC_TXT": "x000tga112",
+      "PRIORITY": 99
+    },
+    {
+      "BELONGS_TO": "g000LR0002",
+      "MODIF_ID": "g000um4017",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x000tga017",
+      "DESC_TXT": "x000tga117",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0003",
+      "MODIF_ID": "g000um4017",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x000tga017",
+      "DESC_TXT": "x000tga117",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0004",
+      "MODIF_ID": "g000um4017",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x000tga017",
+      "DESC_TXT": "x000tga117",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0005",
+      "MODIF_ID": "g000um4017",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x000tga017",
+      "DESC_TXT": "x000tga117",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0006",
+      "MODIF_ID": "g000um4017",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x000tga017",
+      "DESC_TXT": "x000tga117",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0007",
+      "MODIF_ID": "g000um4017",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x000tga017",
+      "DESC_TXT": "x000tga117",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0008",
+      "MODIF_ID": "g000um4017",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x000tga017",
+      "DESC_TXT": "x000tga117",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0009",
+      "MODIF_ID": "g000um4017",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x000tga017",
+      "DESC_TXT": "x000tga117",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0010",
+      "MODIF_ID": "g000um4017",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x000tga017",
+      "DESC_TXT": "x000tga117",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0011",
+      "MODIF_ID": "g000um4017",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x000tga017",
+      "DESC_TXT": "x000tga117",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0012",
+      "MODIF_ID": "g000um4017",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x000tga017",
+      "DESC_TXT": "x000tga117",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0001",
+      "MODIF_ID": "g000um4022",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x000tga022",
+      "DESC_TXT": "x000tga122",
+      "PRIORITY": 90
+    },
+    {
+      "BELONGS_TO": "g000LR0002",
+      "MODIF_ID": "g000um4018",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x000tga018",
+      "DESC_TXT": "x001tga118",
+      "PRIORITY": 95
+    },
+    {
+      "BELONGS_TO": "g000LR0003",
+      "MODIF_ID": "g000um4018",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x000tga018",
+      "DESC_TXT": "x001tga118",
+      "PRIORITY": 95
+    },
+    {
+      "BELONGS_TO": "g000LR0004",
+      "MODIF_ID": "g000um4018",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x000tga018",
+      "DESC_TXT": "x001tga118",
+      "PRIORITY": 95
+    },
+    {
+      "BELONGS_TO": "g000LR0005",
+      "MODIF_ID": "g000um4018",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x000tga018",
+      "DESC_TXT": "x001tga118",
+      "PRIORITY": 95
+    },
+    {
+      "BELONGS_TO": "g000LR0006",
+      "MODIF_ID": "g000um4018",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x000tga018",
+      "DESC_TXT": "x001tga118",
+      "PRIORITY": 95
+    },
+    {
+      "BELONGS_TO": "g000LR0007",
+      "MODIF_ID": "g000um4018",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x000tga018",
+      "DESC_TXT": "x001tga118",
+      "PRIORITY": 95
+    },
+    {
+      "BELONGS_TO": "g000LR0008",
+      "MODIF_ID": "g000um4018",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x000tga018",
+      "DESC_TXT": "x001tga118",
+      "PRIORITY": 95
+    },
+    {
+      "BELONGS_TO": "g000LR0009",
+      "MODIF_ID": "g000um4018",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x000tga018",
+      "DESC_TXT": "x001tga118",
+      "PRIORITY": 95
+    },
+    {
+      "BELONGS_TO": "g000LR0010",
+      "MODIF_ID": "g000um4018",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x000tga018",
+      "DESC_TXT": "x001tga118",
+      "PRIORITY": 95
+    },
+    {
+      "BELONGS_TO": "g000LR0011",
+      "MODIF_ID": "g000um4018",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x000tga018",
+      "DESC_TXT": "x001tga118",
+      "PRIORITY": 95
+    },
+    {
+      "BELONGS_TO": "g000LR0012",
+      "MODIF_ID": "g000um4018",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x000tga018",
+      "DESC_TXT": "x001tga118",
+      "PRIORITY": 95
+    },
+    {
+      "BELONGS_TO": "g000LR0001",
+      "MODIF_ID": "g000um4015",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x000tga015",
+      "DESC_TXT": "x000tga115",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0001",
+      "MODIF_ID": "g000um4007",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x000tga007",
+      "DESC_TXT": "x000tga107",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0001",
+      "MODIF_ID": "g000um4018",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x000tga018",
+      "DESC_TXT": "x001tga118",
+      "PRIORITY": 95
+    },
+    {
+      "BELONGS_TO": "g000LR0001",
+      "MODIF_ID": "g000um4017",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x000tga017",
+      "DESC_TXT": "x000tga117",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0001",
+      "MODIF_ID": "g000um4016",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x000tga016",
+      "DESC_TXT": "x000tga116",
+      "PRIORITY": 30
+    },
+    {
+      "BELONGS_TO": "g000LR0001",
+      "MODIF_ID": "g000um4010",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x000tga010",
+      "DESC_TXT": "x000tga110",
+      "PRIORITY": 65
+    },
+    {
+      "BELONGS_TO": "g000LR0001",
+      "MODIF_ID": "g000um4005",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x000tga005",
+      "DESC_TXT": "x000tga105",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0001",
+      "MODIF_ID": "g040um0023",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x000tga004",
+      "DESC_TXT": "x000tga104",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0001",
+      "MODIF_ID": "g000um4003",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga003",
+      "DESC_TXT": "x000tga103",
+      "PRIORITY": 85
+    },
+    {
+      "BELONGS_TO": "g000LR0001",
+      "MODIF_ID": "g000um4002",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga002",
+      "DESC_TXT": "x000tga102",
+      "PRIORITY": 85
+    },
+    {
+      "BELONGS_TO": "g000LR0001",
+      "MODIF_ID": "g000um4001",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga001",
+      "DESC_TXT": "x000tga101",
+      "PRIORITY": 90
+    },
+    {
+      "BELONGS_TO": "g000LR0002",
+      "MODIF_ID": "g000um4003",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x000tga003",
+      "DESC_TXT": "x000tga103",
+      "PRIORITY": 85
+    },
+    {
+      "BELONGS_TO": "g000LR0002",
+      "MODIF_ID": "g040um0023",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga004",
+      "DESC_TXT": "x000tga104",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0002",
+      "MODIF_ID": "g000um4002",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga002",
+      "DESC_TXT": "x000tga102",
+      "PRIORITY": 85
+    },
+    {
+      "BELONGS_TO": "g000LR0002",
+      "MODIF_ID": "g000um4005",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x000tga005",
+      "DESC_TXT": "x000tga105",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0002",
+      "MODIF_ID": "g000um4001",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x000tga001",
+      "DESC_TXT": "x000tga101",
+      "PRIORITY": 90
+    },
+    {
+      "BELONGS_TO": "g000LR0002",
+      "MODIF_ID": "g000um4007",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga007",
+      "DESC_TXT": "x000tga107",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0002",
+      "MODIF_ID": "g000um4008",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x000tga008",
+      "DESC_TXT": "x000tga108",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0002",
+      "MODIF_ID": "g000um4009",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x000tga009",
+      "DESC_TXT": "x000tga109",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0002",
+      "MODIF_ID": "g000um4010",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x000tga010",
+      "DESC_TXT": "x000tga110",
+      "PRIORITY": 65
+    },
+    {
+      "BELONGS_TO": "g000LR0002",
+      "MODIF_ID": "g040um0154",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga006",
+      "DESC_TXT": "x000tga106",
+      "PRIORITY": 99
+    },
+    {
+      "BELONGS_TO": "g000LR0003",
+      "MODIF_ID": "g000um4002",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga002",
+      "DESC_TXT": "x000tga102",
+      "PRIORITY": 85
+    },
+    {
+      "BELONGS_TO": "g000LR0003",
+      "MODIF_ID": "g000um4003",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x000tga003",
+      "DESC_TXT": "x000tga103",
+      "PRIORITY": 85
+    },
+    {
+      "BELONGS_TO": "g000LR0003",
+      "MODIF_ID": "g040um0023",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x000tga004",
+      "DESC_TXT": "x000tga104",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0003",
+      "MODIF_ID": "g000um4005",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga005",
+      "DESC_TXT": "x000tga105",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0003",
+      "MODIF_ID": "g000um4007",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x000tga007",
+      "DESC_TXT": "x000tga107",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0003",
+      "MODIF_ID": "g000um4008",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x000tga008",
+      "DESC_TXT": "x000tga108",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0003",
+      "MODIF_ID": "g000um4009",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x000tga009",
+      "DESC_TXT": "x000tga109",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0003",
+      "MODIF_ID": "g040um0154",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga006",
+      "DESC_TXT": "x000tga106",
+      "PRIORITY": 99
+    },
+    {
+      "BELONGS_TO": "g000LR0003",
+      "MODIF_ID": "g000um4001",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga001",
+      "DESC_TXT": "x000tga101",
+      "PRIORITY": 90
+    },
+    {
+      "BELONGS_TO": "g000LR0003",
+      "MODIF_ID": "g000um4010",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga010",
+      "DESC_TXT": "x000tga110",
+      "PRIORITY": 65
+    },
+    {
+      "BELONGS_TO": "g000LR0004",
+      "MODIF_ID": "g000um4010",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x000tga010",
+      "DESC_TXT": "x000tga110",
+      "PRIORITY": 65
+    },
+    {
+      "BELONGS_TO": "g000LR0004",
+      "MODIF_ID": "g000um4008",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x000tga008",
+      "DESC_TXT": "x000tga108",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0004",
+      "MODIF_ID": "g000um4009",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x000tga009",
+      "DESC_TXT": "x000tga109",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0004",
+      "MODIF_ID": "g000um4001",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga001",
+      "DESC_TXT": "x000tga101",
+      "PRIORITY": 90
+    },
+    {
+      "BELONGS_TO": "g000LR0004",
+      "MODIF_ID": "g000um4002",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga002",
+      "DESC_TXT": "x000tga102",
+      "PRIORITY": 85
+    },
+    {
+      "BELONGS_TO": "g000LR0004",
+      "MODIF_ID": "g000um4003",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga003",
+      "DESC_TXT": "x000tga103",
+      "PRIORITY": 85
+    },
+    {
+      "BELONGS_TO": "g000LR0004",
+      "MODIF_ID": "g040um0023",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x000tga004",
+      "DESC_TXT": "x000tga104",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0004",
+      "MODIF_ID": "g000um4005",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x000tga005",
+      "DESC_TXT": "x000tga105",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0004",
+      "MODIF_ID": "g040um0154",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga006",
+      "DESC_TXT": "x000tga106",
+      "PRIORITY": 99
+    },
+    {
+      "BELONGS_TO": "g000LR0004",
+      "MODIF_ID": "g000um4007",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x000tga007",
+      "DESC_TXT": "x000tga107",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0005",
+      "MODIF_ID": "g000um4009",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x000tga009",
+      "DESC_TXT": "x000tga109",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0005",
+      "MODIF_ID": "g000um4008",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x000tga008",
+      "DESC_TXT": "x000tga108",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0005",
+      "MODIF_ID": "g000um4010",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x000tga010",
+      "DESC_TXT": "x000tga110",
+      "PRIORITY": 65
+    },
+    {
+      "BELONGS_TO": "g000LR0005",
+      "MODIF_ID": "g000um4002",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga002",
+      "DESC_TXT": "x000tga102",
+      "PRIORITY": 85
+    },
+    {
+      "BELONGS_TO": "g000LR0005",
+      "MODIF_ID": "g000um4003",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x000tga003",
+      "DESC_TXT": "x000tga103",
+      "PRIORITY": 85
+    },
+    {
+      "BELONGS_TO": "g000LR0005",
+      "MODIF_ID": "g040um0023",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga004",
+      "DESC_TXT": "x000tga104",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0005",
+      "MODIF_ID": "g000um4005",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x000tga005",
+      "DESC_TXT": "x000tga105",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0005",
+      "MODIF_ID": "g040um0154",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga006",
+      "DESC_TXT": "x000tga106",
+      "PRIORITY": 99
+    },
+    {
+      "BELONGS_TO": "g000LR0005",
+      "MODIF_ID": "g000um4007",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga007",
+      "DESC_TXT": "x000tga107",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0005",
+      "MODIF_ID": "g000um4001",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x000tga001",
+      "DESC_TXT": "x000tga101",
+      "PRIORITY": 90
+    },
+    {
+      "BELONGS_TO": "g000LR0006",
+      "MODIF_ID": "g000um4003",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x000tga003",
+      "DESC_TXT": "x000tga103",
+      "PRIORITY": 85
+    },
+    {
+      "BELONGS_TO": "g000LR0006",
+      "MODIF_ID": "g000um4002",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga002",
+      "DESC_TXT": "x000tga102",
+      "PRIORITY": 85
+    },
+    {
+      "BELONGS_TO": "g000LR0006",
+      "MODIF_ID": "g000um4007",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x000tga007",
+      "DESC_TXT": "x000tga107",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0006",
+      "MODIF_ID": "g000um4008",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x000tga008",
+      "DESC_TXT": "x000tga108",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0006",
+      "MODIF_ID": "g040um0023",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x000tga004",
+      "DESC_TXT": "x000tga104",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0006",
+      "MODIF_ID": "g000um4009",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x000tga009",
+      "DESC_TXT": "x000tga109",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0006",
+      "MODIF_ID": "g000um4005",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga005",
+      "DESC_TXT": "x000tga105",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0006",
+      "MODIF_ID": "g000um4010",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga010",
+      "DESC_TXT": "x000tga110",
+      "PRIORITY": 65
+    },
+    {
+      "BELONGS_TO": "g000LR0006",
+      "MODIF_ID": "g000um4001",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga001",
+      "DESC_TXT": "x000tga101",
+      "PRIORITY": 90
+    },
+    {
+      "BELONGS_TO": "g000LR0006",
+      "MODIF_ID": "g040um0154",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga006",
+      "DESC_TXT": "x000tga106",
+      "PRIORITY": 99
+    },
+    {
+      "BELONGS_TO": "g000LR0007",
+      "MODIF_ID": "g000um4001",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga001",
+      "DESC_TXT": "x000tga101",
+      "PRIORITY": 90
+    },
+    {
+      "BELONGS_TO": "g000LR0007",
+      "MODIF_ID": "g000um4002",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga002",
+      "DESC_TXT": "x000tga102",
+      "PRIORITY": 85
+    },
+    {
+      "BELONGS_TO": "g000LR0007",
+      "MODIF_ID": "g000um4003",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga003",
+      "DESC_TXT": "x000tga103",
+      "PRIORITY": 85
+    },
+    {
+      "BELONGS_TO": "g000LR0007",
+      "MODIF_ID": "g040um0023",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x000tga004",
+      "DESC_TXT": "x000tga104",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0007",
+      "MODIF_ID": "g000um4005",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x000tga005",
+      "DESC_TXT": "x000tga105",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0007",
+      "MODIF_ID": "g040um0154",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga006",
+      "DESC_TXT": "x000tga106",
+      "PRIORITY": 99
+    },
+    {
+      "BELONGS_TO": "g000LR0007",
+      "MODIF_ID": "g000um4007",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x000tga007",
+      "DESC_TXT": "x000tga107",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0007",
+      "MODIF_ID": "g000um4008",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x000tga008",
+      "DESC_TXT": "x000tga108",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0007",
+      "MODIF_ID": "g000um4010",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x000tga010",
+      "DESC_TXT": "x000tga110",
+      "PRIORITY": 65
+    },
+    {
+      "BELONGS_TO": "g000LR0007",
+      "MODIF_ID": "g000um4009",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x000tga009",
+      "DESC_TXT": "x000tga109",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0008",
+      "MODIF_ID": "g000um4008",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x000tga008",
+      "DESC_TXT": "x000tga108",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0008",
+      "MODIF_ID": "g000um4001",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x000tga001",
+      "DESC_TXT": "x000tga101",
+      "PRIORITY": 90
+    },
+    {
+      "BELONGS_TO": "g000LR0008",
+      "MODIF_ID": "g000um4007",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga007",
+      "DESC_TXT": "x000tga107",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0008",
+      "MODIF_ID": "g000um4009",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x000tga009",
+      "DESC_TXT": "x000tga109",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0008",
+      "MODIF_ID": "g000um4005",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x000tga005",
+      "DESC_TXT": "x000tga105",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0008",
+      "MODIF_ID": "g040um0023",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga004",
+      "DESC_TXT": "x000tga104",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0008",
+      "MODIF_ID": "g000um4003",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x000tga003",
+      "DESC_TXT": "x000tga103",
+      "PRIORITY": 85
+    },
+    {
+      "BELONGS_TO": "g000LR0008",
+      "MODIF_ID": "g000um4002",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga002",
+      "DESC_TXT": "x000tga102",
+      "PRIORITY": 85
+    },
+    {
+      "BELONGS_TO": "g000LR0008",
+      "MODIF_ID": "g000um4010",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x000tga010",
+      "DESC_TXT": "x000tga110",
+      "PRIORITY": 65
+    },
+    {
+      "BELONGS_TO": "g000LR0008",
+      "MODIF_ID": "g040um0154",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga006",
+      "DESC_TXT": "x000tga106",
+      "PRIORITY": 99
+    },
+    {
+      "BELONGS_TO": "g000LR0009",
+      "MODIF_ID": "g000um4003",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x000tga003",
+      "DESC_TXT": "x000tga103",
+      "PRIORITY": 85
+    },
+    {
+      "BELONGS_TO": "g000LR0009",
+      "MODIF_ID": "g040um0023",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x000tga004",
+      "DESC_TXT": "x000tga104",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0009",
+      "MODIF_ID": "g000um4005",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga005",
+      "DESC_TXT": "x000tga105",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0009",
+      "MODIF_ID": "g040um0154",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga006",
+      "DESC_TXT": "x000tga106",
+      "PRIORITY": 99
+    },
+    {
+      "BELONGS_TO": "g000LR0009",
+      "MODIF_ID": "g000um4007",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x000tga007",
+      "DESC_TXT": "x000tga107",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0009",
+      "MODIF_ID": "g000um4001",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga001",
+      "DESC_TXT": "x000tga101",
+      "PRIORITY": 90
+    },
+    {
+      "BELONGS_TO": "g000LR0009",
+      "MODIF_ID": "g000um4010",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga010",
+      "DESC_TXT": "x000tga110",
+      "PRIORITY": 65
+    },
+    {
+      "BELONGS_TO": "g000LR0009",
+      "MODIF_ID": "g000um4008",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x000tga008",
+      "DESC_TXT": "x000tga108",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0009",
+      "MODIF_ID": "g000um4009",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x000tga009",
+      "DESC_TXT": "x000tga109",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0009",
+      "MODIF_ID": "g000um4002",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga002",
+      "DESC_TXT": "x000tga102",
+      "PRIORITY": 85
+    },
+    {
+      "BELONGS_TO": "g000LR0010",
+      "MODIF_ID": "g000um4003",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga003",
+      "DESC_TXT": "x000tga103",
+      "PRIORITY": 85
+    },
+    {
+      "BELONGS_TO": "g000LR0010",
+      "MODIF_ID": "g040um0023",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x000tga004",
+      "DESC_TXT": "x000tga104",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0010",
+      "MODIF_ID": "g000um4005",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x000tga005",
+      "DESC_TXT": "x000tga105",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0010",
+      "MODIF_ID": "g040um0154",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga006",
+      "DESC_TXT": "x000tga106",
+      "PRIORITY": 99
+    },
+    {
+      "BELONGS_TO": "g000LR0010",
+      "MODIF_ID": "g000um4007",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x000tga007",
+      "DESC_TXT": "x000tga107",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0010",
+      "MODIF_ID": "g000um4010",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x000tga010",
+      "DESC_TXT": "x000tga110",
+      "PRIORITY": 65
+    },
+    {
+      "BELONGS_TO": "g000LR0010",
+      "MODIF_ID": "g000um4008",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x000tga008",
+      "DESC_TXT": "x000tga108",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0010",
+      "MODIF_ID": "g000um4002",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga002",
+      "DESC_TXT": "x000tga102",
+      "PRIORITY": 85
+    },
+    {
+      "BELONGS_TO": "g000LR0010",
+      "MODIF_ID": "g000um4001",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga001",
+      "DESC_TXT": "x000tga101",
+      "PRIORITY": 90
+    },
+    {
+      "BELONGS_TO": "g000LR0010",
+      "MODIF_ID": "g000um4009",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x000tga009",
+      "DESC_TXT": "x000tga109",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0011",
+      "MODIF_ID": "g040um0154",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga006",
+      "DESC_TXT": "x000tga106",
+      "PRIORITY": 99
+    },
+    {
+      "BELONGS_TO": "g000LR0011",
+      "MODIF_ID": "g000um4007",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga007",
+      "DESC_TXT": "x000tga107",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0011",
+      "MODIF_ID": "g000um4008",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x000tga008",
+      "DESC_TXT": "x000tga108",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0011",
+      "MODIF_ID": "g000um4009",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x000tga009",
+      "DESC_TXT": "x000tga109",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0011",
+      "MODIF_ID": "g000um4005",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x000tga005",
+      "DESC_TXT": "x000tga105",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0011",
+      "MODIF_ID": "g000um4002",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga002",
+      "DESC_TXT": "x000tga102",
+      "PRIORITY": 85
+    },
+    {
+      "BELONGS_TO": "g000LR0011",
+      "MODIF_ID": "g040um0023",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga004",
+      "DESC_TXT": "x000tga104",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0011",
+      "MODIF_ID": "g000um4010",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x000tga010",
+      "DESC_TXT": "x000tga110",
+      "PRIORITY": 65
+    },
+    {
+      "BELONGS_TO": "g000LR0011",
+      "MODIF_ID": "g000um4003",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x000tga003",
+      "DESC_TXT": "x000tga103",
+      "PRIORITY": 85
+    },
+    {
+      "BELONGS_TO": "g000LR0011",
+      "MODIF_ID": "g000um4001",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x000tga001",
+      "DESC_TXT": "x000tga101",
+      "PRIORITY": 90
+    },
+    {
+      "BELONGS_TO": "g000LR0012",
+      "MODIF_ID": "g000um4002",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga002",
+      "DESC_TXT": "x000tga102",
+      "PRIORITY": 85
+    },
+    {
+      "BELONGS_TO": "g000LR0012",
+      "MODIF_ID": "g000um4003",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x000tga003",
+      "DESC_TXT": "x000tga103",
+      "PRIORITY": 85
+    },
+    {
+      "BELONGS_TO": "g000LR0012",
+      "MODIF_ID": "g040um0023",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x000tga004",
+      "DESC_TXT": "x000tga104",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0012",
+      "MODIF_ID": "g000um4009",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x000tga009",
+      "DESC_TXT": "x000tga109",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0012",
+      "MODIF_ID": "g000um4005",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga005",
+      "DESC_TXT": "x000tga105",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0012",
+      "MODIF_ID": "g000um4001",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga001",
+      "DESC_TXT": "x000tga101",
+      "PRIORITY": 90
+    },
+    {
+      "BELONGS_TO": "g000LR0012",
+      "MODIF_ID": "g040um0154",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga006",
+      "DESC_TXT": "x000tga106",
+      "PRIORITY": 99
+    },
+    {
+      "BELONGS_TO": "g000LR0012",
+      "MODIF_ID": "g000um4007",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x000tga007",
+      "DESC_TXT": "x000tga107",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0012",
+      "MODIF_ID": "g000um4008",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x000tga008",
+      "DESC_TXT": "x000tga108",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0012",
+      "MODIF_ID": "g000um4010",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga010",
+      "DESC_TXT": "x000tga110",
+      "PRIORITY": 65
+    },
+    {
+      "BELONGS_TO": "g000LR0016",
+      "MODIF_ID": "g000um4001",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga001",
+      "DESC_TXT": "x000tga101",
+      "PRIORITY": 90
+    },
+    {
+      "BELONGS_TO": "g000LR0016",
+      "MODIF_ID": "g000um4002",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga002",
+      "DESC_TXT": "x000tga102",
+      "PRIORITY": 85
+    },
+    {
+      "BELONGS_TO": "g000LR0016",
+      "MODIF_ID": "g000um4003",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga003",
+      "DESC_TXT": "x000tga103",
+      "PRIORITY": 85
+    },
+    {
+      "BELONGS_TO": "g000LR0016",
+      "MODIF_ID": "g040um0023",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x000tga004",
+      "DESC_TXT": "x000tga104",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0016",
+      "MODIF_ID": "g000um4005",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x000tga005",
+      "DESC_TXT": "x000tga105",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0016",
+      "MODIF_ID": "g040um0154",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga006",
+      "DESC_TXT": "x000tga106",
+      "PRIORITY": 99
+    },
+    {
+      "BELONGS_TO": "g000LR0016",
+      "MODIF_ID": "g000um4007",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x000tga007",
+      "DESC_TXT": "x000tga107",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0016",
+      "MODIF_ID": "g000um4008",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x000tga008",
+      "DESC_TXT": "x000tga108",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0016",
+      "MODIF_ID": "g000um4009",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x000tga009",
+      "DESC_TXT": "x000tga109",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0016",
+      "MODIF_ID": "g000um4010",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x000tga010",
+      "DESC_TXT": "x000tga110",
+      "PRIORITY": 65
+    },
+    {
+      "BELONGS_TO": "g000LR0016",
+      "MODIF_ID": "g000um4012",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga012",
+      "DESC_TXT": "x000tga112",
+      "PRIORITY": 99
+    },
+    {
+      "BELONGS_TO": "g000LR0016",
+      "MODIF_ID": "g000um4014",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x000tga014",
+      "DESC_TXT": "x000tga114",
+      "PRIORITY": 30
+    },
+    {
+      "BELONGS_TO": "g000LR0016",
+      "MODIF_ID": "g000um4015",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x000tga015",
+      "DESC_TXT": "x000tga115",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0016",
+      "MODIF_ID": "g000um4016",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x000tga016",
+      "DESC_TXT": "x000tga116",
+      "PRIORITY": 30
+    },
+    {
+      "BELONGS_TO": "g000LR0016",
+      "MODIF_ID": "g000um4017",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x000tga017",
+      "DESC_TXT": "x000tga117",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0016",
+      "MODIF_ID": "g000um4018",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x000tga018",
+      "DESC_TXT": "x001tga118",
+      "PRIORITY": 95
+    },
+    {
+      "BELONGS_TO": "g000LR0016",
+      "MODIF_ID": "g000um4022",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x000tga022",
+      "DESC_TXT": "x000tga122",
+      "PRIORITY": 90
+    },
+    {
+      "BELONGS_TO": "g000LR0017",
+      "MODIF_ID": "g000um4001",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x000tga001",
+      "DESC_TXT": "x000tga101",
+      "PRIORITY": 90
+    },
+    {
+      "BELONGS_TO": "g000LR0017",
+      "MODIF_ID": "g000um4002",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga002",
+      "DESC_TXT": "x000tga102",
+      "PRIORITY": 85
+    },
+    {
+      "BELONGS_TO": "g000LR0017",
+      "MODIF_ID": "g000um4003",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x000tga003",
+      "DESC_TXT": "x000tga103",
+      "PRIORITY": 85
+    },
+    {
+      "BELONGS_TO": "g000LR0017",
+      "MODIF_ID": "g040um0023",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga004",
+      "DESC_TXT": "x000tga104",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0017",
+      "MODIF_ID": "g000um4005",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x000tga005",
+      "DESC_TXT": "x000tga105",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0017",
+      "MODIF_ID": "g040um0154",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga006",
+      "DESC_TXT": "x000tga106",
+      "PRIORITY": 99
+    },
+    {
+      "BELONGS_TO": "g000LR0017",
+      "MODIF_ID": "g000um4007",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga007",
+      "DESC_TXT": "x000tga107",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0017",
+      "MODIF_ID": "g000um4008",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x000tga008",
+      "DESC_TXT": "x000tga108",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0017",
+      "MODIF_ID": "g000um4009",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x000tga009",
+      "DESC_TXT": "x000tga109",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0017",
+      "MODIF_ID": "g000um4010",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x000tga010",
+      "DESC_TXT": "x000tga110",
+      "PRIORITY": 65
+    },
+    {
+      "BELONGS_TO": "g000LR0017",
+      "MODIF_ID": "g000um4012",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x000tga012",
+      "DESC_TXT": "x000tga112",
+      "PRIORITY": 99
+    },
+    {
+      "BELONGS_TO": "g000LR0017",
+      "MODIF_ID": "g000um4014",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x000tga014",
+      "DESC_TXT": "x000tga114",
+      "PRIORITY": 30
+    },
+    {
+      "BELONGS_TO": "g000LR0017",
+      "MODIF_ID": "g000um4015",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga015",
+      "DESC_TXT": "x000tga115",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0017",
+      "MODIF_ID": "g000um4016",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x000tga016",
+      "DESC_TXT": "x000tga116",
+      "PRIORITY": 30
+    },
+    {
+      "BELONGS_TO": "g000LR0017",
+      "MODIF_ID": "g000um4017",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x000tga017",
+      "DESC_TXT": "x000tga117",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0017",
+      "MODIF_ID": "g000um4018",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x000tga018",
+      "DESC_TXT": "x001tga118",
+      "PRIORITY": 95
+    },
+    {
+      "BELONGS_TO": "g000LR0017",
+      "MODIF_ID": "g000um4022",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x000tga022",
+      "DESC_TXT": "x000tga122",
+      "PRIORITY": 90
+    },
+    {
+      "BELONGS_TO": "g000LR0018",
+      "MODIF_ID": "g000um4001",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga001",
+      "DESC_TXT": "x000tga101",
+      "PRIORITY": 90
+    },
+    {
+      "BELONGS_TO": "g000LR0018",
+      "MODIF_ID": "g000um4002",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga002",
+      "DESC_TXT": "x000tga102",
+      "PRIORITY": 85
+    },
+    {
+      "BELONGS_TO": "g000LR0018",
+      "MODIF_ID": "g000um4003",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x000tga003",
+      "DESC_TXT": "x000tga103",
+      "PRIORITY": 85
+    },
+    {
+      "BELONGS_TO": "g000LR0018",
+      "MODIF_ID": "g040um0023",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x000tga004",
+      "DESC_TXT": "x000tga104",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0018",
+      "MODIF_ID": "g000um4005",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga005",
+      "DESC_TXT": "x000tga105",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0018",
+      "MODIF_ID": "g040um0154",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga006",
+      "DESC_TXT": "x000tga106",
+      "PRIORITY": 99
+    },
+    {
+      "BELONGS_TO": "g000LR0018",
+      "MODIF_ID": "g000um4007",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x000tga007",
+      "DESC_TXT": "x000tga107",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0018",
+      "MODIF_ID": "g000um4008",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x000tga008",
+      "DESC_TXT": "x000tga108",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0018",
+      "MODIF_ID": "g000um4009",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x000tga009",
+      "DESC_TXT": "x000tga109",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0018",
+      "MODIF_ID": "g000um4010",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tga010",
+      "DESC_TXT": "x000tga110",
+      "PRIORITY": 65
+    },
+    {
+      "BELONGS_TO": "g000LR0018",
+      "MODIF_ID": "g000um4012",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x000tga012",
+      "DESC_TXT": "x000tga112",
+      "PRIORITY": 99
+    },
+    {
+      "BELONGS_TO": "g000LR0018",
+      "MODIF_ID": "g000um4014",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x000tga014",
+      "DESC_TXT": "x000tga114",
+      "PRIORITY": 30
+    },
+    {
+      "BELONGS_TO": "g000LR0018",
+      "MODIF_ID": "g000um4015",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x000tga015",
+      "DESC_TXT": "x000tga115",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0018",
+      "MODIF_ID": "g000um4016",
+      "MIN_LEVEL": 7,
+      "NAME_TXT": "x000tga016",
+      "DESC_TXT": "x000tga116",
+      "PRIORITY": 30
+    },
+    {
+      "BELONGS_TO": "g000LR0018",
+      "MODIF_ID": "g000um4017",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x000tga017",
+      "DESC_TXT": "x000tga117",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0018",
+      "MODIF_ID": "g000um4018",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x000tga018",
+      "DESC_TXT": "x001tga118",
+      "PRIORITY": 95
+    },
+    {
+      "BELONGS_TO": "g000LR0018",
+      "MODIF_ID": "g000um4022",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x000tga022",
+      "DESC_TXT": "x000tga122",
+      "PRIORITY": 90
+    },
+    {
+      "BELONGS_TO": "g000LR0016",
+      "MODIF_ID": "g040um0015",
+      "MIN_LEVEL": 8,
+      "NAME_TXT": "x160tgc253",
+      "DESC_TXT": "x160tgc261",
+      "PRIORITY": 70
+    },
+    {
+      "BELONGS_TO": "g000LR0001",
+      "MODIF_ID": "g040um0015",
+      "MIN_LEVEL": 8,
+      "NAME_TXT": "x160tgc253",
+      "DESC_TXT": "x160tgc261",
+      "PRIORITY": 70
+    },
+    {
+      "BELONGS_TO": "g000LR0004",
+      "MODIF_ID": "g040um0015",
+      "MIN_LEVEL": 8,
+      "NAME_TXT": "x160tgc253",
+      "DESC_TXT": "x160tgc261",
+      "PRIORITY": 70
+    },
+    {
+      "BELONGS_TO": "g000LR0007",
+      "MODIF_ID": "g040um0015",
+      "MIN_LEVEL": 8,
+      "NAME_TXT": "x160tgc253",
+      "DESC_TXT": "x160tgc261",
+      "PRIORITY": 70
+    },
+    {
+      "BELONGS_TO": "g000LR0010",
+      "MODIF_ID": "g040um0015",
+      "MIN_LEVEL": 8,
+      "NAME_TXT": "x160tgc253",
+      "DESC_TXT": "x160tgc261",
+      "PRIORITY": 70
+    },
+    {
+      "BELONGS_TO": "g000LR0001",
+      "MODIF_ID": "g100um7548",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x100tga011",
+      "DESC_TXT": "x162tgc488",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0002",
+      "MODIF_ID": "g100um7548",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x100tga011",
+      "DESC_TXT": "x162tgc488",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0003",
+      "MODIF_ID": "g100um7548",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x100tga011",
+      "DESC_TXT": "x162tgc488",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0004",
+      "MODIF_ID": "g100um7548",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x100tga011",
+      "DESC_TXT": "x162tgc488",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0005",
+      "MODIF_ID": "g100um7548",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x100tga011",
+      "DESC_TXT": "x162tgc488",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0006",
+      "MODIF_ID": "g100um7548",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x100tga011",
+      "DESC_TXT": "x162tgc488",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0007",
+      "MODIF_ID": "g100um7548",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x100tga011",
+      "DESC_TXT": "x162tgc488",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0008",
+      "MODIF_ID": "g100um7548",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x100tga011",
+      "DESC_TXT": "x162tgc488",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0009",
+      "MODIF_ID": "g100um7548",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x100tga011",
+      "DESC_TXT": "x162tgc488",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0010",
+      "MODIF_ID": "g100um7548",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x100tga011",
+      "DESC_TXT": "x162tgc488",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0011",
+      "MODIF_ID": "g100um7548",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x100tga011",
+      "DESC_TXT": "x162tgc488",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0012",
+      "MODIF_ID": "g100um7548",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x100tga011",
+      "DESC_TXT": "x162tgc488",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0016",
+      "MODIF_ID": "g100um7548",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x100tga011",
+      "DESC_TXT": "x162tgc488",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0017",
+      "MODIF_ID": "g100um7548",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x100tga011",
+      "DESC_TXT": "x162tgc488",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0018",
+      "MODIF_ID": "g100um7548",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x100tga011",
+      "DESC_TXT": "x162tgc488",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0001",
+      "MODIF_ID": "g000um4110",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x001tga008",
+      "DESC_TXT": "x001tga108",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0002",
+      "MODIF_ID": "g000um4110",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x001tga008",
+      "DESC_TXT": "x001tga108",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0003",
+      "MODIF_ID": "g000um4110",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x001tga008",
+      "DESC_TXT": "x001tga108",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0004",
+      "MODIF_ID": "g000um4110",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x004tga008",
+      "DESC_TXT": "x001tga108",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0005",
+      "MODIF_ID": "g000um4110",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x004tga008",
+      "DESC_TXT": "x001tga108",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0006",
+      "MODIF_ID": "g000um4110",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x004tga008",
+      "DESC_TXT": "x001tga108",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0007",
+      "MODIF_ID": "g000um4110",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x003tga008",
+      "DESC_TXT": "x001tga108",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0008",
+      "MODIF_ID": "g000um4110",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x003tga008",
+      "DESC_TXT": "x001tga108",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0009",
+      "MODIF_ID": "g000um4110",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x003tga008",
+      "DESC_TXT": "x001tga108",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0010",
+      "MODIF_ID": "g000um4110",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x002tga008",
+      "DESC_TXT": "x001tga108",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0011",
+      "MODIF_ID": "g000um4110",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x002tga008",
+      "DESC_TXT": "x001tga108",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0012",
+      "MODIF_ID": "g000um4110",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x002tga008",
+      "DESC_TXT": "x001tga108",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0016",
+      "MODIF_ID": "g000um4110",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x005tga008",
+      "DESC_TXT": "x001tga108",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0017",
+      "MODIF_ID": "g000um4110",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x005tga008",
+      "DESC_TXT": "x001tga108",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0018",
+      "MODIF_ID": "g000um4110",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x005tga008",
+      "DESC_TXT": "x001tga108",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0001",
+      "MODIF_ID": "g000um7546",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x101tga008",
+      "DESC_TXT": "x101tga108",
+      "PRIORITY": 30
+    },
+    {
+      "BELONGS_TO": "g000LR0002",
+      "MODIF_ID": "g000um7546",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x101tga008",
+      "DESC_TXT": "x101tga108",
+      "PRIORITY": 30
+    },
+    {
+      "BELONGS_TO": "g000LR0003",
+      "MODIF_ID": "g000um7546",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x101tga008",
+      "DESC_TXT": "x101tga108",
+      "PRIORITY": 30
+    },
+    {
+      "BELONGS_TO": "g000LR0004",
+      "MODIF_ID": "g000um7546",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x101tga008",
+      "DESC_TXT": "x101tga108",
+      "PRIORITY": 30
+    },
+    {
+      "BELONGS_TO": "g000LR0005",
+      "MODIF_ID": "g000um7546",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x101tga008",
+      "DESC_TXT": "x101tga108",
+      "PRIORITY": 30
+    },
+    {
+      "BELONGS_TO": "g000LR0006",
+      "MODIF_ID": "g000um7546",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x101tga008",
+      "DESC_TXT": "x101tga108",
+      "PRIORITY": 30
+    },
+    {
+      "BELONGS_TO": "g000LR0007",
+      "MODIF_ID": "g000um7546",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x101tga008",
+      "DESC_TXT": "x101tga108",
+      "PRIORITY": 30
+    },
+    {
+      "BELONGS_TO": "g000LR0008",
+      "MODIF_ID": "g000um7546",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x101tga008",
+      "DESC_TXT": "x101tga108",
+      "PRIORITY": 30
+    },
+    {
+      "BELONGS_TO": "g000LR0009",
+      "MODIF_ID": "g000um7546",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x101tga008",
+      "DESC_TXT": "x101tga108",
+      "PRIORITY": 30
+    },
+    {
+      "BELONGS_TO": "g000LR0010",
+      "MODIF_ID": "g000um7546",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x101tga008",
+      "DESC_TXT": "x101tga108",
+      "PRIORITY": 30
+    },
+    {
+      "BELONGS_TO": "g000LR0011",
+      "MODIF_ID": "g000um7546",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x101tga008",
+      "DESC_TXT": "x101tga108",
+      "PRIORITY": 30
+    },
+    {
+      "BELONGS_TO": "g000LR0012",
+      "MODIF_ID": "g000um7546",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x101tga008",
+      "DESC_TXT": "x101tga108",
+      "PRIORITY": 30
+    },
+    {
+      "BELONGS_TO": "g000LR0016",
+      "MODIF_ID": "g000um7546",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x101tga008",
+      "DESC_TXT": "x101tga108",
+      "PRIORITY": 30
+    },
+    {
+      "BELONGS_TO": "g000LR0017",
+      "MODIF_ID": "g000um7546",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x101tga008",
+      "DESC_TXT": "x101tga108",
+      "PRIORITY": 30
+    },
+    {
+      "BELONGS_TO": "g000LR0018",
+      "MODIF_ID": "g000um7546",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x101tga008",
+      "DESC_TXT": "x101tga108",
+      "PRIORITY": 30
+    },
+    {
+      "BELONGS_TO": "g000LR0002",
+      "MODIF_ID": "g040um0025",
+      "MIN_LEVEL": 14,
+      "NAME_TXT": "x111tga008",
+      "DESC_TXT": "x111tga108",
+      "PRIORITY": 60
+    },
+    {
+      "BELONGS_TO": "g000LR0005",
+      "MODIF_ID": "g040um0025",
+      "MIN_LEVEL": 14,
+      "NAME_TXT": "x111tga008",
+      "DESC_TXT": "x111tga108",
+      "PRIORITY": 60
+    },
+    {
+      "BELONGS_TO": "g000LR0008",
+      "MODIF_ID": "g040um0025",
+      "MIN_LEVEL": 14,
+      "NAME_TXT": "x111tga008",
+      "DESC_TXT": "x111tga108",
+      "PRIORITY": 60
+    },
+    {
+      "BELONGS_TO": "g000LR0011",
+      "MODIF_ID": "g040um0025",
+      "MIN_LEVEL": 14,
+      "NAME_TXT": "x111tga008",
+      "DESC_TXT": "x111tga108",
+      "PRIORITY": 60
+    },
+    {
+      "BELONGS_TO": "g000LR0017",
+      "MODIF_ID": "g040um0025",
+      "MIN_LEVEL": 14,
+      "NAME_TXT": "x111tga008",
+      "DESC_TXT": "x111tga108",
+      "PRIORITY": 60
+    },
+    {
+      "BELONGS_TO": "g000LR0001",
+      "MODIF_ID": "g200um0001",
+      "MIN_LEVEL": 15,
+      "NAME_TXT": "x005tga001",
+      "DESC_TXT": "x006tga001",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0002",
+      "MODIF_ID": "g200um0001",
+      "MIN_LEVEL": 15,
+      "NAME_TXT": "x005tga001",
+      "DESC_TXT": "x006tga001",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0003",
+      "MODIF_ID": "g200um0001",
+      "MIN_LEVEL": 15,
+      "NAME_TXT": "x005tga001",
+      "DESC_TXT": "x006tga001",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0001",
+      "MODIF_ID": "g006um0034",
+      "MIN_LEVEL": 15,
+      "NAME_TXT": "x010tg1095",
+      "DESC_TXT": "x010tg1096",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0002",
+      "MODIF_ID": "g006um0034",
+      "MIN_LEVEL": 15,
+      "NAME_TXT": "x010tg1095",
+      "DESC_TXT": "x010tg1096",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0003",
+      "MODIF_ID": "g006um0034",
+      "MIN_LEVEL": 15,
+      "NAME_TXT": "x010tg1095",
+      "DESC_TXT": "x010tg1096",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0010",
+      "MODIF_ID": "g000um4106",
+      "MIN_LEVEL": 15,
+      "NAME_TXT": "x005tga003",
+      "DESC_TXT": "x006tga003",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0011",
+      "MODIF_ID": "g000um4106",
+      "MIN_LEVEL": 15,
+      "NAME_TXT": "x005tga003",
+      "DESC_TXT": "x006tga003",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0012",
+      "MODIF_ID": "g000um4106",
+      "MIN_LEVEL": 15,
+      "NAME_TXT": "x005tga003",
+      "DESC_TXT": "x006tga003",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0010",
+      "MODIF_ID": "g200um0004",
+      "MIN_LEVEL": 15,
+      "NAME_TXT": "x005tga004",
+      "DESC_TXT": "x006tga004",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0011",
+      "MODIF_ID": "g200um0004",
+      "MIN_LEVEL": 15,
+      "NAME_TXT": "x005tga004",
+      "DESC_TXT": "x006tga004",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0012",
+      "MODIF_ID": "g200um0004",
+      "MIN_LEVEL": 15,
+      "NAME_TXT": "x005tga004",
+      "DESC_TXT": "x006tga004",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0007",
+      "MODIF_ID": "g200um0005",
+      "MIN_LEVEL": 15,
+      "NAME_TXT": "x005tga005",
+      "DESC_TXT": "x006tga005",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0008",
+      "MODIF_ID": "g200um0005",
+      "MIN_LEVEL": 15,
+      "NAME_TXT": "x005tga005",
+      "DESC_TXT": "x006tga005",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0009",
+      "MODIF_ID": "g200um0005",
+      "MIN_LEVEL": 15,
+      "NAME_TXT": "x005tga005",
+      "DESC_TXT": "x006tga005",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0007",
+      "MODIF_ID": "g200um0006",
+      "MIN_LEVEL": 15,
+      "NAME_TXT": "x005tga006",
+      "DESC_TXT": "x006tga006",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0008",
+      "MODIF_ID": "g200um0006",
+      "MIN_LEVEL": 15,
+      "NAME_TXT": "x005tga006",
+      "DESC_TXT": "x006tga006",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0009",
+      "MODIF_ID": "g200um0006",
+      "MIN_LEVEL": 15,
+      "NAME_TXT": "x005tga006",
+      "DESC_TXT": "x006tga006",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0007",
+      "MODIF_ID": "g200um0007",
+      "MIN_LEVEL": 15,
+      "NAME_TXT": "x005tga007",
+      "DESC_TXT": "x006tga007",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0008",
+      "MODIF_ID": "g200um0007",
+      "MIN_LEVEL": 15,
+      "NAME_TXT": "x005tga007",
+      "DESC_TXT": "x006tga007",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0009",
+      "MODIF_ID": "g200um0007",
+      "MIN_LEVEL": 15,
+      "NAME_TXT": "x005tga007",
+      "DESC_TXT": "x006tga007",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0004",
+      "MODIF_ID": "g200um0010",
+      "MIN_LEVEL": 15,
+      "NAME_TXT": "x005tga010",
+      "DESC_TXT": "x006tga010",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0005",
+      "MODIF_ID": "g200um0010",
+      "MIN_LEVEL": 15,
+      "NAME_TXT": "x005tga010",
+      "DESC_TXT": "x006tga010",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0006",
+      "MODIF_ID": "g200um0010",
+      "MIN_LEVEL": 15,
+      "NAME_TXT": "x005tga010",
+      "DESC_TXT": "x006tga010",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0004",
+      "MODIF_ID": "g200um0011",
+      "MIN_LEVEL": 15,
+      "NAME_TXT": "x005tga011",
+      "DESC_TXT": "x006tga011",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0005",
+      "MODIF_ID": "g200um0011",
+      "MIN_LEVEL": 15,
+      "NAME_TXT": "x005tga011",
+      "DESC_TXT": "x006tga011",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0006",
+      "MODIF_ID": "g200um0011",
+      "MIN_LEVEL": 15,
+      "NAME_TXT": "x005tga011",
+      "DESC_TXT": "x006tga011",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0004",
+      "MODIF_ID": "g200um0012",
+      "MIN_LEVEL": 15,
+      "NAME_TXT": "x005tga012",
+      "DESC_TXT": "x006tga012",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0005",
+      "MODIF_ID": "g200um0012",
+      "MIN_LEVEL": 15,
+      "NAME_TXT": "x005tga012",
+      "DESC_TXT": "x006tga012",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0006",
+      "MODIF_ID": "g200um0012",
+      "MIN_LEVEL": 15,
+      "NAME_TXT": "x005tga012",
+      "DESC_TXT": "x006tga012",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0001",
+      "MODIF_ID": "g200um0013",
+      "MIN_LEVEL": 15,
+      "NAME_TXT": "x005tga013",
+      "DESC_TXT": "x006tga013",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0002",
+      "MODIF_ID": "g200um0013",
+      "MIN_LEVEL": 15,
+      "NAME_TXT": "x005tga013",
+      "DESC_TXT": "x006tga013",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0003",
+      "MODIF_ID": "g200um0013",
+      "MIN_LEVEL": 15,
+      "NAME_TXT": "x005tga013",
+      "DESC_TXT": "x006tga013",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0016",
+      "MODIF_ID": "g200um0014",
+      "MIN_LEVEL": 15,
+      "NAME_TXT": "x005tga014",
+      "DESC_TXT": "x006tga014",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0017",
+      "MODIF_ID": "g200um0014",
+      "MIN_LEVEL": 15,
+      "NAME_TXT": "x005tga014",
+      "DESC_TXT": "x006tga014",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0018",
+      "MODIF_ID": "g200um0014",
+      "MIN_LEVEL": 15,
+      "NAME_TXT": "x005tga014",
+      "DESC_TXT": "x006tga014",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0016",
+      "MODIF_ID": "g200um0015",
+      "MIN_LEVEL": 15,
+      "NAME_TXT": "x005tga015",
+      "DESC_TXT": "x006tga015",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0017",
+      "MODIF_ID": "g200um0015",
+      "MIN_LEVEL": 15,
+      "NAME_TXT": "x005tga015",
+      "DESC_TXT": "x006tga015",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0018",
+      "MODIF_ID": "g200um0015",
+      "MIN_LEVEL": 15,
+      "NAME_TXT": "x005tga015",
+      "DESC_TXT": "x006tga015",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0001",
+      "MODIF_ID": "g000um4027",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x005tga009",
+      "DESC_TXT": "x006tga009",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0002",
+      "MODIF_ID": "g000um4027",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x005tga009",
+      "DESC_TXT": "x006tga009",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0003",
+      "MODIF_ID": "g000um4027",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x005tga009",
+      "DESC_TXT": "x006tga009",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0004",
+      "MODIF_ID": "g000um4027",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x005tga009",
+      "DESC_TXT": "x006tga009",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0005",
+      "MODIF_ID": "g000um4027",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x005tga009",
+      "DESC_TXT": "x006tga009",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0006",
+      "MODIF_ID": "g000um4027",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x005tga009",
+      "DESC_TXT": "x006tga009",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0007",
+      "MODIF_ID": "g000um4027",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x005tga009",
+      "DESC_TXT": "x006tga009",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0008",
+      "MODIF_ID": "g000um4027",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x005tga009",
+      "DESC_TXT": "x006tga009",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0009",
+      "MODIF_ID": "g000um4027",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x005tga009",
+      "DESC_TXT": "x006tga009",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0010",
+      "MODIF_ID": "g000um4027",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x005tga009",
+      "DESC_TXT": "x006tga009",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0011",
+      "MODIF_ID": "g000um4027",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x005tga009",
+      "DESC_TXT": "x006tga009",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0012",
+      "MODIF_ID": "g000um4027",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x005tga009",
+      "DESC_TXT": "x006tga009",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0016",
+      "MODIF_ID": "g000um4027",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x005tga009",
+      "DESC_TXT": "x006tga009",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0017",
+      "MODIF_ID": "g000um4027",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x005tga009",
+      "DESC_TXT": "x006tga009",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0018",
+      "MODIF_ID": "g000um4027",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x005tga009",
+      "DESC_TXT": "x006tga009",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0001",
+      "MODIF_ID": "g200um0016",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tg0273",
+      "DESC_TXT": "x000tg0276",
+      "PRIORITY": 15
+    },
+    {
+      "BELONGS_TO": "g000LR0002",
+      "MODIF_ID": "g200um0016",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tg0273",
+      "DESC_TXT": "x000tg0276",
+      "PRIORITY": 15
+    },
+    {
+      "BELONGS_TO": "g000LR0003",
+      "MODIF_ID": "g200um0016",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tg0273",
+      "DESC_TXT": "x000tg0276",
+      "PRIORITY": 15
+    },
+    {
+      "BELONGS_TO": "g000LR0004",
+      "MODIF_ID": "g200um0016",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tg0273",
+      "DESC_TXT": "x000tg0276",
+      "PRIORITY": 15
+    },
+    {
+      "BELONGS_TO": "g000LR0005",
+      "MODIF_ID": "g200um0016",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tg0273",
+      "DESC_TXT": "x000tg0276",
+      "PRIORITY": 15
+    },
+    {
+      "BELONGS_TO": "g000LR0006",
+      "MODIF_ID": "g200um0016",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tg0273",
+      "DESC_TXT": "x000tg0276",
+      "PRIORITY": 15
+    },
+    {
+      "BELONGS_TO": "g000LR0007",
+      "MODIF_ID": "g200um0016",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tg0273",
+      "DESC_TXT": "x000tg0276",
+      "PRIORITY": 15
+    },
+    {
+      "BELONGS_TO": "g000LR0008",
+      "MODIF_ID": "g200um0016",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tg0273",
+      "DESC_TXT": "x000tg0276",
+      "PRIORITY": 15
+    },
+    {
+      "BELONGS_TO": "g000LR0009",
+      "MODIF_ID": "g200um0016",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tg0273",
+      "DESC_TXT": "x000tg0276",
+      "PRIORITY": 15
+    },
+    {
+      "BELONGS_TO": "g000LR0010",
+      "MODIF_ID": "g200um0016",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tg0273",
+      "DESC_TXT": "x000tg0276",
+      "PRIORITY": 15
+    },
+    {
+      "BELONGS_TO": "g000LR0011",
+      "MODIF_ID": "g200um0016",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tg0273",
+      "DESC_TXT": "x000tg0276",
+      "PRIORITY": 15
+    },
+    {
+      "BELONGS_TO": "g000LR0012",
+      "MODIF_ID": "g200um0016",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tg0273",
+      "DESC_TXT": "x000tg0276",
+      "PRIORITY": 15
+    },
+    {
+      "BELONGS_TO": "g000LR0016",
+      "MODIF_ID": "g200um0016",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tg0273",
+      "DESC_TXT": "x000tg0276",
+      "PRIORITY": 15
+    },
+    {
+      "BELONGS_TO": "g000LR0017",
+      "MODIF_ID": "g200um0016",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tg0273",
+      "DESC_TXT": "x000tg0276",
+      "PRIORITY": 15
+    },
+    {
+      "BELONGS_TO": "g000LR0018",
+      "MODIF_ID": "g200um0016",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tg0273",
+      "DESC_TXT": "x000tg0276",
+      "PRIORITY": 15
+    },
+    {
+      "BELONGS_TO": "g000LR0001",
+      "MODIF_ID": "g200um0017",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x000tg0274",
+      "DESC_TXT": "x000tg0277",
+      "PRIORITY": 25
+    },
+    {
+      "BELONGS_TO": "g000LR0002",
+      "MODIF_ID": "g200um0017",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x000tg0274",
+      "DESC_TXT": "x000tg0277",
+      "PRIORITY": 25
+    },
+    {
+      "BELONGS_TO": "g000LR0003",
+      "MODIF_ID": "g200um0017",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x000tg0274",
+      "DESC_TXT": "x000tg0277",
+      "PRIORITY": 25
+    },
+    {
+      "BELONGS_TO": "g000LR0004",
+      "MODIF_ID": "g200um0017",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x000tg0274",
+      "DESC_TXT": "x000tg0277",
+      "PRIORITY": 25
+    },
+    {
+      "BELONGS_TO": "g000LR0005",
+      "MODIF_ID": "g200um0017",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x000tg0274",
+      "DESC_TXT": "x000tg0277",
+      "PRIORITY": 25
+    },
+    {
+      "BELONGS_TO": "g000LR0006",
+      "MODIF_ID": "g200um0017",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x000tg0274",
+      "DESC_TXT": "x000tg0277",
+      "PRIORITY": 25
+    },
+    {
+      "BELONGS_TO": "g000LR0007",
+      "MODIF_ID": "g200um0017",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x000tg0274",
+      "DESC_TXT": "x000tg0277",
+      "PRIORITY": 25
+    },
+    {
+      "BELONGS_TO": "g000LR0008",
+      "MODIF_ID": "g200um0017",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x000tg0274",
+      "DESC_TXT": "x000tg0277",
+      "PRIORITY": 25
+    },
+    {
+      "BELONGS_TO": "g000LR0009",
+      "MODIF_ID": "g200um0017",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x000tg0274",
+      "DESC_TXT": "x000tg0277",
+      "PRIORITY": 25
+    },
+    {
+      "BELONGS_TO": "g000LR0010",
+      "MODIF_ID": "g200um0017",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x000tg0274",
+      "DESC_TXT": "x000tg0277",
+      "PRIORITY": 25
+    },
+    {
+      "BELONGS_TO": "g000LR0011",
+      "MODIF_ID": "g200um0017",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x000tg0274",
+      "DESC_TXT": "x000tg0277",
+      "PRIORITY": 25
+    },
+    {
+      "BELONGS_TO": "g000LR0012",
+      "MODIF_ID": "g200um0017",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x000tg0274",
+      "DESC_TXT": "x000tg0277",
+      "PRIORITY": 25
+    },
+    {
+      "BELONGS_TO": "g000LR0016",
+      "MODIF_ID": "g200um0017",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x000tg0274",
+      "DESC_TXT": "x000tg0277",
+      "PRIORITY": 25
+    },
+    {
+      "BELONGS_TO": "g000LR0017",
+      "MODIF_ID": "g200um0017",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x000tg0274",
+      "DESC_TXT": "x000tg0277",
+      "PRIORITY": 25
+    },
+    {
+      "BELONGS_TO": "g000LR0018",
+      "MODIF_ID": "g200um0017",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x000tg0274",
+      "DESC_TXT": "x000tg0277",
+      "PRIORITY": 25
+    },
+    {
+      "BELONGS_TO": "g000LR0001",
+      "MODIF_ID": "g200um0018",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tg0275",
+      "DESC_TXT": "x000tg0278",
+      "PRIORITY": 15
+    },
+    {
+      "BELONGS_TO": "g000LR0002",
+      "MODIF_ID": "g200um0018",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tg0275",
+      "DESC_TXT": "x000tg0278",
+      "PRIORITY": 15
+    },
+    {
+      "BELONGS_TO": "g000LR0003",
+      "MODIF_ID": "g200um0018",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tg0275",
+      "DESC_TXT": "x000tg0278",
+      "PRIORITY": 15
+    },
+    {
+      "BELONGS_TO": "g000LR0004",
+      "MODIF_ID": "g200um0018",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tg0275",
+      "DESC_TXT": "x000tg0278",
+      "PRIORITY": 15
+    },
+    {
+      "BELONGS_TO": "g000LR0005",
+      "MODIF_ID": "g200um0018",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tg0275",
+      "DESC_TXT": "x000tg0278",
+      "PRIORITY": 15
+    },
+    {
+      "BELONGS_TO": "g000LR0006",
+      "MODIF_ID": "g200um0018",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tg0275",
+      "DESC_TXT": "x000tg0278",
+      "PRIORITY": 15
+    },
+    {
+      "BELONGS_TO": "g000LR0007",
+      "MODIF_ID": "g200um0018",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tg0275",
+      "DESC_TXT": "x000tg0278",
+      "PRIORITY": 15
+    },
+    {
+      "BELONGS_TO": "g000LR0008",
+      "MODIF_ID": "g200um0018",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tg0275",
+      "DESC_TXT": "x000tg0278",
+      "PRIORITY": 15
+    },
+    {
+      "BELONGS_TO": "g000LR0009",
+      "MODIF_ID": "g200um0018",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tg0275",
+      "DESC_TXT": "x000tg0278",
+      "PRIORITY": 15
+    },
+    {
+      "BELONGS_TO": "g000LR0010",
+      "MODIF_ID": "g200um0018",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tg0275",
+      "DESC_TXT": "x000tg0278",
+      "PRIORITY": 15
+    },
+    {
+      "BELONGS_TO": "g000LR0011",
+      "MODIF_ID": "g200um0018",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tg0275",
+      "DESC_TXT": "x000tg0278",
+      "PRIORITY": 15
+    },
+    {
+      "BELONGS_TO": "g000LR0012",
+      "MODIF_ID": "g200um0018",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tg0275",
+      "DESC_TXT": "x000tg0278",
+      "PRIORITY": 15
+    },
+    {
+      "BELONGS_TO": "g000LR0016",
+      "MODIF_ID": "g200um0018",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tg0275",
+      "DESC_TXT": "x000tg0278",
+      "PRIORITY": 15
+    },
+    {
+      "BELONGS_TO": "g000LR0017",
+      "MODIF_ID": "g200um0018",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tg0275",
+      "DESC_TXT": "x000tg0278",
+      "PRIORITY": 15
+    },
+    {
+      "BELONGS_TO": "g000LR0018",
+      "MODIF_ID": "g200um0018",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x000tg0275",
+      "DESC_TXT": "x000tg0278",
+      "PRIORITY": 15
+    },
+    {
+      "BELONGS_TO": "g000LR0001",
+      "MODIF_ID": "g040um0025",
+      "MIN_LEVEL": 14,
+      "NAME_TXT": "x111tga008",
+      "DESC_TXT": "x111tga108",
+      "PRIORITY": 60
+    },
+    {
+      "BELONGS_TO": "g000LR0003",
+      "MODIF_ID": "g040um0025",
+      "MIN_LEVEL": 14,
+      "NAME_TXT": "x111tga008",
+      "DESC_TXT": "x111tga108",
+      "PRIORITY": 60
+    },
+    {
+      "BELONGS_TO": "g000LR0004",
+      "MODIF_ID": "g040um0025",
+      "MIN_LEVEL": 14,
+      "NAME_TXT": "x111tga008",
+      "DESC_TXT": "x111tga108",
+      "PRIORITY": 60
+    },
+    {
+      "BELONGS_TO": "g000LR0006",
+      "MODIF_ID": "g040um0025",
+      "MIN_LEVEL": 14,
+      "NAME_TXT": "x111tga008",
+      "DESC_TXT": "x111tga108",
+      "PRIORITY": 60
+    },
+    {
+      "BELONGS_TO": "g000LR0007",
+      "MODIF_ID": "g040um0025",
+      "MIN_LEVEL": 14,
+      "NAME_TXT": "x111tga008",
+      "DESC_TXT": "x111tga108",
+      "PRIORITY": 60
+    },
+    {
+      "BELONGS_TO": "g000LR0009",
+      "MODIF_ID": "g040um0025",
+      "MIN_LEVEL": 14,
+      "NAME_TXT": "x111tga008",
+      "DESC_TXT": "x111tga108",
+      "PRIORITY": 60
+    },
+    {
+      "BELONGS_TO": "g000LR0010",
+      "MODIF_ID": "g040um0025",
+      "MIN_LEVEL": 14,
+      "NAME_TXT": "x111tga008",
+      "DESC_TXT": "x111tga108",
+      "PRIORITY": 60
+    },
+    {
+      "BELONGS_TO": "g000LR0012",
+      "MODIF_ID": "g040um0025",
+      "MIN_LEVEL": 14,
+      "NAME_TXT": "x111tga008",
+      "DESC_TXT": "x111tga108",
+      "PRIORITY": 60
+    },
+    {
+      "BELONGS_TO": "g000LR0016",
+      "MODIF_ID": "g040um0025",
+      "MIN_LEVEL": 14,
+      "NAME_TXT": "x111tga008",
+      "DESC_TXT": "x111tga108",
+      "PRIORITY": 60
+    },
+    {
+      "BELONGS_TO": "g000LR0018",
+      "MODIF_ID": "g040um0025",
+      "MIN_LEVEL": 14,
+      "NAME_TXT": "x111tga008",
+      "DESC_TXT": "x111tga108",
+      "PRIORITY": 60
+    },
+    {
+      "BELONGS_TO": "g000LR0002",
+      "MODIF_ID": "g040um0015",
+      "MIN_LEVEL": 10,
+      "NAME_TXT": "x160tgc253",
+      "DESC_TXT": "x160tgc261",
+      "PRIORITY": 70
+    },
+    {
+      "BELONGS_TO": "g000LR0003",
+      "MODIF_ID": "g040um0015",
+      "MIN_LEVEL": 10,
+      "NAME_TXT": "x160tgc253",
+      "DESC_TXT": "x160tgc261",
+      "PRIORITY": 70
+    },
+    {
+      "BELONGS_TO": "g000LR0005",
+      "MODIF_ID": "g040um0015",
+      "MIN_LEVEL": 10,
+      "NAME_TXT": "x160tgc253",
+      "DESC_TXT": "x160tgc261",
+      "PRIORITY": 70
+    },
+    {
+      "BELONGS_TO": "g000LR0006",
+      "MODIF_ID": "g040um0015",
+      "MIN_LEVEL": 10,
+      "NAME_TXT": "x160tgc253",
+      "DESC_TXT": "x160tgc261",
+      "PRIORITY": 70
+    },
+    {
+      "BELONGS_TO": "g000LR0008",
+      "MODIF_ID": "g040um0015",
+      "MIN_LEVEL": 10,
+      "NAME_TXT": "x160tgc253",
+      "DESC_TXT": "x160tgc261",
+      "PRIORITY": 70
+    },
+    {
+      "BELONGS_TO": "g000LR0009",
+      "MODIF_ID": "g040um0015",
+      "MIN_LEVEL": 10,
+      "NAME_TXT": "x160tgc253",
+      "DESC_TXT": "x160tgc261",
+      "PRIORITY": 70
+    },
+    {
+      "BELONGS_TO": "g000LR0011",
+      "MODIF_ID": "g040um0015",
+      "MIN_LEVEL": 10,
+      "NAME_TXT": "x160tgc253",
+      "DESC_TXT": "x160tgc261",
+      "PRIORITY": 70
+    },
+    {
+      "BELONGS_TO": "g000LR0012",
+      "MODIF_ID": "g040um0015",
+      "MIN_LEVEL": 10,
+      "NAME_TXT": "x160tgc253",
+      "DESC_TXT": "x160tgc261",
+      "PRIORITY": 70
+    },
+    {
+      "BELONGS_TO": "g000LR0017",
+      "MODIF_ID": "g040um0015",
+      "MIN_LEVEL": 10,
+      "NAME_TXT": "x160tgc253",
+      "DESC_TXT": "x160tgc261",
+      "PRIORITY": 70
+    },
+    {
+      "BELONGS_TO": "g000LR0018",
+      "MODIF_ID": "g040um0015",
+      "MIN_LEVEL": 10,
+      "NAME_TXT": "x160tgc253",
+      "DESC_TXT": "x160tgc261",
+      "PRIORITY": 70
+    },
+    {
+      "BELONGS_TO": "g000LR0010",
+      "MODIF_ID": "g000um4104",
+      "MIN_LEVEL": 15,
+      "NAME_TXT": "x000tg0285",
+      "DESC_TXT": "x000tg0286",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0011",
+      "MODIF_ID": "g000um4104",
+      "MIN_LEVEL": 15,
+      "NAME_TXT": "x000tg0285",
+      "DESC_TXT": "x000tg0286",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0012",
+      "MODIF_ID": "g000um4104",
+      "MIN_LEVEL": 15,
+      "NAME_TXT": "x000tg0285",
+      "DESC_TXT": "x000tg0286",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0016",
+      "MODIF_ID": "g000um4105",
+      "MIN_LEVEL": 15,
+      "NAME_TXT": "x000tg0287",
+      "DESC_TXT": "x000tg0288",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0017",
+      "MODIF_ID": "g000um4105",
+      "MIN_LEVEL": 15,
+      "NAME_TXT": "x000tg0287",
+      "DESC_TXT": "x000tg0288",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0018",
+      "MODIF_ID": "g000um4105",
+      "MIN_LEVEL": 15,
+      "NAME_TXT": "x000tg0287",
+      "DESC_TXT": "x000tg0288",
+      "PRIORITY": 80
+    },
+    {
+      "BELONGS_TO": "g000LR0001",
+      "MODIF_ID": "g006um0033",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x010tg1093",
+      "DESC_TXT": "x010tg1094",
+      "PRIORITY": 5
+    },
+    {
+      "BELONGS_TO": "g000LR0002",
+      "MODIF_ID": "g006um0033",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x010tg1093",
+      "DESC_TXT": "x010tg1094",
+      "PRIORITY": 5
+    },
+    {
+      "BELONGS_TO": "g000LR0003",
+      "MODIF_ID": "g006um0033",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x010tg1093",
+      "DESC_TXT": "x010tg1094",
+      "PRIORITY": 5
+    },
+    {
+      "BELONGS_TO": "g000LR0004",
+      "MODIF_ID": "g006um0033",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x010tg1093",
+      "DESC_TXT": "x010tg1094",
+      "PRIORITY": 5
+    },
+    {
+      "BELONGS_TO": "g000LR0005",
+      "MODIF_ID": "g006um0033",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x010tg1093",
+      "DESC_TXT": "x010tg1094",
+      "PRIORITY": 5
+    },
+    {
+      "BELONGS_TO": "g000LR0006",
+      "MODIF_ID": "g006um0033",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x010tg1093",
+      "DESC_TXT": "x010tg1094",
+      "PRIORITY": 5
+    },
+    {
+      "BELONGS_TO": "g000LR0007",
+      "MODIF_ID": "g006um0033",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x010tg1093",
+      "DESC_TXT": "x010tg1094",
+      "PRIORITY": 5
+    },
+    {
+      "BELONGS_TO": "g000LR0008",
+      "MODIF_ID": "g006um0033",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x010tg1093",
+      "DESC_TXT": "x010tg1094",
+      "PRIORITY": 5
+    },
+    {
+      "BELONGS_TO": "g000LR0009",
+      "MODIF_ID": "g006um0033",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x010tg1093",
+      "DESC_TXT": "x010tg1094",
+      "PRIORITY": 5
+    },
+    {
+      "BELONGS_TO": "g000LR0010",
+      "MODIF_ID": "g006um0033",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x010tg1093",
+      "DESC_TXT": "x010tg1094",
+      "PRIORITY": 5
+    },
+    {
+      "BELONGS_TO": "g000LR0011",
+      "MODIF_ID": "g006um0033",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x010tg1093",
+      "DESC_TXT": "x010tg1094",
+      "PRIORITY": 5
+    },
+    {
+      "BELONGS_TO": "g000LR0012",
+      "MODIF_ID": "g006um0033",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x010tg1093",
+      "DESC_TXT": "x010tg1094",
+      "PRIORITY": 5
+    },
+    {
+      "BELONGS_TO": "g000LR0016",
+      "MODIF_ID": "g006um0033",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x010tg1093",
+      "DESC_TXT": "x010tg1094",
+      "PRIORITY": 5
+    },
+    {
+      "BELONGS_TO": "g000LR0017",
+      "MODIF_ID": "g006um0033",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x010tg1093",
+      "DESC_TXT": "x010tg1094",
+      "PRIORITY": 5
+    },
+    {
+      "BELONGS_TO": "g000LR0018",
+      "MODIF_ID": "g006um0033",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x010tg1093",
+      "DESC_TXT": "x010tg1094",
+      "PRIORITY": 5
+    },
+    {
+      "BELONGS_TO": "g000LR0001",
+      "MODIF_ID": "g040um0059",
+      "MIN_LEVEL": 7,
+      "NAME_TXT": "x010tg1662",
+      "DESC_TXT": "x010tg1663",
+      "PRIORITY": 5
+    },
+    {
+      "BELONGS_TO": "g000LR0002",
+      "MODIF_ID": "g040um0059",
+      "MIN_LEVEL": 7,
+      "NAME_TXT": "x010tg1662",
+      "DESC_TXT": "x010tg1663",
+      "PRIORITY": 5
+    },
+    {
+      "BELONGS_TO": "g000LR0003",
+      "MODIF_ID": "g040um0059",
+      "MIN_LEVEL": 7,
+      "NAME_TXT": "x010tg1662",
+      "DESC_TXT": "x010tg1663",
+      "PRIORITY": 5
+    },
+    {
+      "BELONGS_TO": "g000LR0007",
+      "MODIF_ID": "g040um0059",
+      "MIN_LEVEL": 7,
+      "NAME_TXT": "x010tg1662",
+      "DESC_TXT": "x010tg1663",
+      "PRIORITY": 5
+    },
+    {
+      "BELONGS_TO": "g000LR0008",
+      "MODIF_ID": "g040um0059",
+      "MIN_LEVEL": 7,
+      "NAME_TXT": "x010tg1662",
+      "DESC_TXT": "x010tg1663",
+      "PRIORITY": 5
+    },
+    {
+      "BELONGS_TO": "g000LR0009",
+      "MODIF_ID": "g040um0059",
+      "MIN_LEVEL": 7,
+      "NAME_TXT": "x010tg1662",
+      "DESC_TXT": "x010tg1663",
+      "PRIORITY": 5
+    },
+    {
+      "BELONGS_TO": "g000LR0010",
+      "MODIF_ID": "g040um0059",
+      "MIN_LEVEL": 7,
+      "NAME_TXT": "x010tg1662",
+      "DESC_TXT": "x010tg1663",
+      "PRIORITY": 5
+    },
+    {
+      "BELONGS_TO": "g000LR0011",
+      "MODIF_ID": "g040um0059",
+      "MIN_LEVEL": 7,
+      "NAME_TXT": "x010tg1662",
+      "DESC_TXT": "x010tg1663",
+      "PRIORITY": 5
+    },
+    {
+      "BELONGS_TO": "g000LR0012",
+      "MODIF_ID": "g040um0059",
+      "MIN_LEVEL": 7,
+      "NAME_TXT": "x010tg1662",
+      "DESC_TXT": "x010tg1663",
+      "PRIORITY": 5
+    },
+    {
+      "BELONGS_TO": "g000LR0016",
+      "MODIF_ID": "g040um0059",
+      "MIN_LEVEL": 7,
+      "NAME_TXT": "x010tg1662",
+      "DESC_TXT": "x010tg1663",
+      "PRIORITY": 5
+    },
+    {
+      "BELONGS_TO": "g000LR0017",
+      "MODIF_ID": "g040um0059",
+      "MIN_LEVEL": 7,
+      "NAME_TXT": "x010tg1662",
+      "DESC_TXT": "x010tg1663",
+      "PRIORITY": 5
+    },
+    {
+      "BELONGS_TO": "g000LR0018",
+      "MODIF_ID": "g040um0059",
+      "MIN_LEVEL": 7,
+      "NAME_TXT": "x010tg1662",
+      "DESC_TXT": "x010tg1663",
+      "PRIORITY": 5
+    },
+    {
+      "BELONGS_TO": "g000LR0001",
+      "MODIF_ID": "g040um0147",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x010tg1751",
+      "DESC_TXT": "x010tg1752",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0002",
+      "MODIF_ID": "g040um0147",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x010tg1751",
+      "DESC_TXT": "x010tg1752",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0003",
+      "MODIF_ID": "g040um0147",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x010tg1751",
+      "DESC_TXT": "x010tg1752",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0004",
+      "MODIF_ID": "g040um0147",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x010tg1751",
+      "DESC_TXT": "x010tg1752",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0005",
+      "MODIF_ID": "g040um0147",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x010tg1751",
+      "DESC_TXT": "x010tg1752",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0006",
+      "MODIF_ID": "g040um0147",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x010tg1751",
+      "DESC_TXT": "x010tg1752",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0007",
+      "MODIF_ID": "g040um0147",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x010tg1751",
+      "DESC_TXT": "x010tg1752",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0008",
+      "MODIF_ID": "g040um0147",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x010tg1751",
+      "DESC_TXT": "x010tg1752",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0009",
+      "MODIF_ID": "g040um0147",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x010tg1751",
+      "DESC_TXT": "x010tg1752",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0010",
+      "MODIF_ID": "g040um0147",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x010tg1751",
+      "DESC_TXT": "x010tg1752",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0011",
+      "MODIF_ID": "g040um0147",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x010tg1751",
+      "DESC_TXT": "x010tg1752",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0012",
+      "MODIF_ID": "g040um0147",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x010tg1751",
+      "DESC_TXT": "x010tg1752",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0016",
+      "MODIF_ID": "g040um0147",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x010tg1751",
+      "DESC_TXT": "x010tg1752",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0017",
+      "MODIF_ID": "g040um0147",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x010tg1751",
+      "DESC_TXT": "x010tg1752",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0018",
+      "MODIF_ID": "g040um0147",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x010tg1751",
+      "DESC_TXT": "x010tg1752",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0001",
+      "MODIF_ID": "g040um0148",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x010tg1753",
+      "DESC_TXT": "x010tg1754",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0002",
+      "MODIF_ID": "g040um0148",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x010tg1753",
+      "DESC_TXT": "x010tg1754",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0003",
+      "MODIF_ID": "g040um0148",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x010tg1753",
+      "DESC_TXT": "x010tg1754",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0004",
+      "MODIF_ID": "g040um0148",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x010tg1753",
+      "DESC_TXT": "x010tg1754",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0005",
+      "MODIF_ID": "g040um0148",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x010tg1753",
+      "DESC_TXT": "x010tg1754",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0006",
+      "MODIF_ID": "g040um0148",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x010tg1753",
+      "DESC_TXT": "x010tg1754",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0007",
+      "MODIF_ID": "g040um0148",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x010tg1753",
+      "DESC_TXT": "x010tg1754",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0008",
+      "MODIF_ID": "g040um0148",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x010tg1753",
+      "DESC_TXT": "x010tg1754",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0009",
+      "MODIF_ID": "g040um0148",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x010tg1753",
+      "DESC_TXT": "x010tg1754",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0010",
+      "MODIF_ID": "g040um0148",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x010tg1753",
+      "DESC_TXT": "x010tg1754",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0011",
+      "MODIF_ID": "g040um0148",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x010tg1753",
+      "DESC_TXT": "x010tg1754",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0012",
+      "MODIF_ID": "g040um0148",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x010tg1753",
+      "DESC_TXT": "x010tg1754",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0016",
+      "MODIF_ID": "g040um0148",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x010tg1753",
+      "DESC_TXT": "x010tg1754",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0017",
+      "MODIF_ID": "g040um0148",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x010tg1753",
+      "DESC_TXT": "x010tg1754",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0018",
+      "MODIF_ID": "g040um0148",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x010tg1753",
+      "DESC_TXT": "x010tg1754",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0001",
+      "MODIF_ID": "g040um0149",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x010tg1755",
+      "DESC_TXT": "x010tg1756",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0002",
+      "MODIF_ID": "g040um0149",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x010tg1755",
+      "DESC_TXT": "x010tg1756",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0003",
+      "MODIF_ID": "g040um0149",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x010tg1755",
+      "DESC_TXT": "x010tg1756",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0004",
+      "MODIF_ID": "g040um0149",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x010tg1755",
+      "DESC_TXT": "x010tg1756",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0005",
+      "MODIF_ID": "g040um0149",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x010tg1755",
+      "DESC_TXT": "x010tg1756",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0006",
+      "MODIF_ID": "g040um0149",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x010tg1755",
+      "DESC_TXT": "x010tg1756",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0007",
+      "MODIF_ID": "g040um0149",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x010tg1755",
+      "DESC_TXT": "x010tg1756",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0008",
+      "MODIF_ID": "g040um0149",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x010tg1755",
+      "DESC_TXT": "x010tg1756",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0009",
+      "MODIF_ID": "g040um0149",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x010tg1755",
+      "DESC_TXT": "x010tg1756",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0010",
+      "MODIF_ID": "g040um0149",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x010tg1755",
+      "DESC_TXT": "x010tg1756",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0011",
+      "MODIF_ID": "g040um0149",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x010tg1755",
+      "DESC_TXT": "x010tg1756",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0012",
+      "MODIF_ID": "g040um0149",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x010tg1755",
+      "DESC_TXT": "x010tg1756",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0016",
+      "MODIF_ID": "g040um0149",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x010tg1755",
+      "DESC_TXT": "x010tg1756",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0017",
+      "MODIF_ID": "g040um0149",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x010tg1755",
+      "DESC_TXT": "x010tg1756",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0018",
+      "MODIF_ID": "g040um0149",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x010tg1755",
+      "DESC_TXT": "x010tg1756",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0001",
+      "MODIF_ID": "g040um0150",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x010tg1757",
+      "DESC_TXT": "x010tg1758",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0002",
+      "MODIF_ID": "g040um0150",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x010tg1757",
+      "DESC_TXT": "x010tg1758",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0003",
+      "MODIF_ID": "g040um0150",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x010tg1757",
+      "DESC_TXT": "x010tg1758",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0004",
+      "MODIF_ID": "g040um0150",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x010tg1757",
+      "DESC_TXT": "x010tg1758",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0005",
+      "MODIF_ID": "g040um0150",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x010tg1757",
+      "DESC_TXT": "x010tg1758",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0006",
+      "MODIF_ID": "g040um0150",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x010tg1757",
+      "DESC_TXT": "x010tg1758",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0007",
+      "MODIF_ID": "g040um0150",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x010tg1757",
+      "DESC_TXT": "x010tg1758",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0008",
+      "MODIF_ID": "g040um0150",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x010tg1757",
+      "DESC_TXT": "x010tg1758",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0009",
+      "MODIF_ID": "g040um0150",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x010tg1757",
+      "DESC_TXT": "x010tg1758",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0010",
+      "MODIF_ID": "g040um0150",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x010tg1757",
+      "DESC_TXT": "x010tg1758",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0011",
+      "MODIF_ID": "g040um0150",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x010tg1757",
+      "DESC_TXT": "x010tg1758",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0012",
+      "MODIF_ID": "g040um0150",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x010tg1757",
+      "DESC_TXT": "x010tg1758",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0016",
+      "MODIF_ID": "g040um0150",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x010tg1757",
+      "DESC_TXT": "x010tg1758",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0017",
+      "MODIF_ID": "g040um0150",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x010tg1757",
+      "DESC_TXT": "x010tg1758",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0018",
+      "MODIF_ID": "g040um0150",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x010tg1757",
+      "DESC_TXT": "x010tg1758",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0001",
+      "MODIF_ID": "g040um0151",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x010tg1759",
+      "DESC_TXT": "x010tg1760",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0002",
+      "MODIF_ID": "g040um0151",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x010tg1759",
+      "DESC_TXT": "x010tg1760",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0003",
+      "MODIF_ID": "g040um0151",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x010tg1759",
+      "DESC_TXT": "x010tg1760",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0004",
+      "MODIF_ID": "g040um0151",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x010tg1759",
+      "DESC_TXT": "x010tg1760",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0005",
+      "MODIF_ID": "g040um0151",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x010tg1759",
+      "DESC_TXT": "x010tg1760",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0006",
+      "MODIF_ID": "g040um0151",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x010tg1759",
+      "DESC_TXT": "x010tg1760",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0007",
+      "MODIF_ID": "g040um0151",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x010tg1759",
+      "DESC_TXT": "x010tg1760",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0008",
+      "MODIF_ID": "g040um0151",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x010tg1759",
+      "DESC_TXT": "x010tg1760",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0009",
+      "MODIF_ID": "g040um0151",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x010tg1759",
+      "DESC_TXT": "x010tg1760",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0010",
+      "MODIF_ID": "g040um0151",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x010tg1759",
+      "DESC_TXT": "x010tg1760",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0011",
+      "MODIF_ID": "g040um0151",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x010tg1759",
+      "DESC_TXT": "x010tg1760",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0012",
+      "MODIF_ID": "g040um0151",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x010tg1759",
+      "DESC_TXT": "x010tg1760",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0016",
+      "MODIF_ID": "g040um0151",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x010tg1759",
+      "DESC_TXT": "x010tg1760",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0017",
+      "MODIF_ID": "g040um0151",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x010tg1759",
+      "DESC_TXT": "x010tg1760",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0018",
+      "MODIF_ID": "g040um0151",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x010tg1759",
+      "DESC_TXT": "x010tg1760",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0001",
+      "MODIF_ID": "g040um0152",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x010tg1761",
+      "DESC_TXT": "x010tg1762",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0002",
+      "MODIF_ID": "g040um0152",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x010tg1761",
+      "DESC_TXT": "x010tg1762",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0003",
+      "MODIF_ID": "g040um0152",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x010tg1761",
+      "DESC_TXT": "x010tg1762",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0004",
+      "MODIF_ID": "g040um0152",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x010tg1761",
+      "DESC_TXT": "x010tg1762",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0005",
+      "MODIF_ID": "g040um0152",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x010tg1761",
+      "DESC_TXT": "x010tg1762",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0006",
+      "MODIF_ID": "g040um0152",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x010tg1761",
+      "DESC_TXT": "x010tg1762",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0007",
+      "MODIF_ID": "g040um0152",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x010tg1761",
+      "DESC_TXT": "x010tg1762",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0008",
+      "MODIF_ID": "g040um0152",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x010tg1761",
+      "DESC_TXT": "x010tg1762",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0009",
+      "MODIF_ID": "g040um0152",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x010tg1761",
+      "DESC_TXT": "x010tg1762",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0010",
+      "MODIF_ID": "g040um0152",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x010tg1761",
+      "DESC_TXT": "x010tg1762",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0011",
+      "MODIF_ID": "g040um0152",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x010tg1761",
+      "DESC_TXT": "x010tg1762",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0012",
+      "MODIF_ID": "g040um0152",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x010tg1761",
+      "DESC_TXT": "x010tg1762",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0016",
+      "MODIF_ID": "g040um0152",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x010tg1761",
+      "DESC_TXT": "x010tg1762",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0017",
+      "MODIF_ID": "g040um0152",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x010tg1761",
+      "DESC_TXT": "x010tg1762",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0018",
+      "MODIF_ID": "g040um0152",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x010tg1761",
+      "DESC_TXT": "x010tg1762",
+      "PRIORITY": 75
+    },
+    {
+      "BELONGS_TO": "g000LR0001",
+      "MODIF_ID": "g040um0191",
+      "MIN_LEVEL": 13,
+      "NAME_TXT": "x010tg1815",
+      "DESC_TXT": "x010tg1816",
+      "PRIORITY": 90
+    },
+    {
+      "BELONGS_TO": "g000LR0002",
+      "MODIF_ID": "g040um0191",
+      "MIN_LEVEL": 13,
+      "NAME_TXT": "x010tg1815",
+      "DESC_TXT": "x010tg1816",
+      "PRIORITY": 90
+    },
+    {
+      "BELONGS_TO": "g000LR0003",
+      "MODIF_ID": "g040um0191",
+      "MIN_LEVEL": 13,
+      "NAME_TXT": "x010tg1815",
+      "DESC_TXT": "x010tg1816",
+      "PRIORITY": 90
+    },
+    {
+      "BELONGS_TO": "g000LR0004",
+      "MODIF_ID": "g040um0191",
+      "MIN_LEVEL": 13,
+      "NAME_TXT": "x010tg1815",
+      "DESC_TXT": "x010tg1816",
+      "PRIORITY": 90
+    },
+    {
+      "BELONGS_TO": "g000LR0005",
+      "MODIF_ID": "g040um0191",
+      "MIN_LEVEL": 13,
+      "NAME_TXT": "x010tg1815",
+      "DESC_TXT": "x010tg1816",
+      "PRIORITY": 90
+    },
+    {
+      "BELONGS_TO": "g000LR0006",
+      "MODIF_ID": "g040um0191",
+      "MIN_LEVEL": 13,
+      "NAME_TXT": "x010tg1815",
+      "DESC_TXT": "x010tg1816",
+      "PRIORITY": 90
+    },
+    {
+      "BELONGS_TO": "g000LR0007",
+      "MODIF_ID": "g040um0191",
+      "MIN_LEVEL": 13,
+      "NAME_TXT": "x010tg1815",
+      "DESC_TXT": "x010tg1816",
+      "PRIORITY": 90
+    },
+    {
+      "BELONGS_TO": "g000LR0008",
+      "MODIF_ID": "g040um0191",
+      "MIN_LEVEL": 13,
+      "NAME_TXT": "x010tg1815",
+      "DESC_TXT": "x010tg1816",
+      "PRIORITY": 90
+    },
+    {
+      "BELONGS_TO": "g000LR0009",
+      "MODIF_ID": "g040um0191",
+      "MIN_LEVEL": 13,
+      "NAME_TXT": "x010tg1815",
+      "DESC_TXT": "x010tg1816",
+      "PRIORITY": 90
+    },
+    {
+      "BELONGS_TO": "g000LR0010",
+      "MODIF_ID": "g040um0191",
+      "MIN_LEVEL": 13,
+      "NAME_TXT": "x010tg1815",
+      "DESC_TXT": "x010tg1816",
+      "PRIORITY": 90
+    },
+    {
+      "BELONGS_TO": "g000LR0011",
+      "MODIF_ID": "g040um0191",
+      "MIN_LEVEL": 13,
+      "NAME_TXT": "x010tg1815",
+      "DESC_TXT": "x010tg1816",
+      "PRIORITY": 90
+    },
+    {
+      "BELONGS_TO": "g000LR0012",
+      "MODIF_ID": "g040um0191",
+      "MIN_LEVEL": 13,
+      "NAME_TXT": "x010tg1815",
+      "DESC_TXT": "x010tg1816",
+      "PRIORITY": 90
+    },
+    {
+      "BELONGS_TO": "g000LR0016",
+      "MODIF_ID": "g040um0191",
+      "MIN_LEVEL": 13,
+      "NAME_TXT": "x010tg1815",
+      "DESC_TXT": "x010tg1816",
+      "PRIORITY": 90
+    },
+    {
+      "BELONGS_TO": "g000LR0017",
+      "MODIF_ID": "g040um0191",
+      "MIN_LEVEL": 13,
+      "NAME_TXT": "x010tg1815",
+      "DESC_TXT": "x010tg1816",
+      "PRIORITY": 90
+    },
+    {
+      "BELONGS_TO": "g000LR0018",
+      "MODIF_ID": "g040um0191",
+      "MIN_LEVEL": 13,
+      "NAME_TXT": "x010tg1815",
+      "DESC_TXT": "x010tg1816",
+      "PRIORITY": 90
+    },
+    {
+      "BELONGS_TO": "g000LR0001",
+      "MODIF_ID": "g040um0210",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x010tg1887",
+      "DESC_TXT": "x010tg1888",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0002",
+      "MODIF_ID": "g040um0210",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x010tg1887",
+      "DESC_TXT": "x010tg1888",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0003",
+      "MODIF_ID": "g040um0210",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x010tg1887",
+      "DESC_TXT": "x010tg1888",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0004",
+      "MODIF_ID": "g040um0210",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x010tg1887",
+      "DESC_TXT": "x010tg1888",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0005",
+      "MODIF_ID": "g040um0210",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x010tg1887",
+      "DESC_TXT": "x010tg1888",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0006",
+      "MODIF_ID": "g040um0210",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x010tg1887",
+      "DESC_TXT": "x010tg1888",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0007",
+      "MODIF_ID": "g040um0210",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x010tg1887",
+      "DESC_TXT": "x010tg1888",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0008",
+      "MODIF_ID": "g040um0210",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x010tg1887",
+      "DESC_TXT": "x010tg1888",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0009",
+      "MODIF_ID": "g040um0210",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x010tg1887",
+      "DESC_TXT": "x010tg1888",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0010",
+      "MODIF_ID": "g040um0210",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x010tg1887",
+      "DESC_TXT": "x010tg1888",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0011",
+      "MODIF_ID": "g040um0210",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x010tg1887",
+      "DESC_TXT": "x010tg1888",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0012",
+      "MODIF_ID": "g040um0210",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x010tg1887",
+      "DESC_TXT": "x010tg1888",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0016",
+      "MODIF_ID": "g040um0210",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x010tg1887",
+      "DESC_TXT": "x010tg1888",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0017",
+      "MODIF_ID": "g040um0210",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x010tg1887",
+      "DESC_TXT": "x010tg1888",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0018",
+      "MODIF_ID": "g040um0210",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x010tg1887",
+      "DESC_TXT": "x010tg1888",
+      "PRIORITY": 10
+    },
+    {
+      "BELONGS_TO": "g000LR0001",
+      "MODIF_ID": "g040um0174",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x010tg1777",
+      "DESC_TXT": "x010tg1778",
+      "PRIORITY": 50
+    },
+    {
+      "BELONGS_TO": "g000LR0002",
+      "MODIF_ID": "g040um0174",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x010tg1777",
+      "DESC_TXT": "x010tg1778",
+      "PRIORITY": 50
+    },
+    {
+      "BELONGS_TO": "g000LR0003",
+      "MODIF_ID": "g040um0174",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x010tg1777",
+      "DESC_TXT": "x010tg1778",
+      "PRIORITY": 50
+    },
+    {
+      "BELONGS_TO": "g000LR0004",
+      "MODIF_ID": "g040um0174",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x010tg1777",
+      "DESC_TXT": "x010tg1778",
+      "PRIORITY": 50
+    },
+    {
+      "BELONGS_TO": "g000LR0005",
+      "MODIF_ID": "g040um0174",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x010tg1777",
+      "DESC_TXT": "x010tg1778",
+      "PRIORITY": 50
+    },
+    {
+      "BELONGS_TO": "g000LR0006",
+      "MODIF_ID": "g040um0174",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x010tg1777",
+      "DESC_TXT": "x010tg1778",
+      "PRIORITY": 50
+    },
+    {
+      "BELONGS_TO": "g000LR0007",
+      "MODIF_ID": "g040um0174",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x010tg1777",
+      "DESC_TXT": "x010tg1778",
+      "PRIORITY": 50
+    },
+    {
+      "BELONGS_TO": "g000LR0008",
+      "MODIF_ID": "g040um0174",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x010tg1777",
+      "DESC_TXT": "x010tg1778",
+      "PRIORITY": 50
+    },
+    {
+      "BELONGS_TO": "g000LR0009",
+      "MODIF_ID": "g040um0174",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x010tg1777",
+      "DESC_TXT": "x010tg1778",
+      "PRIORITY": 50
+    },
+    {
+      "BELONGS_TO": "g000LR0010",
+      "MODIF_ID": "g040um0174",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x010tg1777",
+      "DESC_TXT": "x010tg1778",
+      "PRIORITY": 50
+    },
+    {
+      "BELONGS_TO": "g000LR0011",
+      "MODIF_ID": "g040um0174",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x010tg1777",
+      "DESC_TXT": "x010tg1778",
+      "PRIORITY": 50
+    },
+    {
+      "BELONGS_TO": "g000LR0012",
+      "MODIF_ID": "g040um0174",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x010tg1777",
+      "DESC_TXT": "x010tg1778",
+      "PRIORITY": 50
+    },
+    {
+      "BELONGS_TO": "g000LR0016",
+      "MODIF_ID": "g040um0174",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x010tg1777",
+      "DESC_TXT": "x010tg1778",
+      "PRIORITY": 50
+    },
+    {
+      "BELONGS_TO": "g000LR0017",
+      "MODIF_ID": "g040um0174",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x010tg1777",
+      "DESC_TXT": "x010tg1778",
+      "PRIORITY": 50
+    },
+    {
+      "BELONGS_TO": "g000LR0018",
+      "MODIF_ID": "g040um0174",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x010tg1777",
+      "DESC_TXT": "x010tg1778",
+      "PRIORITY": 50
+    },
+    {
+      "BELONGS_TO": "g000LR0001",
+      "MODIF_ID": "g040um0276",
+      "MIN_LEVEL": 10,
+      "NAME_TXT": "x012tg1041",
+      "DESC_TXT": "x012tg1042",
+      "PRIORITY": 15
+    },
+    {
+      "BELONGS_TO": "g000LR0002",
+      "MODIF_ID": "g040um0276",
+      "MIN_LEVEL": 10,
+      "NAME_TXT": "x012tg1041",
+      "DESC_TXT": "x012tg1042",
+      "PRIORITY": 15
+    },
+    {
+      "BELONGS_TO": "g000LR0003",
+      "MODIF_ID": "g040um0276",
+      "MIN_LEVEL": 10,
+      "NAME_TXT": "x012tg1041",
+      "DESC_TXT": "x012tg1042",
+      "PRIORITY": 15
+    },
+    {
+      "BELONGS_TO": "g000LR0004",
+      "MODIF_ID": "g040um0276",
+      "MIN_LEVEL": 10,
+      "NAME_TXT": "x012tg1041",
+      "DESC_TXT": "x012tg1042",
+      "PRIORITY": 15
+    },
+    {
+      "BELONGS_TO": "g000LR0005",
+      "MODIF_ID": "g040um0276",
+      "MIN_LEVEL": 10,
+      "NAME_TXT": "x012tg1041",
+      "DESC_TXT": "x012tg1042",
+      "PRIORITY": 15
+    },
+    {
+      "BELONGS_TO": "g000LR0006",
+      "MODIF_ID": "g040um0276",
+      "MIN_LEVEL": 10,
+      "NAME_TXT": "x012tg1041",
+      "DESC_TXT": "x012tg1042",
+      "PRIORITY": 15
+    },
+    {
+      "BELONGS_TO": "g000LR0007",
+      "MODIF_ID": "g040um0276",
+      "MIN_LEVEL": 10,
+      "NAME_TXT": "x012tg1041",
+      "DESC_TXT": "x012tg1042",
+      "PRIORITY": 15
+    },
+    {
+      "BELONGS_TO": "g000LR0008",
+      "MODIF_ID": "g040um0276",
+      "MIN_LEVEL": 10,
+      "NAME_TXT": "x012tg1041",
+      "DESC_TXT": "x012tg1042",
+      "PRIORITY": 15
+    },
+    {
+      "BELONGS_TO": "g000LR0009",
+      "MODIF_ID": "g040um0276",
+      "MIN_LEVEL": 10,
+      "NAME_TXT": "x012tg1041",
+      "DESC_TXT": "x012tg1042",
+      "PRIORITY": 15
+    },
+    {
+      "BELONGS_TO": "g000LR0010",
+      "MODIF_ID": "g040um0276",
+      "MIN_LEVEL": 10,
+      "NAME_TXT": "x012tg1041",
+      "DESC_TXT": "x012tg1042",
+      "PRIORITY": 15
+    },
+    {
+      "BELONGS_TO": "g000LR0011",
+      "MODIF_ID": "g040um0276",
+      "MIN_LEVEL": 10,
+      "NAME_TXT": "x012tg1041",
+      "DESC_TXT": "x012tg1042",
+      "PRIORITY": 15
+    },
+    {
+      "BELONGS_TO": "g000LR0012",
+      "MODIF_ID": "g040um0276",
+      "MIN_LEVEL": 10,
+      "NAME_TXT": "x012tg1041",
+      "DESC_TXT": "x012tg1042",
+      "PRIORITY": 15
+    },
+    {
+      "BELONGS_TO": "g000LR0016",
+      "MODIF_ID": "g040um0276",
+      "MIN_LEVEL": 10,
+      "NAME_TXT": "x012tg1041",
+      "DESC_TXT": "x012tg1042",
+      "PRIORITY": 15
+    },
+    {
+      "BELONGS_TO": "g000LR0017",
+      "MODIF_ID": "g040um0276",
+      "MIN_LEVEL": 10,
+      "NAME_TXT": "x012tg1041",
+      "DESC_TXT": "x012tg1042",
+      "PRIORITY": 15
+    },
+    {
+      "BELONGS_TO": "g000LR0018",
+      "MODIF_ID": "g040um0276",
+      "MIN_LEVEL": 10,
+      "NAME_TXT": "x012tg1041",
+      "DESC_TXT": "x012tg1042",
+      "PRIORITY": 15
+    },
+    {
+      "BELONGS_TO": "g000LR0001",
+      "MODIF_ID": "g040um0330",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x012tg1257",
+      "DESC_TXT": "x012tg1258",
+      "PRIORITY": 35
+    },
+    {
+      "BELONGS_TO": "g000LR0002",
+      "MODIF_ID": "g040um0330",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x012tg1257",
+      "DESC_TXT": "x012tg1258",
+      "PRIORITY": 35
+    },
+    {
+      "BELONGS_TO": "g000LR0003",
+      "MODIF_ID": "g040um0330",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x012tg1257",
+      "DESC_TXT": "x012tg1258",
+      "PRIORITY": 35
+    },
+    {
+      "BELONGS_TO": "g000LR0004",
+      "MODIF_ID": "g040um0330",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x012tg1257",
+      "DESC_TXT": "x012tg1258",
+      "PRIORITY": 35
+    },
+    {
+      "BELONGS_TO": "g000LR0005",
+      "MODIF_ID": "g040um0330",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x012tg1257",
+      "DESC_TXT": "x012tg1258",
+      "PRIORITY": 35
+    },
+    {
+      "BELONGS_TO": "g000LR0006",
+      "MODIF_ID": "g040um0330",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x012tg1257",
+      "DESC_TXT": "x012tg1258",
+      "PRIORITY": 35
+    },
+    {
+      "BELONGS_TO": "g000LR0007",
+      "MODIF_ID": "g040um0330",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x012tg1257",
+      "DESC_TXT": "x012tg1258",
+      "PRIORITY": 35
+    },
+    {
+      "BELONGS_TO": "g000LR0008",
+      "MODIF_ID": "g040um0330",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x012tg1257",
+      "DESC_TXT": "x012tg1258",
+      "PRIORITY": 35
+    },
+    {
+      "BELONGS_TO": "g000LR0009",
+      "MODIF_ID": "g040um0330",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x012tg1257",
+      "DESC_TXT": "x012tg1258",
+      "PRIORITY": 35
+    },
+    {
+      "BELONGS_TO": "g000LR0010",
+      "MODIF_ID": "g040um0330",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x012tg1257",
+      "DESC_TXT": "x012tg1258",
+      "PRIORITY": 35
+    },
+    {
+      "BELONGS_TO": "g000LR0011",
+      "MODIF_ID": "g040um0330",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x012tg1257",
+      "DESC_TXT": "x012tg1258",
+      "PRIORITY": 35
+    },
+    {
+      "BELONGS_TO": "g000LR0012",
+      "MODIF_ID": "g040um0330",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x012tg1257",
+      "DESC_TXT": "x012tg1258",
+      "PRIORITY": 35
+    },
+    {
+      "BELONGS_TO": "g000LR0016",
+      "MODIF_ID": "g040um0330",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x012tg1257",
+      "DESC_TXT": "x012tg1258",
+      "PRIORITY": 35
+    },
+    {
+      "BELONGS_TO": "g000LR0017",
+      "MODIF_ID": "g040um0330",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x012tg1257",
+      "DESC_TXT": "x012tg1258",
+      "PRIORITY": 35
+    },
+    {
+      "BELONGS_TO": "g000LR0018",
+      "MODIF_ID": "g040um0330",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x012tg1257",
+      "DESC_TXT": "x012tg1258",
+      "PRIORITY": 35
+    },
+    {
+      "BELONGS_TO": "g000LR0016",
+      "MODIF_ID": "g040um0390",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x012tg1398",
+      "DESC_TXT": "x012tg1399",
+      "PRIORITY": 99,
+      "LEADER_CAT": "Rod"
+    },
+    {
+      "BELONGS_TO": "g000LR0017",
+      "MODIF_ID": "g040um0390",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x012tg1398",
+      "DESC_TXT": "x012tg1399",
+      "PRIORITY": 99,
+      "LEADER_CAT": "Rod"
+    },
+    {
+      "BELONGS_TO": "g000LR0018",
+      "MODIF_ID": "g040um0390",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x012tg1398",
+      "DESC_TXT": "x012tg1399",
+      "PRIORITY": 99,
+      "LEADER_CAT": "Rod"
+    },
+    {
+      "BELONGS_TO": "g000LR0010",
+      "MODIF_ID": "g040um0389",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x012tg1406",
+      "DESC_TXT": "x012tg1407",
+      "PRIORITY": 99,
+      "LEADER_CAT": "Rod"
+    },
+    {
+      "BELONGS_TO": "g000LR0011",
+      "MODIF_ID": "g040um0389",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x012tg1406",
+      "DESC_TXT": "x012tg1407",
+      "PRIORITY": 99,
+      "LEADER_CAT": "Rod"
+    },
+    {
+      "BELONGS_TO": "g000LR0012",
+      "MODIF_ID": "g040um0389",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x012tg1406",
+      "DESC_TXT": "x012tg1407",
+      "PRIORITY": 99,
+      "LEADER_CAT": "Rod"
+    },
+    {
+      "BELONGS_TO": "g000LR0001",
+      "MODIF_ID": "g040um0386",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x012tg1402",
+      "DESC_TXT": "x012tg1403",
+      "PRIORITY": 99,
+      "LEADER_CAT": "Rod"
+    },
+    {
+      "BELONGS_TO": "g000LR0002",
+      "MODIF_ID": "g040um0386",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x012tg1402",
+      "DESC_TXT": "x012tg1403",
+      "PRIORITY": 99,
+      "LEADER_CAT": "Rod"
+    },
+    {
+      "BELONGS_TO": "g000LR0003",
+      "MODIF_ID": "g040um0386",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x012tg1402",
+      "DESC_TXT": "x012tg1403",
+      "PRIORITY": 99,
+      "LEADER_CAT": "Rod"
+    },
+    {
+      "BELONGS_TO": "g000LR0004",
+      "MODIF_ID": "g040um0387",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x012tg1404",
+      "DESC_TXT": "x012tg1405",
+      "PRIORITY": 99,
+      "LEADER_CAT": "Rod"
+    },
+    {
+      "BELONGS_TO": "g000LR0005",
+      "MODIF_ID": "g040um0387",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x012tg1404",
+      "DESC_TXT": "x012tg1405",
+      "PRIORITY": 99,
+      "LEADER_CAT": "Rod"
+    },
+    {
+      "BELONGS_TO": "g000LR0006",
+      "MODIF_ID": "g040um0387",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x012tg1404",
+      "DESC_TXT": "x012tg1405",
+      "PRIORITY": 99,
+      "LEADER_CAT": "Rod"
+    },
+    {
+      "BELONGS_TO": "g000LR0001",
+      "MODIF_ID": "g040um0393",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x012tg1410",
+      "DESC_TXT": "x012tg1411",
+      "PRIORITY": 20,
+      "LEADER_CAT": "Rod"
+    },
+    {
+      "BELONGS_TO": "g000LR0002",
+      "MODIF_ID": "g040um0393",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x012tg1410",
+      "DESC_TXT": "x012tg1411",
+      "PRIORITY": 20,
+      "LEADER_CAT": "Rod"
+    },
+    {
+      "BELONGS_TO": "g000LR0003",
+      "MODIF_ID": "g040um0393",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x012tg1410",
+      "DESC_TXT": "x012tg1411",
+      "PRIORITY": 20,
+      "LEADER_CAT": "Rod"
+    },
+    {
+      "BELONGS_TO": "g000LR0004",
+      "MODIF_ID": "g040um0393",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x012tg1410",
+      "DESC_TXT": "x012tg1411",
+      "PRIORITY": 20,
+      "LEADER_CAT": "Rod"
+    },
+    {
+      "BELONGS_TO": "g000LR0005",
+      "MODIF_ID": "g040um0393",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x012tg1410",
+      "DESC_TXT": "x012tg1411",
+      "PRIORITY": 20,
+      "LEADER_CAT": "Rod"
+    },
+    {
+      "BELONGS_TO": "g000LR0006",
+      "MODIF_ID": "g040um0393",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x012tg1410",
+      "DESC_TXT": "x012tg1411",
+      "PRIORITY": 20,
+      "LEADER_CAT": "Rod"
+    },
+    {
+      "BELONGS_TO": "g000LR0007",
+      "MODIF_ID": "g040um0393",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x012tg1410",
+      "DESC_TXT": "x012tg1411",
+      "PRIORITY": 20,
+      "LEADER_CAT": "Rod"
+    },
+    {
+      "BELONGS_TO": "g000LR0008",
+      "MODIF_ID": "g040um0393",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x012tg1410",
+      "DESC_TXT": "x012tg1411",
+      "PRIORITY": 20,
+      "LEADER_CAT": "Rod"
+    },
+    {
+      "BELONGS_TO": "g000LR0009",
+      "MODIF_ID": "g040um0393",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x012tg1410",
+      "DESC_TXT": "x012tg1411",
+      "PRIORITY": 20,
+      "LEADER_CAT": "Rod"
+    },
+    {
+      "BELONGS_TO": "g000LR0010",
+      "MODIF_ID": "g040um0393",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x012tg1410",
+      "DESC_TXT": "x012tg1411",
+      "PRIORITY": 20,
+      "LEADER_CAT": "Rod"
+    },
+    {
+      "BELONGS_TO": "g000LR0011",
+      "MODIF_ID": "g040um0393",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x012tg1410",
+      "DESC_TXT": "x012tg1411",
+      "PRIORITY": 20,
+      "LEADER_CAT": "Rod"
+    },
+    {
+      "BELONGS_TO": "g000LR0012",
+      "MODIF_ID": "g040um0393",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x012tg1410",
+      "DESC_TXT": "x012tg1411",
+      "PRIORITY": 20,
+      "LEADER_CAT": "Rod"
+    },
+    {
+      "BELONGS_TO": "g000LR0016",
+      "MODIF_ID": "g040um0393",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x012tg1410",
+      "DESC_TXT": "x012tg1411",
+      "PRIORITY": 20,
+      "LEADER_CAT": "Rod"
+    },
+    {
+      "BELONGS_TO": "g000LR0017",
+      "MODIF_ID": "g040um0393",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x012tg1410",
+      "DESC_TXT": "x012tg1411",
+      "PRIORITY": 20,
+      "LEADER_CAT": "Rod"
+    },
+    {
+      "BELONGS_TO": "g000LR0018",
+      "MODIF_ID": "g040um0393",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x012tg1410",
+      "DESC_TXT": "x012tg1411",
+      "PRIORITY": 20,
+      "LEADER_CAT": "Rod"
+    },
+    {
+      "BELONGS_TO": "g000LR0001",
+      "MODIF_ID": "g040um0391",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x012tg1408",
+      "DESC_TXT": "x012tg1409",
+      "PRIORITY": 40,
+      "LEADER_CAT": "Rod"
+    },
+    {
+      "BELONGS_TO": "g000LR0002",
+      "MODIF_ID": "g040um0391",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x012tg1408",
+      "DESC_TXT": "x012tg1409",
+      "PRIORITY": 40,
+      "LEADER_CAT": "Rod"
+    },
+    {
+      "BELONGS_TO": "g000LR0003",
+      "MODIF_ID": "g040um0391",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x012tg1408",
+      "DESC_TXT": "x012tg1409",
+      "PRIORITY": 40,
+      "LEADER_CAT": "Rod"
+    },
+    {
+      "BELONGS_TO": "g000LR0004",
+      "MODIF_ID": "g040um0391",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x012tg1408",
+      "DESC_TXT": "x012tg1409",
+      "PRIORITY": 40,
+      "LEADER_CAT": "Rod"
+    },
+    {
+      "BELONGS_TO": "g000LR0005",
+      "MODIF_ID": "g040um0391",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x012tg1408",
+      "DESC_TXT": "x012tg1409",
+      "PRIORITY": 40,
+      "LEADER_CAT": "Rod"
+    },
+    {
+      "BELONGS_TO": "g000LR0006",
+      "MODIF_ID": "g040um0391",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x012tg1408",
+      "DESC_TXT": "x012tg1409",
+      "PRIORITY": 40,
+      "LEADER_CAT": "Rod"
+    },
+    {
+      "BELONGS_TO": "g000LR0007",
+      "MODIF_ID": "g040um0391",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x012tg1408",
+      "DESC_TXT": "x012tg1409",
+      "PRIORITY": 40,
+      "LEADER_CAT": "Rod"
+    },
+    {
+      "BELONGS_TO": "g000LR0008",
+      "MODIF_ID": "g040um0391",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x012tg1408",
+      "DESC_TXT": "x012tg1409",
+      "PRIORITY": 40,
+      "LEADER_CAT": "Rod"
+    },
+    {
+      "BELONGS_TO": "g000LR0009",
+      "MODIF_ID": "g040um0391",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x012tg1408",
+      "DESC_TXT": "x012tg1409",
+      "PRIORITY": 40,
+      "LEADER_CAT": "Rod"
+    },
+    {
+      "BELONGS_TO": "g000LR0010",
+      "MODIF_ID": "g040um0391",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x012tg1408",
+      "DESC_TXT": "x012tg1409",
+      "PRIORITY": 40,
+      "LEADER_CAT": "Rod"
+    },
+    {
+      "BELONGS_TO": "g000LR0011",
+      "MODIF_ID": "g040um0391",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x012tg1408",
+      "DESC_TXT": "x012tg1409",
+      "PRIORITY": 40,
+      "LEADER_CAT": "Rod"
+    },
+    {
+      "BELONGS_TO": "g000LR0012",
+      "MODIF_ID": "g040um0391",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x012tg1408",
+      "DESC_TXT": "x012tg1409",
+      "PRIORITY": 40,
+      "LEADER_CAT": "Rod"
+    },
+    {
+      "BELONGS_TO": "g000LR0016",
+      "MODIF_ID": "g040um0391",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x012tg1408",
+      "DESC_TXT": "x012tg1409",
+      "PRIORITY": 40,
+      "LEADER_CAT": "Rod"
+    },
+    {
+      "BELONGS_TO": "g000LR0017",
+      "MODIF_ID": "g040um0391",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x012tg1408",
+      "DESC_TXT": "x012tg1409",
+      "PRIORITY": 40,
+      "LEADER_CAT": "Rod"
+    },
+    {
+      "BELONGS_TO": "g000LR0018",
+      "MODIF_ID": "g040um0391",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x012tg1408",
+      "DESC_TXT": "x012tg1409",
+      "PRIORITY": 40,
+      "LEADER_CAT": "Rod"
+    },
+    {
+      "BELONGS_TO": "g000LR0001",
+      "MODIF_ID": "g040um0403",
+      "MIN_LEVEL": 7,
+      "NAME_TXT": "x012tg1510",
+      "DESC_TXT": "x012tg1511",
+      "PRIORITY": 30
+    },
+    {
+      "BELONGS_TO": "g000LR0002",
+      "MODIF_ID": "g040um0403",
+      "MIN_LEVEL": 7,
+      "NAME_TXT": "x012tg1510",
+      "DESC_TXT": "x012tg1511",
+      "PRIORITY": 30
+    },
+    {
+      "BELONGS_TO": "g000LR0003",
+      "MODIF_ID": "g040um0403",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x012tg1510",
+      "DESC_TXT": "x012tg1511",
+      "PRIORITY": 30
+    },
+    {
+      "BELONGS_TO": "g000LR0004",
+      "MODIF_ID": "g040um0403",
+      "MIN_LEVEL": 7,
+      "NAME_TXT": "x012tg1510",
+      "DESC_TXT": "x012tg1511",
+      "PRIORITY": 30
+    },
+    {
+      "BELONGS_TO": "g000LR0005",
+      "MODIF_ID": "g040um0403",
+      "MIN_LEVEL": 7,
+      "NAME_TXT": "x012tg1510",
+      "DESC_TXT": "x012tg1511",
+      "PRIORITY": 30
+    },
+    {
+      "BELONGS_TO": "g000LR0006",
+      "MODIF_ID": "g040um0403",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x012tg1510",
+      "DESC_TXT": "x012tg1511",
+      "PRIORITY": 30
+    },
+    {
+      "BELONGS_TO": "g000LR0007",
+      "MODIF_ID": "g040um0403",
+      "MIN_LEVEL": 7,
+      "NAME_TXT": "x012tg1510",
+      "DESC_TXT": "x012tg1511",
+      "PRIORITY": 30
+    },
+    {
+      "BELONGS_TO": "g000LR0008",
+      "MODIF_ID": "g040um0403",
+      "MIN_LEVEL": 7,
+      "NAME_TXT": "x012tg1510",
+      "DESC_TXT": "x012tg1511",
+      "PRIORITY": 30
+    },
+    {
+      "BELONGS_TO": "g000LR0009",
+      "MODIF_ID": "g040um0403",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x012tg1510",
+      "DESC_TXT": "x012tg1511",
+      "PRIORITY": 30
+    },
+    {
+      "BELONGS_TO": "g000LR0010",
+      "MODIF_ID": "g040um0403",
+      "MIN_LEVEL": 7,
+      "NAME_TXT": "x012tg1510",
+      "DESC_TXT": "x012tg1511",
+      "PRIORITY": 30
+    },
+    {
+      "BELONGS_TO": "g000LR0011",
+      "MODIF_ID": "g040um0403",
+      "MIN_LEVEL": 7,
+      "NAME_TXT": "x012tg1510",
+      "DESC_TXT": "x012tg1511",
+      "PRIORITY": 30
+    },
+    {
+      "BELONGS_TO": "g000LR0012",
+      "MODIF_ID": "g040um0403",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x012tg1510",
+      "DESC_TXT": "x012tg1511",
+      "PRIORITY": 30
+    },
+    {
+      "BELONGS_TO": "g000LR0016",
+      "MODIF_ID": "g040um0403",
+      "MIN_LEVEL": 7,
+      "NAME_TXT": "x012tg1510",
+      "DESC_TXT": "x012tg1511",
+      "PRIORITY": 30
+    },
+    {
+      "BELONGS_TO": "g000LR0017",
+      "MODIF_ID": "g040um0403",
+      "MIN_LEVEL": 7,
+      "NAME_TXT": "x012tg1510",
+      "DESC_TXT": "x012tg1511",
+      "PRIORITY": 30
+    },
+    {
+      "BELONGS_TO": "g000LR0018",
+      "MODIF_ID": "g040um0403",
+      "MIN_LEVEL": 5,
+      "NAME_TXT": "x012tg1510",
+      "DESC_TXT": "x012tg1511",
+      "PRIORITY": 30
+    },
+    {
+      "BELONGS_TO": "g000LR0001",
+      "MODIF_ID": "g040um0428",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x012tg1621",
+      "DESC_TXT": "x012tg1622",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0002",
+      "MODIF_ID": "g040um0428",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x012tg1621",
+      "DESC_TXT": "x012tg1622",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0003",
+      "MODIF_ID": "g040um0428",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x012tg1621",
+      "DESC_TXT": "x012tg1622",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0004",
+      "MODIF_ID": "g040um0428",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x012tg1621",
+      "DESC_TXT": "x012tg1622",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0005",
+      "MODIF_ID": "g040um0428",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x012tg1621",
+      "DESC_TXT": "x012tg1622",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0006",
+      "MODIF_ID": "g040um0428",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x012tg1621",
+      "DESC_TXT": "x012tg1622",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0007",
+      "MODIF_ID": "g040um0428",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x012tg1621",
+      "DESC_TXT": "x012tg1622",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0008",
+      "MODIF_ID": "g040um0428",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x012tg1621",
+      "DESC_TXT": "x012tg1622",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0009",
+      "MODIF_ID": "g040um0428",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x012tg1621",
+      "DESC_TXT": "x012tg1622",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0010",
+      "MODIF_ID": "g040um0428",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x012tg1621",
+      "DESC_TXT": "x012tg1622",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0011",
+      "MODIF_ID": "g040um0428",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x012tg1621",
+      "DESC_TXT": "x012tg1622",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0012",
+      "MODIF_ID": "g040um0428",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x012tg1621",
+      "DESC_TXT": "x012tg1622",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0016",
+      "MODIF_ID": "g040um0428",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x012tg1621",
+      "DESC_TXT": "x012tg1622",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0017",
+      "MODIF_ID": "g040um0428",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x012tg1621",
+      "DESC_TXT": "x012tg1622",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0018",
+      "MODIF_ID": "g040um0428",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x012tg1621",
+      "DESC_TXT": "x012tg1622",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0001",
+      "MODIF_ID": "g000um4201",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x012tg1753",
+      "DESC_TXT": "x012tg1756",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0002",
+      "MODIF_ID": "g000um4201",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x012tg1753",
+      "DESC_TXT": "x012tg1756",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0003",
+      "MODIF_ID": "g000um4201",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x012tg1753",
+      "DESC_TXT": "x012tg1756",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0004",
+      "MODIF_ID": "g000um4201",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x012tg1753",
+      "DESC_TXT": "x012tg1756",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0005",
+      "MODIF_ID": "g000um4201",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x012tg1753",
+      "DESC_TXT": "x012tg1756",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0006",
+      "MODIF_ID": "g000um4201",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x012tg1753",
+      "DESC_TXT": "x012tg1756",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0007",
+      "MODIF_ID": "g000um4201",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x012tg1753",
+      "DESC_TXT": "x012tg1756",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0008",
+      "MODIF_ID": "g000um4201",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x012tg1753",
+      "DESC_TXT": "x012tg1756",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0009",
+      "MODIF_ID": "g000um4201",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x012tg1753",
+      "DESC_TXT": "x012tg1756",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0010",
+      "MODIF_ID": "g000um4201",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x012tg1753",
+      "DESC_TXT": "x012tg1756",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0011",
+      "MODIF_ID": "g000um4201",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x012tg1753",
+      "DESC_TXT": "x012tg1756",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0012",
+      "MODIF_ID": "g000um4201",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x012tg1753",
+      "DESC_TXT": "x012tg1756",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0016",
+      "MODIF_ID": "g000um4201",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x012tg1753",
+      "DESC_TXT": "x012tg1756",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0017",
+      "MODIF_ID": "g000um4201",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x012tg1753",
+      "DESC_TXT": "x012tg1756",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0018",
+      "MODIF_ID": "g000um4201",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x012tg1753",
+      "DESC_TXT": "x012tg1756",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0001",
+      "MODIF_ID": "g000um4202",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x012tg1754",
+      "DESC_TXT": "x012tg1757",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0002",
+      "MODIF_ID": "g000um4202",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x012tg1754",
+      "DESC_TXT": "x012tg1757",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0003",
+      "MODIF_ID": "g000um4202",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x012tg1754",
+      "DESC_TXT": "x012tg1757",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0004",
+      "MODIF_ID": "g000um4202",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x012tg1754",
+      "DESC_TXT": "x012tg1757",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0005",
+      "MODIF_ID": "g000um4202",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x012tg1754",
+      "DESC_TXT": "x012tg1757",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0006",
+      "MODIF_ID": "g000um4202",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x012tg1754",
+      "DESC_TXT": "x012tg1757",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0007",
+      "MODIF_ID": "g000um4202",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x012tg1754",
+      "DESC_TXT": "x012tg1757",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0008",
+      "MODIF_ID": "g000um4202",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x012tg1754",
+      "DESC_TXT": "x012tg1757",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0009",
+      "MODIF_ID": "g000um4202",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x012tg1754",
+      "DESC_TXT": "x012tg1757",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0010",
+      "MODIF_ID": "g000um4202",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x012tg1754",
+      "DESC_TXT": "x012tg1757",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0011",
+      "MODIF_ID": "g000um4202",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x012tg1754",
+      "DESC_TXT": "x012tg1757",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0012",
+      "MODIF_ID": "g000um4202",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x012tg1754",
+      "DESC_TXT": "x012tg1757",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0016",
+      "MODIF_ID": "g000um4202",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x012tg1754",
+      "DESC_TXT": "x012tg1757",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0017",
+      "MODIF_ID": "g000um4202",
+      "MIN_LEVEL": 4,
+      "NAME_TXT": "x012tg1754",
+      "DESC_TXT": "x012tg1757",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0018",
+      "MODIF_ID": "g000um4202",
+      "MIN_LEVEL": 2,
+      "NAME_TXT": "x012tg1754",
+      "DESC_TXT": "x012tg1757",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0001",
+      "MODIF_ID": "g000um4203",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x012tg1755",
+      "DESC_TXT": "x012tg1758",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0002",
+      "MODIF_ID": "g000um4203",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x012tg1755",
+      "DESC_TXT": "x012tg1758",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0003",
+      "MODIF_ID": "g000um4203",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x012tg1755",
+      "DESC_TXT": "x012tg1758",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0004",
+      "MODIF_ID": "g000um4203",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x012tg1755",
+      "DESC_TXT": "x012tg1758",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0005",
+      "MODIF_ID": "g000um4203",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x012tg1755",
+      "DESC_TXT": "x012tg1758",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0006",
+      "MODIF_ID": "g000um4203",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x012tg1755",
+      "DESC_TXT": "x012tg1758",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0007",
+      "MODIF_ID": "g000um4203",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x012tg1755",
+      "DESC_TXT": "x012tg1758",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0008",
+      "MODIF_ID": "g000um4203",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x012tg1755",
+      "DESC_TXT": "x012tg1758",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0009",
+      "MODIF_ID": "g000um4203",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x012tg1755",
+      "DESC_TXT": "x012tg1758",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0010",
+      "MODIF_ID": "g000um4203",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x012tg1755",
+      "DESC_TXT": "x012tg1758",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0011",
+      "MODIF_ID": "g000um4203",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x012tg1755",
+      "DESC_TXT": "x012tg1758",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0012",
+      "MODIF_ID": "g000um4203",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x012tg1755",
+      "DESC_TXT": "x012tg1758",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0016",
+      "MODIF_ID": "g000um4203",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x012tg1755",
+      "DESC_TXT": "x012tg1758",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0017",
+      "MODIF_ID": "g000um4203",
+      "MIN_LEVEL": 6,
+      "NAME_TXT": "x012tg1755",
+      "DESC_TXT": "x012tg1758",
+      "PRIORITY": 20
+    },
+    {
+      "BELONGS_TO": "g000LR0018",
+      "MODIF_ID": "g000um4203",
+      "MIN_LEVEL": 3,
+      "NAME_TXT": "x012tg1755",
+      "DESC_TXT": "x012tg1758",
+      "PRIORITY": 20
+    }
+  ]
+}

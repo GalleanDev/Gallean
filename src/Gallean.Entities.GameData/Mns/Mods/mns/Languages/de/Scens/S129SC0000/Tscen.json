@@ -1,0 +1,2840 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129PL0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Neutrale",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129PL0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Keine Volksbeschreibung",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129PL0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Witeric",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129PL0001",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Als oberster der Zwergenfürsten ist er für seine Stärke im Kampf und seine Tapferkeit angesichts schlechter Chancen bekannt. Einst kämpfte er sieben Tage und Nächte gegen den mächtigen Roten Drachen ARFURUZON, um ihn schließlich zu besiegen.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129PL0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zagamon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129PL0002",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Jedes Kind erschaudert bei der Erwähnung dieses Namens. Dieser Höllenfürst ist für seinen Blutdurst bekannt, und es heißt, er hätte einmal 1000 Sklaven bei einem Bankett verschlungen, das Bethrezen nach einem Sieg über das Königreich des Lichts gab.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129PL0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ophaal",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129PL0003",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Zur Lebzeiten galt sie als mächtigste aller Adepten der Schwarzen Künste, bis sie von Inquisitor Vorgel erschlagen wurde. Nun wurde sie als Untote wieder belebt und beabsichtigt, jeden einzelnen Sterblichen ihem Willen zu unterwerfen.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Tag 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Königin Yataa'Halli \r\n\"Zwergenfreunde! Ich verkünde voller Stolz, obwohl die Nächte lang waren und wir die letzte Zeit in Angst und schrecken lebten, das die Gefahr - die vom Wyrm Nhiddog ausging gebannt wurde. Die großen Berge erzitterten vor seiner...",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Königin Yataa'Halli \r\n\"Macht aber so standhaft wie die Berge, waren wir es auch. Dieses Ereignis soll noch lange in Erinnerung bleiben. Dieser Tag des Sieges wird in ganz Nevendaar verkündet. Alle Clan's müssen informiert werden - der Wyrm ist gefallen!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wissenshüter Flinthide \r\n\"Endlich! Wotan hat uns den Frieden gebracht! Seine Walküren kämpften am Himmel und brachten die Feindseligen Kräfte zum Schweigen, die unser Reich bedroht hatten!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wissenshüter Flinthide \r\n\"Alle Zwölf Wissenshüter müssen sich versammeln. Das ist eins der größten Spektakel unserer Geschichte! Generationen von Zwergen werden staunen und die Geschichten des Ragnarok weitererzählen!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wissenshüter Flinthide  \r\n\"Dennoch sind wir nicht vollzählig und es fehlen welche. Wir müssen nach Fort Ironhill und dort den Wissenshüter aufsuchen, denn er ist der Oberste in unserem Orden. Sein Aufenthalt liegt südlich von hier!\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Undead Attack 1A",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Undead Attack 1B",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Altehrwürdiger Krieger \r\n\"Zwergen! Bereitet euch vor! Bestien nähern sich!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Virimos \r\n\"Ahhhh ... Zwerge! Von dir wird man nur halb so Satt, da wären Menschen mir lieber... Ich hoffe es gibt noch mehr von dir in der Nähe... so das es sich auch lohnt.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wolf von Wotan\r\n\"Sorgt Euch nicht, fromme Zwergen, Wotan wird Euch beschützen.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Undead Attack 1C",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wächter des Königs \r\n\"Ich traue meinen Augen nicht! Die Geister von Wotan sind unter uns! Warum seid ihr zu uns gekommen?\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wolf von Wotan\r\n\"Unser Gott schickt uns mit einer Botschaft zu Euch... nimm das mein Freund! Lies es gut! Alles ist entschieden worden. Wotan wird seinen Leuten erscheinen, wenn Ihr dem Text folgt.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wissenshüter \r\n\"Die Schriftrolle spricht von einem Ritual! Ich muss dieses Ereignis mit den anderen Wissenshüter besprechen...\"",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Spawn dragons 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Spawn dragons 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Spawn dragons 3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Win Fort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Zwerg \r\n\"Da ist es - Fort Ironhill! Ich war mir sicher, dass seine Fundamente der bebenden Erde des Ragnarok standhalten würden. Verdammt gute Zwergenarbeit.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Runenmeister \r\n\"Wache! Es ist sicher. Ihr könnt das Tor Aufmachen. Der Dämon wurde getötet!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Orfol Ironhill \r\n\"Wir konnten unsere Festung seit Tagen nicht verlassen! Dieser Vulkan scheint ein Portal zu Bethrezen's Reich zu sein! Wir besiegten die kleineren Dämonen, die aus der Lava hervorkrochen, aber der Gargoyle war einfach zu stark.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Altehrwürdiger Krieger  \r\n\"Das Tor muss verschlossen bleiben! Der Wissenshüter von Ironhill hat Bethrezen einmal in einem Berggefängnis mit einem Runenstein versiegelt... Der Wissenshüter hat das Wissen wie man mit diesen Kreaturen umgeht!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Orfil Ironhill \r\n\"Der Wissenshüter von Ironhill ist gestorben. Die Verletzungen, die er während der großen Erdbeben erlitten hatte, haben ihm das Leben genommen!\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Altehrwürdiger Krieger \r\n\"Nein! Wir bedauern Euren Verlust! Er war ein großer Zwerg. Wir werden den Wissenshüter Sevendusk holen. Er muss die Aufgabe von dem Wissenshüter von Ironhill erfüllen. Den Dämonen muss Einhalt geboten werden.\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wissenshüter Flinthide\r\n\"Dann müssen wir schon Nachfolger für Wissenshüter Thunderhammer, Wissenshüter Darkstone und Wissenshüter von Ironhill finden - aber wer soll sie ersetzen?\"",
+      "SEQ_NUM": 8
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Spawn spiders 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Spawn spiders 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Spawn sea monster",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Loremaster monologue",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Krieger \r\n\"Wotan möchte mit uns sprechen!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Erzdruidin \r\n\"Ja. Das letzte Mal, dass solch eine Segnung versucht wurde, war lange vor dem Ersten Großen Krieg...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Erzdruidin \r\n\"Die Idee verursachte große Kontroversen. Denn die Wissenshüter, die den Gott anbeten wollten, waren gegen die ursprünglichen Gebote der Ordnung.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "\"Und wie ist Wotan's Botschaft an diesem Tage?\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Erzdruidin \r\n\"Der Ritus fand nicht statt! Es war unmöglich ohne all die Wissenshüter. Der heilige Kreis konnte nicht vervollständigt werden. Und auch dann kamen die großen Kriege...\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Own Grellarsk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Armbrustschütze \r\n\"Die Beben waren in dieser Stadt gewaltig. Die Wände bröckeln schon von der geringsten Berührung.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Own Frakket",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV000f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Novize \r\n\"Die Grünhäute konnten die Bedeutung dieser Schriftrolle nicht begreifen. Was für ein Glück für uns!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Tag 7",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0011",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Zwergenchampion \r\n\"Wagt Euch nicht zu weit nach Süden, denn die graue Geißel der Untoten ist wieder da. Die Diener von Mortis kommen schon viel zu nah' an unsere Grenzen!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0011",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Zwerg \r\n\"Achtet auf uns! Es warten seltsame Kreaturen auf uns! Die Netze der Riesenspinnen erstrecken sich über ganze Berge.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0011",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Novize \r\n\"Und schreckliche Drachen hauchen dem Land, den Tod ein und töten alles Ihnen in die Quere kommt!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Spawn sea monster 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Own Sevendusk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Novize  \r\n\"Habt Dank für Eure Zwergen Gastfreundschaft, Clan Sevendusk!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0017",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Own Vaingold",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Own Granthead Castle",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Akoluth \r\n\"Graf Crowley wird sich durchsetzen, denn so ist es vorhergesehen worden. Die Inquisition wird das Imperium säubern und dann werden die Zwerge von allem Ketzerischen übel befreit werden.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Own Aphode",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0019",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Barbar\r\n\"Hah! Unsere Brüder in Allengarbe wurden vor dir und deiner Brut gewarnt...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV001a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Own Cloverhorn",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Novize \r\n\"Im Süden sind die Untoten. Im Osten die Legionen der Verdammten. Dank den Ältesten, dass unser Weg zwischen diesen beiden Gefahren liegt!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV001b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Own Drawgorde",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV001b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Druidin \r\n\"Der Wissenshüter hat uns beauftragt den Wissenshüter von Ironhill zu finde und wir müssen ihn finden. Das ist unsere Aufgabe!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV001c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Arthurians subquest",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV001c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Titan \r\n\"Tag für Tag tauchen mehr dieser Drachen auf. Haben die nicht Euer Land erreicht?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV001c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Novice \r\n\"Nein, wir sind in unseren Ländern noch keine begegnet ... woher kommen die?\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV001c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Titan \r\n\"Wir erkennen sie als ein Schatten am Horizont des südlichen Himmels. Wir suchen nach ihren Höhlen, aber sie bleiben stets im verborgenen...\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV001c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Novize \r\n\"Habt Dank für die Warnung. Wir werden aufpassen, besonders wenn wir uns nach Süden bewegen. Habt einen Schönen Tag!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV001d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Spider Mountains",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV001d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Altehrwürdiger Krieger \r\n\"Oh mann! Das sind also die Spinnen Nester in den Bergen. Mein Vater hat mir in meiner Jugend Geschichten über diese Gebiete erzählt. Hier gibt es Spinnen, die so groß wie Drachen sind!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV001f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Arthurians sub fullfill",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV001f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Titan \r\n\"Meine Späher erzählten mir, dass ihr diese Länder von dem Biest befreit habt! Es hat oft unsere Dörfer nach Essen durchsucht. Wir haben nicht mehr viel übrig um Euch was zu geben, aber wir danken Euch für Eure Tapferkeit!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV001f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Titan \r\n\"Ich sehe, dass einige Eurer Männer verwundet wurden. Hier - Bitte, nimmt wenigstens diesen Balsam an Euch...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0020",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Dragons lair",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0020",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Zwerg \r\n\"Das muss das Nest des Drachen sein! Schnell, lass uns die Grube verschließen. Wir werden dafür sorgen, dass kein Tier jemals wieder hier wohnen wird!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0020",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Altehrwürdiger Krieger \r\n\"Warte! Wir sollten uns zuerst umschauen! Ich sagte, hör auf zu graben - Dummkopf!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0020",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Zwerg \r\n\"Bei Wotans Bart! Halte uns nicht auf. Ich hatte immer gedacht, dass der Schatz des Drachen eine Geschichte für Welpen ist!\"",
+      "SEQ_NUM": 9
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0021",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Dwarf Cloudkeeper",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0021",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Deskin Wolkenhüter \r\n\"Königin Yataa'Halli! Ich habe schlechte Neuigkeiten! Katastrophe - Erdbeben, Überschwemmungen, Feuer...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0021",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Königin Yataa'Halli \r\n\"Fürchtet Euch nicht, lieber Deskin! Die Gefahr geht vorüber... sicherlich, das Ragnarok hat Nevendaar ergriffen, aber Wotan hat die Ordnung im Himmel bewahrt.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0021",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Königin Yataa'Halli  \r\n\"Ich habe Männer in dein Gebiet geschickt, um beim Wiederaufbau zu helfen...\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0021",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Deskin Wolkenhüter \r\n\"Vielen Dank, Königin Yataa'Halli! Als Ihr noch eine Prinzessin in unserem Clan wart, wussten wir, dass Eure Weisheit  zu einer guten Herrscherin machen würde. Ihr erfüllt uns mit Stolz. Es grüßen Euch alle vom Clan Wolkenhüter!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129SI0000",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Wagronk's Laden",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129SI0000",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Für die mutigen Zwerge von Königin Yataa'Halli. Kommt rein. Ich bin geehrt!",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0022",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Dwarf Darkstone",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0022",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Gorvus Darkstone \r\n\"Ich kommen von sehr weit.. um zu berichten.. meine Königin...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0022",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Königin Yataa'Halli \r\n\"Ruhig Bitte! Sag mir... wie ergeht es dem Clan Darkstone nach dem Krieg?\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0022",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Gorvus Darkstone \r\n\"Es sind sehr viele verletzt. Die Schnee Lawinen sind auf die Dächer unserer Stadt gefallen.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0022",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Gorvus Darkstone \r\n\"Bei all der Katastrophe wurde der Wissenshüter von Darkstone schwer verletzt. Einige tage blieb er in dieser Welt bis er verstarb. Doch nun sitzt er am Tisch mit Wotan.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0022",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Königin Yataa'Halli \r\n\"Möge seine Seele Ruhm und Ehre finden. Der Tod eines älteren Wissenshüter ist ein tragischer Verlust für unser Volk. Fürchte dich nicht, wir werden sofort Hilfe in Eure Städte schicken.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129SI0001",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Bandour's Laden",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129SI0001",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Wotan gibt dem Ehrenhaften Berg Volk Mut. Der Wyrm wurde besiegt!",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0023",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Dwarf Flinthide",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0023",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ferroc Flinthide \r\n\"Königin Yataa'Halli! Was geht in dieser Welt vor? Erdbeben haben den westlichen Teil unserer Stadt Zerstört.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0023",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Königin Yataa'Halli \r\n\"Ragnarok, der Krieg der Götter, brachte unnatürliche Ereignisse in unsere Welt. Doch als alles hoffnungslos erschien, kämpfte der große Wotan in seinem Reich um unsere Sicherheit und errang den Sieg!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0023",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ferroc Flinthide \r\n\"Aber Königin, das böse treibt sich diesen Ländern rum! Ich habe Mortis Untoten Armeen im Süden gesehen. Auch sie haben  den Ragnarok überlebt!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0023",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Königin Yataa'Halli \r\n\"Ja, im sterblichen Reich haben wir noch Probleme. Wotan kann dieser Schlachten nicht für uns kämpfen! Das sind einfach Prüfungen die wir bestehen müssen. Ich bin zuversichtlich, dass der Clan Flinthide legendär sein wird!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129SI0002",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Zollian's Lager",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129SI0002",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Kommt herein, ich werde aus Euren zarten Soldaten tapfere Krieger machen.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0024",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Dwarf Fogfell",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0024",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Maurus Fogfell \r\n\"Zwergenbrüder, ich komme zu Euch...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0024",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wissenshüter Flinthide \r\n\"Maurus, alter Freund! Wir haben einen Boten zu Euren Clan geschickt! Die Zeiten sind hart aber wir hoffen, dass das auffinden unserer Ältesten helfen wird, Frieden nach Ragnarok zu schaffen.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0024",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Maurus Fogfell \r\n\"Wie können wir Frieden finden, wenn der Ragnarok diese Welt des Bösen nicht gereinigt hat?\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0024",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Maurus Fogfell \r\n\"Und - Adlige des Imperiums erweitern ihre Grenzen. Sie erkennen die Verträge nicht an, die unsere Königin und der verstorbene König Demosthene geschaffen hatten... Haben wir denn keine Verbündete mehr in dieser Welt?\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0024",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wissenshüter Flinthide \r\n\"Die Menschen Reiche sind zweigeteilt. Ohne einen König kämpfen viele um den Thron. Viele handeln auch einst nicht nach dem Willen des Imperiums. Dennoch - ich versichere, wir haben immer noch Verbündete dort draußen.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0025",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Dwarf Greyhelm",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0025",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Königin Yataa'Halli \r\n\"Willkommen - Zwerg von Greyhelm!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0025",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Chod Greyhelm \r\n\"Eure Boten haben uns erreicht.. keine Sorge, Königin, wir sind in Sicherheit und es geht uns gut. Obwohl es mich schmerzt zu hören, dass andere Clan's ein schlimmeres Schicksal ereilt hat.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0025",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Chod Greyhelm \r\n\"Ein Zwerg aus Ironhill ist zu uns gekommen. Meine Königin! Keine ahnung was dort vor ich geht. Der Zwerg war so verängstigt, er hat kein Wort zu uns gesprochen!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0025",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Königin Yataa'Halli \r\n\"Ironhill? Was du sagst klingt nicht sehr gut. Ich habe erst kürzlich eine Gruppe nach Ironhill geschickt. Ich muss sie warnen das sie sich Vorsichtig nähern soll.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129SI0004",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Erik's Turm",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129SI0004",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Ich habe einige neue mächtige Zaubersprüche, die Euch interessieren dürften!",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0026",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Dwarf Thunderhammer",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0026",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Königin Yataa'Halli \r\n\"Gibt es was Neues vom Clan Thunderhammer?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0026",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Tugli Thunderhammer \r\n\"Leider nur schlechtes, Meine Königin... Tod, Trostlosigkeit und wenig Hoffnung.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0026",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Tugli Thunderhammer \r\n\"Der Wissenshüter von Thunderhammer ist nicht aufzufinden! Wir glauben, eine Lawine hat ihn begraben als unser Versammlungsraum zerstört worden ist.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0026",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Königin Yataa'Halli \r\n\"Was für eine Tragödie! Der Wissenshüter von Thunderhammer war ein weiser Zwerg. Es benötigt jahrelange Erfahrung, um ein wahrer Meister der Lehre zu werden, und jetzt haben wir schon zwei verloren.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0026",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wissenshüter Flinthide \r\n\"Wir werden versuchen, eine Lösung zu finden. Die restlichen Wissenshüter trauern um die Brüder aus Thunderhammer und Darkstone und wir haben immer noch keine Nachricht von dem Wissenshüter aus Ironhill oder seinem Clan...\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129SI0005",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Qya'an's Laden",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129SI0005",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Zwerge in Mortis's Gebiet? Ich werde deine Anwesenheit geheimhalten, solange ich kann...",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0027",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Undead Attack 2A",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129SI0006",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Lergem's Laden",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129SI0006",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Alles, was ich besitze, steht zum Verkauf.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0028",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Undead Attack 2B",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0028",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Altehrwürdiger Krieger \r\n\"Zwergen! Bereitet euch vor! Bestien nähern sich!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0028",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Virimos \r\n\"Ahhhh ... Zwerge! Von dir wird man nur halb so Satt, da wären Menschen mir lieber... Ich hoffe es gibt genug von dir noch mehr in der Nähe... das es sich auch lohnt.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0028",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wolf von Wotan\r\n\"Sorgt Euch nicht, fromme Zwergen, Wotan wird Euch beschützen.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129SI0007",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Aenick's Lager",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129SI0007",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Es gibt viele Arten von Kriegern in meiner Armee.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV002b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Undead Attack 2C",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV002b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wächter des Königs \r\n\"Ich traue meinen Augen nicht! Die Geister von Wotan sind unter uns! Warum seid ihr zu uns gekommen?\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV002b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wolf von Wotan \r\n\"Unser Gott schickt uns mit einer Botschaft zu Euch... nimm das mein Freund! Lies es gut! Alles ist entschieden worden. Wotan wird seinen Leuten erscheinen, wenn Ihr dem Text folgt.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV002b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wissenshüter \r\n\"Die Schriftrolle spricht von einem Ritual! Ich muss dieses Ereignis mit den anderen Wissenshüter besprechen...\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Berg",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV002d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Undead Attack 4A",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV002e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Undead Attack 4B",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV002e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Altehrwürdiger Krieger \r\n\"Zwergen! Bereitet euch vor! Die Untoten nähern sich!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV002e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Virimos \r\n\"Ahhhh ... Zwerge! Von dir wird man nur halb so Satt, da wären Menschen mir lieber... Ich hoffe es gibt genug von dir noch mehr in der Nähe... das es sich auch lohnt.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV002e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wolf von Wotan\r\n\"Sorgt Euch nicht, fromme Zwergen, Wotan wird Euch beschützen.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV002f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Undead Attack 4C",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV002f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wächter des Königs \r\n\"Ich traue meinen Augen nicht! Die Geister von Wotan sind unter uns! Warum seid ihr zu uns gekommen?\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV002f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wolf von Wotan\r\n\"Unser Gott schickt uns mit einer Botschaft zu Euch... nimm das mein Freund! Lies es gut! Alles ist entschieden worden. Wotan wird seinen Leuten erscheinen, wenn Ihr dem Text folgt.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV002f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wissenshüter \r\n\"Die Schriftrolle spricht von einem Ritual! Ich muss dieses Ereignis mit den anderen Wissenshüter besprechen...\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0030",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Undead Attack 5A",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0031",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Undead Attack 5B",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0031",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Altehrwürdiger Krieger \r\n\"Zwergen! Bereitet euch vor! Bestien nähern sich!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0031",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Virimos \r\n\"Ahhhh ... Zwerge! Von dir wird man nur halb so Satt, da wären Menschen mir lieber... Ich hoffe es gibt genug von dir noch mehr in der Nähe... das es sich auch lohnt.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0031",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wolf von Wotan\r\n\"Sorgt Euch nicht, fromme Zwergen, Wotan wird Euch beschützen.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0032",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Undead Attack 5C",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0032",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wächter des Königs \r\n\"Ich traue meinen Augen nicht! Die Geister von Wotan sind unter uns! Warum seid ihr zu uns gekommen?\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0032",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wolf von Wotan\r\n\"Unser Gott schickt uns mit einer Botschaft zu Euch... nimm das mein Freund! Lies es gut! Alles ist entschieden worden. Wotan wird seinen Leuten erscheinen, wenn Ihr dem Text folgt.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0032",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wissenshüter \r\n\"Die Schriftrolle spricht von einem Ritual! Ich muss dieses Ereignis mit den anderen Wissenshüter besprechen...\"",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0006",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Fort Ironhill",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM000d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Springbrunnen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV003b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loot Ruined Tower",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV003b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Beilwerfer \r\n\"Diese Kreaturen scheinen keinen Grund zu haben, uns anzugreifen, doch sie kämpfen mit einer unerschöpflichen Wut... als ob der Teufel in ihnen Stecken würde.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV003b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Erzdruidin \r\n\"Solange es Gutes gibt, wird es auch Böses geben. Wenn wir uns dem unterwerfen, wird der Ragnarok uns alle mitnehmen. Deshalb müssen die Wissenshüter das Wort von Wotan - von Generation zu Generation weiter tragen.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV003c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loot Frelan's Keep",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV003c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Bergsteiger \r\n\"Es ist sehr ungewöhnlich. Menschen, die so weit im Norden leben, zu finden.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV003c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Zartfüßin \r\n\"Sie haben uns auch sofort angegriffen!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV003c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Runenmeister \r\n\"Das Imperium hat keinen König mehr. Die Dämonen haben ihren König getötet. jetzt gibt es viele Fraktionen, die sich um die Krone streiten. Die Zeiten sind hart. Viele haben ihre Häuser verlassen anstatt sich den Herren zu widersetzen.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV003d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loot Ruined Sanctuary",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV003d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Veteran \r\n\"Dieser Kelch ist mit Blut befleckt!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV003d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Novize \r\n\"Diese Okkultisten sehnen sich nach der Gemeinschaft mit dem Unheiligen. Beinahe wären wir das nächste Opfer für ihren Dunklen Herrscher geworden!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV003e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loot Lost Temple",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV003e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Zwerg \r\n\"Sollten wir nicht lieber das Gebiet von Mortis meiden? Ja - wäre es nicht klüger, jeden weiteren Kontakt mit diesen Abscheulichkeiten zu verhindern?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV003e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Runenmeister \r\n\"Wir werden unsere Route nicht bei jedem Anzeichen von Gefahr ändern. Wir werden von Wotan geführt!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV003f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loot Haunted Halls",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV003f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Runenmeister \r\n\"Noch mehr Bürger des Imperium, die gezwungen sind, Zuflucht zu suchen. Sie vertrauen niemandem mehr. Es ist schlimm, unsere alten Verbündeten so zu sehen, und jetzt sehen sie uns noch als ihre Feinde an.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0013",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Friedhof",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0040",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loot Cupola",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0040",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Krieger \r\n\"Das ist die größte, opulenteste, gewaltigste und kaputte Ruine, die ich je gesehen habe!",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0014",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Kreuz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0041",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Disable Own Frakket",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0015",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Kreuz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0042",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Disable Own Vaingold",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0043",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Disable Own Granthead",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0017",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0044",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Disable Own Aphode",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0045",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Disable Loot Frelan's",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0046",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Disable Loot Ruined Sanc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM001a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0047",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Disable Loot Haunted Hall",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM001b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM001c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0049",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Find Cloverhorn",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0049",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Hurden Cloverhorn \r\n\"Wie geht's Zwerge? Der Ragnarok hat Euch doch nicht den Mut genommen!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0049",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Hurden Cloverhorn \r\n\"Bitte - erlaubt uns, während Eures Aufenthalts für Bequemlichkeit zu sorgen. Ruht Eure müden Füße aus und lasst Euch von Cloverhorns Unterhaltungen verführen! Die frommen können an Rigga's Schrein beten.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0049",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Hurden Cloverhorn \r\n\"Und die weniger Frommen können auch uns in der Taverne Brewynna's folgen - Ale für alle!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0049",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Veteran \r\n\"Das ist mal was. Danke für Eure Gastfreundschaft, Clan Cloverhorn! Wir bedauern aber dass wir nicht bleiben können. Wir suchen Fort Ironhill. Unser Kartenzeichner kann seine Hütte nicht verlassen! Kennt ihr den Weg nach Fort Ironhill?\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV0049",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Hurden Cloverhorn \r\n\"Ah! Fort Ironhill! Um diesen Ort zu erreichen müsst Ihr weiter nach Süden ziehen. Kommt zurück wenn Ihr Hilfe braucht.. oder wenn es Euch nach eine starkes Getränk verlangt! Hahaha...\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM001d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutraler Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV004a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Find Sevendusk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV004a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Gurven Sevendusk \r\n\"Wir freuen uns euch zu sehen Jungs! Es ist schon eine Weile her, das wir von der Königin Yataa'Halli was gehört hatten.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV004a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Runenmeister \r\n\"Wie ist es dem Clan Sevendusk ergangen? Eure Stadt sieht aus, als wäre sie von allen unberührt geblieben. Habt ihr die Stürme nicht gesehen oder das Grollen unter der Oberfläche gespürt?\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV004a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Gurven Sevendusk \r\n\"Wir wurden von Ragnarok verschont geblieben. Ein paar Stürme haben wir erlebt, aber nichts gewaltiges. Ich fürchte, der Clan Ironhill hatte nicht soviel Glück...\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV004a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Runenmeister \r\n\"Clan Ironhill? Wir sind auf dem Weg dorthin....\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV004a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Gurven Sevendusk \r\n\"Die brauchen sicher Hilfe! Ironhill ist eine Meile weiter südlich. Wir hatten schon ein paar Leute hingeschickt, bisher gibt es aber keine Meldungen darüber ob Sie Ironhill erreicht haben!\"",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM001e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutraler Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV004b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Shrine of Rigga",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV004b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Erzdruidin \r\n\"Dies ist ein Schrein, der dem uralten Zwergenkrieger Rigga gewidmet ist!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV004b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Erzdruidin \r\n\"Ein göttliches Geschenk? Sankt Rigga, wir sind geehrt! Den Kampf mit den Schwarzen Drachen wird uns dazu inspirieren, so mutig zu sein, wie du es einmal warst.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM001f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutraler Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV004c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Ironhill Demon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV004c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Runenmeister \r\n\"Seht! Dämonen von Bethreze's Armee!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV004c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Veteran \r\n\"Und da ist Fort Ironhill! Beim Barte Wotan's. Ironhill wird belagert!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0020",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutraler Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV004d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Kill Gargoyle",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0021",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutraler Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV004e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E Undead stack spawn",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129EV004f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E LEgions Spawn",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0023",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutraler Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0024",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutraler Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0025",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutraler Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0026",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutraler Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0027",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutraler Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0028",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutraler Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0029",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutraler Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM002a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutraler Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM002b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutraler Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM002c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutraler Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM002d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutraler Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM002e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutraler Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM002f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutraler Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0030",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutraler Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0031",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutraler Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0032",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutraler Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0033",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutraler Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0034",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutraler Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0035",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutraler Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0037",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Stätte der Untoten",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0038",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Stätte der Untoten",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM003a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Stätte der Untoten",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM003d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutraler Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM003f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutraler Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0040",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0042",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Skelett",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0043",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Statue des Imperium",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0045",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Unterkünfte der Legionen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0046",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Unterkünfte der Legionen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0047",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Unterkünfte der Legionen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0048",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Unterkünfte der Legionen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0049",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Unterkünfte der Legionen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM004a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Unterkünfte der Legionen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM004b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Unterkünfte der Legionen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM004d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Obelisk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM004e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Obelisk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0053",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Hütte der Bergclans",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0054",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Hütte der Bergclans",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0056",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Hütte der Bergclans",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0057",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Spinnen Nest",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0058",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Statue des Imperium",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM005d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Brunnen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM005e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Brunnen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM005f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutraler Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0060",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutraler Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0061",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutraler Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0062",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Spinnen Nest",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0063",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Skelett",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0064",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Skelett",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0065",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Skelett",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0066",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wasserfall",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0067",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Berg",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0068",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Berg",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM006e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Obelisk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM006f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Obelisk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0070",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Bewohntes Land des Imperiums",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0071",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Bewohntes Land des Imperiums",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0072",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Bewohntes Land des Imperiums",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0073",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Bewohntes Land des Imperiums",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0074",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Springbrunnen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0075",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Stätte der Untoten",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0077",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Stätte der Untoten",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0079",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Unterkünfte der Legionen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM007b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Skelett",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM007d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Turm",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM007e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Turm",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM007f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Skelett",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0080",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Skelett",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0081",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Aufgespießtes Skelett",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0082",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Aufgespießtes Skelett",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0083",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Aufgespießtes Skelett",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0084",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Aufgespießtes Skelett",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0085",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Skelett",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0086",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Skelett",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0089",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutraler Wohnort",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0090",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0091",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Spinnen Nest",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM0092",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Statue der Berg Clan's",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129UN0358",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Maurezen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM00bc",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Aufgespießtes Skelett",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129UN035c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Aurangzeb",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM00bd",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wasserfall",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM00be",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM00bf",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM00c1",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wasserfall",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM00c2",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM00c3",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM00c9",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Berg",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129UN0369",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Begrezen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM00ca",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129UN036a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zythaar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM00cb",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM00cc",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM00ce",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM00d0",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM00d1",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Grube",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM00d2",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Schrein Zu Ehren Rigga",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM00d3",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Vulkan",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM00d4",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Bewohntes Land des Imperiums",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM00d5",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Bewohntes Land des Imperiums",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM00d6",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Bewohntes Land des Imperiums",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129MM00d7",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Bewohntes Land des Imperiums",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129UN0417",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zythaar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129UN0425",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dagar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129UN0430",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gerbert",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129UN0436",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Weroc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129UN0455",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Savary",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129UN0461",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Konrad",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129UN0470",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Godefroy",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129UN0472",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Justin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Undead Attack 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Undead Spawn 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Undead Spawn 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wolf Spawn 1a",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wolf Spawn 1b",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wolf Spawn 1c",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Eine Festung",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wasserstrudel",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Swirl Monster 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Swirl Monster 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Swirl Monster 3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spawn Spiders 1S",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spawn Spiders 2N",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spawn Monster",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Arthurians",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129RU0000",
+      "ID_STRING": "TITLE",
+      "TEXT": "Mountain Lair",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Arthur Spawn",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129RU0001",
+      "ID_STRING": "TITLE",
+      "TEXT": "Asana Turm",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO0017",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Undead Event 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129RU0002",
+      "ID_STRING": "TITLE",
+      "TEXT": "Ruiniertes Heiligtum",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spinnen Berge",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129RU0003",
+      "ID_STRING": "TITLE",
+      "TEXT": "Frelan's Feste",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dwarf at Fort 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129RU0004",
+      "ID_STRING": "TITLE",
+      "TEXT": "Cupola",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO001a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dwarf at Fort 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129RU0005",
+      "ID_STRING": "TITLE",
+      "TEXT": "Ogwyla",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO001b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wissenshüter von Darkstone",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129RU0006",
+      "ID_STRING": "TITLE",
+      "TEXT": "Spukhallen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO001c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wissenshüter von Thunderhammer",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129RU0007",
+      "ID_STRING": "TITLE",
+      "TEXT": "Verschollener Tempel",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO001d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zwerg Wolkenhüter",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129RU0008",
+      "ID_STRING": "TITLE",
+      "TEXT": "Shamas",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO001e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dwarf Fogfell loremast",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129RU0009",
+      "ID_STRING": "TITLE",
+      "TEXT": "Cranbere Turm",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO001f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zwerg Greyhelm",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO0020",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wolf spawn",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO0021",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dwarf Destination",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO0023",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Undead Event 4",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO0024",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Undead Attack 5",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO0025",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wolf Spawn 2a",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO0026",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wolf Spawn 2b",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO0027",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "wolf Spawn 2c",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO002b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wolf Spawn 4a",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO002c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wolf Spawn 4b",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO002d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wolf Spawn 4c",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO002e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wolf Spawn 5a",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO002f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wolf Spawn 5b",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO0030",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wolf Spawn 5c",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO0031",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Sevendusk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO0032",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Cloverhorn",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO0033",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dwarf Cloverhorn spawns",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO0034",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dwarf Sevendusk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO0035",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ironhill Dämon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO0036",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Schrein zu Ehren Rigga",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129LO0037",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Legions spawn",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129FT0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Trent",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129FT0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Primera",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129FT0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kenoshann",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129FT0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Grellarsk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129FT0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Magog",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129FT0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Aphode",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129FT0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Cloverhorn",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129FT0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Frakket",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129FT0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vaingold",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129FT000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Allengarbe",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129FT000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Rrognord",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129FT000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Oldenwood",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129FT000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Drawgorde",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129FT000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Granthead Castle",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129FT000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Sevendusk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129FT0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Felsenburg",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129SR000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Imperium",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129SR000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Clan Cloverhorn",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129SR000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Clan Ironhill",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129SR000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Clan Sevendusk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129TM0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zythaar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129TM0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wolf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129TM0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Todesdrache",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129TM0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Riesenspinne",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129TM000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kraken",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129TM0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zwerg Sevendusk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129TM001a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zwerg Cloverhorn",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129TM001b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gangren",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S129SC0000",
+      "ID_OBJECT": "S129TM001c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ekrezem",
+      "SEQ_NUM": 0
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "NO_SCEN": "S268SC0000",
+      "ID": "S268TM0000",
+      "LEADER": "G000UU6011",
+      "LEADER_LVL": 1,
+      "OWNER": "S268PL0001",
+      "SUBRACE": "S268SR0001",
+      "UNIT_0": "G000UU6011",
+      "UNIT_0_LVL": 1,
+      "UNIT_1": "G000UU0065",
+      "UNIT_1_LVL": 4,
+      "UNIT_2": "G000UU9170",
+      "UNIT_2_LVL": 8,
+      "UNIT_3": "G000UU9271",
+      "UNIT_3_LVL": 8,
+      "UNIT_4": "G000UU9291",
+      "UNIT_4_LVL": 7,
+      "UNIT_5": null,
+      "UNIT_5_LVL": 0,
+      "POS_0": 4,
+      "POS_1": 1,
+      "POS_2": 0,
+      "POS_3": 0,
+      "POS_4": 2,
+      "POS_5": 3,
+      "ORDER": 4,
+      "ORDER_TARG": "S268KC0001",
+      "USE_FACING": true,
+      "FACING": 7,
+      "AIPRIORITY": 3
+    }
+  ]
+}

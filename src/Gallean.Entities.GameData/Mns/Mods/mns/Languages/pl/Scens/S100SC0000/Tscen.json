@@ -1,0 +1,754 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN00cf",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kusznik",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN00e1",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Krasnolud",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN00e6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Górski olbrzym",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN00e9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Górski olbrzym",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN00ef",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Krasnolud",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN00fe",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN0103",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN0104",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN0108",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100TM0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Bethrezen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100RU0000",
+      "ID_STRING": "TITLE",
+      "TEXT": "Zrujnowana warownia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100RU0001",
+      "ID_STRING": "TITLE",
+      "TEXT": "Opuszczona twierdza",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100RU0002",
+      "ID_STRING": "TITLE",
+      "TEXT": "Stara świątynia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100RU0003",
+      "ID_STRING": "TITLE",
+      "TEXT": "Legowisko",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100LO0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zdarzenie 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100LO0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zdarzenie 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100LO0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zdarzenie 3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100LO0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zdarzenie 4",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100LO0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zdarzenie 5",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100LO0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zdarzenie 7",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100LO0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Krasnoludy - początek",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100LO0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ucieczka krasnoludów 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100LO0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Przybycie krasnoludów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100LO000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Uther wolny",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100LO000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ruch Uthera",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100LO000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Krasnoludzki strażnik",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100SI0000",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Wieża Undera",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100SI0000",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Za pieniądze... handluję wszystkim.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100SI0001",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Wieża Malaviena",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100SI0001",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Mam kilka nowych, potężnych czarów, które mogą cię zainteresować.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100PL0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Begrezen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100PL0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Jego imieniem straszy się dzieci. Ten pan piekieł słynie ze swej krwiożerczości. Mówi się, że kiedyś, w czasie bankietu wdanego przez Bethrezena z okazji zwycięstwa nad królestwem światłości, pożarł tysiąc niewolników.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100PL0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Athaulf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100PL0001",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Najwyższy z władców krasnoludów, znany jest ze swej zaciętości w bitwie i odwagi w obliczu niesprzyjających okoliczności. Kiedyś przez siedem dni i nocy walczył z wielkim smokiem ARFURUZONEM, by wreszcie go pokonać.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100PL0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gracz neutralny",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100PL0004",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Gracz neutralny",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zaorish",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Alderic",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Miasto Inthuric - tekst",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Krasnolud \n\"Gymner Strażnik Chmur jest synem najwyższego króla Klanów, Moroka. Jeśli spadnie mu włos z głowy, Morok zmiażdży was swą potęgą!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Miasto Dunera - tekst",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wyznawca \n\"Musimy się pospieszyć, panie! Nie możemy dopuścić, by Mędrzec zamknął bramę... Musimy uwolnić Bethrezena!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gymner T30",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Doradca \n\"Panie! Nasi zwiadowcy widzieli, jak Gymner zbliża się do bramy... Za chwilę rozpocznie ceremonię i przypieczętuje nasz los! Musimy go powstrzymać...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN002a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leif",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wejście do strefy 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Górski Olbrzym \n\"Wotan nie będzie tolerował takich bluźnierstw! Przygotujcie się na dołączenie do swego przeklętego bóstwa w otchłaniach niebytu...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wejście do strefy 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0008",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Górski Olbrzym \n\"Wotan nie ścierpi waszej obecności na tej ziemi, heretyckie ścierwa! Poprowadzi nas do zwycięstwa nad waszymi siłami...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Pijane krasnoludy",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Strażnik Thurin \n\"Har! Po co przysyłają Gymnera tutaj? Będzie nam brakować polowań na trolle w Gunthera...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Krasnolud \n\"Ech.. Kto wie? Mamy chronić Gymnera podczas jakiejś ceremonii. Dlaczego wszyscy się dobrze bawią, tylko nie ja?\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Strażnik Thurin \n\"Lepiej daj mi piwa... Równie dobrze możemy się zabawić pilnując tej przeklętej bramy!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wyznawca \n\"Podsłuchaliśmy pijanych krasnoludów, panie. Strzegą przejścia prowadzącego do bramy!!!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wygraj Misję 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Książe \n\"Wypełniliśmy zadanie, panie. Mędrzec Gymner nie żyje...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Gymner Strażnik Chmur\n\"Z... Zostałem pokonany. Mój... Mo... Morok pomści moją śmierć. Poznacie g... gniew Klanów!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Demonolog \n\"Patrzcie! Otwiera się brama! Bethrezen zostanie nareszcie uwolniony z piekielnego więzienia! Powraca nasz Władca!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Demonolog \n\"Hej! A to co?!! Chłopiec? A gdzie się podział potężny demon, który dowodził armiami piekieł? Gdzie jest Bethrezen, jeśli nie w tym lochu? Czyżby opuścił nas władca, na którego tak długo czekaliśmy?\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Pomoc nieumarłych",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Czarnoksiężnik \n\"Panie, Hordy Nieumarłych użyły swej magii na Gymnerze... Czyżby pomagały nam uwolnić Bethrezena? Jaki cel im przyświeca?\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Gymner Strażnik Chmur \r\"Nie udało się wam mnie powstrzymać! Nie będziecie już wadzić Klanom, a wasz przeklęty bóg pozostanie na zawsze uwięziony...\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Czarnoksiężnik \n\"Gymner rozpoczyna ceremonię... Musimy zaatakować natychmiast, liczy się każda chwila!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "T1 Ostrzeżenie",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Krasnolud\n\"Co?! Demony, tutaj?! Opuśćcie te ziemie, zanim was zniszczymy! To teren Górskich Klanów, uciekajcie więc, póki możecie...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wyznawca\n\"Panie, czy mamy zabić krasnoludzkiego posłańca, nim ostrzeże swych pobratymców? Trzeba go powstrzymać!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Krasnoludzki posłaniec",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Doradca\n\"Krasnoludzki posłaniec dotarł do celu, panie... Obawiam się, że Klany wiedzą już o naszej obecności!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wygraj Misję 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Bethrezen \n\"Nie poznajesz mnie? Pokłoń się władcy piekieł...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zabij strażnika 1.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0011",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Doradca \n\"Schwytaliśmy i zgładizliśmy strażnika... Brama musi być niedaleko! Musimy też uważać na wrogów, w pobliżu bramy napotkamy najprawdopodobniej silniejszy opór.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Krasnoludy - ruch",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Krasnoludzki strażnik\n\"Precz, bestie! Żadne podłe stwory nie przekroczą tej granicy! Odejdźcie lub gińcie...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Krasnoludzki posłaniec zabity",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Doradca \n\"Zabliśmy posłańca, panie! Jeśli pozbędziemy syna najwyższego króla, zanim zamknie piekielną bramę, Bethrezen będzie wolny!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wolne olbrzymy",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Przegrana misja T85",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Gymner Strażnik Chmur\n\"Ha ha ha! Ceremonia zakończona. Teraz wrota pozostaną zapieczętowane przez całe stulecie!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0017",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gymner T40",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wyznawca \n\"Patrzcie! Oto wiadomość od Gymnera!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Krasnoludzki posłaniec \n\"Opuśćcie te ziemie, paskudne bestie! Nie zdołacie przerwać ceremonii Gymnera. Los Bethrezena został już przypieczętowany...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wiadomość T8",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Doradca \n\"Przygłupie krasnale nie zdają sobie sprawy, że tu jesteśmy, panie. Powinniśmy wykorzystać sytuację...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gymner T70",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0019",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Gymner Strażnik Chmur\n\"Nadszedł wasz koniec, demony. Brama jest niemal zapieczętowana... Po zakończeniu ceremonii zajmę się wami!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100EV0019",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wyznawca \n\"Prędzej, panie! Jeśli Gymnerowi się powiedzie, jesteśmy zgubieni...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN004f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wódz zbirów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN0052",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kusznik",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN0064",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100FT0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Solliixa",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN008a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Włócznik",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100FT0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Tellumor",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100FT0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dunera",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100FT0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Inthuric",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN008e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100FT0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Oghock",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN0091",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN00a5",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN00b8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Górski olbrzym",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN00ba",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Górski olbrzym",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN00be",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Krasnolud",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN00bf",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Krasnolud",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN00c0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN00c3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN00c8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ork",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S100SC0000",
+      "ID_OBJECT": "S100UN00cc",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gymner Strażnik Chmur",
+      "SEQ_NUM": 0
+    }
+  ]
+}

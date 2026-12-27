@@ -1,0 +1,1055 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Godefroy",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Huun'reh",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN0021",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lancier",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Texte Alderin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Reine liche \n\"Nous approchons de la capitale de l'Empire, maître. Hâtons-nous de trouver la Bibliothèque avant qu'ils n'aient vent de nos intentions...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Texte Cuneria",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Paysan \n\"Ne nous touchez pas ou Zunther le mage viendra vous détruire ! Vous n'avez qu'à attendre pour voir ! Démosthène nous libérera de votre emprise, créatures maléfiques !\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Territoire de l'Empire",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Archimage \n\"Quoi ? Des morts qui foulent la terre des vivants ? Au lieu de reposer en paix ?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Archimage \n\"Quels que soient la raison de votre présence ou les plans machiavéliques de Mortis, soyez sûrs que Démosthène sera averti de votre présence !\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Chevalier de la Mort \n\"Ils vont redoubler d'efforts ! Nous devons nous hâter d'atteindre la Bibliothèque avant qu'ils ne parviennent à contrecarrer nos plans.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Garde de la Bibliothèque",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Lancier \n\"Aux armes ! Les Hordes de Mort-vivants nous attaquent... Tout le monde en position !\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nosferat \n\"Maître, la Bibliothèque impériale est à notre portée. Nous devons trouver les plans qui nous révélerons où l'enfant est détenu prisonnier. Mortis l'ordonne !\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Près de la ville",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nosferat \n\"Nous pénétrons sur les terres de l'Empire. Il faut rester circonspect... On peut voir d'ici la fumée qui s'élève d'un village.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Message T1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nosferat \n\"Les esprits nous ont amené jusqu'à cet endroit. Les plans qui mènent aux mines de Timmoria sont dans une Bibliothèque de l'Empire. Nous devons nous en emparer à tout prix !\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Victoire",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nosferat \n\"Nous avons trouvé le document, maître. Mortis sera heureuse d'apprendre enfin où se trouvent les mines de Timmoria...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nosferat \n\"Nous devons quitter ces terres avant que l'Empire n'envoie ses troupes. Nous sommes encore trop peu nombreux pour leur résister !\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Conseil de voleur",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0008",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Bandit \n\"Bonjour, mort-vivants ! Nous connaissons la nature de votre quête sur ces terres. Peut-être pourrions-nous vous aider...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0008",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nosferat \n\"Et comment de simples mortels feraient-ils cela ? Par quel moyen nous aideriez-vous ?\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0008",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Bandit \n\"Je suis sûr que Mortis saura récompenser ceux qui ont la patience de nous écouter...\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0008",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nosferat \n\"Parlez et vite, êtres de chair et de sang...\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0008",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Bandit \n\"Nous avons besoin d'un petit service... Athron le Noir a envahi notre territoire avec sa bande de minables. Débarrassez-nous de ces bandits sans foi, ni loi et nous vous aiderons.\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mort d'Athron le voleur",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nosferat \n\"Nous avons tué Athron le Noir. Voyons si ces bandits tiennent parole...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mort d'Ynngrel le voleur",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nosferat \n\"Yngrel l'anguille est mort... Il n'y a plus aucune aide à attendre de sa part.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ronon le bandit",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ronon \n\"Ynngrel m'envoie vous remercier...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Chevalier de la Mort \n\"Parlez vite... Mortis n'a pas de temps à perdre avec les vivants.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ronon \n\"L'Empire est prêt à s'effondrer. Dans toutes les contrées, la corruption a remplacé la justice. L'empereur Démosthène lui-même est trop faible pour enrayer cette gangrène. Nombreux sont ceux qui murmurent qu'il n'en a plus pour longtemps...\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Chevalier de la Mort \n\"L'Empire n'a aucune importance pour nous. Mortis requiert simplement que nous trouvions l'emplacement des mines de Timmoria.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ronon \n\"Les informations que vous recherchez se trouvent dans la Bibliothèque. Soyez prudents, cependant... Un puissant mage du nom de Zunther en garde l'accès.\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ronon le bandit 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ronon \n\"Nous vous aiderons à vaincre Zunther le mage. Quand vous parviendrez à lui, nous seront à vos côtés...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ronon \n\"Nous sommes parvenus à infiltrer l'Empire. Hubert de Lalye, le propre conseiller de l'Empereur, est notre chef ! Notre organisation a pris le nom de \"Loups de l'Ombre\". Nous nous reverrons bientôt, mort-vivants... \"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zunther proche de la Bibliothèque",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Zunther le mage\n\"Arrêtez ! Au nom de Démosthène ! Votre simple présence en ces lieux est un blasphème... Partez ou vous périrez !\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zunther proche de la Bibliothèque 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Bandit \n\"Au nom des Loups de l'ombre, je déclare solennellement que nous vous apporterons notre aide contre Zunther le mage. Nous attendons vos ordres...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Garde de la Bibliothèque 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0011",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Chevalier de la Mort \n\"L'Empire est parvenu à nous encercler, maître... Nous devrons nous battre pour atteindre la Bibliothèque !\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Echoppe d'Hollar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Marchand\n\"Des mort-vivants ? Que venez-vous faire ici ? Partez ! Votre place n'est pas dans le monde des vivants !\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Chevalier de la Mort \n\"Ne tenez-vous donc pas à votre misérable existence, paysan ? Vous ferez affaire avec nous ou vous agoniserez dans d'atroces souffrances...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Marchand\n\"...\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Chevalier de la Mort \n\"Vite ! Mortisss épargnera peut-être votre vie si vous nous vendez des marchandises...\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Marchand \n\"... O... Oui, bien sûr ! A... Après tout, un client est un client. Vous n'êtes pas comme ces Loups de l'Ombre qui infestent la région... Que ces voleurs soient maudits !\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Message T 34",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Thurin le chevalier\n\"L'Empire ne tolérera point les serviteurs de Mortis ! Nous ne voulons pas participer à vos plans diaboliques... Partez ou nous serons obligés de vous écraser comme la vermine que vous êtes !\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Reine liche \n\"Menaces sans fondements... Mortis nous a révélé que vos troupes étaient trop loin pour vous être d'une quelconque aide, Humain...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Thurin le chevalier\n\"Si vous le savez, vous devez alors également savoir que des troupes se dirigent dans cette direction ! Je vous aurai prévenus...\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Prusheen le nécromant \n\"Il dit la vérité ! Une petit armée impériale marche sur nous... Mais, ils sont encore à plusieurs jours de distance. Nous devons terminer notre tâche avant leur arrivée...\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN0036",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gobelin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Troupes de l'Empire T65",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nosferat \n\"Les renforts de l'Empire sont arrivés, maître ! Nous ne devons pas faiblir, Mortis ne le permettrait pas...\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Victoire 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Loup de l'Ombre \n\"Mort-vivants ! Mes maîtres désirent que vous accomplissiez votre tâche, quelle qu'elle soit...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Reine liche \n\"Mortis nous a ordonné d'écouter vos propositions. Mais nous devons cependant partir de ces terres sur le champ. Nous nous reverrons, bandits...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Fuite du paysan",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Paysan \n\"Aaaahhhhhh ! Des... Des mort-vivants ! Nous allons tous mourir ! Fuyons !\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Chevalier de la Mort \n\"Ces paysans sont en travers de notre chemin... Nous devrions raser ces bâtisses misérables avant que leurs pitoyables habitants ne préviennent les autres de notre présence...\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0017",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Message T1-2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Prusheen le nécromant \n\"Mortis nous parle...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Reine liche \n\"Quels sont les désirs de Mortis, Prusheen ?\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Prusheen le nécromant \n\"Elle désire que nous trouvions l'emplacement des mines de Timmoria... Ceci n'est que la première étape de la résurrection d'un dieu !\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Reine liche \n\"Ses ordres seront exécutés...\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Message T17",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Prusheen le nécromant \n\"Mortis a parlé...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Reine liche \n\"Que désire Mortis ?\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Prusheen le nécromant \n\"L'armée de l'Empire est désormais trop éloignée pour représenter un danger... Il reste cependant quelques garnisons. Nous devons donc agir vite, avant qu'elles n'aient le temps de demander des renforts...\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Reine liche \n\"Nous obéirons...\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109EV0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Haine de l'Empire",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN0085",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ynngrel l'anguille",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109FT0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kulderia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109FT0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Shindar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109FT0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Alderin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109FT0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Cuneria",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109FT0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Frenien",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN008f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN0097",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gobelin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN009c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lancier",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN009f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Brigand",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN00a0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ronon le bandit",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN00a6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gobelin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN00aa",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN00b0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN00ba",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gobelin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN00c3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spectre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN00c5",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Brigand",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN00ca",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Brigand",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN00cd",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lancier",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN00d8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN00dd",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gobelin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN00e2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN00fc",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lancier",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN0102",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gobelin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN0105",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Brigand",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN010d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gobelin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN011d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ecuyer",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN012b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zunther",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN012f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Brigand",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN0131",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Brigand",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN0137",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Athron le Noir",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN013f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Brigand",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN0150",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Brigand",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN0158",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lancier",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109TM0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Messager des bandits",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109TM0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lancier",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109TM0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Godefroy",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN015f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN0163",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ardobert",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN016d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN0173",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Paysan",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN0188",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gobelin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN018c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gobelin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN0192",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gobelin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109UN01aa",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Brigand",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109RU0000",
+      "ID_STRING": "TITLE",
+      "TEXT": "Perthin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109RU0001",
+      "ID_STRING": "TITLE",
+      "TEXT": "Mastaba perdu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109RU0002",
+      "ID_STRING": "TITLE",
+      "TEXT": "Bibliothèque",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109RU0003",
+      "ID_STRING": "TITLE",
+      "TEXT": "Avant-poste en ruines",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109SR000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Voleurs d'Athron",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109SR000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Loups de l'Ombre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109LO0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Evénement 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109LO0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Entrer dans Bibliothèque",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109LO0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Evénement 4",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109LO0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Evénement 5",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109LO0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Conseil de voleur",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109LO0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Récompense de voleur",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109LO0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Bibliothèque",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109LO0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Piège de Zunther",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109LO0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ronon de retour",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109LO0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Troupes de l'Empire",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109LO000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Fuite de paysan",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109LO000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Fuite du paysan2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109SI0000",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Echope de Werric",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109SI0000",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Je vend de tout... Au plus offrant.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109SI0001",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Echoppe d'Hollar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109SI0001",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Tout ce que je possède est à vendre.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109PL0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Edwin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109PL0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dans sa jeunesse, ce puissant seigneur repoussa, seul, une armée des Enfers jusqu'à la faille dont elle avait jailli. Il devint ainsi le souverain de ces terres.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109PL0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zythaar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109PL0001",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "L'un des plus puissants adeptes de la magie noire de son temps, il fut tué par l'inquisiteur Vogel. Il foule à nouveau le sol des vivants, bien décidé à soumettre à sa volonté toute créature qui croiserait son chemin.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109PL0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Joueur neutre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S109SC0000",
+      "ID_OBJECT": "S109PL0004",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Joueur neutre",
+      "SEQ_NUM": 0
+    }
+  ]
+}

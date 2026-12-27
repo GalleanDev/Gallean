@@ -1,0 +1,277 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "ID": 0,
+      "TEXT": "L_WEAPON",
+      "NAME_TXT": null,
+      "IMMUNE_POW": null,
+      "LEVEL": "Basic"
+    },
+    {
+      "ID": 1,
+      "TEXT": "L_MIND",
+      "NAME_TXT": null,
+      "IMMUNE_POW": null,
+      "LEVEL": "Good"
+    },
+    {
+      "ID": 2,
+      "TEXT": "L_LIFE",
+      "NAME_TXT": null,
+      "IMMUNE_POW": null,
+      "LEVEL": "Unique"
+    },
+    {
+      "ID": 3,
+      "TEXT": "L_DEATH",
+      "NAME_TXT": null,
+      "IMMUNE_POW": null,
+      "LEVEL": "Basic"
+    },
+    {
+      "ID": 4,
+      "TEXT": "L_FIRE",
+      "NAME_TXT": null,
+      "IMMUNE_POW": null,
+      "LEVEL": "Basic"
+    },
+    {
+      "ID": 5,
+      "TEXT": "L_WATER",
+      "NAME_TXT": null,
+      "IMMUNE_POW": null,
+      "LEVEL": "Basic"
+    },
+    {
+      "ID": 6,
+      "TEXT": "L_EARTH",
+      "NAME_TXT": null,
+      "IMMUNE_POW": null,
+      "LEVEL": "Basic"
+    },
+    {
+      "ID": 7,
+      "TEXT": "L_AIR",
+      "NAME_TXT": null,
+      "IMMUNE_POW": null,
+      "LEVEL": "Basic"
+    },
+    {
+      "ID": 8,
+      "TEXT": "L_PHYSICAL",
+      "NAME_TXT": "X160TA0515",
+      "IMMUNE_POW": 15,
+      "LEVEL": "Basic",
+      "COLOR_LIGHT": "#cfd1d8",
+      "COLOR_DARK": "#2c2e37"
+    },
+    {
+      "ID": 9,
+      "TEXT": "L_MUTILATION",
+      "NAME_TXT": "X160TA0517",
+      "IMMUNE_POW": 15,
+      "LEVEL": "Basic",
+      "COLOR_LIGHT": "#e75569",
+      "COLOR_DARK": "#500b15"
+    },
+    {
+      "ID": 10,
+      "TEXT": "L_SAUND",
+      "NAME_TXT": "X160TA0590",
+      "IMMUNE_POW": 60,
+      "LEVEL": "Unique",
+      "COLOR_LIGHT": "#9fc8d1",
+      "COLOR_DARK": "#1a3136"
+    },
+    {
+      "ID": 11,
+      "TEXT": "L_DARK",
+      "NAME_TXT": "X160TA0518",
+      "IMMUNE_POW": 30,
+      "LEVEL": "Good",
+      "COLOR_LIGHT": "#9975c7",
+      "COLOR_DARK": "#2d1c43"
+    },
+    {
+      "ID": 12,
+      "TEXT": "L_LIGHT",
+      "NAME_TXT": "X160TA0519",
+      "IMMUNE_POW": 30,
+      "LEVEL": "Good",
+      "COLOR_LIGHT": "#f9ef94",
+      "COLOR_DARK": "#332e03"
+    },
+    {
+      "ID": 13,
+      "TEXT": "L_NATURE",
+      "NAME_TXT": "X160TA0520",
+      "IMMUNE_POW": 60,
+      "LEVEL": "Unique",
+      "COLOR_LIGHT": "#6ec76b",
+      "COLOR_DARK": "#153414"
+    },
+    {
+      "ID": 14,
+      "TEXT": "L_DEMONIC",
+      "NAME_TXT": "X160TA0591",
+      "IMMUNE_POW": 60,
+      "LEVEL": "Unique",
+      "COLOR_LIGHT": "#eb4d47",
+      "COLOR_DARK": "#5b0d0a"
+    },
+    {
+      "ID": 15,
+      "TEXT": "L_RITUALMAG",
+      "NAME_TXT": "X160TA0592",
+      "IMMUNE_POW": 60,
+      "LEVEL": "Unique",
+      "COLOR_LIGHT": "#d879cb",
+      "COLOR_DARK": "#4e1746"
+    },
+    {
+      "ID": 16,
+      "TEXT": "L_SPIRITEN",
+      "NAME_TXT": "X160TA0593",
+      "IMMUNE_POW": 60,
+      "LEVEL": "Unique",
+      "COLOR_LIGHT": "#ae9de7",
+      "COLOR_DARK": "#2b1966"
+    },
+    {
+      "ID": 17,
+      "TEXT": "L_POISON",
+      "NAME_TXT": "X160TA0524",
+      "IMMUNE_POW": 30,
+      "LEVEL": "Good",
+      "COLOR_LIGHT": "#a5dc38",
+      "COLOR_DARK": "#243209"
+    },
+    {
+      "ID": 18,
+      "TEXT": "L_ICE",
+      "NAME_TXT": "X160TA0525",
+      "IMMUNE_POW": 30,
+      "LEVEL": "Good",
+      "COLOR_LIGHT": "#91d9f3",
+      "COLOR_DARK": "#073241"
+    },
+    {
+      "ID": 19,
+      "TEXT": "L_ELECTRIC",
+      "NAME_TXT": "X160TA0526",
+      "IMMUNE_POW": 30,
+      "LEVEL": "Good",
+      "COLOR_LIGHT": "#7498fb",
+      "COLOR_DARK": "#03237b"
+    },
+    {
+      "ID": 20,
+      "TEXT": "L_ETHEREALWEAPON",
+      "NAME_TXT": "X160TA0558",
+      "IMMUNE_POW": 60,
+      "LEVEL": "Unique",
+      "COLOR_LIGHT": "#c1bce6",
+      "COLOR_DARK": "#29235c"
+    },
+    {
+      "ID": 21,
+      "TEXT": "L_SILVERWEAPON",
+      "NAME_TXT": "X160TA0559",
+      "IMMUNE_POW": 60,
+      "LEVEL": "Unique",
+      "COLOR_LIGHT": "#bfd1e3",
+      "COLOR_DARK": "#1c2f42"
+    },
+    {
+      "ID": 22,
+      "TEXT": "L_RUNEPOWER",
+      "NAME_TXT": "X160TA0576",
+      "IMMUNE_POW": 80,
+      "LEVEL": "Epic",
+      "COLOR_LIGHT": "#59c7cf",
+      "COLOR_DARK": "#103336"
+    },
+    {
+      "ID": 23,
+      "TEXT": "L_CHAOS",
+      "NAME_TXT": "X160TA0578",
+      "IMMUNE_POW": 80,
+      "LEVEL": "Epic",
+      "COLOR_LIGHT": "#e85e95",
+      "COLOR_DARK": "#590d2b"
+    },
+    {
+      "ID": 24,
+      "TEXT": "L_CREATIONMAGIC",
+      "NAME_TXT": "X160TA0583",
+      "IMMUNE_POW": 80,
+      "LEVEL": "Epic",
+      "COLOR_LIGHT": "#eea0d1",
+      "COLOR_DARK": "#550f3c"
+    },
+    {
+      "ID": 25,
+      "TEXT": "L_DESTRUCTMAGIC",
+      "NAME_TXT": "X160TA0584",
+      "IMMUNE_POW": 80,
+      "LEVEL": "Epic",
+      "COLOR_LIGHT": "#f06b42",
+      "COLOR_DARK": "#551907"
+    },
+    {
+      "ID": 26,
+      "TEXT": "L_DISTORTION",
+      "NAME_TXT": "X160TA0585",
+      "IMMUNE_POW": 80,
+      "LEVEL": "Epic",
+      "COLOR_LIGHT": "#57c79e",
+      "COLOR_DARK": "#113428"
+    },
+    {
+      "ID": 27,
+      "TEXT": "L_ARCELEMENT",
+      "NAME_TXT": "X160TA0586",
+      "IMMUNE_POW": 80,
+      "LEVEL": "Epic",
+      "COLOR_LIGHT": "#79d8cb",
+      "COLOR_DARK": "#0f332f"
+    },
+    {
+      "ID": 28,
+      "TEXT": "L_MAGICAL",
+      "NAME_TXT": "X160TA0527",
+      "IMMUNE_POW": 80,
+      "LEVEL": "Epic",
+      "COLOR_LIGHT": "#e291f3",
+      "COLOR_DARK": "#4d0a5b"
+    },
+    {
+      "ID": 29,
+      "TEXT": "L_PRIMALPOW",
+      "NAME_TXT": "X160TA0521",
+      "IMMUNE_POW": 70,
+      "LEVEL": "Legendary",
+      "COLOR_LIGHT": "#d49c54",
+      "COLOR_DARK": "#3f2a10"
+    },
+    {
+      "ID": 30,
+      "TEXT": "L_DRAGONPOW",
+      "NAME_TXT": "X160TA0522",
+      "IMMUNE_POW": 70,
+      "LEVEL": "Legendary",
+      "COLOR_LIGHT": "#f08842",
+      "COLOR_DARK": "#4c2206"
+    },
+    {
+      "ID": 31,
+      "TEXT": "L_GUARDPOW",
+      "NAME_TXT": "X160TA0523",
+      "IMMUNE_POW": 90,
+      "LEVEL": "God",
+      "COLOR_LIGHT": "#f6cd5a",
+      "COLOR_DARK": "#3b2c03"
+    }
+  ]
+}

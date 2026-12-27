@@ -1,0 +1,1062 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vítězství",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Rytíř na Pegasovi\n\"Zabrali jsme všechna města, můj pane. Celá oblast je naše!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kmeny ruší spojenectví",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mág\n\"Horské kmeny nám poslaly zprávu. Vyhlásily nám válku! Proč nás zrazují zrovna ve chvíli, kdy potřebujeme jejich pomoc?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Pomezní Hradec dobyt",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dagarik T19",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kmenová \"diplomacie\" T15",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mág\n\"Horské kmeny s námi zrušily všechny diplomatické styky, můj pane... Poblíž svého hlavního města shromažďují velké síly - obávám se nejhoršího!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zpráva T2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Dagarik Hromobijný\n\"Zdravím vás, lidé! Dagarik vás vítá! Jsem členem Nejvyšší rady trpaslíků a přítelem Moroka Strážce oblak, našeho krále...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Uther\n\"Pomůžeš nám tedy potrestat zrádce?\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Dagarik Hromobijný\n\"Pomůžeme ti a vážíme si tvého spojenectví... Horské kmeny žijí čestně a vždy dodrží své slovo.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dagarik T20",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Dagarik Hromobijný\n\"Nechovám k tobě žádnou zlobu, mladý Uthere! Ale Morok Strážce oblak nám přikázal, abychom tě zničili... Jako jeho služebník nemám jinou volbu než plnit i ty jeho příkazy, které jsou pošetilé!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Uther\n\"To je velká chyba... Za tu zradu vás rozdrtíme, zakrslíci!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Dagarik Hromobijný\n\"Musíš Moroka pochopit... od té doby, co ztratil syna Gymnera, stravuje ho touha po pomstě. Jeho vladařské schopnosti jsou mizivé, ale jeho vůli musí následovat všechen lid!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Uther\n\"Ha, ha, ha... Nemáme společného vůbec nic, zakrslíci! Vaše vyprávění o Morokovi a jeho ubohém Gymnerovi se mě netýká... O to víc vámi pohrdám!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Dagarik Hromobijný\n\"Morokovo mínění o tobě se zrodilo v šílenství, ale očividně se nemýlil! Příště se potkáme na bojišti, mizero!\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Utherova smrt",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Kněz\n\"Uther je mrtev! Ach, náš zápas byl marný! Říše lidí je ztracena... Bez Uthera už nemáme žádnou šanci přežít!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Trolové z Avonie T10",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Text města Jenoš",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Text města Kenošín",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Uther T1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Uther\n\"Nastal čas, abych získal zpět to, co můj otec ztratil... Připrav armádu! Potlačíme ty nevěrné šlechtice!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Uther\n\"Ta prostopášná města leží na jihu - získejme je zpět!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Pochod na Pomezní Hradec",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Trpaslík\n\"Zrádný lidský špinavče! Morok tě donutí zaplatit za tvou nestoudnost... Ještě se setkáme!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dagarikova smrt",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV000f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Dagarik Hromobijný\n\"Bojovali jste dobře, lidé... Omluvte Moroka, ne... není to zlý trpaslík... Wotan mne očekává na... na věčném ho... dokvasu.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Text města Pevnost Severu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0011",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Kopiník\n\"Proč na nás útočíš? To nemáš nic důležitějšího na práci než napadat své soukmenovce?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0011",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Uther\n\"Zrádci! Obrátili jste se proti svým pánům! Velezrada se trestá smrtí... Popravte je!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Varování před Pevností severu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Kopiník\n\"Jak se opovažuješ vpadnout do našich zemí! Demosthenes pro nás nic neudělal... Po léta tyto kraje zamořovali skřeti, trolové a goblini, a naše prosby o pomoc zůstaly nevyslyšeny!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Průchod 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Lučištník\n\"Přechod těchto hor nás přivede blíž k cíli, neboť odbojná města leží za nimi... Buď ostražitý, můj pane, tyto hory prý okupují trolové!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ysnegrak T5",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Text města Kamenný Hrádek",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Kopiník\n\"Demosthenovi se nikdy nezavážu! Je to slabý vládce... nepomohl nám od té doby, co královna zemřela a Uther zmizel!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Uther\n\"Uther se vrátil! Skloň se před svým novým vladařem...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Kopiník\n\"Uther?! Jestli jsi doopravdy Uther, pak ti budeme sloužit! Učiníme, co poručíš...\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Text města Hrad Avonia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0017",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Průchod 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Hraničář\n\"Tento průchod vás zavede ke vzbouřeným městům... varuj se trolů, v těchto horách jsou obzvláště útoční!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Upír T16",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Upír\n\"Dokonce i mocný Uther může podlehnout Mortisinu objetí... Smrt všem živým!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Uther\n\"Až skoncuji s vašimi ubohými Zástupy, Mortis nebude nic jiného než pouhé jméno...\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Uther poblíž Kamenného Města",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0019",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Uther\n\"Obyvatelé Kamenného Města! Poklekněte před císařovým synem, nebo zničím ta vaše směšná vojska...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV001a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Uther T8",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Uther\n\"Chci, aby byli všichni Demosthenovi nepřátelé zničeni! Zaplatí za svou domýšlivost a jejich kosti předhodíme psům!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV001b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Útěk vesničanů",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV001d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Hrozba Legií 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV001d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Vévoda\n\"Co je to?! Císař poslal chlapce, aby na nás zaútočil? Nastal čas zbavit říši tohoto trápení... ha, ha, ha!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV001d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Uther\n\"Směj se, jak chceš, démone! Brzy už z tebe nic nezbude! Připrav se na setkání se svým novým pánem...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV001e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Trol je zabit",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV001e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Vesničan\n\"Ty jsi mne zachránil! Musím ti prozradit rodinné tajemství - dokázal jsi, že jsi toho hoden... Před dávnými časy...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV001f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Nenávist Legií",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0020",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Průchod 3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0020",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Hraničář\n\"Dej si pozor, můj pane! Tyto hory sužují trolové, kteří hodují na nešťastných cestovatelích...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0021",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kopiník se připojuje",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0021",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Kopiník\n\"Připojuji se k tobě, Uthere! Omluv prosím naši zradu a přijmi mé vojáky do své armády...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096SI0000",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Thurinovo zboží",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096SI0000",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Prohlédni se mé zboží, možná tu najdeš něco, co tě zaujme.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096SI0001",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Ebhonův obchod",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096SI0001",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Moje zboží vyrobil jeden mocný mág už před desítkami let...",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096SI0002",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Yggarův obchod",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096SI0002",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Potřebuješ uzdravit?",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096SI0003",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Xenonův tábor",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096SI0003",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Potřebuješ nějaké brance? Moji muži mají ten nejlepší výcvik!",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096SI0004",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Malavienova věž",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096SI0004",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Získal jsem mocná nová kouzla, která by tě mohla zajímat.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096LO0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Uther T1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096LO0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Text Pevnosti severu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096LO0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vstup na území 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096LO0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Střední průchod",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096LO0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Uther přebírá Kamenné Město",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096LO0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vesničan",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096LO0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Úkol pro vesničana",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096LO0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vesničanův cíl 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096LO0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Horský průchod",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096LO0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Odstranit potíže s troly",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096RU0000",
+      "ID_STRING": "TITLE",
+      "TEXT": "Věž",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096RU0001",
+      "ID_STRING": "TITLE",
+      "TEXT": "Ztracená mastaba",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096RU0002",
+      "ID_STRING": "TITLE",
+      "TEXT": "Opuštěná farma",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096RU0003",
+      "ID_STRING": "TITLE",
+      "TEXT": "Stará mohyla",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096RU0004",
+      "ID_STRING": "TITLE",
+      "TEXT": "Prastarý chrám",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096RU0005",
+      "ID_STRING": "TITLE",
+      "TEXT": "Polorozpadlá základna",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096RU0006",
+      "ID_STRING": "TITLE",
+      "TEXT": "Zříceniny hradu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096RU0007",
+      "ID_STRING": "TITLE",
+      "TEXT": "Kassel",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096RU0008",
+      "ID_STRING": "TITLE",
+      "TEXT": "Strašidelné síně",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096FT0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Město Fergal",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096FT0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kamenný Hrádek",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096FT0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Hrad Avonia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096FT0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Pevnost Severu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096FT0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Izmiřina Tvrz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096FT0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Asmara",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096FT0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Pomezní Hradec",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096FT0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Město Goxx",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096FT0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Jenoš",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096FT0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kenošín",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096FT000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Delos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ardobert",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Baalhu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Erarik",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Trol",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096PL0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Neutrální",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096PL0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Žádný popis",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Trol",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096PL0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096PL0009",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Tento mocný pán se zamlada samojediný postavil armádě pekelné a jednou rukou ji zničil, neboť zapečetil bránu, jež vojska na tento svět přiváděla. Poté se stal nezávislým vládcem říše.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096PL000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Baalhu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096PL000a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Každé dítě se třese, zaslechne-li toto neblahé jméno - tento vládce pekel totiž proslul nezřízenou krvežíznivostí. Na jedné hostině, pořádané na počest Bethrezena a jeho vítězství nad královstvím světla, prý pozřel 1000 otroků.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096PL000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Cloderik",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096PL000b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Tento nejvyšší z trpasličích pánů si získal věhlas díky nesmírné síle v boji a odvaze tváří v tvář nesmírné přesile. Jednou po celých sedm dní a nocí bojoval s mocným rudým drakem Arfuruzonem, než nad ním konečně zvítězil.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN0043",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spektra",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN0047",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN0050",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombie",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN0055",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombie",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN005a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Upír",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN0060",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mrtvý drak",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN0065",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombie",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN006a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN006f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN0074",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN007b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombie",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN007f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN0084",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zlobr",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN0087",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN008b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kopcový obr",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN008f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Trpaslík",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN009c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN00a3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kopiník",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN00b1",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kopiník",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN00ba",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kopiník",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN00bf",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kopiník",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN00d0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Velký skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN00d6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN00db",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN00e0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN00e7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN00fd",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Trpaslík",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN0101",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Calderik",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN010d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skřet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN0111",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zlobr",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN0113",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ysnegrak",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN0117",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dagarik",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN0137",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Erimk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN0146",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vesničan Emand",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN014b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Uther",
+      "SEQ_NUM": 0
+    }
+  ]
+}

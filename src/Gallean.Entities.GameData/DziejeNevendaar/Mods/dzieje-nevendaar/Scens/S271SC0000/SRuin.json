@@ -1,0 +1,49 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "NO_SCEN": "S271SC0000",
+      "RUIN_ID": "S271RU0000",
+      "IMAGE": 29,
+      "POS_X": 2,
+      "POS_Y": 1,
+      "CASH": "G0300:R0000:Y0000:E0000:W0000:B0000",
+      "ITEM": "G000IG3002",
+      "LOOTER": null,
+      "AIPRIORITY": 0
+    },
+    {
+      "NO_SCEN": "S271SC0000",
+      "RUIN_ID": "S271RU0001",
+      "IMAGE": 25,
+      "POS_X": 17,
+      "POS_Y": 15,
+      "CASH": "G0300:R0000:Y0000:E0000:W0000:B0000",
+      "ITEM": "G000IG0020",
+      "LOOTER": null,
+      "AIPRIORITY": 3
+    },
+    {
+      "NO_SCEN": "S271SC0000",
+      "RUIN_ID": "S271RU0002",
+      "IMAGE": 14,
+      "POS_X": 44,
+      "POS_Y": 1,
+      "CASH": "G0000:R0000:Y0000:E0000:W0000:B0000",
+      "ITEM": null,
+      "LOOTER": null,
+      "AIPRIORITY": 0
+    },
+    {
+      "NO_SCEN": "S271SC0000",
+      "RUIN_ID": "S271RU0003",
+      "IMAGE": 3,
+      "POS_X": 42,
+      "POS_Y": 33,
+      "CASH": "G0200:R0000:Y0000:E0000:W0000:B0000",
+      "ITEM": "G000IG0016",
+      "LOOTER": null,
+      "AIPRIORITY": 3
+    }
+  ]
+}

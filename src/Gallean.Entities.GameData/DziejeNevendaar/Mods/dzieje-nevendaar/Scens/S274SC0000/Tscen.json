@@ -1,0 +1,5108 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274SI0001",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Nedin's Shop",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274SI0001",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Greetings, wanderer. I am sure I can help you.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274SI0002",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Baldir's Shop",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274SI0002",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "I have the finest wares around.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274SI0003",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Luna the Alchemist",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274SI0003",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "My potions can help you.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274SI0004",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Lost Mastaba",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274SI0004",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Command us and we shall obey.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274SI0005",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Gohen's Shop",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274SI0005",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "I have everything you need, my lord!",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274SI0006",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Tezonius's Tower",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274SI0006",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Welcome to my tower, wanderer.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274SI0007",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Uther's Tower",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274SI0007",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "My spells will surely help you.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274SI0008",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Werric's Shop",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274SI0008",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "My items are the best in the realm.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274SI0009",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Furren's Market",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274SI0009",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Everything I possess is for sale.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274SI000a",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Allar's Market",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274SI000a",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "I sell everything... for the right price.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274SI000b",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Sallat's Market",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274SI000b",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Take a look at my stock, you may find something of interest to you.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Czara",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Doragon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Teren Legionow",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Czempion szk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Imperium wir",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Straz Junnen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lord Democritus",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lord Democritus2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Straz Junnen2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Adefroy",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Weroc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Rainon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Demon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Inkwizycja",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Przemiesc od Inkwizycji",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Tіum",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Tіum2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ucieczka wiesniakow",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Demony sukuby",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zgікbiczart",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Klany wioska",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Klany wioska 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO0017",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "(N)Fort Helm ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Treњc wiadomosci",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Nowe Elfy",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO001a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gajowa przenies",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO001b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gajowa",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO001c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mroczny adept",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO001d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Olmena",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO001e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Przemiesc Mrocznego",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO001f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wyzwalacz do mrocznego",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO0020",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Saeros",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO0021",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Pod miastem Jorguma",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO0022",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kohorty1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO0023",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kohorty2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO0024",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kohorty3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO0025",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Tiamathy",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO0026",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Rytuaі",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO0027",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Sturmir",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO0028",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wybraniec1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO0029",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wybraniec2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO002a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wybraniec 3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO002b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Demony z portalu1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO002c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Demony z portalu2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO002d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Demony z portalu3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO002e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Teren",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO002f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Demony wzywaj№",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274RU0000",
+      "ID_STRING": "TITLE",
+      "TEXT": "Spider Lair",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274RU0001",
+      "ID_STRING": "TITLE",
+      "TEXT": "Dwarven Dwelling",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274RU0002",
+      "ID_STRING": "TITLE",
+      "TEXT": "Haunted Tower",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274RU0003",
+      "ID_STRING": "TITLE",
+      "TEXT": "Catacombs of Dawn",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274RU0004",
+      "ID_STRING": "TITLE",
+      "TEXT": "Basilica",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274RU0005",
+      "ID_STRING": "TITLE",
+      "TEXT": "Bear Den",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274RU0006",
+      "ID_STRING": "TITLE",
+      "TEXT": "Ruined Tower",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274RU0007",
+      "ID_STRING": "TITLE",
+      "TEXT": "Gates of Hell",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274RU0008",
+      "ID_STRING": "TITLE",
+      "TEXT": "Elven Sanctuary",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274RU0009",
+      "ID_STRING": "TITLE",
+      "TEXT": "Demons' Lair",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274RU000a",
+      "ID_STRING": "TITLE",
+      "TEXT": "Old Castle",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274RU000b",
+      "ID_STRING": "TITLE",
+      "TEXT": "Dwarven Fortress",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274RU000c",
+      "ID_STRING": "TITLE",
+      "TEXT": "Thieves' Hideout",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274FT0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Alannar Fortress",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274FT0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Rock Castle",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274FT0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kaalim'ra",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274FT0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Bethrenburg",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274FT0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Fort Helm",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274FT0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Fendlik",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274FT0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Fort Gruten",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274FT0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Umeria",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274FT0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Caldera",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274FT0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Nassak",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274FT000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kundera",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274FT000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Olmena",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274FT000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Luvaris",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274FT000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Jorguma",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274FT000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Alaris Fortress",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274FT0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Undevic",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274FT0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Brisburg",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274FT0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Junnen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274SR000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Bethrezen's Cohorts",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274TM0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Archon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274TM0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Adefroy",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274TM0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Weroc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274TM0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Rainon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274TM0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Demon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274TM0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Peasant",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274TM0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Peasant",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274TM0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Inquisitor Marten",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274TM0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Abyssal Devil",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274TM000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Cillen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274TM000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Maurezen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274TM000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dark Archon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274TM000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Elf Lord",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274TM000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lord of the Cohorts",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274TM000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Fiend from the Abyss",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274TM0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Tiamath",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274TM0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Sturmir",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274TM0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Chosen of Mortis",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274TM0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Abyssal Devil",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274TM0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Demonologist",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274TM0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Daquel",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Sir Corrin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Thurin Bloodaxe",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Seguroth",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Squire",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN001b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Peasant",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN001e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Thug",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0023",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lizard Man",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN002a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Master Thug",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN002d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Thug",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0033",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Thug",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0046",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Elf Lord",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0052",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Occultist",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0056",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Heiric",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN005a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spearman",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN005e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Thueras",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0062",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spearman",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0068",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Elf Lord",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN006b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Imperial Assassin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0070",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Calderic",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0075",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Troll",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274PL0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Neutrals",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274PL0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "No race description",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274PL0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lord Democritus",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274PL0001",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "In his youth, this mighty lord once stood fast against an army from hell and single-handedly defeated them by sealing the gateway that spew them. He then became sovereign of his realm.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274PL0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vorin the Dark-Eyed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274PL0002",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Highest lord of the dwarf lords, he is known for his intensity in battle and his courage in the face of overwhelming odds. He once fought seven days and nights against the mighty red dragon ARFURUZON to finally defeat him.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274PL0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zaorish",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274PL0003",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Every child trembles at the hearing of this most infamous name. This lord of hell is known for his blood thirsts. It is said that he once ate 1000 slaves at a banquet given by Bethrezen for a victory against the kingdom of light.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274PL0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Thorne",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274PL0004",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "A veteran in the struggle to reclaim Elven glory, nobody enters the forest without his knowledge.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0088",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Doomdrake",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0090",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Polar Bear",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0094",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Konrad",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN009c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN00a0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Konrad",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN00a5",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Onyx Gargoyle",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN00a9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN00ac",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN00b0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ogre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN00b4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lizard Man",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN00bd",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spearman",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN00d4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kraken",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN00d7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Troll",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN00db",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spearman",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN00df",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Captain Soren",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN00ea",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Peasant",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0101",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skeleton Champion",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0107",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc Champion",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN010b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ogre",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0110",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc Champion",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0118",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spearman",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN011d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mermaid",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0121",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Rock Giant",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0125",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Peasant",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN013a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Elf Lord",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN013d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Centaur Lancer",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0142",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Forest Elf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0148",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Forest Elf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN015a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Forest Elf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN015f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Centaur Lancer",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN016b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Green Dragon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN016f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Werewolf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN017b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "White Dragon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0181",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Red Dragon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0186",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Green Dragon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN019e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Forest Elf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN01a2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Elf Lord",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "002 20 dzien",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Demonologist Shalinor \n\"I have carried out certain studies, and they show that Doragon appears to the elves in the form of their ancient deity. A great many elves were taken in and swore fealty to him.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN01aa",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Red Dragon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN01ab",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Blue Dragon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "003 Czara",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "001 bot klany",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "004 Dzien 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Sardas \nAt last we have found a safe haven. Illumielle and the Queen can surely feel secure enough here.\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Queen Taladrielle \nI fear it may not last...\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ikleot \nThe Undead are at the gates! Prepare our defenses!\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "005 Czempion zabity",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "These undead are everywhere, they never give us a moment's peace! How did they even know where we were going?",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Acquisitor Tauroneas \nDo you remember the words of Konrad, of Grendal, of all the undead who threatened us? Ah, if only the oracle were alive... She might have lifted a corner of the veil for us and told us whether those dark prophecies are true.\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Queen Taladrielle \nWe do not know if there was any truth in what they said. I find it hard to put my faith in the words of an enemy, who may well have chosen to spread lies on purpose.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Acquisitor Tauroneas \nMy queen, I believe that it is the truth. What of the prophecy of the demons? And what became of the people of Alkmaar?\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Queen Taladrielle \nLet us not leap to conclusions. First we must deal with the undead scattered about these parts. The forces of Mortis are waning, and we have already defeated the greater part of them. All that remains is to finish the work. Follow me!\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "006 rycerz sie pojawia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "007 Imperium o wirze",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Pegasus Knight \nSome mighty spells have been cast upon this land. Only a short while ago we lived next door to the Dwarves, and now there's neither sight nor sound of them...\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Sardas \nWho can say whether this is the work of Mortis, or whether Bethrezen has meddled with the lay of these lands? Either way, I am almost certain that one of the dark gods is behind it.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "White Wizard \nOh, you youngsters, how foolish and unschooled you are... If you studied your books with care and kept your eyes open, you would know that neither Mortis nor Bethrezen is behind this.\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Sardas \nAnd how can you be so certain what has changed the shape of the land so profoundly?\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "White Wizard \nA minor deity known as the Whirl can shift mountain ranges, forests and oceans over great distances, and in the blink of an eye. As the ground moves, whole cities and villages travel with it. Only Sara and William knew how to tame that power.\r \n",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "White Wizard \nBut you know very well yourselves that they are no longer alive. It seems the Highfather is putting us to yet another great test. Those who lay the blame on him are not worthy to behold his face. They will roast in the depths of the Abyss.\r \n",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "008 +1 do democritus",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN01b8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc Champion",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0017",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "009 +1 do Democritus",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "010 Lord Democritus",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Lord Democritus \nAh, the elves, how good to see you. We saw what you did, and how you set free the soul of the accursed Konrad. \r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Sardas \nI hope that our talk will now proceed in a more peaceful spirit, and that we have done enough to wipe away the bad impression you so mistakenly formed of us.\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Lord Democritus \nI will neither confirm that nor deny it. But your recent deeds certainly oblige good old Democritus to look upon you with a kinder eye. \r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Sardas \nWe are ready to negotiate peace. In the face of the threats that await us, our joined forces will help us survive and defeat the powers of evil together. \r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Sardas \nI am glad that the Empire gave us signs that it was ready to be reconciled, despite all misunderstandings. At last we have the chance to meet face to face and formally make the peace you have spoken of more than once.\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Lord Democritus \nI have the feeling that a thing or two needs to be made clear. Yes, we want to make peace, but a peace of a strategic nature. You know very well yourself, elf, that the Legions of Bethrezen are upon us, and even the Angelic beings cannot guarantee us complete safety.",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Lord Democritus \nWe remember your recent deeds, but also the wrongs you have done the Empire. Yet there are times when one must put one's pride in one's pocket and let common sense have its say.\r \n",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Sardas \nDo I understand you correctly? We are to be no more than a stopgap for your troubles, mere fodder for your battles?! We are not a people who will dance to whatever tune is played for them.\r \n",
+      "SEQ_NUM": 7
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Lord Democritus \nNow, now, Sardas. Do not let anger carry you away. I spoke a moment ago of wounded pride. This is not a perfect arrangement for me either. But I also spoke of common sense, and common sense demands that our nations join forces.\r \n",
+      "SEQ_NUM": 8
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Lord Democritus \nDo you wish to be the vessel by which the wheat is parted from the chaff? Do you wish to be the father of Nevendaar's salvation? The one who secures life for generations to come? I do, and that is more important than any personal quarrel.\r \n",
+      "SEQ_NUM": 9
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "011 c.d",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0019",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Sardas \nIndeed. *conceding the point, with great pain and distaste written on his face* The survival of a whole people is more important than the personal ambitions of its ruler. This treaty is the voice of reason. But perhaps, with time, trust may be born on both sides.\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV001a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "012 +1 do strazy",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV001b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "013 +1 do strazy",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV001c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "014 straї Junnen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV001c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Spearman \nYou are entering the holy lands of the angelic avatars of the Highfather. Only the supreme Emperor Democritus and those he trusts most may come before the holy family. Not a step closer, and do not make me use force!\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV001d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "015 Junnen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV001d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Lord Democritus \nBy the Highfather! You treacherous creatures! Your triumphs over the Hordes were nothing but a cover! You are common, savage murderers! Do you know what you have just done?!\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV001d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Lord Democritus \nBethrezen... demons! Highfather, protect us, give us strength! This is the hardest trial that mankind has ever had to face... \r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV001d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Demon \nHa, ha, ha, pathetic emperor, nothing will stop the Legions of the Damned! The holy child will be the perfect vessel to hold the soul of Bethrezen, ha, ha, ha! \r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV001d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Demon \nI did not think our witches and sorceresses could bend the will of the elves so well. It seems that without your God Gallean, your minds are easily entered.\r \n",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV001d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Demon \nDo not worry, you will not be needing him anymore. Soon Bethrezen himself will mete out justice to those who condemned him, without cause, to a thousand years of torment!\r \n",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV001d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Sardas \n*Waking from his stupor*\r \nWhat in the...?! Where are the angels? And why does it reek of brimstone here? The Legions! The Legions have killed the holy family!\r \n",
+      "SEQ_NUM": 7
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV001d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Lord Democritus \nYou filthy worms! The Legions?! You dare lie to my face about the barbarity you committed yourselves! Soldiers! At them!\r \n",
+      "SEQ_NUM": 8
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN01bf",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Red Dragon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV001e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "016 Junnen c.d",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV001f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "017 Nie ma sojuszu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN01c1",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Calderic",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0020",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "018 Grewyll-Inkwizycja",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0020",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "*some of your troops are crossing lands that belong to the inquisition, and this draws its attention*",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0020",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Inquisitor \nAnd who is this, setting foot on our estates? Could it be the elves in person? What might such noble creatures be seeking here?\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0020",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Grewyll \nWe were promised that we'd find support here in wiping out the servants of Bethrezen. And I see we're dealing with masters of the craft.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0020",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Inquisitor \nI beg your pardon? I believe the worthy elf is confusing certain matters. It is true that we devote all our abilities, or at least try to, to the search for corruption and black magic.\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0020",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Inquisitor \nBut we do not do it for fame and glory. We act on behalf of the Highfather and help lost souls make straight the paths of their lives. We are not, however, who you think we are.\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0020",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Inquisitor \nI do not know what support the Lord spoke of, but he certainly did not mean us. We do not answer to the Lord, but to His Excellency the Bishop. Besides, we work in groups of our own and seldom with anyone from outside.\r \n",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0020",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Grewyll \nLord Democritus told us that several Inquisitors who work with the Empire are stationed here. So why are you idling about? Is that any way for inquisitors to behave in the face of danger?\r \n",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0020",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Inquisitor \nFirst, arrogant elf, you are not the one who asks the questions here. We are. Second, no one will preach to us or give us orders, is that understood? And third, evil lurks everywhere, even where we least expect it.\r \n",
+      "SEQ_NUM": 7
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0020",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Grewyll \nThe demons are setting fire to villages, to settlements, to our forests, and you're going to stand here looking for some supposed evil? You won't get far with suspicions like that. Is that what the Highfather wants to see, you looking on while others come to harm?\r \n",
+      "SEQ_NUM": 8
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0020",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Inquisitor \nYes, evil may lurk very close at hand, and I believe I even see in whom it has made its nest. Vile demon, know that you have failed to turn our attention away and drive us down a blind alley. \r \n",
+      "SEQ_NUM": 9
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0022",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "019 Grewyll-Inkwizycja",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0022",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Inquisitor \nNo doubt you are a demon of some lower order, trapped in the soul of this unfortunate elf. We will soon see how glib and how brave you are in the torture chamber, and how you take a few drops of holy water, hm?\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0022",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Inquisitor \nBrothers, seize him! It appears we have a demon here in the body of an innocent elf!\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0022",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Grewyll \nWait, are you serious?! Are you out of your minds? Just wait till Democritus hears of this! Ow! Let go! I'm not a demon, I'm an elf! My lord is Sardas, and my queen is Taladrielle! By Gallean, help!\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0022",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "*After the trial and the torture* \n \nInquisitor\rAlas, the torture did not bring the results we hoped for. But now, poor wretch, you will have a unique opportunity to draw near to the Highfather, sincerely confess your guilt and beg for forgiveness.",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0022",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Inquisitor \nDo not worry, I will be close by, and I will pray that the cleansing fire and a fervent confession may win your soul its salvation. Let the burning begin!\r \n",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0022",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Villager \nBoris! Come on! The show's about to start! They're burning a heretic at the stake!\r \n",
+      "SEQ_NUM": 8
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0023",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "020 Tіum",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0023",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Villager \nAaaah! Run for your lives, the monsters are coming!\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0023",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Queen Taladrielle \nGrewyll? Grewyll! What have you done to him?! Who is it you are hunting?! \r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0023",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Inquisitor \nMarten, it seems we have more guests. I wonder, why has Bethrezen taken such a liking to elves?\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0024",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "021 Atak Martena",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0025",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "022 Marten martwy",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0025",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Sardas \nSo this is the sort of ally that scoundrel Democritus is?! I felt from the start that he would stab us in the back! Cut down everyone in this castle! Show no mercy!\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0026",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "023 Fort Gruten",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0026",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Inquisitor \nTell me, fool, when do you think a swarm of hornets will leave you be? When you provoke it, or when you kill one of its own? My life is worth little before the might of the Highfather, but the inquisition will find you, and its tenacity knows no bounds!",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0026",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Inquisitor \nYou have just called down upon yourself the fury of my brother inquisitors. When one of them dies, the whole pack will search and sniff for the culprit like rabid dogs.\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0026",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Inquisitor \nYou have committed a grave sin by killing a blameless officer of His Excellency. Pray that my brothers find you, and that among the flames that devour your carcass you find the chance to repent deeply of your sins.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0026",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Sardas \nAh! If only you showed such zeal in destroying demons...\r \nLet us move on. The stench of brimstone will be trail enough for our search, and I will have no need of an inquisitor's learning or his fervent faith.\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0026",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Sardas \nAs for Democritus, the time to settle accounts with him will come. We carry weightier troubles on our shoulders now. And we must remember that we are still few, and do not know how soon we will find the nearest elven settlement.\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0027",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "024 Caldera",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0027",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "There seems to be nothing of interest here. I am only surprised that such a neglected place lies so close to the lands of the Empire. There is nothing here but wild beasts.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0028",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "025 Caldera inni",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0029",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "026 Tereny Legionуw+1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV002a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "027 Tereny Legionуw+1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN01cc",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV002b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "028 WЈҐCZ ZDARZENIA",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV002c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "029 Tereny Legionуw",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV002c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Queen Taladrielle \nIt seems the Inquisitors have not so much as poked their noses out of their estates. If they are so skilled at detecting the powers of evil, here is their irrefutable proof. Do you smell the brimstone? Do you hear that singing, which makes the ears bleed?",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV002c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "*a misty memory of the Succubus appears before your eyes*",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV002c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Succubus \nOh, we meet again, my dear. I can tell that you recognize me. And that means you have remembered my words well. But I sense that you still cannot come to terms with how right they were, though everything has come true to the last letter.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV002c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Succubus \nYou have learned all too plainly of the dual nature of the Gods by now, hm? I think you remember it only too well. Ah, Solonielle, how beautiful she was, how good... What a pity she is no more. \r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV002c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Succubus \nBut I would not want you to think me wicked to the marrow... oh no! There is good news too, no doubt. I did not foretell that Gallean would die so soon, because... ah yes, I can feel the hope rising in this heart of yours, mingled with pain...\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV002c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Succubus \nBut now the innocent, timid stirrings of Bethrezen's children are over, and my dear friends will turn to deeds. The Augurs have shown us the right path. Yes, the very ones whose words you could not bring yourselves to believe.\r \n",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV002c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Sage\nVade... Vade retro sa... satanas! \n*The illusion fades into the mist. Your commander still hears deafening screams mingled with sinister laughter*\r \n",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV002c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Sardas \nWhat is the matter with you! Hey! Come, get up, do not dawdle! The battle with the demons has not even begun!\r \n",
+      "SEQ_NUM": 7
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV002c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Sage\nIt is still to come. The prophecy of the Augurs is true.",
+      "SEQ_NUM": 8
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV002c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Sardas \nWhat? The same prophecy that told us to...\r \n",
+      "SEQ_NUM": 9
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV002d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "030 Tereny Legionуw",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV002d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Abyssal Devil \nAh, at last! Your great fear and doubt became the portal through which I could reach the surface of Nevendaar. I will fulfill my destiny, but first I will feast on your souls!\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN01cf",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV002e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "031 Tereny Klanуw +1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV002f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "032 Tereny Klanуw +1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0030",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "033 Tereny Klanуw",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0030",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Limtus \nSpirits of the forest! It's freezing! Not far off, just past the branch of the river, the ground is splitting with lava and the heat is past belief, and here we have a cold like nothing I've ever felt.\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0030",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Sardas \nThunder and lightning! And to make matters worse, this strong wind makes the cold bite even deeper. Alas, it is the only road by which we can reach the nearest elven settlements. And worse still, we may well meet the Clans here.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0030",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Sardas \nIf you notice any creature that is shorter than you, a little or a lot, strike without looking. It will be a sure sign that there is a stinking dwarf about. \r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0030",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Sardas \nMay our wrath pursue them forever and ever, like a fury that nothing can stop! And take everything of value too. Whatever our situation, you must remember that your ruler's chamber has to look magnificent!\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0030",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Queen Taladrielle \nSardas, I know that you are torn by ill feeling toward the Clans, as most of us are. The wrong they did us is the heaviest blow they could have dealt. But perhaps, if we listen unseen, we may learn something we do not know?\r \n",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0030",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Sardas \nHow charming, your gift for keeping your distance at a time like this. But perhaps it is for the best. A counterweight, another point of view, can sometimes be our salvation, and I believe in that! \r \n",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0030",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Sardas \nAll the same, I do not think those dull-witted runts know anything of value, the more so since the Whirl has cast them many days' journey from their kingdom. It will be a perfect chance to bring them to justice!\r \n",
+      "SEQ_NUM": 7
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0031",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "034 Fort Helm",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0031",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Rune Scholar \nFirst we lost touch with our kingdom, then we fought the Accursed Legion, and now even the elves attack us! Ragnarok is near indeed!\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0031",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "If the twilight of the Gods is near, and your Wotan's with it, then from the bottom of our hearts we wish him death, preferably a slow one, in unimaginable agony. ",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0031",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Sardas \nAnd now, you wretches, we will give you a Ragnarok beyond your worst nightmares! Until the end of time you will rue the crime of your pitiful God, and you will curse him, for it is through his fault that you suffer!\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0032",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "035 krasnoludzka siedziba",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0032",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Queen Taladrielle \nBy all that is holy! Was it truly necessary to fight in these halls of ice?! Sardas, your fury is leading you away from the goal that lies before us. And besides... *pointing to the dead ents and the frozen spirits and gnomes*\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0032",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Sardas \nThis is no time for sentiment and counting the dead. Once it pained me as it pains you, but alas, justice is not on our side, and death is one of the consequences of waging war. Is that so hard to understand, my queen?\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0032",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Forest Spirit of Nature \nRemember who you are, and what you promised when you took the throne. Nature you will never deceive, and when she is in danger, she will speak for herself and favor you no more. The blade may turn the other way entirely.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0032",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Queen Taladrielle\rNeither I nor the spirits of nature are making demands of you, and we do not act out of spite. But let us turn back from this blind path before it is too late.\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0033",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "036 Wiadomosc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0033",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ikleot \nMy lord! Look, right beneath you! There's writing here, carved by magic. If you look closely, you'll be able to read it.\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0033",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Sardas \nI am more troubled by the stench of rotting bodies. We have an unpleasant journey ahead of us before we reach forests that are familiar and more or less safe. First the reek of brimstone and the fires of Hell, then frost and blizzards, and now the dead...\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0034",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "037 Katakumby њwitu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0034",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Chosen of Mortis \nDo as you please, elves. You will not keep Mortis from fulfilling her will to the end. \r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0034",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Chosen of Mortis \nAlthough I think we might come to an understanding... We have enemies in common, and we know how deeply you hate the Clans. Will you help us get rid of the king of the Clans, in return for our undying gratitude?\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0035",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "038 Na ziemie elfow",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0035",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Centaur \nMore elves, here? How did you manage to break free from the power of the Whirl?\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0035",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "The spirits of the forest led us to our goal. Thanks to their providence we did not lose our way, or let ourselves be driven down a blind alley.",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0035",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Centaur \nThe spirits of the forest? I fear that role is not theirs. The only true voice is the voice of Gallean, and he has returned! \r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0035",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "My dear friend, Gallean is dead. Wotan, the God of the Mountain Clans, foully murdered our God. Have you already forgotten?!",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0035",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Illusion of Doragon \n*a voice rings out in the centaur's head*\r \nDestroyyy the traitors!\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0035",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Centaur \nTo battle! Destroy the traitors! Whoever spits on the good name of Gallean will die for it!\r \n",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0036",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "039 Zabicie smoka",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0036",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Sardas \nI believe our search for unity will be harder than we imagined.\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0036",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ikleot \nWell, the elven lands are vast. Let's hope not everyone has caught this false belief in the Return of Gallean.\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0036",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Sardas \nAlas, now that we are left without spiritual guidance, many of our brothers, weak of will or burning with desire to find Gallean, are easy prey for every sort of swindler and adept of black magic.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0037",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "040 Kundera",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0037",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Hunter \nThank you for saving me! Though I might just as well have been killed, like those madmen. My beloved was among them. She was... turned!\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0037",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Sardas \nTurned? What do you mean?\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0037",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Hunter \nThe stench of her body was unbearable. One of her eyes had rotted in its socket. She spoke in some unknown tongue, and then, without a word, she attacked her own children, and me! What good is such a life to me?\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0037",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Sardas \nDo you have any idea who could have done such a thing? Was there no one suspicious lurking about?\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0037",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Hunter \nNo, there was nobody here. We all lived in peace. We welcomed the news of Gallean's Return with joy and hope. They say there's some meaning in suffering, but I can't understand it... Please, end my torment!\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0037",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Sardas \nWhat?! Out of the question! Such talk is unworthy of a noble being! We cannot kill our own brother, however desperate he may be! I am Sardas, ruler of the elven people. Come with us, there is still much good you can do!\r \n",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0037",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Sardas \nWait, wait... The Return of Gallean? Are you certain that our beloved God has been brought back to life? ",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0037",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Hunter \nYes, it's Gallean for certain! By his will and power we were saved from certain death at the hands of the Demons, and a preacher had foretold their coming. Now his voice is leading the elves to victory!\r \n",
+      "SEQ_NUM": 7
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0038",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "041 Kundera c.d",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0038",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Grovemaiden \nWait for me! I have important news!\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0038",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Sardas \nAnd what troubles our souls this time?\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0038",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Grovemaiden \nThere is not a moment to lose! Hurry! Come south with me! Our ruler is in danger!\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0038",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Sardas \nBe on your guard. This talk of Gallean's Return, and of a ruler in some sort of trouble, sounds to me like a clumsy lie.\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN01da",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0039",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "042 wlacz gajowa",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV003a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "043 Gajowa rozmowa",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV003a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Well, what has happened to your ruler?",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV003a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Grovemaiden \nHe is dead, that much is certain, but it is all the better for us...\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV003a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Better for us? What are you talking about?",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV003b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "044 Gajowa rozmowa c.d",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV003b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Baroness \nWelcome the prince of the cohorts! From him it is but a short road to the new lord of Hell. Perhaps you will meet him in person, if you survive meeting me!\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN01dd",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Giant Black Spider",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV003c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "045 Atak Maurezena",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN01de",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV003d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "046 Zabicie Maurezena",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV003d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Sardas \nWhat really happened here? I doubt that this is the sort of turning you spoke of. Or do you know something more?\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV003d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Hunter \nI swear, I saw nothing more. I never ventured this far.\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV003d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Sardas \nAh, in any case, what is happening here is disturbing. I could not believe it, but it seems we are seeing the first signs of what the Legions spoke of with such certainty. I fear that the farther we go, the worse the things they have in store for us.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV003e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "047 Leїe Demonуw",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV003e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Allurea\nWell, we have done everything we could. I hope no accursed soul will ever appear again, in this place or in any other we have passed through.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV003f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "048 Olmena",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV003f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Queen Taladrielle \nTo kill our own brothers... It fills my heart with great pain.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV003f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Sardas \nSurely you know that it is necessary. If we do not settle this ourselves, it will only grow worse. Either they will attack us, or one day we will suddenly see them in demonic form.\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV003f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ikleot \nSomeone's coming!\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN01e1",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0040",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "049 Olmena",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0040",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Acquisitor Tauroneas \nSave me! Help! Dragons! Werewolves! The plague! Nooo!\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0041",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "050 c.d",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0041",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Queen Taladrielle \nNo, Acquisitor! Oh, why did we send him there, why did we scatter our forces...\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0041",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ikleot \nSay what you will, there were times when he seemed to do us more harm than good. Maybe it's for the best.\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0041",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Queen Taladrielle \nDo not even think of speaking like that! Where does this plague come from? And why does it strike us so hard? Did we not send the Undead Hordes packing?\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0041",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Grim Lord \nIn the name of Mortis!\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0042",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "051 Zabicie",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0042",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ah, I am growing tired of this trek. What other surprises are waiting for us? And what is it that we are really fighting for now?",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0042",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Queen Taladrielle \nNow we are fighting to save as many of our lives as we can, and to convince our people, to prove to them, that Gallean cannot have returned. This whole story of a gifted mage reeks for leagues around. \r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0043",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "052 czarny smok",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0043",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Nightmare \nYou are only imagining all thisss, ha, ha! Mortisss did sssuch a fine job of drawing your eyesss away. While you were busssy with Maseru and Konrad, we could carry out our goddesss' plan of vengeance in peace.\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN01e5",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Calderic",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0044",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "054 Doragon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0044",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Illusion of Doragon \nAnd what is it you seek? What troubles you, my children?\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0044",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Sardas \nThis is too much! How could they believe that this is Gallean? It must be some trick of Hell! This is Doragon!\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0044",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Sardas \nLet us settle this once and for all, creature! \r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0044",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Queen Taladrielle \nSardas, what are you doing?! That is Doragon himself! You cannot hope to defeat him alone!\r \n",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0045",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "053 wі№cz doragona",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0046",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "055 Doragon c.d",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0046",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Queen Taladrielle \nThis is all Bethrezen's doing! The Legions planned the whole of it, and turned our brothers and sisters against us! \r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0046",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Queen Taladrielle \nThey made use of our greatest desire, the Return of Gallean. There was no reason to believe it, and yet many did, or wanted to.\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0046",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Queen Taladrielle \nOnce again we have failed to unite our people, but we cannot retreat. Perhaps few of us will be left, perhaps this is the inescapable end of our race, but there is no choice! We must face the evil that wants to conquer Nevendaar!\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0047",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "056 Zabicie Doragona",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0047",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ikleot \nWhew, we managed to beat that thing. Whatever it was, thankfully it's in the past now. But does this mean our worries are over?\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0047",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Queen Taladrielle \nI fear this is only the beginning. I doubt the Legions meant only to kill Doragon and to toy with our people by means of an illusion.\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0047",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Queen Taladrielle \nI see a city beyond the hill. May it prove to be unharmed, and free of corruption.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0048",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "057 Pod miastem Jorguma",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0048",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Dragog \nSo, how did you like our illusion?! It didn't cause you too much trouble, did it? \r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0048",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Awakened \nWe heard that many elves saw Gallean in it. Honestly, we never expected faith to grow to such proportions. We are so very sorry, ha, ha, ha!\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0048",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ikleot \nWhy, you foul creature! You'll eat those words!\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0048",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Awakened \nAnd what can you do to us? Send us back to Hell? By all means! Hell will be coming back to you soon enough, ha, ha, ha!\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0049",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "058 Zdobycie Jorgumy",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0049",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "My queen! If going back to Hell would be like a reward to these creatures, then I think your powers will leave them a little less sure of themselves!",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0049",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Queen Taladrielle \nI will shut you away in a space outside of time, where you will live through your worst nightmares, where you will never see Bethrezen again, and where goodness and nobility will turn your stomachs!\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0049",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "What is happening? Do you hear what I hear, my queen?",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0049",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Queen Taladrielle \nIt is nothing to fear. The walls around the city are crumbling. We will be able to go deeper into these lands.\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0049",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Queen Taladrielle \nI sense the presence of Gallean's Tree close by. If only I can reach it, I will be able to fill the empty goblet.\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV004a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "059 c.d",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV004a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Lord of the Cohorts \nMy cohorts! Our goal is near! Turn these snows to lava as fast as you can, and let Bethrezen be greeted by familiar sights. It will not be long now...\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV004a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Lord of the Cohorts \nI sense the perfect place nearby, an old portal forgotten by the dwarves. It is here that the wisdom of the uru metal and of the Augurs has led us!\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV004a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Branded One \nMy lord, I see that besides those pathetic little dwarves we have raging elves at our backs too.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV004a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Lord of the Cohorts \nTiamath will surely be pleased to feast on even more mortal flesh, ha, ha, ha! And you, forward! Follow me!\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV004b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "060 Sturmir ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV004b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Mortis \nThis is your end, Sturmir! You and your kingdom, and above all that filthy murderer Wotan, will regret that you took the life of my beloved! A hecatomb!\r \n",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV004c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "061 Sturmir ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV004d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "062 Kohorty",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN01ef",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Hill Giant",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV004e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "063 c.d",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV004e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Lord of the Cohorts \nIt is time to set Bethrezen free!\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV004f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "064 wlacz nieczysta",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0050",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "065 Poczatek rytuaіu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0051",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "066 Wygrana",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0051",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Asmodeus \nToo late, elves! At last we have fulfilled our destiny. Soon all of you will know suffering even greater than Bethrezen's! The treacherous Highfather and all the gods will now behold the fall of glorious Nevendaar!\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0051",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Queen Taladrielle \nLet us flee, my children, while we still live! We stand no chance in open battle!\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0051",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ikleot \nBut what about Nevendaar? What about our beloved god, Gallean?\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0051",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Spirits of Nature \nLife, life is passing away, the spirits of nature sense danger... No more will we draw power from the sap of the trees, and the lands are turning barren!\r \n",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0051",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Queen Taladrielle \nI am sorry, spirits, I know how important your part is. Forgive me, I have failed you... We have no choice. We must turn back from here.\r \n",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0051",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Lachla'an \nGallean, my father! Something in me feels that you will yet return to us, and that your voice will lead the lost children of the forest! And yet I feel great pain, and dread, at the thought of meeting you, father...\r \n",
+      "SEQ_NUM": 7
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0051",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Lachla'an \nWhat can it mean? Ah, I see! I see myself... hurting my father! No, it cannot be! I promise that I will never, ever let Gallean suffer because of me!\r \n",
+      "SEQ_NUM": 8
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0052",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "054 Doragon c.d czar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0052",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Arch-Devil \nHa, ha, ha! Well, we have been playing at Gallean for quite some time, but do not think you will get past us so easily! Doragon has already left this world, but how hard is it to create an Illusion? And this is where your adventure ends!\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0052",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Queen Taladrielle \nNo! Why?! Sardas...\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN01f6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spearman",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN01ff",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN020e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0212",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Rock Giant",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0214",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Calderic",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN021a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN021b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN021c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN021e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mermaid",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0222",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Polar Bear",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0227",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kraken",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0235",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kera'anil",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0249",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Imperial Assassin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN024a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Imperial Assassin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0252",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gundulf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN025c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Erispen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN026e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc Champion",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0272",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0275",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0283",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Queen Taladrielle",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0285",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Black Dragon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0001",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0002",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0003",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0004",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Fall",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0294",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Demonologist",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0005",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0006",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0007",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Obelisk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0297",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Elf Lord",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0008",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Fall",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0009",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM000a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM000b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM000c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0010",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Fall",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0011",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0012",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0013",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0014",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0016",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Fall",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0018",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0019",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM001c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM001d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM001e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM001f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Fall",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0022",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ice",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0023",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ice",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0024",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ice",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0025",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ice",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0026",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ice",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN02b6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "White Wizard",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0027",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Clans Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0028",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Clans Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0029",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Clans Statue",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM002a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Clans Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM002b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Clans Statue",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM002c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Clans Statue",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM002d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ice",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN02bd",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spirit Wolf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM002e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ice",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0031",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elf City",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN02c1",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Green Dragon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0032",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Statue",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0033",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0034",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Impaled Skeleton",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN02c4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wolf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0035",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Overgrown Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0036",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Overgrown Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0039",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Clans Wall",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM003a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Clans Wall",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM003b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Overgrown Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM003c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Overgrown Plateau",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN02cc",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kraken",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM003d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Mountain Clans House",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM003e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Mountain Clans House",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM003f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0040",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN02d0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Blue Dragon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0041",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0042",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0043",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0044",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN02d4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Manticore",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0045",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0046",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0047",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0048",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0049",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM004a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Magistrate",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM004b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Walls",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM004c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Walls",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM004d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Fountain",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM004e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Fountain",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM004f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN02df",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Azmael Keter Angel",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0050",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0051",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0052",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0053",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Wall",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0054",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0055",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Patriarch",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN02e5",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Polar Bear",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0056",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Monument to Democritus",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0057",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Statue",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0058",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Statue",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0059",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Statue",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM005b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "(N) Empire City",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN02eb",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Hermit",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM005c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Blockade",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM005d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Blockade",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM005e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Blockade",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM005f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elven House",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0060",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elven House",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0061",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elf City",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0062",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Invisible stone with a message from Doragon:\nTHE ELVES SHALL BE MINE! AND ONCE I ATTAIN IMMORTALITY, I SHALL DESTROY THEM WITH GREAT JOY!",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0063",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "(K) Shrine of Gallean",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0064",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Unholy Gate",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0065",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "(N) Elven City",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0066",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Blockade",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0067",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Blockade",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0068",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Blockade",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0069",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Blockade",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM006a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM006b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM006c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN02fc",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Elf Lord",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM006d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM006e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM006f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN02ff",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Elf Lord",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0070",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0071",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0301",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Forest Elf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0072",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0073",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0074",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0075",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0076",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0077",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0078",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0079",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM007a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM007b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Statue",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN030b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Green Dragon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM007c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Statue of the Ancients",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN030c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dragog",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM007d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elven House",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM007e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elven House",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM007f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elven House",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0080",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elven House",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0081",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elf City",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0084",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elven House",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0085",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0086",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0087",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0088",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0089",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM008a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM008b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM008c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Clans Wall",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM008d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Clans Wall",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM008e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Legions Tower",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM008f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Neutral Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0090",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Homestead",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0091",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "(N) Resources",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0092",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Building Remains",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0322",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skeleton Champion",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0093",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Building Remains",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0094",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Pile of Bones",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0095",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Pile of Bones",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0096",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Pile of Bones",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0097",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Skeleton",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0098",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Skeleton",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0099",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elven Wall",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM009a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elven Wall",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM009b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Clans Wall",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM009c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Clans Wall",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM009d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elven Wall",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM009e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elven Tower",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM009f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Blockade",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00a0",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Blockade",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00a1",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elf City",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00a2",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elf City",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00a3",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elven House",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00a4",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elven House",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00a5",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elven Manor",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00a6",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "(N) Snowy City",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00a7",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Blockade",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00a8",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Blockade",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0338",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Onyx Gargoyle",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00a9",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Blockade",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00aa",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Blockade",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN033d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Onyx Gargoyle",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00af",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elven House",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00b0",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elven House",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00b1",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elven House",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00b2",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elven House",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00b3",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elven House",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00b4",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elven House",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00b5",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elven House",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00b6",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elven House",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00b7",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elven House",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00b8",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elven House",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00b9",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elven House",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00ba",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elven House",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00bb",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elven House",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00bc",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Pit",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00bd",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Pit",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN034d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Demonologist Shalinor",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00be",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Lava Pit",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00bf",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seaweed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00c0",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seaweed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00c1",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seaweed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00c2",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seaweed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00c3",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seaweed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00c4",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seaweed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00c5",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seaweed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00c6",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seaweed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00c7",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seaweed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00c8",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seaweed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00c9",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seaweed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00ca",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seaweed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00cb",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seaweed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00cc",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seaweed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00cd",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seaweed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00ce",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seaweed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00cf",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seaweed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00d0",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seaweed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00d1",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seaweed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00d2",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seaweed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00d3",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seaweed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00d4",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seaweed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00d5",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seaweed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00d6",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Seaweed",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00d7",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Mountain",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00d8",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Mountain",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00d9",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Mountain",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00da",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Mountain",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00db",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Mountain",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN036c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Berzerker",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00dc",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Mountain",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00dd",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Mountain",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00de",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Mountain",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00df",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Mountain",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00e0",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00e1",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00e2",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00e3",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0374",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Werewolf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00e4",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0375",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Werewolf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00e5",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0376",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Werewolf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00e6",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00e7",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Empire Habitation",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00e8",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elven Tower",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00e9",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elven House",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00ea",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elven House",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00eb",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elven House",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00ec",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elven House",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00ed",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elven House",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00ee",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elven House",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00ef",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elven House",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00f0",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elven House",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00f1",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "R.I.P. Sardas",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00f2",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Blockade",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00f3",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Blockade",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00f4",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Blockade",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00f5",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Blockade",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00f6",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elven Tower",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00f7",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elven Tower",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00f8",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elf City",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00f9",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Tree",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00fa",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Tree",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN038a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wizard",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN038e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Illusion of Doragon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0393",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ice Wolfhound",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0396",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Erispen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN039c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Beregras",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN039d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Thorne",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN03a6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Elder Vampire",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN03a7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Therog",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN03a8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Rollon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN03a9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Guilbert",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN03aa",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Godefroy",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN03ae",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Anti-Paladin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN03b1",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ice Wolfhound",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN03b3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Bishop",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN03b4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Specter",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN03b6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Sage Yldiz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN03b7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Elder Vampire",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0046",
+      "ID_STRING": "OBJECT_TXT",
+      "TEXT": "Defeat the Illusion of Doragon.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV004a",
+      "ID_STRING": "OBJECT_TXT",
+      "TEXT": "Stop the Legions from activating the dwarven portal.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV004e",
+      "ID_STRING": "OBJECT_TXT",
+      "TEXT": "Defeat the guardians of the Unholy Gate.",
+      "SEQ_NUM": 0
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "AiAccuracyBonusType": "Percent",
+  "AllowRetreatedUnitsToUpgrade": true,
+  "AllowSingleUnitFastRetreat": false,
+  "BattleItemAllowedTransformTypes": [
+    "TransformSelf",
+    "LevelDrain",
+    "Doppelganger"
+  ],
+  "BribeCostMultiplier": 1,
+  "CapitalCaptureSpellChance": 100,
+  "CriticalHitAccuracy": 70,
+  "CriticalHitDamagePercent": 20,
+  "CriticalHitIgnoresDamageModifiers": true,
+  "DoppelgangerDefinitionLevelCategories": [
+    "Noble",
+    "Summon",
+    "Guardian"
+  ],
+  "DoppelgangerLevelInheritance": {
+    "Type": "Experience",
+    "Percent": 75,
+    "MaxLevel": 76
+  },
+  "EnableDoppelgangerImmunity": true,
+  "EnableDrainCriticalHit": true,
+  "EnableGiveAdditionalAttackToRetreating": true,
+  "EnableScenarioBuildings": true,
+  "ExperienceBonusWeaponMaster": 0,
+  "ItemSummonLevelInheritance": {
+    "Type": "ScaledExperience",
+    "Percent": 75,
+    "MaxLevel": 76,
+    "NextLevelOffset": 100,
+    "NextLevelDivisor": 10000
+  },
+  "KeepExperienceAfterUpgrade": true,
+  "LeaderUpgradeLimit": {
+    "Modifiers": [
+      "g000um4104",
+      "g000um4105",
+      "g000um4106",
+      "g006um0034",
+      "g200um0001",
+      "g200um0004",
+      "g200um0005",
+      "g200um0006",
+      "g200um0007",
+      "g200um0010",
+      "g200um0011",
+      "g200um0012",
+      "g200um0013",
+      "g200um0014",
+      "g200um0015"
+    ],
+    "MinLevels": [
+      1,
+      20
+    ]
+  },
+  "LordWarriorBuildingCategory": "L_HEAL",
+  "MarketExchangeRates": [
+    {
+      "PlayerResource": "Gold",
+      "MarketResource": "Yellow",
+      "PlayerAmount": 75,
+      "MarketAmount": 25
+    },
+    {
+      "PlayerResource": "Gold",
+      "MarketResource": "Orange",
+      "PlayerAmount": 75,
+      "MarketAmount": 25
+    },
+    {
+      "PlayerResource": "Gold",
+      "MarketResource": "White",
+      "PlayerAmount": 75,
+      "MarketAmount": 25
+    },
+    {
+      "PlayerResource": "Gold",
+      "MarketResource": "Red",
+      "PlayerAmount": 75,
+      "MarketAmount": 25
+    },
+    {
+      "PlayerResource": "Gold",
+      "MarketResource": "Blue",
+      "PlayerAmount": 75,
+      "MarketAmount": 25
+    }
+  ],
+  "MaxAttackHealPercent": 75,
+  "MaxCriticalHitDamagePercent": 50,
+  "MaxCustomAttackDamageUnits": [
+    "g000uu0019",
+    "g000uu0020",
+    "g000uu0044",
+    "g000uu0045",
+    "g000uu0047",
+    "g000uu0070",
+    "g000uu0071",
+    "g000uu0096",
+    "g000uu8009",
+    "g000uu8011",
+    "g001uu0019",
+    "g001uu0044",
+    "g001uu0070",
+    "g001uu0096",
+    "g001uu8009"
+  ],
+  "MaxLeaderAbilities": 20,
+  "MaxStackVisionRadius": 99,
+  "ModifierStacking": {
+    "MaxMovement": "Sum",
+    "VisionRadius": "Sum",
+    "Hitpoints": "Sum",
+    "RegenerationPercent": "Sum",
+    "Armor": "Sum",
+    "Initiative": "Sum",
+    "Damage": "Sum",
+    "Accuracy": "Sum",
+    "DrainPercent": "Sum",
+    "PurchaseDiscountPercent": "Sum",
+    "Heal": "Sum",
+    "ExperienceKilled": "Sum",
+    "ExperienceNextLevel": "Sum"
+  },
+  "MovementCosts": {
+    "Plain": 3,
+    "PlainLeaderDead": 6,
+    "Road": 2,
+    "Forest": 5,
+    "ForestLeaderDead": 10,
+    "ForestWithAbility": 3,
+    "Water": 5,
+    "WaterLeaderDead": 10,
+    "WaterWithAbility": 3,
+    "WaterOnly": 3
+  },
+  "ReduceDamagePercentLevel1": 33,
+  "ReduceDamagePercentLevel2": 50,
+  "ReduceLevelAttackerExperiencePercent": 20,
+  "ReduceLevelKeepTypeUnits": [
+    "g000uu2003",
+    "g000uu2012",
+    "g000uu7523",
+    "g000uu8297",
+    "g004uu8005"
+  ],
+  "ReduceLevelPerHitLimit": 5,
+  "RodCost": "g0100:r0000:y0000:e0000:w0000",
+  "SabotageMarketMaxTurns": 3,
+  "SabotageMarketMinTurns": 1,
+  "ShatterArmorPerHitLimit": 20,
+  "ShatterAttackCanMiss": true,
+  "ShatterDamageUpgradePercent": 10,
+  "SpellPowerRing1": 100,
+  "SpellPowerRing2": 100,
+  "SpellPowerRing3": 100,
+  "SpellPowerRing4": 100,
+  "StealMarketResourceLimit": 700,
+  "SummonLevelInheritance": {
+    "Type": "Experience",
+    "Percent": 75,
+    "MaxLevel": 76
+  },
+  "TransformSelfLevelInheritance": {
+    "Type": "Experience",
+    "Percent": 100,
+    "MaxLevel": 76
+  }
+}

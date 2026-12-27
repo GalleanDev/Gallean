@@ -1,0 +1,1678 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135SR000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Sługi Mortis",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135LO0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombie Run",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135LO0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Elf Pop1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135LO0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombie Run2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135LO0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Elf Pop2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135LO0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Elf Noble1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135LO0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Groby",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135LO0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Werewarning",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135LO0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Opuszczasz las",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135LO0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orc City 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135LO0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Cyklop",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135LO000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "HumansRun",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135LO000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "HumansRun2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135LO000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "ElfArcher1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135LO000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "ElfArcher2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135LO000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "ElfArcher3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135LO000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "ForestElf1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135LO0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "ForestElf2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135LO0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Grobowiec Lachla'ana",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135LO0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Głowa Lachla'ana",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135LO0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "UndeadSpawn1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135LO0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "UndeadSpawn2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135LO0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "DobreElfy",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135LO0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Nieumarli",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135LO0017",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "End1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135LO0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Chłop",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135LO0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "UndeadCap",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135LO001a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Pająki",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0004",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Równina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0009",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Równina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM000b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Równina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM000c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Równina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM000d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Równina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM000e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Równina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM000f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Równina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0012",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Równina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0018",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dom elfów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0019",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dom elfów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM001a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dom elfów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM001b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Góra",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM001c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Domena nieumarłych",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM001d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Domena nieumarłych",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM001e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Domena nieumarłych",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM001f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Domena nieumarłych",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0020",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Domena nieumarłych",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0021",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Domena nieumarłych",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0022",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Domena nieumarłych",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0023",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Domena nieumarłych",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0024",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Domena nieumarłych",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0025",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Domena nieumarłych",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0027",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Szkielet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0028",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Szkielet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0029",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Krajobraz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM002a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Krajobraz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM002b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Krajobraz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM002c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Krajobraz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM002d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Krajobraz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM002e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Studnia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM002f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Równina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0030",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Równina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0031",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Równina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0033",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Równina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0034",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Równina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0035",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Równina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0036",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Równina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0037",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Równina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0038",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Równina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM003a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dom elfów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM003c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dom elfów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM003d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dom elfów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM003e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dom elfów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM003f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ściana",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0040",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ściana",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0042",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ściana",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0043",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ściana",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0044",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wieża",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0045",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Wieża",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0046",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Szkielet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0047",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Szkielet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0048",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Szkielet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0049",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Szkielet",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM004b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ściana",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM004c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ściana",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM004d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Jama",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM004e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elfie Miasto",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM004f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elfie Miasto",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0050",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elfie Miasto",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0051",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elfie Miasto",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0052",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elfie Miasto",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0053",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dom elfów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0054",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Dom elfów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135SI0000",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Wieża Vogrena",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135SI0000",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Tak, wyglądasz na takiego, którego można nauczyć magii.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135SI0001",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Posterunek goblinów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135SI0001",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Elfy? Kupuj prędko! Będę martwy, jeśli cię tu zobaczą!",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135PL0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Neutralni",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135PL0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Brak opisu rasy",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135PL0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zythaar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135PL0001",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "W swoich czasach znany jako najpotężniejszy mistrz mrocznej sztuki, władca ten zabity został przez inkwizytora Vorgela, który położył kres jego bezeceństwom. Teraz jest wskrzeszony jako nieumarły i pragnie nagiąć do swej woli wszystkich śmiertelników.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135PL0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ciernie",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135PL0002",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Brak opisu rasy",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135UN0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Pradesh",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135UN0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Włócznik",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135UN0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Chłop",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135UN0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Giermek",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dzień 1 (Zombie Chase)",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Zombie \n\"Uuuuuuuurngh.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dzień 1 (Zombie Chase 2)",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Tora'ach \n\"Ha! Bezmyślny stwór. Chcesz żreć, tak?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Zombie \n\"Hhhhhhhhhhh.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dzień 1 (Zombie Chase 3)",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Phaenos\n\"Tutaj!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Illumielle\n\"Dość tego. To nie gra, Tora'achu. Nie możesz narażać naszych na takie ryzyko.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Tora'ach\n\"Moja królowo, czyżbyś zapomniała, kim jesteśmy? Jesteśmy leśnymi drapieżnikami. Czy byłaś tak zajęta przyozdabianiem sali tronowej, że zapomniałaś o naszym dziedzictwie?\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Illumielle\n\"Tylko ze względu na to dziedzictwo znoszę twoje impertynencje, ale nawet moja cierpliwość się kończy. Elfy mają bardziej szlachetne cele niż babranie się z trupami. Zniszcz tę istotę, to porozmawiamy.\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Tora'ach\n\"Słyszeliście. Zabijcie go. To już nam się znudziło.\"",
+      "SEQ_NUM": 7
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dzień 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wyrocznia\n\"Królowo, o poranku nadeszła nieoczekiwana wizja. Spacerowałam wśród poległych żołnierzy - elfów, ludzi i krasnoludów. Nad polem bitwy górowała forteca, cała we mgle. Za mną nadchodziła kolejna armia, również nieżywa.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Illumielle\n\"Co? Gallean od lat nie zsyłał nam wizji! Jak to możliwe?\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Tora'ach\n\"A może ta wiedźma za dużo wypiła? Galleana nie obchodzi już los śmiertelników.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wyrocznia\n\"Bzdura. On... oni... nie jestem pewna, ale wyczuwałam obecność dwóch posłańców... pierwszy ostrzegł mnie przed rozłamem w naszych szeregach, niszczącym nas od wewnątrz...\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wyrocznia\n\"Druga postać, skryta we mgle, powiedziała mi, że musimy odzyskać nasze lasy... jeżeli nasz lud pozostanie w odosobnieniu - zginie. Powiedział, że intruzi planują atak, daleko na zachodzie... nawoływał nas do walki.\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Illumielle\n\"Gallean... wspaniały Gallean! A jednak powrócił. Musimy natychmiast wyruszać! Uzbrójmy się i ruszajmy na nieprzyjaciela. Wyrocznio, odpocznij. Obdarzono cię nadprzyrodzoną mocą. Myślę, że jeszcze nieraz zrobimy z niej użytek.\"",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Tora'ach \n\"Czyżbym się przesłyszał? Nasza królowa zachęca nas do walki? Tak! Może jest jeszcze nadzieja! Poinformuję mieszkańców lasu, by natychmiast przybyli!\"",
+      "SEQ_NUM": 7
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wejście na cmentarz",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Tora'ach \n\"O nie! Groby naszych przodków... nieumarli zabrali ciała! Widzicie? Stało się tak, bo wasi przywódcy tracą czas na zawieranie przymierzy, zamiast bronić naszych ziem! Ale koniec z tym!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Illumielle\n\"Uważaj na słowa, Tora'achu! Tym niemniej, martwi mnie to... Mortis nigdy nie interesowała się naszymi zmarłymi. Postawimy straże na cmentarzach - to się więcej nie powtórzy.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Werewarning",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Zwiadowca\n\"Ten obszar promieniuje mocą, owszem, ale czy czujecie w powietrzu zapach krwi?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wyrocznia\n\"Posłuchajcie... to wycie - ale nie wilcze. Widocznie poluje tu jedna z bestii Mortis. Nie zabijemy jej zwykłą bronią! Będziemy potrzebować pomocy magów!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135UN0029",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wilk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Opuszczasz las",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Fyrwenn \n\"Zdaję sobie sprawę, że wielu z was nigdy nie oddaliło się tak bardzo od Płomiennego Gaju. Prowadzi nas wola Galleana. On będzie nas chronił, jednakże sami też musimy zachować czujność. Te tereny roją się od parszywych orków.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "\"Orkowie wyrżnęli mieszkających tu ludzi. Jednak obawiam się, że niebawem stracą panowanie nad tymi lasami.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Umlugh wzywa cyklopy",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0008",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ork\n\"Elfy! Elfy! Sprowadzić cyklopy! Szybko cyklopy! Szybko!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0008",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wyrocznia \n\"Na Galleana, co to jest?!! Całe poranione... oni to torturowali!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0008",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Cyklop\n\"Mięsooooooo.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135UN002b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombi",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Umlugh podbite",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Tora'ach\n\"Dziwne... są tu ludzie. Niewolnicy. Dziwię się, że te potwory ich nie zjadły, choć kilku faktycznie nadgryzły. Skróćcie ich męki.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Fyrwenn \n\"Nie ruszać ich! Zanim utraciliśmy kontakt z Imperium, łączyło nas przymierze. Wiele zawdzięczamy ludziom. Uwolnijcie ich. Natychmiast.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Tora'ach\n\"Ludzie... w naszym lesie. Nie wiem, jakie miałoby to przynieść korzyści.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Fyrwenn \n\"Teraz!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Obrońca Gaju\n\"Jak sobie życzysz, pani.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dzień 3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV000a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Illumielle\n\"Miejmy nadzieję, że pomogą nam elfy z południa, strzegące grobowca Lachla'ana. Obwiniają nas o jego śmierć, ale nadal służymy temu samemu bogu, czyż nie? Z pewnością choć część z nich dołączy do nas.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV000a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Tora'ach \n\"Po co nam ich pomoc? Ich życie upływa na opłakiwaniu śmierci prostego maga. Lachla'an nie był kimś, kogo warto by czcić.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV000a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Illumielle\n\"Gdybyś był tutaj, Tora'achu, na własne oczy ujrzałbyś te cuda. Nie ma wątpliwości, że to był syn Galleana... to, co Mortis z nim zrobiła, jest... nie do opisania.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV000a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Fyrwenn \n\"Illumielle, błagam... pozostań tu. Uczyń mi ten zaszczyt i pozwól iść zamiast ciebie. Nie możemy ryzykować utraty kolejnej królowej!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV000a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Illumielle\n\"Dobrze więc, kuzynie. Tora'achu, będziesz słuchał jej rad i wrócisz tu razem z nią, gdy już będzie po wszystkim.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV000a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Tora'ach \n\"Och... wolałbym zginąć, niż pozwolić, by spotkała ją jakakolwiek krzywda.\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Grobowiec Lachla'ana",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Władca elfów\n\"Co to ma znaczyć? Wojska wkraczające na cmentarz? To jest miejsce żałoby, nie jesteście tu mile widziani.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Tora'ach \n\"Przychodzimy z rozkazu Galleana! Przygotowujemy się do wojny. Każdy elf zdolny do walki jest dla nas na wagę złota.\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Władca elfów\r\n\"Nie sądzę... Gallean już do nas nie przemawia. Nie wiem, w jakich złudzeniach trwacie, ale nie macie tu czego szukać. Jeśli, jak twierdzicie, Gallean wam sprzyja, to może pozwoli wam odwiedzić prawdziwy grób Lachla'ana, na północ stąd.\"",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Władca elfów\n\"Być może nasz potężny bóg pozwoli wam sprowadzić ciało awatara, by zamknąć je w grobowcu. Bardziej jednak prawdopodobne, że staniecie się pokarmem pająków, które pilnują \"gniazda\". Odejdźcie. Pająki przyjmą was znacznie cieplej niż my.\"",
+      "SEQ_NUM": 7
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Tora'ach \n\"Albo... po prostu zabijemy tych zdrajców.\"",
+      "SEQ_NUM": 8
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135UN002e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombi",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135UN002f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombi",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Głowa Lachla'ana",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Tora'ach\n\"No proszę. Widzę tam na dole zawiniątko. To muszą być szczątki, po które przyszliśmy. Wezmę... achhhhhh.. Nie mogę się ruszyć! Nie mogę po nie sięgnąć!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Fyrwenn \n\"Wcale mnie to nie dziwi. Pozwólcie mi spróbować. Nie wątpię w to, że Gallean sprzyja sprawied... nie... nie dam rady... to się nie uda.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wyrocznia\n\"Spróbuję... jeśli można.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Fyrwenn \n\"Oczywiście, że tak!\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Idź do grobowca",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Władca elfów\n\"Niemożliwe... lecz jednak... chwała Galleanowi! Lachla'an wreszcie zazna spokoju! Prędko, zanieście to do grobowca pod wiatrakiem!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zabij strażników grobowca",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Elf Lord \n\"Nadszedł wasz kres.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Fyrwenn \n\"Co ty wyprawiasz?!!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Tora'ach\n\"Coś, co już dawno powinno było zostać zrobione.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Grobowiec splądrowany",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV000f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Tora'ach \n\"Co? Armie Mortis!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV000f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wyrocznia\n\"Zostaliśmy oszukani! Nie pokonamy tak dużej armii!\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV000f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Phaenos\n\"Nie będziecie musieli.\"",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wykrycie Nieumarłych",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Tora'ach \n\"Popatrzcie! Nieumarli wznieśli tu olbrzymie miasto. Wizja była prawdziwa! Musiały planować atak...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wyrocznia\n\"Nie... coś jest nie w porządku. To znaczy tak, z pewnością są tutaj, lecz Gallean... nie jest nimi zainteresowany. Od lat bez wysiłku broniliśmy się przed resztkami jej armii. Szukamy czegoś innego... na północ stąd.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Tora'ach \n\"Ich ataki były chaotyczne, ale wrócimy tu jeszcze i skończymy z nimi raz na zawsze. Nie możemy pozwolić, by ich liczebność rosła.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135UN0035",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wilk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Blisko Miasta Ludzi",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wyrocznia\n\"Tak! Jesteśmy niedaleko miasta z moich wizji. Musimy przygotować się do walki!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "\"Czekaliśmy na to. Ruszajmy.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Peasant Warning",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Chłop\n\"Witajcie. Cóż was sprowadza do dworu Hemwyk? Od dawna nie gościliśmy tu elfów.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "\"Musiała zajść jakaś pomyłka. To jest wioska ludzi. Nie jesteśmy z nimi w stanie wojny!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wyrocznia\n\"Taka jest... jego wola. Nie, to niemożliwe... Gallean nigdy by... Zabić ich! Natychmiast!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Tora'ach \n\"Z przyjemnością.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Chłop\n\"Co??\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Chłop zabity",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Fyrwenn \n\"To jakiś obłęd! Czemu atakujemy ludzi?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wyrocznia\n\"Jak powiedziałam, taka jest jego wola. Czy możemy wątpić w naszego ojca?\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Tora'ach \n\"Nie słyszałaś Głosu? Gallean nas ochroni. Chce, byśmy odzyskali nasze lasy. To wspaniały dzień! Udajmy się do miasta!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135UN0038",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ildest",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zwycięstwo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Rycerz Imperium\n\"Zdrada...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wyrocznia \n\"...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Fyrwenn \n\"Wytłumacz się, Wyrocznio! To nie wygląda na wolę Galleana!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wyrocznia\n\"Bez wątpienia... oni... to... jest Gallean. Czasem mówi inaczej, lecz jest to ten sam Gallean, który przemawiał do nas poprzez Lachla'ana. Czuję to. Jego myśli są... chaotyczne, czasem wręcz sprzeczne.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wyrocznia\n\"Jego głos jest potężny... wzywa nas do walki. Dlatego krzyczałam, a raczej On krzyczał poprzez mnie.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Fyrwenn \n\"Nie unikniemy gniewu Imperium, gdy dotrze do nich wieść o tym, co się tu wydarzyło. Gallean z całą pewnością ma swe powody, ale musimy je poznać, jeśli chcemy uniknąć wojny.\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "SpidersWeak",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Wyrocznia\n\"Myślałam, że to zwykłe gniazdo pająków, ale przypatrzcie się... pająki są osłabione z powodu bliskości otchłani... ale jednocześnie dążą do niej. Pozostałe pająki mogą być groźniejsze.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135UN003d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Widmo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135UN0049",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Widmo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135UN0052",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135UN0083",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wilkołak",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135FT0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Trent",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135FT0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dwór Hemwyk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135FT0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Luguss",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135FT0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Umlugh",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135UN008c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Jaszczolud",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135FT0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Płomienny Gaj",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135UN0090",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Jaszczolud",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135UN0093",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Jaszczolud",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135UN0097",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wilk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135UN0099",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wilk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135UN009a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135UN009d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135UN00a6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135UN00aa",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Olbrzymi czarny pająk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135UN00ac",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Olbrzymi czarny pająk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135UN00b5",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Syrena",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135TM0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dzikie elfy",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135TM0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Phaenos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135TM0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Illumielle",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135TM0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Cyklop",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135TM0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Chłop",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135TM0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Przywódca elfów",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135TM0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leśny elf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135TM0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Smok zagłady",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135TM0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Nekromanta",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135TM0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Tifhas",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135TM000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Pheanos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135RU0000",
+      "ID_STRING": "TITLE",
+      "TEXT": "Upadła kaplica Galleana",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135RU0001",
+      "ID_STRING": "TITLE",
+      "TEXT": "Ruiny Le'essnir",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135RU0002",
+      "ID_STRING": "TITLE",
+      "TEXT": "Grobowiec Lachla'ana",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135RU0003",
+      "ID_STRING": "TITLE",
+      "TEXT": "Gurthug",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0003",
+      "ID_STRING": "OBJECT_TXT",
+      "TEXT": "Podbij miasto najeźdźcy, dwór Hemwyka",
+      "SEQ_NUM": 0
+    }
+  ]
+}

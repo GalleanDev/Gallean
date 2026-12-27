@@ -1,0 +1,1062 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ganar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Caballero pegaso\n\"Hemos capturado todas las ciudades mi Señor. ¡La región es nuestra!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Romper alianza de los clanes",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Hechicero\n\"Los Clanes enanos han enviado un mensaje. ¡Nos han declarado la guerra! ¿Por qué nos traicionan cuando más necesitamos su ayuda?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Fuerte de la Marcha capturado",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dagaric T19",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "\"Diplomacia\" de los clanes T15",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Hechicero\n\"Los Clanes enanos han cortado todas las relaciones diplomáticas con nosotros, mi señor... ¡Están acumulando tropas cerca de la capital y me temo lo peor!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mensaje T2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Dagaric Llamatormentas\n\"¡Saludos, humanos! ¡Dagaric os da la bienvenida! Soy miembro del Gran Consejo Enano y amigo de Morok Guardanubes, nuestro Gran rey...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Uther\n\"¿Entonces nos ayudarás a castigar a los traidores?\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Dagaric Llamatormentas\n\"Os ayudaremos y respetaremos nuestra alianza... Los Clanes enanos viven con honor y siempre mantienen su palabra.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dagaric T20",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Dagarik Llamatormentas\n\"¡No te guardo rencor, joven Uther! Pero Morok Guardanubes nos ha ordenado destruirte... ¡Como su siervo, no tengo más opción que cumplir sus alocadas órdenes!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Uther\n\"Un gran error... ¡Os aplastaremos por vuestra traición, medio hombres!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Dagarik Llamatormentas\r\"Deberías saber algo sobre Morok... Desde que perdió a su hijo Gumner, ha buscado la venganza desesperadamente. ¡No está sujeto a regla alguna, pero todo su pueblo seguirá sus órdenes ciegamente!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Uther\n\"Ja ja ja... ¡No tenemos nada en común, medio hombres! Tu historia de Morok y su patético hijo Gymner no me conmueve... ¡Sólo me hace despreciar más a tu gente!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Dagaric Llamatormentas\n\"La opinión de Morok sobre ti nació de la locura... ¡Pero sus conclusiones fueron correctas involuntariamente! ¡Nos veremos en el campo de batalla, escoria!\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "La muerte de Uther",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Sacerdote\n\"¡Uther ha muerto! ¡Oh, nuestra lucha fue en vano! El Imperio está perdido... ¡No podremos sobrevivir a estos tiempos sin el poder de Uther!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Trolls de Avinia T10",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Texto de la ciudad de Jenosh",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Texto de la ciudad de Kenoshann",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Uther T1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Uther\n\r\"Es hora de que reclame lo que mi padre perdió... ¡Prepara nuestras tropas! ¡Subyuguemos a estos nobles desleales!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Uther\n\"Las ciudades rebeldes están al sur. ¡Recuperémoslas!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Texto de la ciudad de Fuerte de la Marcha",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Enano\n\"¡Escoria humana traidora! Morok te hará pagar por tu arrogancia. ¡Nos volveremos a encontrar!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Muerte de Dagarik",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV000f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Dagaric Llamatormentas\n\"Habéis luchado bien, humanos... Perdonad a Morok, él no... no es un enano malvado... Wotan me espera... en su mesa del festín eterno.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Texto de la ciudad de Torreón del norte",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0011",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Lancero \n\"¿Por qué nos atacas? ¿No tienes nada más importante que hacer que volverte contra los tuyos?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0011",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Uther\n\"¡Traidores! ¿Os volvéis contra vuestro amo? La traición se castiga con la muerte... ¡Ejecutadlos!!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Aviso Torreón Norte",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Lancero\n\"¡Cómo te atreves a invadir nuestro territorio! Demóstenes no ha hecho nada por nosotros... Orcos, trolls, y goblins han infestado estas tierras durante años. ¡Nuestras súplicas de ayuda no fueron contestadas!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Paso 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Arquero\n\"Cruzar estas montañas nos acercará a nuestra meta; podremos encontrar las ciudades rebeldes al otro lado... Sed cauto, mi señor. ¡Se dice que los trolls infestan estas montañas!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ysnegrak T5",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Texto de la ciudad de Castillo de Roca",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Lancero\n\"¡Nunca juraré fidelidad a Demóstenes! Es un gobernante débil... ¡No nos ha ayudado desde que la reina murió y Uther desapareció!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Uther\n\"¡Uther ha regresado! Inclinaos ante vuestro nuevo gobernante...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Lancero\n\"¿¡Uther!? ¡Si realmente eres Uther, te serviremos! Nos ponemos a tus órdenes...\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Texto de la ciudad de Castillo de Avonia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0017",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Paso 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Explorador\n\"Este pasadizo nos llevará a las ciudades rebeldes... Cuidaos de los trolls, ¡son agresivos en estas montañas!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vampiro T16",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Vampiro\n\"Inclussso el poderossso Uther esss vulnerable al abrazo de Mortis... ¡Muerte a los vivos!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Uther\n\"Mortis no será más que un nombre olvidado cuando termine con sus insignificantes cadaveres andantes...\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Uther cerca de Ciudad de Roca",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0019",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Uther\n\"¡Habitantes de la Ciudad de la Roca! Inclinaos ante el hijo del Emperador, o preparaos para ver cómo aplasto vuestros ridículos ejércitos...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV001a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Uther T8",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Uther\n\"¡Quiero ver destruidos a los enemigos de Demóstenes! Pagarán por su arrogancia... ¡Dejadles sus cuerpos a los perros!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV001b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Huida campesino",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV001d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Amenaza de las Legiones 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV001d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Duque\n\"¿¡Qué es eso!? ¿El Imperio manda a un niño a atacarnos? Es el momento de acabar con las penas del Imperio... ¡Ja ja ja!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV001d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Uther\n\"¡Reíd cuanto os plazca, demonios! ¡Pronto dejareis de existir! Preparaos para conocer a vuestro nuevo amo...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV001e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Troll muerto",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV001e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Campesino\n\"¡Me has salvado! Te revelaré el secreto de mi familia, pues has demostrado tu valía...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV001f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Odio de las Legiones",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0020",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Paso 3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0020",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Explorador\n\"¡Tened cuidado, mi señor! Estas montañas están infestadas de trolls que se alimentan de los viajeros desafortunados...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0021",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Unión lancero",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096EV0021",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Lancero\n\"¡Me inclino ante tí, Uther! Perdona nuestra traición, por favor; acepta mis tropas en tu ejército...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096SI0000",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Mercader",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096SI0000",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Échale un vistazo a mis mercancías; puede que te interese algo.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096SI0001",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Mercader",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096SI0001",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Mis objetos fueron creados hace décadas por un poderoso mago...",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096SI0002",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Mercader",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096SI0002",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "¿Necesitas pocimas de curación?",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096SI0003",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Campo mercenario",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096SI0003",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "¿Necesitas reclutas? ¡Mis hombres están entrenados por los mejores!",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096SI0004",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Torre de Mago",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096SI0004",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Tengo algunos nuevos conjuros que pueden interesarte.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096LO0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Uther T1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096LO0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Texto Torreón Norte",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096LO0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Entrar territorio 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096LO0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Paso central",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096LO0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Rendir roca Uther",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096LO0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Campesino",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096LO0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Objetivo campesino",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096LO0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Destino campesino 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096LO0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Paso de montaña",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096LO0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Desactivar mens. de trolls",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096RU0000",
+      "ID_STRING": "TITLE",
+      "TEXT": "Torreón",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096RU0001",
+      "ID_STRING": "TITLE",
+      "TEXT": "Mastaba perdida",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096RU0002",
+      "ID_STRING": "TITLE",
+      "TEXT": "Granja abandonada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096RU0003",
+      "ID_STRING": "TITLE",
+      "TEXT": "Túmulo antiguo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096RU0004",
+      "ID_STRING": "TITLE",
+      "TEXT": "Antiguo templo",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096RU0005",
+      "ID_STRING": "TITLE",
+      "TEXT": "Puesto avanzado en ruinas",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096RU0006",
+      "ID_STRING": "TITLE",
+      "TEXT": "Castillo derruido",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096RU0007",
+      "ID_STRING": "TITLE",
+      "TEXT": "Kassel",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096RU0008",
+      "ID_STRING": "TITLE",
+      "TEXT": "Mansión encantada",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096FT0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ciudad de Fergal",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096FT0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Castillo de Roca",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096FT0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Castillo de Avonia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096FT0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Torreón del Norte",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096FT0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Fortaleza de Izmira",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096FT0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Asmara",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096FT0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Fuerte de la Marcha",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096FT0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ciudad de Goxx",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096FT0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Jenosh",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096FT0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kenoshann",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096FT000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Delos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ardobert",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Baalhu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Eraric",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Troll",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096PL0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Neutrales",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096PL0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ninguna descripción de raza",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Troll",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096PL0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096PL0009",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "En su juventud, este poderoso señor se mantuvo firme contra un ejército de los infiernos y sin apoyo de nadie lo derrotó sellando la entrada que los arrojaba. Entonces se convirtió en soberano de este reino.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096PL000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Baalhu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096PL000a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Cualquier niño tiembla al oír su nombre infame. Este señor del infierno es conocido por su sed de sangre y crueldad. Se dice que una vez devoró 1000 esclavos en un banquete dado por Bethrezen por una victoria contra el reino de la luz.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096PL000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Cloderic",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096PL000b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Supremo señor de los clanes enanos, es conocido por su fuerza en la batalla y su valor frente a enemigos superiores. Una vez luchó siete días con sus siete noches contra el poderoso dragón rojo Arfuruzún, a quién finalmente derrotó.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN0043",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Espectro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN0047",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN0050",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombi",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN0055",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombi",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN005a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vampiro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN0060",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dragón de muerte",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN0065",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombi",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN006a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN006f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN0074",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN007b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombi",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN007f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN0084",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ogro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN0087",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN008b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gigante de las colinas",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN008f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Enano",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN009c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN00a3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lancero",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN00b1",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lancero",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN00ba",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lancero",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN00bf",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lancero",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN00d0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Campeón orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN00d6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN00db",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN00e0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN00e7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN00fd",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Enano",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN0101",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Calderic",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN010d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Orco",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN0111",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ogro",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN0113",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ysnegrak",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN0117",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Dagaric",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN0137",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Erimk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN0146",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Campesino Emand",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S096SC0000",
+      "ID_OBJECT": "S096UN014b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Uther",
+      "SEQ_NUM": 0
+    }
+  ]
+}

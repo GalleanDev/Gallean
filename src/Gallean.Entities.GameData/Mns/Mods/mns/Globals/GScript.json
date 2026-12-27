@@ -1,0 +1,17 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "NAME": "Relentless_Scripts",
+      "CODE": "\r\nfunction thiefInLocation(scen, locID)\r\n    local loc = scen:getLocation(locID)\r\n    local pos = loc.position\r\n    local rad = math.floor(loc.radius / 2)\r\n    local X1  = pos.x - rad\r\n    local Y1  = pos.y - rad\r\n    local X2  = X1 + 2 * rad\r\n    local Y2  = Y1 + 2 * rad\r\n    for x = X1, X2 do\r\n        for y = Y1, Y2 do\r\n                local stack = scen:getStack(x, y)\r\n                if stack ~= nil then\r\n                        if stack.leader.impl.leaderType == Leader.Noble then\r\n                            return true\r\n                        end\r\n\t        end\r\n        end\r\n    end\r\n    return false\r\nend\r\n"
+    },
+    {
+      "NAME": "Scripts_Semga",
+      "CODE": "\r\nfunction ScriptsSemga_loaded()\r\n\treturn true\r\nend\r\n\r\nfunction stackInLocationHasSubraceAndOwner(scen, locID, ownerRace, leaderSubrace)\r\n\tlocal loc = scen:getLocation(locID)\r\n\tlocal pos = loc.position\r\n\tlocal rad = math.floor(loc.radius / 2)\r\n\tlocal X1  = pos.x - rad\r\n\tlocal Y1  = pos.y - rad\r\n\tlocal X2  = X1 + 2 * rad\r\n\tlocal Y2  = Y1 + 2 * rad\r\n\tfor x = X1, X2 do\r\n\t\tfor y = Y1, Y2 do\r\n\t\t        local stack = scen:getStack(x, y)\r\n        \t\tif stack ~= nil then\r\n            \t\t\tif stack.leader.impl.subrace == leaderSubrace\r\n            \t\t\tand stack.owner.race == ownerRace then\r\n            \t\t\t\treturn true\r\n            \t\t\tend\r\n\t\t\tend\r\n\t\tend\r\n\tend\r\n\treturn false\r\nend"
+    },
+    {
+      "NAME": "mapDataContainer",
+      "CODE": "\r\nlocal mnsDataContainer_array = {}\r\n\r\nfunction mnsDataContainer_Set(scen, variableName)\r\n\tlocal variables = scen.variables\r\n\tif variables == nil then\r\n\t    return 1\r\n\tend\r\n\tlocal var = variables:getVariable(variableName)\r\n\tif var == nil then\r\n\t\treturn 2\r\n\tend\r\n\tmnsDataContainer_array[variableName] = var.value\r\n\t-- log('set '..tostring(variableName)..' '..tostring(mnsDataContainer_array[variableName]))\r\n\treturn 0\r\nend\r\n\r\nfunction mnsDataContainer_Get(scen, variableName)\r\n\t-- log('get '..tostring(variableName)..' '..tostring(mnsDataContainer_array[variableName]))\r\n\treturn mnsDataContainer_array[variableName]\r\nend\r\n\r\nfunction mnsDataContainer_Clear()\r\n\t-- log('clear')\r\n\tmnsDataContainer_array = {}\r\n\treturn 0\r\nend\r\n\r\nfunction mnsDataContainer_NilReplace(variableName, value)\r\n\tif mnsDataContainer_array[variableName] == nil then\r\n\t\tmnsDataContainer_array[variableName] = value\r\n\tend\r\n\treturn 0\r\nend\r\n"
+    }
+  ]
+}

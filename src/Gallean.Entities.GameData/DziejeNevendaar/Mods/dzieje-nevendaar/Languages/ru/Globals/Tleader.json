@@ -1,0 +1,1762 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "RACE_ID": "g000rr0000",
+      "SEX_M": true,
+      "TEXT": "Конрад",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0000",
+      "SEX_M": false,
+      "TEXT": "Золиан",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0001",
+      "SEX_M": true,
+      "TEXT": "Кальдерик",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0001",
+      "SEX_M": false,
+      "TEXT": "Ольга",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0002",
+      "SEX_M": true,
+      "TEXT": "Экрезем",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0002",
+      "SEX_M": false,
+      "TEXT": "Кисера",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0003",
+      "SEX_M": true,
+      "TEXT": "Нигош",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0003",
+      "SEX_M": false,
+      "TEXT": "Орисия",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0000",
+      "SEX_M": true,
+      "TEXT": "Ардоберт",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0000",
+      "SEX_M": true,
+      "TEXT": "Кловис",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0000",
+      "SEX_M": true,
+      "TEXT": "Лотар",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0000",
+      "SEX_M": true,
+      "TEXT": "Дагар",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0000",
+      "SEX_M": true,
+      "TEXT": "Вольфгар",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0000",
+      "SEX_M": true,
+      "TEXT": "Герберт",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0000",
+      "SEX_M": true,
+      "TEXT": "Гоар",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0000",
+      "SEX_M": true,
+      "TEXT": "Гюнтер",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0000",
+      "SEX_M": true,
+      "TEXT": "Эдвин",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0000",
+      "SEX_M": false,
+      "TEXT": "Аликс",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0000",
+      "SEX_M": false,
+      "TEXT": "Альхима",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0000",
+      "SEX_M": false,
+      "TEXT": "Цезария",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0000",
+      "SEX_M": false,
+      "TEXT": "Крона",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0000",
+      "SEX_M": false,
+      "TEXT": "Фара",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0000",
+      "SEX_M": false,
+      "TEXT": "Ютта",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0000",
+      "SEX_M": false,
+      "TEXT": "Мантия",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0000",
+      "SEX_M": false,
+      "TEXT": "Паула",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0000",
+      "SEX_M": false,
+      "TEXT": "Вера",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0001",
+      "SEX_M": true,
+      "TEXT": "Альдерик",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0001",
+      "SEX_M": true,
+      "TEXT": "Дрогон",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0001",
+      "SEX_M": true,
+      "TEXT": "Кагнерик",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0001",
+      "SEX_M": true,
+      "TEXT": "Атаульф",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0001",
+      "SEX_M": true,
+      "TEXT": "Бертин",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0001",
+      "SEX_M": true,
+      "TEXT": "Дагарик",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0001",
+      "SEX_M": true,
+      "TEXT": "Пан СлавкО",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0001",
+      "SEX_M": true,
+      "TEXT": "Фессоид",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0001",
+      "SEX_M": true,
+      "TEXT": "Годерик",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0001",
+      "SEX_M": false,
+      "TEXT": "Адрухик",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0001",
+      "SEX_M": false,
+      "TEXT": "Мендарикс",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0000",
+      "SEX_M": true,
+      "TEXT": "Годефрой",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0000",
+      "SEX_M": true,
+      "TEXT": "Юстин",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0000",
+      "SEX_M": true,
+      "TEXT": "Гельдвин",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0000",
+      "SEX_M": true,
+      "TEXT": "Хаттон",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0000",
+      "SEX_M": true,
+      "TEXT": "Гильберт",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0000",
+      "SEX_M": true,
+      "TEXT": "Савари",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0000",
+      "SEX_M": true,
+      "TEXT": "Ренар",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0000",
+      "SEX_M": true,
+      "TEXT": "Отон",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0000",
+      "SEX_M": true,
+      "TEXT": "Нигель",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0000",
+      "SEX_M": true,
+      "TEXT": "Урбан",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0001",
+      "SEX_M": true,
+      "TEXT": "Эрарик",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0001",
+      "SEX_M": true,
+      "TEXT": "Хрольф",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0001",
+      "SEX_M": true,
+      "TEXT": "Гундульф",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0000",
+      "SEX_M": true,
+      "TEXT": "Виргиль",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0000",
+      "SEX_M": true,
+      "TEXT": "Винфрид",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0000",
+      "SEX_M": true,
+      "TEXT": "Верок",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0000",
+      "SEX_M": true,
+      "TEXT": "Тефас",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0000",
+      "SEX_M": true,
+      "TEXT": "Туэдон",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0000",
+      "SEX_M": true,
+      "TEXT": "Фессоид",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0000",
+      "SEX_M": true,
+      "TEXT": "Райнон",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0000",
+      "SEX_M": true,
+      "TEXT": "Пан СлавкО",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0000",
+      "SEX_M": true,
+      "TEXT": "Мерлот",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0000",
+      "SEX_M": true,
+      "TEXT": "Корунд",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0001",
+      "SEX_M": true,
+      "TEXT": "Марилейф",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0001",
+      "SEX_M": true,
+      "TEXT": "Радульф",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0001",
+      "SEX_M": true,
+      "TEXT": "Фульрад",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0001",
+      "SEX_M": true,
+      "TEXT": "Эффрой",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0001",
+      "SEX_M": true,
+      "TEXT": "Сегерик",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0001",
+      "SEX_M": true,
+      "TEXT": "Сигульф",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0001",
+      "SEX_M": true,
+      "TEXT": "Витерик",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0001",
+      "SEX_M": true,
+      "TEXT": "Бродульф",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0001",
+      "SEX_M": true,
+      "TEXT": "Теодемис",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0001",
+      "SEX_M": true,
+      "TEXT": "Лантфрид",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0001",
+      "SEX_M": true,
+      "TEXT": "Ромарик",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0001",
+      "SEX_M": true,
+      "TEXT": "Магнерик",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0001",
+      "SEX_M": true,
+      "TEXT": "Лейф",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0001",
+      "SEX_M": true,
+      "TEXT": "Аталок",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0001",
+      "SEX_M": true,
+      "TEXT": "Харульф",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0001",
+      "SEX_M": true,
+      "TEXT": "Бальдарик",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0001",
+      "SEX_M": true,
+      "TEXT": "Клодерик",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0001",
+      "SEX_M": true,
+      "TEXT": "Вотерим",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0001",
+      "SEX_M": true,
+      "TEXT": "Трудульф",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0001",
+      "SEX_M": true,
+      "TEXT": "Хейрик",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0002",
+      "SEX_M": true,
+      "TEXT": "Пан СлавкО",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0002",
+      "SEX_M": true,
+      "TEXT": "Хазки'ла",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0002",
+      "SEX_M": true,
+      "TEXT": "Велиал",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0002",
+      "SEX_M": true,
+      "TEXT": "Фессоид",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0002",
+      "SEX_M": true,
+      "TEXT": "Махнон",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0002",
+      "SEX_M": true,
+      "TEXT": "Дамиен",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0002",
+      "SEX_M": true,
+      "TEXT": "Ваал",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0002",
+      "SEX_M": true,
+      "TEXT": "Асумуэль",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0002",
+      "SEX_M": true,
+      "TEXT": "Кахуэль",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0002",
+      "SEX_M": true,
+      "TEXT": "Бельфегор",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0002",
+      "SEX_M": true,
+      "TEXT": "Магот",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0002",
+      "SEX_M": true,
+      "TEXT": "Кринин",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0002",
+      "SEX_M": true,
+      "TEXT": "Огрезем",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0002",
+      "SEX_M": true,
+      "TEXT": "Зехура",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0002",
+      "SEX_M": true,
+      "TEXT": "Хиграл",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0002",
+      "SEX_M": true,
+      "TEXT": "Ворамель",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0002",
+      "SEX_M": true,
+      "TEXT": "Мидредель",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0002",
+      "SEX_M": true,
+      "TEXT": "Тотгель'ир",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0002",
+      "SEX_M": true,
+      "TEXT": "Идразель",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0002",
+      "SEX_M": true,
+      "TEXT": "Даквель",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0002",
+      "SEX_M": true,
+      "TEXT": "Иснеграк",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0002",
+      "SEX_M": true,
+      "TEXT": "Сагот",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0002",
+      "SEX_M": true,
+      "TEXT": "Лофемир",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0002",
+      "SEX_M": true,
+      "TEXT": "Джугенам",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0002",
+      "SEX_M": true,
+      "TEXT": "Драгог",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0002",
+      "SEX_M": false,
+      "TEXT": "Маурезен",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0002",
+      "SEX_M": false,
+      "TEXT": "Аннанон",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0002",
+      "SEX_M": false,
+      "TEXT": "Амот",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0002",
+      "SEX_M": false,
+      "TEXT": "Беленот",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0002",
+      "SEX_M": false,
+      "TEXT": "Цефалу",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0002",
+      "SEX_M": false,
+      "TEXT": "Хегрим",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0002",
+      "SEX_M": false,
+      "TEXT": "Ксумеэль'ра",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0002",
+      "SEX_M": false,
+      "TEXT": "Кафира",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0002",
+      "SEX_M": false,
+      "TEXT": "Вемурдра",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0003",
+      "SEX_M": true,
+      "TEXT": "Гангрен",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0003",
+      "SEX_M": true,
+      "TEXT": "Гозлен",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0003",
+      "SEX_M": true,
+      "TEXT": "Терог",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0003",
+      "SEX_M": true,
+      "TEXT": "Вааст",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0003",
+      "SEX_M": true,
+      "TEXT": "Тефас",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0003",
+      "SEX_M": true,
+      "TEXT": "Хагог",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0003",
+      "SEX_M": true,
+      "TEXT": "Гениалииш",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0003",
+      "SEX_M": true,
+      "TEXT": "Хонир'я",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0003",
+      "SEX_M": true,
+      "TEXT": "Лан-Дуул",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0003",
+      "SEX_M": true,
+      "TEXT": "Зигреал",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0003",
+      "SEX_M": true,
+      "TEXT": "Дхагот",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0003",
+      "SEX_M": true,
+      "TEXT": "Лим-Сива",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0003",
+      "SEX_M": true,
+      "TEXT": "Пан СлавкО",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0003",
+      "SEX_M": true,
+      "TEXT": "Сикким",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0003",
+      "SEX_M": true,
+      "TEXT": "Раджастхам",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0003",
+      "SEX_M": true,
+      "TEXT": "Ассам",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0003",
+      "SEX_M": true,
+      "TEXT": "Прадеш",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0003",
+      "SEX_M": true,
+      "TEXT": "Фессоид",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0003",
+      "SEX_M": true,
+      "TEXT": "Армистар",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0003",
+      "SEX_M": true,
+      "TEXT": "Неру",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0003",
+      "SEX_M": false,
+      "TEXT": "Аурангзеб",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0003",
+      "SEX_M": false,
+      "TEXT": "Бихар",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0003",
+      "SEX_M": false,
+      "TEXT": "Пенджаш",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0003",
+      "SEX_M": false,
+      "TEXT": "Тамилаш",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0003",
+      "SEX_M": false,
+      "TEXT": "Сим-Агреш",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0003",
+      "SEX_M": false,
+      "TEXT": "Берулам",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0003",
+      "SEX_M": false,
+      "TEXT": "Драашель",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0003",
+      "SEX_M": false,
+      "TEXT": "Смахель",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0003",
+      "SEX_M": false,
+      "TEXT": "Хундрак",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0003",
+      "SEX_M": false,
+      "TEXT": "Ишандхи",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0003",
+      "SEX_M": false,
+      "TEXT": "Эфрахель",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0003",
+      "SEX_M": false,
+      "TEXT": "Индииша",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0003",
+      "SEX_M": false,
+      "TEXT": "Пашера",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0003",
+      "SEX_M": false,
+      "TEXT": "Ниташи",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0003",
+      "SEX_M": false,
+      "TEXT": "Шииндал",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0003",
+      "SEX_M": false,
+      "TEXT": "Порреша",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0003",
+      "SEX_M": false,
+      "TEXT": "Пенджаб",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0003",
+      "SEX_M": false,
+      "TEXT": "Наашин",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0003",
+      "SEX_M": false,
+      "TEXT": "Ошиндра",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0000",
+      "SEX_M": false,
+      "TEXT": "Исуэль",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0000",
+      "SEX_M": false,
+      "TEXT": "Тамара",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0000",
+      "SEX_M": false,
+      "TEXT": "Линуаль",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0000",
+      "SEX_M": false,
+      "TEXT": "Федрах",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0000",
+      "SEX_M": false,
+      "TEXT": "Туэрас",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0001",
+      "SEX_M": false,
+      "TEXT": "Гольгах",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0001",
+      "SEX_M": false,
+      "TEXT": "Лидерик",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0001",
+      "SEX_M": false,
+      "TEXT": "Онтрах",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0001",
+      "SEX_M": false,
+      "TEXT": "Тимория",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0001",
+      "SEX_M": false,
+      "TEXT": "Этрелль",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0002",
+      "SEX_M": true,
+      "TEXT": "Ваалху",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0002",
+      "SEX_M": true,
+      "TEXT": "Грах'эль",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0002",
+      "SEX_M": true,
+      "TEXT": "Гунрха",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0002",
+      "SEX_M": true,
+      "TEXT": "Уйкен'ра",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0002",
+      "SEX_M": true,
+      "TEXT": "Аасгорот",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0002",
+      "SEX_M": true,
+      "TEXT": "Бегрот",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0002",
+      "SEX_M": true,
+      "TEXT": "Кахат",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0002",
+      "SEX_M": true,
+      "TEXT": "Тагот",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0002",
+      "SEX_M": true,
+      "TEXT": "Хильмек'ру",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0002",
+      "SEX_M": true,
+      "TEXT": "Итрен",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0002",
+      "SEX_M": false,
+      "TEXT": "Ксхмаах",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0002",
+      "SEX_M": false,
+      "TEXT": "Мигаак",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0002",
+      "SEX_M": false,
+      "TEXT": "Суккурас",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0002",
+      "SEX_M": false,
+      "TEXT": "Битрел'ру",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0002",
+      "SEX_M": false,
+      "TEXT": "Интадар",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0003",
+      "SEX_M": true,
+      "TEXT": "Зитаар",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0003",
+      "SEX_M": true,
+      "TEXT": "Мутрель",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0003",
+      "SEX_M": true,
+      "TEXT": "Отерха",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0003",
+      "SEX_M": true,
+      "TEXT": "Потель",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0003",
+      "SEX_M": true,
+      "TEXT": "Тиффхас",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0003",
+      "SEX_M": true,
+      "TEXT": "Умхеру",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0003",
+      "SEX_M": true,
+      "TEXT": "Хаграэль",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0003",
+      "SEX_M": false,
+      "TEXT": "Шагхерул",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0003",
+      "SEX_M": false,
+      "TEXT": "Мих-Дахру",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0003",
+      "SEX_M": false,
+      "TEXT": "Фендрха",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0003",
+      "SEX_M": false,
+      "TEXT": "Унфегра",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0003",
+      "SEX_M": false,
+      "TEXT": "Луун'раал",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0003",
+      "SEX_M": false,
+      "TEXT": "Теллру",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0003",
+      "SEX_M": false,
+      "TEXT": "Джетриэль",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0003",
+      "SEX_M": false,
+      "TEXT": "Офаал",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0003",
+      "SEX_M": false,
+      "TEXT": "Реграэль",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0002",
+      "SEX_M": true,
+      "TEXT": "Заориш",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0002",
+      "SEX_M": true,
+      "TEXT": "Сегурот",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0002",
+      "SEX_M": true,
+      "TEXT": "Гхенкрол",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0002",
+      "SEX_M": true,
+      "TEXT": "Абраал",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0002",
+      "SEX_M": false,
+      "TEXT": "Хууксера",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0002",
+      "SEX_M": false,
+      "TEXT": "Ксалла",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0002",
+      "SEX_M": false,
+      "TEXT": "Окрезалл",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0002",
+      "SEX_M": false,
+      "TEXT": "Бенан",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0002",
+      "SEX_M": false,
+      "TEXT": "Тиралл",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0003",
+      "SEX_M": true,
+      "TEXT": "Хуун'рех",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0003",
+      "SEX_M": false,
+      "TEXT": "Тифхас",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0003",
+      "SEX_M": false,
+      "TEXT": "Унграал",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0004",
+      "SEX_M": true,
+      "TEXT": "Нейтралы",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0004",
+      "SEX_M": false,
+      "TEXT": "Нейтралы",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0005",
+      "SEX_M": true,
+      "TEXT": "Име'эль",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0005",
+      "SEX_M": true,
+      "TEXT": "Эрвилль",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0005",
+      "SEX_M": false,
+      "TEXT": "Циллен",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0005",
+      "SEX_M": false,
+      "TEXT": "Ушриэнн",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0005",
+      "SEX_M": false,
+      "TEXT": "Гиндельвис",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0005",
+      "SEX_M": false,
+      "TEXT": "Джезбриэль",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0005",
+      "SEX_M": true,
+      "TEXT": "Лемвере",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0005",
+      "SEX_M": true,
+      "TEXT": "Аэллос",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0005",
+      "SEX_M": true,
+      "TEXT": "Фессоид",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0005",
+      "SEX_M": false,
+      "TEXT": "Ровинн",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0005",
+      "SEX_M": true,
+      "TEXT": "Кера'анил",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0005",
+      "SEX_M": true,
+      "TEXT": "Эла'ах",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0005",
+      "SEX_M": true,
+      "TEXT": "Ильдест",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0005",
+      "SEX_M": true,
+      "TEXT": "Эсниллен",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0005",
+      "SEX_M": false,
+      "TEXT": "Чертополох",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0005",
+      "SEX_M": false,
+      "TEXT": "Милис",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0005",
+      "SEX_M": false,
+      "TEXT": "Эллиана",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0005",
+      "SEX_M": false,
+      "TEXT": "Исиллу",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0005",
+      "SEX_M": false,
+      "TEXT": "Рха'ане",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0005",
+      "SEX_M": false,
+      "TEXT": "Синдир",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0005",
+      "SEX_M": false,
+      "TEXT": "Поррин",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0005",
+      "SEX_M": false,
+      "TEXT": "Аллира",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0005",
+      "SEX_M": false,
+      "TEXT": "Аллурея",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0005",
+      "SEX_M": false,
+      "TEXT": "Осемиэль",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0005",
+      "SEX_M": false,
+      "TEXT": "Имбер",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0005",
+      "SEX_M": false,
+      "TEXT": "Цендилл",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0005",
+      "SEX_M": false,
+      "TEXT": "Ээса",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0005",
+      "SEX_M": false,
+      "TEXT": "Каллиэя",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0005",
+      "SEX_M": false,
+      "TEXT": "Каприэль",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0005",
+      "SEX_M": true,
+      "TEXT": "Торн",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0005",
+      "SEX_M": true,
+      "TEXT": "Оллен",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0005",
+      "SEX_M": true,
+      "TEXT": "Элламенд",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0005",
+      "SEX_M": true,
+      "TEXT": "Эльдис",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0005",
+      "SEX_M": true,
+      "TEXT": "Сола'ан",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0005",
+      "SEX_M": true,
+      "TEXT": "Эборен",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0005",
+      "SEX_M": true,
+      "TEXT": "Береграс",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0005",
+      "SEX_M": true,
+      "TEXT": "Лиминделль",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0005",
+      "SEX_M": true,
+      "TEXT": "Джона'ат",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0005",
+      "SEX_M": true,
+      "TEXT": "Пан СлавкО",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0005",
+      "SEX_M": true,
+      "TEXT": "Сивидд",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0005",
+      "SEX_M": true,
+      "TEXT": "Иснилль",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0005",
+      "SEX_M": true,
+      "TEXT": "Линдаллос",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "RACE_ID": "g000rr0005",
+      "SEX_M": true,
+      "TEXT": "Доравен",
+      "VERIFIED": false,
+      "CONTEXT": null
+    }
+  ]
+}

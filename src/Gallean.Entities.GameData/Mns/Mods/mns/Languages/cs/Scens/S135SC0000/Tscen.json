@@ -1,0 +1,1678 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135SR000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Služebníci Mortis",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135LO0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombie Run",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135LO0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Elf Pop1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135LO0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombie Run2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135LO0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Elf Pop2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135LO0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Elf Noble1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135LO0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Hroby",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135LO0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Werewarning",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135LO0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Leaving Forest",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135LO0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Skřet City 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135LO0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kyklop",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135LO000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "HumansRun",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135LO000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "HumansRun2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135LO000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "ElfArcher1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135LO000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "ElfArcher2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135LO000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "ElfArcher3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135LO000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "ForestElf1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135LO0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "ForestElf2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135LO0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lachla'an's Tomb",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135LO0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lachla'an's Head",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135LO0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "UndeadSpawn1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135LO0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "UndeadSpawn2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135LO0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "GoodElves",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135LO0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Undead",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135LO0017",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "End1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135LO0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vesničan",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135LO0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "UndeadCap",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135LO001a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spiders",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0004",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plošina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0009",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plošina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM000b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plošina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM000c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plošina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM000d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plošina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM000e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plošina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM000f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plošina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0012",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plošina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0018",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elfí dům",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0019",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elfí dům",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM001a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elfí dům",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM001b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Hora",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM001c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Usedlost nemrtvých",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM001d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Usedlost nemrtvých",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM001e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Usedlost nemrtvých",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM001f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Usedlost nemrtvých",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0020",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Usedlost nemrtvých",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0021",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Usedlost nemrtvých",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0022",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Usedlost nemrtvých",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0023",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Usedlost nemrtvých",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0024",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Usedlost nemrtvých",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0025",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Usedlost nemrtvých",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0027",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Kostlivec",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0028",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Kostlivec",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0029",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Usedlost",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM002a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Usedlost",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM002b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Usedlost",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM002c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Usedlost",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM002d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Usedlost",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM002e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Studna",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM002f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plošina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0030",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plošina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0031",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plošina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0033",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plošina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0034",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plošina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0035",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plošina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0036",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plošina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0037",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plošina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0038",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Plošina",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM003a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elfí dům",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM003c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elfí dům",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM003d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elfí dům",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM003e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elfí dům",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM003f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Zeď",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0040",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Zeď",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0042",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Zeď",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0043",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Zeď",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0044",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Věž",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0045",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Věž",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0046",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Kostlivec",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0047",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Kostlivec",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0048",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Kostlivec",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0049",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Kostlivec",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM004b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Zeď",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM004c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Zeď",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM004d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Jáma",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM004e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elfské město",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM004f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elfské město",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0050",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elfské město",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0051",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elfské město",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0052",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elfské město",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0053",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elfí dům",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135MM0054",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Elfí dům",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135SI0000",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Vogrenova věž",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135SI0000",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Ano, magie se k tobě hodí.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135SI0001",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Skřetí ležení",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135SI0001",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Elfi? Kupuj, dělej! Zabít mě, uvidět mě s váma!",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135PL0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Neutralní",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135PL0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Bez popisu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135PL0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zythaar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135PL0001",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Tento pán svého času proslul jako nejmocnější z adeptů černého umění. Jeho hrůzovládě sice učinil přítrž inkvizitor Vorgel, který ho zabil, avšak nyní zloduch opět povstal coby nemrtvý, sžírán neutuchající touhou podrobit každého smrtelníka své vůli.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135PL0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Thorne",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135PL0002",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Bez popisu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135UN0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Pradeš",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135UN0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kopiník",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135UN0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vesničan",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135UN0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Páže",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Den 1 (Zombie Chase)",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Zombie \n\"Uuuuuuuurngh.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Den 1 (Zombie Chase 2)",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Tora'ach \"Hej! Bezduchá stvůro. Chceš něco jíst, viď?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Zombie \n\"Hhhhhhhhhhh.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Den 1 (Zombie Chase 3)",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Phaenos \n\"Tady!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Illumielle \n\"Dost! To není legrace, Tora'achu. Nedovolím, abys riskoval bezpečí mého lidu.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Tora'ach \n\"Má královno, to jsi snad zapomněla, kdo jsme? Jsme dravci, stvoření lesa. To jsi natolik zaslepená opěvováním trůního sálu a utvrzováním svého dědictví?\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Illumielle \n\"Jen díky svému dědictví tě toleruji, ale má trpělivost je u konce. Elfové mají mnohem šlechetnější poslání než hraní si s mrtvolou. Zničte tu věc, poté budeme pokračovat.\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Tora'ach \n\"Slyšeli jste ji. Zabte to. Stejnak už mě to nudí.\"",
+      "SEQ_NUM": 7
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Den 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Věštkyně \"Má královno, za úsvitu jsem byla přemožena vidinou! Kráčela jsem středem bitevního pole padlých bojovníků - elfů, lidí i trpaslíků. Pevnost zacloněná mlhou se tyčila nad bojištěm. Za mnou se zjevila další armáda, pozbyla však života.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Illumielle \n\"Jakže? Jakou dobu jsme nevycítili žádnou z Galleanových vidin! Jak je to možné?\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Tora'ach \n\"Tahle čarodějnice si nejspíš až příliž libovala v pití! Gallean se již dávno nezabývá světem smrtelníků.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Věštkyně \n\"Tak to není. Od něj...nebo od nich...Nejsem si jistá, ale cítila jsem přítomnost dvou poselství...vzájemně se překrývající. První mne varovala před rozpolcením našeho lidu, sžíravostí vlastních sil přímo ze středu...\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Věštkyně \n\"A druhá zpráva, ta zakrytá mlhou mi sdělila, že musíme znovu získat náš les...že jinak náš lid vymře, pokud se budeme nadále stranit všeho ostaního. Vetřelci plánují vpád, tvrdí, daleko západně odsud...svolává nás do zbraně, naléhá.\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Illumielle \"Galleane...ach, převeliký Galleane. Vrátil jsi se! Ihned vyrazíme! Nechť se naše síly seskupí a vyrazí proti nepříteli. Odpočiň si, věštkyně. Jsi bohy milovaná. Zcela jistě bude tvůj dar vidění ještě ku prospěchu.\"",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Tora'ach \n\"Slyšel jsem dobře? Naše královna nás vede do boje? Skvěle! Možná že pro náš lid naděje ještě existuje! Oznámím všem obyvatelům města, ať se shromáždí!\"",
+      "SEQ_NUM": 7
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vstup na hřbitov",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Tora'ach \n\"Ne! Unesli těla...z hrobů našich předků! Vidíte? To se stane, když naši vůdci marní čas smlouvami namísto ochrany vlastní země! To už nikdy!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Illumielle \n\"Mluvíš jazykem zrádců, Tora'achu! Ale přesto, toto mne znepokojuje...Ani Mortis ani její armády se zřídka bratří s našimi mrtvými. Vyšleme strážce prohlédnou síť našich hrobů. Tohle se už nebude opakovat.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Varování",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Zvěd \n\"Ano, z této země vychází síla, ale...cítíte ve vzduchu krev?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Věštkyně \n\"Poslouchejte...vytí - ale ne vlčí! Jedna z Mortisiných zrůd tu musí lovit. Obyčejné zbraně ji neskolí! S nimi se vypořádají jedině naši kouzelníci!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135UN0029",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vlk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Opouštění lesa",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Fyrwenn \n\"Ještě nikdo z vás nebyl tak daleko od Výhňového Háje, jak soudím. Postupujeme dále z Galleanovy vůle. Ochrání nás, ale musíme se mít nadále napozoru. Toto území je osídlené zelenými.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Skřeti pozabíjeli lidi, kteří zde žili. Nicméně si myslím, že brzy ztratí nadvládu nad těmito lesy.",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Umlugh povolá kyklopa",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0008",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Skřet \n\"Elfi! Elfi! Zavolat kyklop! Přivést kyklop! Honem!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0008",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Věštkyně \n\"Pro vše živé, Galleane, co je to?!! Tolik raněné...tolik mučené!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0008",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Kyklop\n\"Maaasooooooo.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135UN002b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombie",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Umlugh zničen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Tora'ach \n\"Zvláštní, jsou tu lidé, otroci. Divím se, že je ty zrůdy nesežraly všechny, i když některé si z nich dost ukously. Měli bychom jim dopřát milosrdnou smrt.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Fyrwenn \n\"Nech je být! Než jsme ztratili spojení s Říší, byli jsme spojenci. Dlužíme lidem velkou službu, takže je ihned propusť.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Tora'ach \n\"Lidé potulující se po našem...lese. Z toho pro nás nekouká nic dobrého.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Fyrwenn \n\"Hned!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ochránce\n\"Jak si přeješ má paní.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Den 3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV000a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Illumielle \n\"Měli bychom vyhledat pomoc u strážců, hlídající Lachla'anovu hrobku jižně odsud. Prý máme na rukou jeho krev, avšak stále vzíváme stejného boha, nemýlím se?  Někteří se k našemu tažení jistě přidají.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV000a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Tora'ach \n\"Proč bychom měli stát o jejich pomoc? Celý život promrhali truchlením pro obyčejného kouzelníka. Lachla'an nebyl hoden toliko uctívání.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV000a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Illumielle \n\"Byl jsi tam, Tora'achu, tvé oči byly svědky jeho zázraků. Není pochyb, že byl synem samotného Galleana...Co mu Mortis způsobila...bylo nepopsatelné.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV000a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Fyrwenn \n\"Illumielle, prosím Tě...zůstaň zde. Bylo by mi ctí jít Tvým jménem. Ztrátu další královny bychom neunesli!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV000a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Illumielle \n\"Budiž tedy, sestřenko. Tora'achu, budeš se řídit jejím velením a očekávám, že ji v bezpečí doprovodíš zpět.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV000a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Tora'ach \n\"Ó...s radostí se postavím před každý šíp, který by mohl naší...velitelce...ublížit.\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lachla'anova hrobka",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Pán elfů \n\"Co to má znamenat? Nejste tu vítáni. Toto je místo pro truchlení, ne pro válečné tažení.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Tora'ach \n\"Přicházíme z příkazu Galleana! Zbrojíme a hledáme jakékoli elfy, kteří by se k nám přidali!\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Pán elfů \n\"S námi nepočítej...Gallean k nám už nerozmlouvá. Ať jsi pod vlivem jakékoli iluze, tady nemáš co dělat. Pokud tě ale doopravdy vede Gallean, možná ti dovolí přistoupit k Lachla'anovu skutečnému hrobu na sever odtud.\"",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Pán elfů \n\"Možná ti náš velkolepý bůh dovolí přinést zpět jeho tělo a zapečetit jej ve své hrobce.  Nebo, možná, spíše se stanete potravou pro pavouky, chránící své\"hnízdo\". Odejděte, nebo naše pohostinost bude nepříjemnější než pavoučí.\"",
+      "SEQ_NUM": 7
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Tora'ach \n\"Nebo...zabijeme tyhle zrádce.\"",
+      "SEQ_NUM": 8
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135UN002e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombie",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135UN002f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zombie",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lachla'anova hlava",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Tora'ach \n\"A jsme tu. Myslím, že táhle vidím ostatky, které hledají. Jen se k...aaaaach...Nemůžu se hnout! Nemohu se ho ani dotknout!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Fyrwenn \n\"To mě tolik nepřekvapuje. Zkusím to sama. Jsem si jistá, že Gallean zvolí spíše ty spraved...ne...nemohu...takhle to nepůjde.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Věštnyně \n\"Smím-li...pokusím se.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Fyrwenn \n\"Zajisté!\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Head to Tomb",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Pán elfů \n\"To není možné...avšak...Gallean budiž pochválen! Lachla'an konečně může nalézt pokoj a klid! Uložte jej do hrobu pod mlýnem, rychle!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kill Tomb Guards",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Pán elfů \n\"Tohle vám nemůže vyjít. Nepřežijete!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Fyrwenn \n\"Cos to provedl?!!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Tora'ach \n\"Něco, co mělo být vykonáno už dávno.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Tomb Raided",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV000f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Tora'ach \n\"Co je to?! Mortisina armáda!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV000f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Věštkyně \n\"Byli jsme oklamáni! S touto armádou nelze bojovat!\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV000f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Phaenos \n\"To ani nebude třeba.\"",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Undead Spotting",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Tora'ach \n\"Pohleďte! Zástupy si zde vybudovali město! Takže ty vize byly skutečné! Musely chystat útok...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Věštkyně\n\"Ne...takhle to není...samozřejmě jsou tady, ale Galleanovi...jsou mu lhostejní. Vídávali jsme její roztroušené armády po celé roky a vždy se nám je dařilo odrážet. Teď ale hledáme něco jiného...víc na sever.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Tora'ach \n\"Během svých útoků byly velice neorganizovaní, nicméně se sem brzy vrátíme a vypořádáme se s nimi! Nepřipustíme, aby se ještě více rozrostly.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135UN0035",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vlk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Near Human City",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Věštkyně \n\"Ano! Blížíme se k městu z mé vidiny. Připravme se k boji!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Jsme připraveni. Jdeme.",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vesničan Warning",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Vesničan\n\"Buďte zdrávi, elfové! Co vás přivádí na Knotový Dvorec? Vašince jsme neviděli celý roky!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "To nemůže být správě, tahle vesnice patří lidem. S nimi přeci nejsme ve sporu.",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Věštkyně \n\"Taková je...jeho vůle. Ne, to nemůže být takhle...Gallean by nikd...POBIJTE JE! DO JEDNOHO!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Tora'ach \n\"Milerád.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Vesničan\n\"C-co?!\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vesničan Slain",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Fyrwenn \n\"Naprosté šílenství! Proč jsme na ně zaútočili?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Věštkyně \n\"Jak jsem řekla, byla to jeho vůle. Kdo jsme, abychom pochybovali o našem otci?\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Tora'ach \n\"Nešlyšela jsi snad jeho hlas? Ochraňuje nás! Vrací nám náš les! Požehnaný to den! Do města!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135UN0038",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ildest",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vítězství",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Císařský rytíř \n\"Zrada...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Věštkyně \n\"...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Fyrwenn \n\"To nevypadá jako Galleanova vůle! Vysvětli mi to, věštkyně!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Věštkyně \n\"Nepochybně to...jsou...je...Gallean. Občas mluví podivně, ale je to ten samý Gallean, který k nám promlouval skrze Lachla'ana. Cítím to. Jeho myšlenky jsou...nestejné. Sám sobě si odporuje.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Věštkyně \n\"Oba hlasy ke mně promlouvají současně...bouřlivě...nabádá nás do boje. Proto jsem vykřikla, nebo spíše to on vykřikl skrze mne\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Fyrwenn \n\"Jestli Říše zjistí, co se tu stalo, nezůstane náš počin bez odezvy. Gallean měl zajisté svůj důvod, ale musíme jej brzy odhalit, nebo se válce nevyhneme.\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "SpidersWeak",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Věštkyně \n\"Myslela jsem, že je to pouhé pavoučí hnízdo, ale prohlédněte si je...Jsou oslabení, neboť jsou v blízkosti té jámy...a přesto je to k ní přitahuje. Tihle dva jsou na tom možná o něco lépe než ostatní z jejich druhu.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135UN003d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spektra",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135UN0049",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Spektra",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135UN0052",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135UN0083",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vlkodlak",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135FT0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Trent",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135FT0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Knotový Dvorec",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135FT0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Luguš",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135FT0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Umlugh",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135UN008c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ještěran",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135FT0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Výhňový Háj",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135UN0090",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ještěran",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135UN0093",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ještěran",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135UN0097",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vlk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135UN0099",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vlk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135UN009a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135UN009d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135UN00a6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Goblin",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135UN00aa",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Obrovský černý pavouk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135UN00ac",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Obrovský černý pavouk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135UN00b5",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mořská panna",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135TM0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Divocí elfové",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135TM0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Phaenos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135TM0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Illumielle",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135TM0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kyklop",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135TM0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Vesničan",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135TM0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Pán elfů",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135TM0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lesní elf",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135TM0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zatracený drak",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135TM0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Nekromant",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135TM0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Tifhas",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135TM000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Pheanos",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135RU0000",
+      "ID_STRING": "TITLE",
+      "TEXT": "Zbořená Galleanova svatyně",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135RU0001",
+      "ID_STRING": "TITLE",
+      "TEXT": "Le'essnirské rozvaliny",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135RU0002",
+      "ID_STRING": "TITLE",
+      "TEXT": "Lachla'anova hrobka",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135RU0003",
+      "ID_STRING": "TITLE",
+      "TEXT": "Gurthug",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S135SC0000",
+      "ID_OBJECT": "S135EV0003",
+      "ID_STRING": "OBJECT_TXT",
+      "TEXT": "Dobýt město vetřelců, Knotový Dvorec.",
+      "SEQ_NUM": 0
+    }
+  ]
+}

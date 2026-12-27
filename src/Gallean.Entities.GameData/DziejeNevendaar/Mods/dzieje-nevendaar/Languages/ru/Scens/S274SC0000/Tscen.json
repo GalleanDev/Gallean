@@ -1,0 +1,5108 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274SI0001",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Лавка Недина",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274SI0001",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Здравствуй, путник. Уж я-то смогу тебе помочь.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274SI0002",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Лавка Бальдира",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274SI0002",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "У меня лучшие товары в округе.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274SI0003",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Алхимик Луна",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274SI0003",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Мои зелья могут тебе помочь.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274SI0004",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Затерянная мастаба",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274SI0004",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Приказывай, и мы подчинимся.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274SI0005",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Лавка Гохена",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274SI0005",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "У меня есть всё, что тебе нужно, господин!",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274SI0006",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Башня Тезониуса",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274SI0006",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Добро пожаловать в мою башню, путник.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274SI0007",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Башня Утера",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274SI0007",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Мои заклинания тебе точно помогут.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274SI0008",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Лавка Веррика",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274SI0008",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Мои товары - лучшие во всём королевстве.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274SI0009",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Рынок Фуррена",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274SI0009",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Всё, что у меня есть, продаётся.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274SI000a",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Рынок Аллара",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274SI000a",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Продаю всё... за подходящую цену.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274SI000b",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Рынок Саллата",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274SI000b",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Взгляни на мои запасы, может, найдёшь среди них что-нибудь любопытное.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Czara",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Doragon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Teren Legionow",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Czempion szk",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Imperium wir",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Straz Junnen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lord Democritus",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Lord Democritus2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Straz Junnen2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Adefroy",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Weroc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Rainon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Demon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Inkwizycja",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Przemiesc od Inkwizycji",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Tіum",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Tіum2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ucieczka wiesniakow",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Demony sukuby",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Zgікbiczart",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Klany wioska",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Klany wioska 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO0017",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "(N)Fort Helm ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Treњc wiadomosci",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Nowe Elfy",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO001a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gajowa przenies",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO001b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Gajowa",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO001c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Mroczny adept",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO001d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Olmena",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO001e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Przemiesc Mrocznego",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO001f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wyzwalacz do mrocznego",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO0020",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Saeros",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO0021",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Pod miastem Jorguma",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO0022",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kohorty1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO0023",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kohorty2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO0024",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Kohorty3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO0025",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Tiamathy",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO0026",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Rytuaі",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO0027",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Sturmir",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO0028",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wybraniec1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO0029",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wybraniec2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO002a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Wybraniec 3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO002b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Demony z portalu1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO002c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Demony z portalu2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO002d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Demony z portalu3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO002e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Teren",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274LO002f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Demony wzywaj№",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274RU0000",
+      "ID_STRING": "TITLE",
+      "TEXT": "Логово пауков",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274RU0001",
+      "ID_STRING": "TITLE",
+      "TEXT": "Гномья обитель",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274RU0002",
+      "ID_STRING": "TITLE",
+      "TEXT": "Башня с призраками",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274RU0003",
+      "ID_STRING": "TITLE",
+      "TEXT": "Катакомбы рассвета",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274RU0004",
+      "ID_STRING": "TITLE",
+      "TEXT": "Базилика",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274RU0005",
+      "ID_STRING": "TITLE",
+      "TEXT": "Медвежье Логово",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274RU0006",
+      "ID_STRING": "TITLE",
+      "TEXT": "Разрушенная башня",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274RU0007",
+      "ID_STRING": "TITLE",
+      "TEXT": "Адские врата",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274RU0008",
+      "ID_STRING": "TITLE",
+      "TEXT": "Эльфийское святилище",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274RU0009",
+      "ID_STRING": "TITLE",
+      "TEXT": "Логово Демонов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274RU000a",
+      "ID_STRING": "TITLE",
+      "TEXT": "Старый замок",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274RU000b",
+      "ID_STRING": "TITLE",
+      "TEXT": "Гномья Крепость",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274RU000c",
+      "ID_STRING": "TITLE",
+      "TEXT": "Воровской схрон",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274FT0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Твердыня Аланнар",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274FT0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Скальный Замок",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274FT0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Каалим'ра",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274FT0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Бетренбург",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274FT0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Форт Хельм",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274FT0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Фендлик",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274FT0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Форт Грутен",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274FT0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Умерия",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274FT0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Кальдера",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274FT0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Нассак",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274FT000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Кундера",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274FT000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Олмена",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274FT000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Луварис",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274FT000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Йоргума",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274FT000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Твердыня Аларис",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274FT0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ундевик",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274FT0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Брисбург",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274FT0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Юннен",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274SR000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Когорты Бетрезена",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274TM0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Архонт",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274TM0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Адефрой",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274TM0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Верок",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274TM0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Райнон",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274TM0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Демон",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274TM0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Крестьянин",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274TM0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Крестьянин",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274TM0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Инквизитор Мартен",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274TM0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Дьявол Преисподней",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274TM000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Циллен",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274TM000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Маурезен",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274TM000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Тёмный Архонт",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274TM000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Повелитель Эльфов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274TM000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Владыка Когорт",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274TM000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Изверг из бездны",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274TM0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Тиамат",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274TM0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Штурмир",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274TM0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Избранник Мортис",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274TM0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Дьявол Преисподней",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274TM0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Демонолог",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274TM0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Даквель",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Сэр Коррин",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Турин Кровавый Топор",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Сегурот",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Сквайр",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN001b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Крестьянин",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN001e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Разбойник",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0023",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Человек-ящер",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN002a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Головорез",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN002d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Разбойник",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0033",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Разбойник",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0046",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Повелитель Эльфов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0052",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Оккультист",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0056",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Хейрик",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN005a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Копейщик",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN005e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Туэрас",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0062",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Копейщик",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0068",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Повелитель Эльфов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN006b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ассасин Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0070",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Кальдерик",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0075",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Тролль",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274PL0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Нейтралы",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274PL0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нет описания расы",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274PL0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Лорд Демокрит",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274PL0001",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "В дни своей юности этот могущественный повелитель выступил против армии ада и в одиночку победил ее, запечатав врата, через которые она вошла в мир. После этого он стал правителем своей страны.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274PL0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ворин Черноокий",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274PL0002",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Высший и самый уважаемый из правителей гномов. Он славится тем, что никогда не теряет мужества даже перед лицом более сильного противника. Однажды он сражался с могущественным красным драконом Арфурузоном семь дней и семь ночей, пока не победил его.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274PL0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Заориш",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274PL0003",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Его именем пугают детей. Этот повелитель ада известен своей кровожадностью. Говорят, однажды он пожрал 1000 рабов на пиру, который Бетрезен устроил в честь победы над королевством света.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274PL0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Торн",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274PL0004",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Этот опытный боец давно сражается за честь эльфов, никому не войти в лес без его ведома.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0088",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Дракон Рока",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0090",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Белый медведь",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0094",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Конрад",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN009c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN00a0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Конрад",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN00a5",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ониксовая горгулья",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN00a9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN00ac",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблин",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN00b0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Людоед",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN00b4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Человек-ящер",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN00bd",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Копейщик",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN00d4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Кракен",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN00d7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Тролль",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN00db",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Копейщик",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN00df",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Капитан Сорен",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN00ea",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Крестьянин",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0101",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Рыцарь-скелет",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0107",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вождь орков",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN010b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Людоед",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0110",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вождь орков",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0118",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Копейщик",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN011d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Русалка",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0121",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Горный великан",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0125",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Крестьянин",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN013a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Повелитель Эльфов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN013d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Кентавр-копейщик",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0142",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Лесной эльф",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0148",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Лесной эльф",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN015a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Лесной эльф",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN015f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Кентавр-копейщик",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN016b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зеленый дракон",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN016f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Оборотень",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN017b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Белый дракон",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0181",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Красный дракон",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0186",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зеленый дракон",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN019e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Лесной эльф",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN01a2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Повелитель Эльфов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "002 20 dzien",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Демонолог Шалинор \n\"Я провёл кое-какие изыскания, из которых следует, что Дорагон является эльфам в облике их древнего божества. Очень многие эльфы на это купились и поклялись ему в верности.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN01aa",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Красный дракон",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN01ab",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Синий дракон",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "003 Czara",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "001 bot klany",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "004 Dzien 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Сардас \nНаконец нам удалось найти надёжное пристанище. Иллюмиэль и Королева наверняка смогут чувствовать себя здесь в достаточной безопасности.\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Королева Таладриэль \nБоюсь, это может быть лишь временно...\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Иклеот \nНежить у ворот! Готовиться к обороне!\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "005 Czempion zabity",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Всюду эта нежить, ни минуты покоя от неё нет! Откуда они вообще знали, куда мы направляемся?",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Аквизитор Тауронеас \nПомните слова Конрада, Грендаля и прочей нежити, что нам грозила? Ах, если бы оракул был жив... она могла бы приоткрыть нам завесу тайны и проверить эти мрачные пророчества.\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Королева Таладриэль \nМы не знаем, правда ли то, что они говорили. Мне трудно принимать на веру слова нашего врага, который, может статься, нарочно захотел сеять ложь.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Аквизитор Тауронеас \nКоролева, думаю, это всё же правда. А как же пророчество демонов? И что стало с народом Алкмаара?\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Королева Таладриэль \nНе будем делать далеко идущих выводов. Сперва расправимся с нежитью, рассеянной по округе. Силы Мортис слабеют, а большую их часть мы уже одолели. Осталось лишь довершить дело. За мной!\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "006 rycerz sie pojawia",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "007 Imperium o wirze",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Рыцарь на Пегасе \nНа этот край наложены какие-то могучие чары. Ведь ещё недавно мы жили по соседству с Гномами, а теперь от них ни слуху ни духу...\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Сардас \nНеизвестно, проделки ли это Мортис, или, может, Бетрезен перекроил облик этих мест. Во всяком случае, я почти уверен, что за этим стоит кто-то из тёмных богов.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Белый маг \nЮнцы, ну и глупы же вы и невежественны... Если бы вы внимательно изучали книги и следили за тем, что творится вокруг, то знали бы, что за этим не стоят ни Мортис, ни Бетрезен.\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Сардас \nА откуда у тебя уверенность в том, что стало причиной столь основательных перемен в облике края?\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Белый маг \n Малое божество, зовущееся Вихрем, вызывает великие и стремительные сдвиги горных цепей, лесов и океанов. Вместе с землёй перемещаются целые города и деревни. Лишь Сара и Уильям умели обуздать эту силу.\r \n",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Белый маг \nНо вы и сами прекрасно знаете, что их больше нет в живых. Видно, Всеотец подвергает нас новому великому испытанию. Кто винит его, недостоин узреть его лик. Им жариться в безднах.\r \n",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "008 +1 do democritus",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN01b8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вождь орков",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0017",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "009 +1 do Democritus",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "010 Lord Democritus",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Лорд Демокрит \nАх, Эльфы, рад вас видеть. Мы видели, что вы совершили и как освободили душу проклятого Конрада. \r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Сардас \nНадеюсь, теперь разговор пойдёт в более мирном духе и мы сделали достаточно, чтобы загладить то дурное впечатление, которому вы ошибочно поддались.\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Лорд Демокрит \nНе подтверждаю и не отрицаю. Безусловно, ваши последние дела велят добряку Демокриту смотреть на вас благосклоннее. \r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Сардас \nМы готовы вести переговоры о мире. Перед лицом грядущих угроз наши объединённые силы помогут выстоять и вместе одолеть силы зла. \r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Сардас \nЯ рад, что Империя подавала знаки, что готова примириться, несмотря на все недоразумения. Наконец есть случай встретиться с глазу на глаз и официально заключить мир, о котором вы не раз говорили.\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Лорд Демокрит \nМне кажется, кое-что нужно прояснить. Да, мы хотим заключить мир, но мир стратегический. Ты и сам прекрасно знаешь, эльф, что Легионы Бетрезена совсем близко, и даже Ангельские создания не дают полной безопасности.",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Лорд Демокрит \nМы помним ваши последние дела, но и обиды, что вы причинили Империи. Однако порой положение требует спрятать гордость в карман и дать слово здравому смыслу.\r \n",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Сардас \nПравильно ли я понимаю? Мы должны лишь затыкать дыры в ваших бедах, как пушечное мясо?! Мы не тот народ, которым можно вертеть, как вздумается.\r \n",
+      "SEQ_NUM": 7
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Лорд Демокрит \nТише, тише, Сардас. Не поддавайся гневу. Я только что говорил об уязвлённой гордости. Для меня этот уговор тоже не идеален. Но я говорил о здравом смысле, а он велит нашим народам объединить силы.\r \n",
+      "SEQ_NUM": 8
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Лорд Демокрит \nРазве не хочешь ты стать сосудом, благодаря которому зёрна отделят от плевел? Не хочешь стать отцом спасения Невендаара? Тем, кто обеспечит жизнь следующим поколениям? Я хочу, и это важнее каких-то личных распрей.\r \n",
+      "SEQ_NUM": 9
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "011 c.d",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0019",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Сардас \nДа, *признавая с великой болью и отвращением на лице* жизнь всего рода важнее личных устремлений правителя. Этот договор - голос разума. Но, не исключено, со временем родится и взаимное доверие.\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV001a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "012 +1 do strazy",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV001b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "013 +1 do strazy",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV001c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "014 straї Junnen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV001c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Копейщик \nТы вступаешь на святые земли ангельских аватаров Всеотца. Входить к святому семейству дозволено лишь верховному Императору Демокриту и его самым доверенным людям. Не подходи ближе и не вынуждай меня применить силу!\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV001d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "015 Junnen",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV001d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Лорд Демокрит \nВо имя Всеотца! Вероломные создания! Ваши победы над Ордами были лишь прикрытием! Вы обычные дикие убийцы! Понимаете ли вы, что сейчас натворили?!\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV001d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Лорд Демокрит \nБетрезен... демоны! Всеотец, храни нас, дай нам сил, это испытание - тяжелейшее из всех, что когда-либо выпадали роду людскому... \r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV001d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Демон \nХа-ха-ха, жалкий император, ничто не остановит Легионы Проклятых! Святое дитя станет идеальным сосудом, что сохранит душу Бетрезена, ха-ха-ха! \r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV001d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Демон \nНе думал я, что нашим ведьмам и колдуньям удастся так сильно повлиять на волю эльфов. Похоже, без вашего Бога Галлеана в ваши умы проникнуть проще простого.\r \n",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV001d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Демон \nНе тревожьтесь, он вам больше не понадобится, скоро Бетрезен сам воздаст по справедливости тем, кто без всякого повода обрёк его на тысячелетние муки!\r \n",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV001d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Сардас \n*Очнувшись от оцепенения*\r \nЧто здесь...?! Где ангелы? И почему здесь смердит серой? Легионы! Легионы убили святое семейство!\r \n",
+      "SEQ_NUM": 7
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV001d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Лорд Демокрит \nВы, паршивые черви! Легионы?! Ещё смеете в глаза лгать о варварстве, что сами учинили! Солдаты! На них!\r \n",
+      "SEQ_NUM": 8
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN01bf",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Красный дракон",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV001e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "016 Junnen c.d",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV001f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "017 Nie ma sojuszu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN01c1",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Кальдерик",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0020",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "018 Grewyll-Inkwizycja",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0020",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "*часть твоих войск проходит по землям инквизиции, чем привлекает её внимание*",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0020",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Инквизитор \nА кто это ступает в наши владения? Уж не эльфы ли собственной персоной? Что же ищут у нас благородные создания?\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0020",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Гревилл \n Нам обещали, что у вас мы найдём поддержку в истреблении слуг Бетрезена. А я вижу, что мы имеем дело с мастерами этого дела.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0020",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Инквизитор \n Прошу прощения? Кажется, достойный эльф кое-что путает. Верно, мы есть, или по крайней мере стараемся все свои способности направлять на поиск порчи и чёрной магии.\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0020",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Инквизитор \nМы ведь делаем это не ради славы и почестей. Мы действуем от имени Всеотца и помогаем заблудшим душам выпрямить жизненный путь. Но мы не те, кем ты нас считаешь.\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0020",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Инквизитор \nНе знаю, о какой поддержке говорил Лорд, но уж точно не о нас. Мы подчиняемся не Лорду, а его преосвященству Епископу. К тому же мы действуем внутренними группами и редко работаем с кем-то извне.\r \n",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0020",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Гревилл \nЛорд Демокрит говорил, что здесь стоят несколько Инквизиторов, которые действуют заодно с империей. Так почему же вы бездельничаете? Подобает ли так вести себя инквизиторам перед лицом угрозы?\r \n",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0020",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Инквизитор \nВо-первых, наглый эльф, не тебе тут задавать вопросы, а нам. Во-вторых, никто не будет нас поучать и отдавать нам приказы, ясно? А в-третьих, зло таится повсюду, даже там, где его не ждёшь.\r \n",
+      "SEQ_NUM": 7
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0020",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Гревилл \nДемоны поджигают деревни, селения, наши леса, а вы будете тут торчать в поисках мнимого зла? С такой подозрительностью далеко не уйдёте. Неужто Всеотец желает видеть, как вы глазеете, когда кого-то обижают?\r \n",
+      "SEQ_NUM": 8
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0020",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Инквизитор \nДа, зло может таиться совсем рядом, и я, кажется, даже вижу, в ком оно угнездилось. Гнусный демон, знай, что твои попытки отвлечь наше внимание и загнать нас в тупик провалились. \r \n",
+      "SEQ_NUM": 9
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0022",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "019 Grewyll-Inkwizycja",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0022",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Инквизитор \nНаверняка ты демон низшего разряда, запертый в этой несчастной эльфийской душе. Сейчас мы проверим, насколько ты будешь речист и храбр в пыточной и как примешь капли святой воды, а?\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0022",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Инквизитор \nБратья, схватить его! Похоже, перед нами демон в теле невинного эльфа!\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0022",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Гревилл \nПостойте, вы это всерьёз?! Вы в своём уме? Пусть только Демокрит узнает! Ай! Пусти! Я не демон, я эльф, мой владыка - Сардас, а королева - Таладриэль! Галлеан свидетель, спасите!\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0022",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "*После суда и пыток* \n \nИнквизитор\rУвы, пытки не принесли ожидаемых плодов, но теперь, несчастный, у тебя будет неповторимая возможность приблизиться к Всеотцу, чистосердечно покаяться и молить о прощении.",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0022",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Инквизитор \nНе тревожься, я буду рядом и помолюсь, чтобы очищающий огонь и искреннее покаяние позволили твоей душе обрести спасение. Пора начинать сожжение на костре!\r \n",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0022",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Селянин \nБорис! Идём! Сейчас начнётся зрелище! Еретика будут жечь на костре!\r \n",
+      "SEQ_NUM": 8
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0023",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "020 Tіum",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0023",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Селянин \nАаа! Спасайся кто может, чудовища идут!\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0023",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Королева Таладриэль \nГревилл? Гревилл! Что вы с ним сделали?! На кого вы охотитесь?! \r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0023",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Инквизитор \nМартен, кажется, у нас новые гости. Любопытно, почему Бетрезен так облюбовал эльфов?\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0024",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "021 Atak Martena",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0025",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "022 Marten martwy",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0025",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Сардас \nВот так союзник от этого негодяя Демокрита?! Я с самого начала чуял, что он ударит нам в спину! Выжечь этот замок дотла! Не щадите никого!\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0026",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "023 Fort Gruten",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0026",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Инквизитор \nКак думаешь, глупец, когда рой шершней тебя не тронет? Когда начнёшь его дразнить или убьёшь одного из них? Моя жизнь перед мощью Всеотца стоит немного, но упорство, с которым Инквизиторий тебя отыщет, не знает границ!",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0026",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Инквизитор \nТы только что навлёк на себя ярость моих братьев-инквизиторов. Когда один из них гибнет, вся стая, как бешеные псы, будет искать и вынюхивать виновного.\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0026",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Инквизитор \nТы совершил великий грех, погубив ни в чём не повинного слугу его Преосвященства. Молись, чтобы мои братья нашли тебя и чтобы среди пламени, пожирающего твой труп, ты нашёл случай искренне раскаяться в грехах.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0026",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Сардас \nАх! Если бы вы с таким же рвением истребляли демонов...\r \nИдём дальше, запах серы будет верным следом в наших поисках, и никакие знания и истовая вера инквизитора мне не понадобятся.\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0026",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Сардас \nА для расплаты с Демокритом ещё придёт время. Сейчас на наших плечах беды поважнее. И надо помнить, что нас всё ещё мало и мы не знаем, скоро ли найдём ближайшее эльфийское селение.\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0027",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "024 Caldera",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0027",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ничего любопытного тут, похоже, нет, удивляет лишь, что это запущенное место так близко к землям Империи. Ничего, кроме дикого зверья.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0028",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "025 Caldera inni",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0029",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "026 Tereny Legionуw+1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV002a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "027 Tereny Legionуw+1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN01cc",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV002b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "028 WЈҐCZ ZDARZENIA",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV002c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "029 Tereny Legionуw",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV002c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Королева Таладриэль \nПохоже, Инквизиторы и носа не высунули из своих владений. Раз они так ловко выявляют силы зла, вот им неопровержимое доказательство. Чуете запах серы? Слышите пение, от которого кровоточат уши?",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV002c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "*твоему взору является туманное воспоминание о Суккубе*",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV002c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Суккуб \nОх, снова встречаемся, мой милый. Вижу, ты меня узнаёшь. Значит, ты хорошо запомнил мои слова. Но чувствую, ты всё ещё не можешь смириться с их правотой, а ведь всё сходится до последней буквы.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV002c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Суккуб \nТы уже воочию познал двойственную природу Богов, а? Наверное, помнишь это слишком хорошо, ах, Солониэль, такая прекрасная и добрая... жаль только, что её больше нет. \r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV002c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Суккуб \nНо чтобы ты не решил, что я зла до мозга костей... о нет! Есть и добрые вести. Я не предрекала вам скорой смерти Галлеана, потому что... ах да, я чувствую, как в этом сердце растёт надежда, смешанная с болью...\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV002c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Суккуб \nНо теперь кончатся невинные, робкие потуги детей Бетрезена, и мои милые друзья перейдут к делу. Авгуры указали нам верный путь. Да, те самые, чьим словам вы не смогли поверить.\r \n",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV002c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": " Мудрец\nVade... Vade retro sa... satanas! \n*Иллюзия тает в тумане, твой командир всё ещё слышит оглушающие крики вперемешку со зловещим смехом*\r \n",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV002c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Сардас \nЧто с тобой! Эй! Ну же, вставай, не мешкай! Схватка с демонами ещё и не началась!\r \n",
+      "SEQ_NUM": 7
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV002c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": " Мудрец\nЭто ещё грядёт, пророчество Авгуров - правда.",
+      "SEQ_NUM": 8
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV002c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Сардас \nЧто? То самое пророчество, которое велело...\r \n",
+      "SEQ_NUM": 9
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV002d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "030 Tereny Legionуw",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV002d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Дьявол Преисподней \nАх, наконец-то! Ваш сильный страх и неуверенность стали порталом, через который я смог выбраться на поверхность Невендаара, я исполню своё предназначение, но сперва насыщусь вашими душами!\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN01cf",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV002e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "031 Tereny Klanуw +1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV002f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "032 Tereny Klanуw +1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0030",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "033 Tereny Klanуw",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0030",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Лимтус \nДухи леса! Ну и холод! Совсем недалеко, за рукавом реки, от растрескавшихся в лаве земель пышет невероятным жаром, а здесь такая небывалая стужа.\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0030",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Сардас \nГром небесный! Вдобавок холод усиливают сильные ветра. Увы, это единственная дорога к ближайшим эльфийским селениям. Но хуже всего может оказаться то, что мы встретим здесь Кланы.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0030",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Сардас \nКак только заметите любое существо, чуть или заметно ниже вас ростом, бейте не глядя - это наверняка знак присутствия вонючего гнома. \r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0030",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Сардас \nПусть наш гнев настигает их во веки веков, как неудержимая ярость! И забирайте все ценности, в каком бы положении мы ни были: помните, покои владыки должны выглядеть пышно!\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0030",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Королева Таладриэль \nСардас, я знаю, что тебя, как и большинство из нас, терзают дурные чувства к Кланам. Зло, что они нам причинили, - самый страшный удар, какой они могли нанести, но, может, подслушав, мы случайно узнаем то, чего не знаем?\r \n",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0030",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Сардас \nВосхищает твоё умение сохранять хладнокровие в таком положении. Но, может, это и к лучшему: противовес и иной взгляд порой бывают спасительны, и я в это верю! \r \n",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0030",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Сардас \nИ всё же не думаю, что у этих тупых лилипутов есть хоть какие-то ценные сведения, тем более что волей Вихря их унесло за много дней пути от своего королевства. Это будет прекрасный случай воздать им по справедливости!\r \n",
+      "SEQ_NUM": 7
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0031",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "034 Fort Helm",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0031",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Знаток Рун \nСперва мы потеряли связь с нашим королевством, бились с Проклятым Легионом, а теперь ещё и эльфы нападают! Рагнарёк и правда близок!\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0031",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Если сумерки Богов, а с ними и вашего Вотана, близки, то от всего сердца желаем ему смерти, лучше медленной и в невообразимых муках. ",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0031",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Сардас \nА теперь, несчастные, мы устроим вам такой Рагнарёк, какого не явят вам и самые страшные кошмары! Во веки веков вы будете жалеть о проступке своего жалкого Бога, будете проклинать его за то, что по его вине страдаете!\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0032",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "035 krasnoludzka siedziba",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0032",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Королева Таладриэль \nБоже милостивый! Неужели бои в этих ледяных чертогах были необходимы?! Сардас, твоя ярость уводит тебя от настоящей цели, что стоит перед нами. К тому же... *указывая на погибших энтов и замёрзших духов и фей*\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0032",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Сардас \nНе время для сантиментов и подсчёта жертв. Когда-то мне было больно, как и тебе, но, увы, справедливость не на нашей стороне, а смерть - одно из следствий войны. Так трудно это понять, королева?\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0032",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Лесной дух природы \nПомни, кто ты и что обещал, всходя на трон. Природу не обманешь никогда, а когда ей будет грозить опасность, она сама заговорит и перестанет тебе благоволить. Клинок может обернуться в совсем другую сторону.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0032",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Королева Таладриэль\rНи я, ни духи природы не требуем своего, не действуем назло, но свернём с этого тупикового пути, пока не поздно.\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0033",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "036 Wiadomosc",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0033",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Иклеот \nГосподин! Взгляни, прямо под тобой! Здесь магией высечены надписи, если хорошо присмотришься, увидишь, что там написано.\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0033",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Сардас \nМеня больше тревожит вонь разлагающихся тел. Прежде чем мы доберёмся до хорошо знакомых и сравнительно безопасных лесов, нас ждёт неприятный путь. Сперва вонь серы и адское пламя, потом морозы и метели, а теперь мертвяки...\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0034",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "037 Katakumby њwitu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0034",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Избранник Мортис \nДелайте что хотите, Эльфы, всё равно вам не помешать Мортис окончательно исполнить свою волю. \r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0034",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Избранник Мортис \nХотя, думаю, мы могли бы договориться... у нас общие враги, мы знаем, какой ненавистью вы пылаете к Кланам. Поможете нам избавиться от короля Кланов в обмен на благодарность до гробовой доски?\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0035",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "038 Na ziemie elfow",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0035",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Кентавр \nЕщё эльфы? Как вам удалось вырваться из-под власти Бога Вихря?\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0035",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Духи леса привели нас к цели, по их промыслу мы не дали загнать себя в тупик и не заблудились.",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0035",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Кентавр \nДухи леса? Боюсь, это не их роль. Единственный истинный голос - голос Галлеана, он вернулся! \r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0035",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Мой дорогой, Галлеан мёртв, Вотан, Бог Горных Кланов, совершил страшное убийство нашего Бога, неужели вы этого уже не помните?!",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0035",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Иллюзия Дорагона \n*голос звучит в голове кентавра*\r \nУничтооожь предателей!\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0035",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Кентавр \nВ бой! Уничтожить предателей! Кто плюёт на доброе имя Галлеана, тот умрёт!\r \n",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0036",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "039 Zabicie smoka",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0036",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Сардас \nПохоже, объединиться будет труднее, чем нам казалось.\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0036",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Иклеот \nЗемли эльфов, пожалуй, обширны, будем надеяться, что не все поддались ложной вере в Возвращение Галлеана.\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0036",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Сардас \nУвы, теперь, когда мы остались без духовного водительства, многие наши братья со слабой волей или с великим желанием найти Галлеана - лёгкая добыча для всякого рода обманщиков и адептов чёрной магии.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0037",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "040 Kundera",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0037",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Охотник \nСпасибо вам за спасение! Хотя меня вполне могли просто убить, как этих безумцев. Среди них была моя любимая, которую... обратили!\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0037",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Сардас \nКак это - обратили?\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0037",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Охотник \nОт её тела шёл невыносимый смрад, в глазнице было сгнившее око, она говорила на каком-то неведомом языке, а потом молча набросилась на собственных детей и на меня! На что мне такая жизнь?\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0037",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Сардас \nНет ли у тебя подозрений, кто мог такое сотворить? Не шатался ли здесь кто-нибудь подозрительный?\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0037",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Охотник \nНет, никого здесь не было, мы все жили в мире. С радостью и надеждой мы приняли весть о Возвращении Галлеана. Говорят, в страдании есть какой-то смысл, но мне его не понять... Прошу, прекратите мои муки!\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0037",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Сардас \nЧто?! И речи быть не может! Это недостойно благородного существа! Мы не можем убить родного брата, в каком бы отчаянии он ни был! Я Сардас, владыка эльфийского народа, идём с нами, ты ещё можешь сделать много добра!\r \n",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0037",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Сардас \nПостойте, постойте... Возвращение Галлеана? Вы уверены, что наш возлюбленный Бог воскрешён? ",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0037",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Охотник \nДа, это точно Галлеан! Его волей и силой нас спасли от верной смерти от рук Демонов, а их приход предвещал проповедник. Теперь его голос ведёт Эльфов к победе!\r \n",
+      "SEQ_NUM": 7
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0038",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "041 Kundera c.d",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0038",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Дева рощи \nПодождите меня! У меня важные вести!\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0038",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Сардас \nЧто на этот раз тревожит наши души?\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0038",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Дева рощи \nНельзя терять ни минуты! Скорее! Идёмте со мной на юг! Наш владыка в опасности!\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0038",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Сардас \n  Будьте внимательны, эти слухи о Возвращении Галлеана и каких-то бедах владыки, по-моему, шиты белыми нитками.\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN01da",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0039",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "042 wlacz gajowa",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV003a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "043 Gajowa rozmowa",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV003a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "И что с вашим владыкой?",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV003a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Дева рощи \nОн мёртв, это точно, но тем лучше для нас...\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV003a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Лучше для нас? Что ты несёшь?",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV003b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "044 Gajowa rozmowa c.d",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV003b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Баронесса \nПриветствуйте князя когорт, от него уже недалеко до нового владыки преисподней, может, вы даже познакомитесь с ним лично, если переживёте встречу со мной!\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN01dd",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гигантский черный паук",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV003c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "045 Atak Maurezena",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN01de",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV003d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "046 Zabicie Maurezena",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV003d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Сардас \nЧто же здесь на самом деле случилось? Вряд ли ты говорил о таком обращении. Или ты знаешь что-то ещё?\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV003d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Охотник \nКлянусь, больше я ничего не видел, так далеко я не заходил.\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV003d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Сардас \nАх, во всяком случае то, что здесь творится, тревожит. Я не мог поверить, но, похоже, мы видим признаки того, о чём так уверенно говорили Легионы. Боюсь, чем дальше, тем худшее нас от них ждёт.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV003e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "047 Leїe Demonуw",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV003e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": " Аллурея\nЧто ж, мы сделали всё, что могли, надеюсь, ни одна проклятая душа больше не появится ни здесь, ни в других местах, где мы побывали.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV003f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "048 Olmena",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV003f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Королева Таладриэль \nУбивать собственных братьев... от этого в моём сердце великая боль.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV003f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Сардас \nТы ведь знаешь, что это необходимо: если мы сами с этим не разберёмся, будет только хуже. Либо они сами на нас нападут, либо мы вдруг увидим их в демоническом облике.\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV003f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Иклеот \nКто-то идёт!\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN01e1",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблин",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0040",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "049 Olmena",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0040",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Аквизитор Тауронеас \nСпасите! Помогите! Драконы! Оборотни! Чума! Нееет!\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0041",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "050 c.d",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0041",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Королева Таладриэль \nНет, Аквизитор! И зачем мы его туда посылали, зачем распыляли наши войска...\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0041",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Иклеот \nКак бы там ни было, он порой скорее вредил нам, чем помогал, может, оно и к лучшему\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0041",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Королева Таладриэль \nДаже не смей так говорить! Откуда эта чума? И почему она нас так поражает? Мы же отправили Орды Нежити восвояси.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0041",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Мрачный Предводитель \nВо имя Мортис!\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0042",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "051 Zabicie",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0042",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ах, понемногу мне надоедает этот поход. Какие ещё сюрпризы нас ждут? И за что мы теперь, собственно, сражаемся?",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0042",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Королева Таладриэль \nТеперь мы сражаемся за то, чтобы спасти как можно больше наших жизней, убедить и доказать, что Галлеан не мог вернуться. вся эта история об одарённом маге смердит за версту. \r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0043",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "052 czarny smok",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0043",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ночной кошмар \nЭто вам всё только кажется, ха-ха! Мортисс очень удачно отвлекла вашше внимание. Покуда вы возилисссь с Масеру и Конрадом, мы могли ссспокойно исполнять план мессти нашей богини.\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN01e5",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Кальдерик",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0044",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "054 Doragon",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0044",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Иллюзия Дорагона \nИ чего же вы ищете? Что вас тревожит, дети мои?\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0044",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Сардас \nНу нет! Как они могли поверить, что это Галлеан? Это наверняка какие-то адские фокусы! Это же Дорагон!\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0044",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Сардас \nПокончим с этим раз и навсегда, тварь! \r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0044",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Королева Таладриэль \nСардас, что ты делаешь?! Это же сам Дорагон, в одиночку тебе его не одолеть!\r \n",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0045",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "053 wі№cz doragona",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0046",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "055 Doragon c.d",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0046",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Королева Таладриэль \nВсё это дело рук Бетрезена! Легионы подстроили всё это и обратили наших братьев и сестёр против нас! \r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0046",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Королева Таладриэль \nОни воспользовались нашим величайшим желанием - Возвращением Галлеана, и, хоть оснований не было, многие поверили или хотели поверить.\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0046",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Королева Таладриэль \nОбъединиться снова не удалось, но отступать нельзя, быть может, нас останется немного, быть может, это неотвратимый конец нашей расы, но выбора нет! Надо сразиться со злом, что хочет завладеть Невендааром!\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0047",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "056 Zabicie Doragona",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0047",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Иклеот \nУф, нам удалось одолеть эту штуку. Что бы это ни было, к счастью, оно уже в прошлом. Но значит ли это конец наших бед?\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0047",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Королева Таладриэль \nБоюсь, это лишь начало. Сомневаюсь, что главной целью Легионов было просто убить Дорагона и морочить наш народ иллюзиями.\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0047",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Королева Таладриэль \nЯ вижу, за холмом город, лишь бы он уцелел и не был тронут порчей.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0048",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "057 Pod miastem Jorguma",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0048",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Драгог \nНу как вам наша иллюзия?! Не доставила ли она вам слишком много хлопот? \r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0048",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Пробуждённый \nМы слышали, что многие Эльфы увидели в ней Галлеана, честно говоря, мы не ожидали, что вера может разрастись до таких размеров, нам очень жаль, ха-ха-ха!\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0048",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Иклеот \nАх ты, тварь! Сейчас возьмёшь свои слова обратно!\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0048",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Пробуждённый \nА что вы нам сделаете? Хотите отправить нас обратно в преисподнюю? Пожалуйста! Всё равно скоро преисподняя вернётся к вам, ха-ха-ха!\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0049",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "058 Zdobycie Jorgumy",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0049",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Королева! Раз возвращение в преисподнюю для этих тварей - награда, думаю, твои умения поубавят у них самоуверенности!",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0049",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Королева Таладриэль \nЯ запру вас в безвременном пространстве, где вы будете переживать самые страшные кошмары, где никогда больше не увидите Бетрезена, а от доброты и благородства вас будет тошнить!\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0049",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Что происходит? Королева, ты слышишь то же, что и я?",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0049",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Королева Таладриэль \nНичего страшного. Стены вокруг города рушатся. Мы сможем пройти вглубь земель.\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0049",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Королева Таладриэль \nЯ чую поблизости Древо Галлеана. Если только мне удастся до него добраться, я смогу наполнить пустую чашу.\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV004a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "059 c.d",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV004a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Владыка Когорт \nМои когорты! Наша цель уже близко! Как можно скорее обратите эти снега в лаву, пусть Бетрезена встретит знакомый вид. Уже совсем скоро...\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV004a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Владыка Когорт \nЯ чую поблизости идеальное место - старый, забытый гномами портал. Именно сюда нас привела мудрость металла уру и авгуров!\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV004a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Меченый \nГосподин, вижу, кроме жалких гномов у нас за спиной ещё и разъярённые эльфы.\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV004a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Владыка Когорт \nТиамат наверняка будет рад насытиться побольше мясом смертных, ха-ха-ха! А вы - вперёд! За мной!\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV004b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "060 Sturmir ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV004b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Мортис \nЭто твой конец, Штурмир, ты и твоё королевство, а особенно этот паршивый убийца Вотан пожалеете, что посягнули на жизнь моего возлюбленного! Гекатомба!\r \n",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV004c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "061 Sturmir ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV004d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "062 Kohorty",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN01ef",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Холмовой великан",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV004e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "063 c.d",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV004e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Владыка Когорт \nПора освободить Бетрезена!\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV004f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "064 wlacz nieczysta",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0050",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "065 Poczatek rytuaіu",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0051",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "066 Wygrana",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0051",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Асмодей \nПоздно, эльфы! Наконец мы исполнили предначертанное. Скоро все вы испытаете страдания ещё большие, чем Бетрезен! Вероломный Всеотец и все боги узрят теперь падение прекрасного Невендаара!\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0051",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Королева Таладриэль \nБежим, дети мои, пока живы! В открытом бою у нас нет шансов!\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0051",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Иклеот \nНо что с Невендааром? Что с нашим возлюбленным богом Галлеаном?\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0051",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Духи природы \nЖизнь, жизнь уходит, духи природы чуют угрозу... Мы больше не будем черпать силу из древесных соков, а земли оскудевают!\r \n",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0051",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Королева Таладриэль \nМне жаль, духи, я знаю, как важна ваша роль. Простите, я вас подвела... у нас нет выбора, мы должны уйти отсюда.\r \n",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0051",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Лакла'ан \nГаллеан, отец мой! Какая-то часть меня чует, что ты ещё вернёшься к нам и твой голос поведёт заблудших детей леса! Но в то же время меня охватывают великая боль и страх перед встречей с тобой, отец...\r \n",
+      "SEQ_NUM": 7
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0051",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Лакла'ан \nЧто это может значить? Ах, вижу! Вижу, как... я причиняю боль своему отцу! Нет, не может быть! Обещаю, я никогда не допущу, чтобы Галлеан страдал по моей вине!\r \n",
+      "SEQ_NUM": 8
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0052",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "054 Doragon c.d czar",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0052",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Дьявол \nХа-ха-ха! Что ж, долго длилась эта игра в Галлеана, но не думайте, что пройдёте так легко! Дорагон уже ушёл из этого мира, но что стоит создать Иллюзию? И здесь ваше приключение окончится!\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0052",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Королева Таладриэль \nНет! Почему?! Сардас...\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN01f6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Копейщик",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN01ff",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблин",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN020e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0212",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Горный великан",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0214",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Кальдерик",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN021a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN021b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN021c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN021e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Русалка",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0222",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Белый медведь",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0227",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Кракен",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0235",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Кера'анил",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0249",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ассасин Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN024a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ассасин Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0252",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гундульф",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN025c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Пан СлавкО",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN026e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вождь орков",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0272",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0275",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0283",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Королева Таладриэль",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0285",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Черный дракон",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Плато",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0001",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Плато",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0002",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Плато",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0003",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Плато",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0004",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Обрыв",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0294",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Демонолог",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0005",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Плато",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0006",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Плато",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0007",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Обелиск",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0297",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Повелитель Эльфов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0008",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Обрыв",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0009",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Плато",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM000a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Плато",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM000b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Плато",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM000c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Плато",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0010",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Обрыв",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0011",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Плато",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0012",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Плато",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0013",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Плато",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0014",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Плато",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0016",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Обрыв",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0018",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Плато",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0019",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Плато",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM001c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Плато",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM001d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Плато",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM001e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Плато",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM001f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Обрыв",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0022",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Лёд",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0023",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Лёд",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0024",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Лёд",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0025",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Лёд",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0026",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Лёд",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN02b6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Белый маг",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0027",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Обитель Кланов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0028",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Обитель Кланов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0029",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Статуя Кланов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM002a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Обитель Кланов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM002b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Статуя Кланов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM002c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Статуя Кланов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM002d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Лёд",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN02bd",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Волк-призрак",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM002e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Лёд",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0031",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Город эльфов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN02c1",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зеленый дракон",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0032",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Статуя Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0033",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0034",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Скелет на колу",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN02c4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Волк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0035",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Заросшая Равнина",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0036",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Заросшая Равнина",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0039",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Кланы Стена",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM003a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Кланы Стена",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM003b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Заросшая Равнина",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM003c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Заросшая Равнина",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN02cc",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Кракен",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM003d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Дом Горных кланов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM003e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Дом Горных кланов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM003f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0040",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN02d0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Синий дракон",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0041",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0042",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0043",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0044",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN02d4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Мантикора",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0045",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0046",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0047",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0048",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0049",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM004a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Магистрат",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM004b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральные Стены",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM004c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральные Стены",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM004d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Фонтан",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM004e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Фонтан",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM004f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN02df",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Азмаэль кетер ангел",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0050",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0051",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0052",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0053",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Стена Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0054",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0055",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Патриарх",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN02e5",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Белый медведь",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0056",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Памятник Демокриту",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0057",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Статуя Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0058",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Статуя Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0059",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Статуя Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM005b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "(N) Город Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN02eb",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Отшельник",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM005c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Блокада",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM005d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Блокада",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM005e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Блокада",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM005f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Дом Эльфов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0060",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Дом Эльфов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0061",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Город эльфов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0062",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Невидимый камень с посланием от Дорагона: \nЭЛЬФЫ БУДУТ МОИМИ! А КОГДА Я ОБРЕТУ БЕССМЕРТИЕ, Я С ВЕЛИКОЙ РАДОСТЬЮ ИХ УНИЧТОЖУ!",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0063",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "(K) Часовня Галлеана",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0064",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Врата Скверны",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0065",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "(N) Эльфийский Город",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0066",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Блокада",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0067",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Блокада",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0068",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Блокада",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0069",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Блокада",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM006a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM006b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM006c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN02fc",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Повелитель Эльфов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM006d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM006e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM006f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN02ff",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Повелитель Эльфов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0070",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0071",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0301",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Лесной эльф",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0072",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0073",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0074",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0075",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0076",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0077",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0078",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0079",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM007a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM007b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Статуя Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN030b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зеленый дракон",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM007c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Статуя древних",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN030c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Драгог",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM007d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Дом Эльфов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM007e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Дом Эльфов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM007f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Дом Эльфов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0080",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Дом Эльфов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0081",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Город эльфов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0084",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Дом Эльфов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0085",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0086",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0087",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0088",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0089",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM008a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM008b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM008c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Кланы Стена",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM008d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Кланы Стена",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM008e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Легионы Башня",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM008f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральное поселение",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0090",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Жилище",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0091",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "(N) Ресурсы",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0092",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Остатки здания",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0322",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Рыцарь-скелет",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0093",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Остатки здания",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0094",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Груда Костей",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0095",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Груда Костей",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0096",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Груда Костей",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0097",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Скелет",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0098",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Скелет",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM0099",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Эльфы Стена",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM009a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Эльфы Стена",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM009b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Кланы Стена",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM009c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Кланы Стена",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM009d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Эльфы Стена",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM009e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Эльфы Башня",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM009f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Блокада",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00a0",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Блокада",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00a1",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Город эльфов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00a2",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Город эльфов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00a3",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Дом Эльфов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00a4",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Дом Эльфов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00a5",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Эльфийский Двор",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00a6",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "(N) Заснеженный Город",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00a7",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Блокада",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00a8",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Блокада",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0338",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ониксовая горгулья",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00a9",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Блокада",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00aa",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Блокада",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN033d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ониксовая горгулья",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00af",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Дом Эльфов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00b0",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Дом Эльфов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00b1",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Дом Эльфов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00b2",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Дом Эльфов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00b3",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Дом Эльфов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00b4",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Дом Эльфов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00b5",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Дом Эльфов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00b6",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Дом Эльфов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00b7",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Дом Эльфов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00b8",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Дом Эльфов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00b9",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Дом Эльфов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00ba",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Дом Эльфов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00bb",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Дом Эльфов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00bc",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Разлом с лавой",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00bd",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Разлом с лавой",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN034d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Демонолог Шалинор",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00be",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Разлом с лавой",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00bf",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водоросли",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00c0",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водоросли",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00c1",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водоросли",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00c2",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водоросли",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00c3",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водоросли",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00c4",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водоросли",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00c5",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водоросли",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00c6",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водоросли",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00c7",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водоросли",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00c8",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водоросли",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00c9",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водоросли",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00ca",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водоросли",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00cb",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водоросли",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00cc",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водоросли",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00cd",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водоросли",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00ce",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водоросли",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00cf",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водоросли",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00d0",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водоросли",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00d1",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водоросли",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00d2",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водоросли",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00d3",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водоросли",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00d4",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водоросли",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00d5",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водоросли",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00d6",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водоросли",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00d7",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Гора",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00d8",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Гора",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00d9",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Гора",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00da",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Гора",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00db",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Гора",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN036c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Берсерк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00dc",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Гора",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00dd",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Гора",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00de",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Гора",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00df",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Гора",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00e0",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00e1",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00e2",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00e3",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0374",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Оборотень",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00e4",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0375",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Оборотень",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00e5",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0376",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Оборотень",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00e6",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00e7",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Поселение Империи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00e8",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Эльфы Башня",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00e9",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Дом Эльфов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00ea",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Дом Эльфов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00eb",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Дом Эльфов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00ec",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Дом Эльфов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00ed",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Дом Эльфов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00ee",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Дом Эльфов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00ef",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Дом Эльфов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00f0",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Дом Эльфов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00f1",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "R.I.P. Сардас",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00f2",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Блокада",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00f3",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Блокада",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00f4",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Блокада",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00f5",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Блокада",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00f6",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Эльфы Башня",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00f7",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Эльфы Башня",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00f8",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Город эльфов",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00f9",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Дерево",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274MM00fa",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Дерево",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN038a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Маг",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN038e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Иллюзия Дорагона",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0393",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ледяной Волкодав",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN0396",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Пан СлавкО",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN039c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Береграс",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN039d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Торн",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN03a6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Верховный вампир",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN03a7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Терог",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN03a8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Пан СлавкО",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN03a9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гильберт",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN03aa",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Годефрой",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN03ae",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Темный паладин",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN03b1",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ледяной Волкодав",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN03b3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Епископ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN03b4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Призрак",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN03b6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Мудрец Илдиз",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274UN03b7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Верховный вампир",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV0046",
+      "ID_STRING": "OBJECT_TXT",
+      "TEXT": "Одолей Иллюзию Дорагона.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV004a",
+      "ID_STRING": "OBJECT_TXT",
+      "TEXT": "Не дай Легионам пробудить гномий портал.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S274SC0000",
+      "ID_OBJECT": "S274EV004e",
+      "ID_STRING": "OBJECT_TXT",
+      "TEXT": "Одолей стражей Врат Скверны",
+      "SEQ_NUM": 0
+    }
+  ]
+}

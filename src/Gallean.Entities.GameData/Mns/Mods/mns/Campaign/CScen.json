@@ -1,0 +1,437 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "CAMP_ID": "C000CC0002",
+      "SCEN_NO": 1,
+      "SCEN_ID": "S107SC0000",
+      "SMK_BRIEF": "BRIEFH01",
+      "SMK_WIN": "DEFWIN",
+      "SMK_LOSE": "DEFLOSE",
+      "WAV_WIN": "WINH01"
+    },
+    {
+      "CAMP_ID": "C000CC0003",
+      "SCEN_NO": 1,
+      "SCEN_ID": "S116SC0000",
+      "SMK_BRIEF": "BRIEFM01",
+      "SMK_WIN": "DEFWIN",
+      "SMK_LOSE": "DEFLOSE",
+      "WAV_WIN": "WINM01"
+    },
+    {
+      "CAMP_ID": "C000CC0004",
+      "SCEN_NO": 1,
+      "SCEN_ID": "S100SC0000",
+      "SMK_BRIEF": "BRIEFL01",
+      "SMK_WIN": "DEFWIN",
+      "SMK_LOSE": "DEFLOSE",
+      "WAV_WIN": "WINL01"
+    },
+    {
+      "CAMP_ID": "C000CC0005",
+      "SCEN_NO": 1,
+      "SCEN_ID": "S109SC0000",
+      "SMK_BRIEF": "BRIEFU01",
+      "SMK_WIN": "DEFWIN",
+      "SMK_LOSE": "DEFLOSE",
+      "WAV_WIN": "WINU01"
+    },
+    {
+      "CAMP_ID": "C000CC0005",
+      "SCEN_NO": 2,
+      "SCEN_ID": "S110SC0000",
+      "SMK_BRIEF": "BRIEFU02",
+      "SMK_WIN": "DEFWIN",
+      "SMK_LOSE": "DEFLOSE",
+      "WAV_WIN": "WINU02"
+    },
+    {
+      "CAMP_ID": "C000CC0002",
+      "SCEN_NO": 2,
+      "SCEN_ID": "S108SC0000",
+      "SMK_BRIEF": "BRIEFH02",
+      "SMK_WIN": "DEFWIN",
+      "SMK_LOSE": "DEFLOSE",
+      "WAV_WIN": "WINH02"
+    },
+    {
+      "CAMP_ID": "C000CC0002",
+      "SCEN_NO": 3,
+      "SCEN_ID": "S095SC0000",
+      "SMK_BRIEF": "BRIEFH03",
+      "SMK_WIN": "DEFWIN",
+      "SMK_LOSE": "DEFLOSE",
+      "WAV_WIN": "WINH03"
+    },
+    {
+      "CAMP_ID": "C000CC0002",
+      "SCEN_NO": 4,
+      "SCEN_ID": "S096SC0000",
+      "SMK_BRIEF": "BRIEFH04",
+      "SMK_WIN": "DEFWIN",
+      "SMK_LOSE": "DEFLOSE",
+      "WAV_WIN": "WINH04"
+    },
+    {
+      "CAMP_ID": "C000CC0003",
+      "SCEN_NO": 2,
+      "SCEN_ID": "S117SC0000",
+      "SMK_BRIEF": "BRIEFM02",
+      "SMK_WIN": "DEFWIN",
+      "SMK_LOSE": "DEFLOSE",
+      "WAV_WIN": "WINM02"
+    },
+    {
+      "CAMP_ID": "C000CC0003",
+      "SCEN_NO": 3,
+      "SCEN_ID": "S118SC0000",
+      "SMK_BRIEF": "BRIEFM03",
+      "SMK_WIN": "DEFWIN",
+      "SMK_LOSE": "DEFLOSE",
+      "WAV_WIN": "WINM03"
+    },
+    {
+      "CAMP_ID": "C000CC0003",
+      "SCEN_NO": 4,
+      "SCEN_ID": "S119SC0000",
+      "SMK_BRIEF": "BRIEFM04",
+      "SMK_WIN": "DEFWIN",
+      "SMK_LOSE": "DEFLOSE",
+      "WAV_WIN": "WINM04"
+    },
+    {
+      "CAMP_ID": "C000CC0004",
+      "SCEN_NO": 4,
+      "SCEN_ID": "S103SC0000",
+      "SMK_BRIEF": "BRIEFL04",
+      "SMK_WIN": "DEFWIN",
+      "SMK_LOSE": "DEFLOSE",
+      "WAV_WIN": "WINL04"
+    },
+    {
+      "CAMP_ID": "C000CC0004",
+      "SCEN_NO": 3,
+      "SCEN_ID": "S102SC0000",
+      "SMK_BRIEF": "BRIEFL03",
+      "SMK_WIN": "DEFWIN",
+      "SMK_LOSE": "DEFLOSE",
+      "WAV_WIN": "WINL03"
+    },
+    {
+      "CAMP_ID": "C000CC0004",
+      "SCEN_NO": 2,
+      "SCEN_ID": "S101SC0000",
+      "SMK_BRIEF": "BRIEFL02",
+      "SMK_WIN": "DEFWIN",
+      "SMK_LOSE": "DEFLOSE",
+      "WAV_WIN": "WINL02"
+    },
+    {
+      "CAMP_ID": "C000CC0005",
+      "SCEN_NO": 3,
+      "SCEN_ID": "S111SC0000",
+      "SMK_BRIEF": "BRIEFU03",
+      "SMK_WIN": "DEFWIN",
+      "SMK_LOSE": "DEFLOSE",
+      "WAV_WIN": "WINU03"
+    },
+    {
+      "CAMP_ID": "C000CC0005",
+      "SCEN_NO": 4,
+      "SCEN_ID": "S112SC0000",
+      "SMK_BRIEF": "BRIEFU04",
+      "SMK_WIN": "DEFWIN",
+      "SMK_LOSE": "DEFLOSE",
+      "WAV_WIN": "WINU04"
+    },
+    {
+      "CAMP_ID": "C000CC0002",
+      "SCEN_NO": 5,
+      "SCEN_ID": "S097SC0000",
+      "SMK_BRIEF": "BRIEFH05",
+      "SMK_WIN": "DEFWIN",
+      "SMK_LOSE": "DEFLOSE",
+      "WAV_WIN": "WINH05"
+    },
+    {
+      "CAMP_ID": "C000CC0002",
+      "SCEN_NO": 6,
+      "SCEN_ID": "S098SC0000",
+      "SMK_BRIEF": "BRIEFH06",
+      "SMK_WIN": "DEFWIN",
+      "SMK_LOSE": "DEFLOSE",
+      "WAV_WIN": "WINH06"
+    },
+    {
+      "CAMP_ID": "C000CC0002",
+      "SCEN_NO": 7,
+      "SCEN_ID": "S099SC0000",
+      "SMK_BRIEF": "BRIEFH07",
+      "SMK_WIN": "DEFWIN",
+      "SMK_LOSE": "DEFLOSE",
+      "WAV_WIN": "WINH07"
+    },
+    {
+      "CAMP_ID": "C000CC0003",
+      "SCEN_NO": 5,
+      "SCEN_ID": "S120SC0000",
+      "SMK_BRIEF": "BRIEFM05",
+      "SMK_WIN": "DEFWIN",
+      "SMK_LOSE": "DEFLOSE",
+      "WAV_WIN": "WINM05"
+    },
+    {
+      "CAMP_ID": "C000CC0003",
+      "SCEN_NO": 6,
+      "SCEN_ID": "S121SC0000",
+      "SMK_BRIEF": "BRIEFM06",
+      "SMK_WIN": "DEFWIN",
+      "SMK_LOSE": "DEFLOSE",
+      "WAV_WIN": "WINM06"
+    },
+    {
+      "CAMP_ID": "C000CC0003",
+      "SCEN_NO": 7,
+      "SCEN_ID": "S122SC0000",
+      "SMK_BRIEF": "BRIEFM07",
+      "SMK_WIN": "DEFWIN",
+      "SMK_LOSE": "DEFLOSE",
+      "WAV_WIN": "WINM07"
+    },
+    {
+      "CAMP_ID": "C000CC0004",
+      "SCEN_NO": 5,
+      "SCEN_ID": "S104SC0000",
+      "SMK_BRIEF": "BRIEFL05",
+      "SMK_WIN": "DEFWIN",
+      "SMK_LOSE": "DEFLOSE",
+      "WAV_WIN": "WINL05"
+    },
+    {
+      "CAMP_ID": "C000CC0004",
+      "SCEN_NO": 6,
+      "SCEN_ID": "S105SC0000",
+      "SMK_BRIEF": "BRIEFL06",
+      "SMK_WIN": "DEFWIN",
+      "SMK_LOSE": "DEFLOSE",
+      "WAV_WIN": "WINL06"
+    },
+    {
+      "CAMP_ID": "C000CC0004",
+      "SCEN_NO": 7,
+      "SCEN_ID": "S106SC0000",
+      "SMK_BRIEF": "BRIEFL07",
+      "SMK_WIN": "DEFWIN",
+      "SMK_LOSE": "DEFLOSE",
+      "WAV_WIN": "WINL07"
+    },
+    {
+      "CAMP_ID": "C000CC0005",
+      "SCEN_NO": 5,
+      "SCEN_ID": "S113SC0000",
+      "SMK_BRIEF": "BRIEFU05",
+      "SMK_WIN": "DEFWIN",
+      "SMK_LOSE": "DEFLOSE",
+      "WAV_WIN": "WINU05"
+    },
+    {
+      "CAMP_ID": "C000CC0005",
+      "SCEN_NO": 6,
+      "SCEN_ID": "S114SC0000",
+      "SMK_BRIEF": "BRIEFU06",
+      "SMK_WIN": "DEFWIN",
+      "SMK_LOSE": "DEFLOSE",
+      "WAV_WIN": "WINU06"
+    },
+    {
+      "CAMP_ID": "C000CC0005",
+      "SCEN_NO": 7,
+      "SCEN_ID": "S115SC0000",
+      "SMK_BRIEF": "BRIEFU07",
+      "SMK_WIN": "DEFWIN",
+      "SMK_LOSE": "DEFLOSE",
+      "WAV_WIN": "WINU07"
+    },
+    {
+      "CAMP_ID": "C000CC0012",
+      "SCEN_NO": 1,
+      "SCEN_ID": "S123SC0000",
+      "SMK_BRIEF": "BRIEF2H",
+      "SMK_WIN": "DEFWIN",
+      "SMK_LOSE": "DEFLOSE",
+      "WAV_WIN": "GENBRIEF"
+    },
+    {
+      "CAMP_ID": "C000CC0013",
+      "SCEN_NO": 1,
+      "SCEN_ID": "S129SC0000",
+      "SMK_BRIEF": "BRIEF2D",
+      "SMK_WIN": "DEFWIN",
+      "SMK_LOSE": "DEFLOSE",
+      "WAV_WIN": "GENBRIEF"
+    },
+    {
+      "CAMP_ID": "C000CC0014",
+      "SCEN_NO": 1,
+      "SCEN_ID": "S126SC0000",
+      "SMK_BRIEF": "BRIEF2L",
+      "SMK_WIN": "DEFWIN",
+      "SMK_LOSE": "DEFLOSE",
+      "WAV_WIN": "GENBRIEF"
+    },
+    {
+      "CAMP_ID": "C000CC0015",
+      "SCEN_NO": 1,
+      "SCEN_ID": "S132SC0000",
+      "SMK_BRIEF": "BRIEF2U",
+      "SMK_WIN": "DEFWIN",
+      "SMK_LOSE": "DEFLOSE",
+      "WAV_WIN": "GENBRIEF"
+    },
+    {
+      "CAMP_ID": "C000CC0012",
+      "SCEN_NO": 2,
+      "SCEN_ID": "S124SC0000",
+      "SMK_BRIEF": "BRIEF2H",
+      "SMK_WIN": "DEFWIN",
+      "SMK_LOSE": "DEFLOSE",
+      "WAV_WIN": "GENBRIEF"
+    },
+    {
+      "CAMP_ID": "C000CC0012",
+      "SCEN_NO": 3,
+      "SCEN_ID": "S125SC0000",
+      "SMK_BRIEF": "BRIEF2H",
+      "SMK_WIN": "CMP2HU",
+      "SMK_LOSE": "DEFLOSE",
+      "WAV_WIN": "GENBRIEF"
+    },
+    {
+      "CAMP_ID": "C000CC0014",
+      "SCEN_NO": 2,
+      "SCEN_ID": "S127SC0000",
+      "SMK_BRIEF": "BRIEF2L",
+      "SMK_WIN": "DEFWIN",
+      "SMK_LOSE": "DEFLOSE",
+      "WAV_WIN": "GENBRIEF"
+    },
+    {
+      "CAMP_ID": "C000CC0014",
+      "SCEN_NO": 3,
+      "SCEN_ID": "S128SC0000",
+      "SMK_BRIEF": "BRIEF2L",
+      "SMK_WIN": "CMP2HE",
+      "SMK_LOSE": "DEFLOSE",
+      "WAV_WIN": "GENBRIEF"
+    },
+    {
+      "CAMP_ID": "C000CC0015",
+      "SCEN_NO": 2,
+      "SCEN_ID": "S133SC0000",
+      "SMK_BRIEF": "BRIEF2U",
+      "SMK_WIN": "DEFWIN",
+      "SMK_LOSE": "DEFLOSE",
+      "WAV_WIN": "GENBRIEF"
+    },
+    {
+      "CAMP_ID": "C000CC0015",
+      "SCEN_NO": 3,
+      "SCEN_ID": "S134SC0000",
+      "SMK_BRIEF": "BRIEF2U",
+      "SMK_WIN": "CMP2UN",
+      "SMK_LOSE": "DEFLOSE",
+      "WAV_WIN": "GENBRIEF"
+    },
+    {
+      "CAMP_ID": "C000CC0013",
+      "SCEN_NO": 2,
+      "SCEN_ID": "S130SC0000",
+      "SMK_BRIEF": "BRIEF2D",
+      "SMK_WIN": "DEFWIN",
+      "SMK_LOSE": "DEFLOSE",
+      "WAV_WIN": "GENBRIEF"
+    },
+    {
+      "CAMP_ID": "C000CC0013",
+      "SCEN_NO": 3,
+      "SCEN_ID": "S131SC0000",
+      "SMK_BRIEF": "BRIEF2D",
+      "SMK_WIN": "CMP2DW",
+      "SMK_LOSE": "DEFLOSE",
+      "WAV_WIN": "GENBRIEF"
+    },
+    {
+      "CAMP_ID": "C000CC0006",
+      "SCEN_NO": 1,
+      "SCEN_ID": "S135SC0000",
+      "SMK_BRIEF": "BRIEF3EL",
+      "SMK_WIN": "ELFWIN",
+      "SMK_LOSE": "DEFLOSE",
+      "WAV_WIN": "WINFGEN"
+    },
+    {
+      "CAMP_ID": "C000CC0006",
+      "SCEN_NO": 2,
+      "SCEN_ID": "S136SC0000",
+      "SMK_BRIEF": "BRIEF3EL",
+      "SMK_WIN": "ELFWIN",
+      "SMK_LOSE": "DEFLOSE",
+      "WAV_WIN": "WINFGEN"
+    },
+    {
+      "CAMP_ID": "C000CC0006",
+      "SCEN_NO": 3,
+      "SCEN_ID": "S137SC0000",
+      "SMK_BRIEF": "BRIEF3EL",
+      "SMK_WIN": "ELFWIN",
+      "SMK_LOSE": "DEFLOSE",
+      "WAV_WIN": "WINFGEN"
+    },
+    {
+      "CAMP_ID": "C000CC0006",
+      "SCEN_NO": 4,
+      "SCEN_ID": "S138SC0000",
+      "SMK_BRIEF": "BRIEF3EL",
+      "SMK_WIN": "ELFWIN",
+      "SMK_LOSE": "DEFLOSE",
+      "WAV_WIN": "WINFGEN"
+    },
+    {
+      "CAMP_ID": "C000CC0006",
+      "SCEN_NO": 5,
+      "SCEN_ID": "S139SC0000",
+      "SMK_BRIEF": "BRIEF3EL",
+      "SMK_WIN": "ELFWIN",
+      "SMK_LOSE": "DEFLOSE",
+      "WAV_WIN": "WINFGEN"
+    },
+    {
+      "CAMP_ID": "C000CC0006",
+      "SCEN_NO": 6,
+      "SCEN_ID": "S140SC0000",
+      "SMK_BRIEF": "BRIEF3EL",
+      "SMK_WIN": "ELFWIN",
+      "SMK_LOSE": "DEFLOSE",
+      "WAV_WIN": "WINFGEN"
+    },
+    {
+      "CAMP_ID": "C000CC0006",
+      "SCEN_NO": 7,
+      "SCEN_ID": "S141SC0000",
+      "SMK_BRIEF": "BRIEF3EL",
+      "SMK_WIN": "ELFWIN",
+      "SMK_LOSE": "DEFLOSE",
+      "WAV_WIN": "WINFGEN"
+    },
+    {
+      "CAMP_ID": "C000CC0006",
+      "SCEN_NO": 8,
+      "SCEN_ID": "S142SC0000",
+      "SMK_BRIEF": "BRIEF3EL",
+      "SMK_WIN": "CMP3EL",
+      "SMK_LOSE": "DEFLOSE",
+      "WAV_WIN": "WINF08"
+    }
+  ]
+}
