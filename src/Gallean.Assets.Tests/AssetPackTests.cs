@@ -1251,8 +1251,8 @@ public sealed class AssetPackTests
 
         using (AssetPack.Writer writer = AssetPack.Writer.Create(sb.GetPath("base.galleanpack"), sparse: false, new DateTimeOffset(2026, 1, 2, 3, 4, 5, TimeSpan.Zero), "0.1.0+2d40300"))
         {
-            writer.AddSprite("ground/human", MakeFrame(metadata, MakeImage(10, 12, [1])), []);
-            writer.AddSprite("ground/human#alliance", MakeFrame(metadata, MakeImage(10, 12, [2])), []);
+            writer.AddSprite("ground/human", MakeFrame(metadata, MakeImage(10, 12, [1])), [], colorTable: null);
+            writer.AddSprite("ground/human#alliance", MakeFrame(metadata, MakeImage(10, 12, [2])), [], colorTable: null);
 
             writer.Complete();
         }
@@ -1263,7 +1263,8 @@ public sealed class AssetPackTests
                 "water#renegades",
                 new AssetAnimationMetadata(1, 10, 12, 0, 0, null, null),
                 [MakeFrame(metadata, MakeImage(10, 12, [3]))],
-                []);
+                [],
+                colorTable: null);
             writer.AddSound("briefing-voice/s108sc0000#clans@de", MakeSound([4]));
 
             writer.Complete();
