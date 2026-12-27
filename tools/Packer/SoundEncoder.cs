@@ -10,16 +10,15 @@ internal static class SoundEncoder
 {
     private const int SampleRate = 44100;
     private const int Channels = 2;
-    private const float Quality = 0.5f;
     private const int PrimingFrames = 1024;
     private const int MaxMp3FrameSamples = 1152 * 2;
     private const int ReadChunkSamples = 64 * 1024;
 
-    public static AssetSound Encode(AssetSound sound)
+    public static AssetSound Encode(AssetSound sound, float quality)
     {
         float[] samples = ReadSamples(sound.Data);
 
-        return sound with { Data = AssetStream.FromBytes(EncodeVorbis(samples)) };
+        return sound with { Data = AssetStream.FromBytes(EncodeVorbis(samples, quality)) };
     }
 
     private static float[] ReadSamples(AssetStream data)
@@ -97,9 +96,9 @@ internal static class SoundEncoder
         return [.. all];
     }
 
-    private static byte[] EncodeVorbis(float[] samples)
+    private static byte[] EncodeVorbis(float[] samples, float quality)
     {
-        VorbisInfo info = VorbisInfo.InitVariableBitRate(Channels, SampleRate, Quality);
+        VorbisInfo info = VorbisInfo.InitVariableBitRate(Channels, SampleRate, quality);
         OggStream stream = new(1);
         MemoryStream output = new();
 

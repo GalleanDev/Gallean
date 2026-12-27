@@ -51,7 +51,25 @@ public sealed class SoundEncoderTests
     {
         AssetSound sound = CreateClicks(WaveFormat.CreateIeeeFloatWaveFormat(44100, 2), 22050, 300, 5000, 21350);
 
-        AssetSound encoded = SoundEncoder.Encode(sound);
+        AssetSound encoded = SoundEncoder.Encode(sound, 0.5f);
+
+        Assert.That(ReadClicks(encoded), Is.EqualTo([
+            "44100 Hz, 2 channels, 22050 frames",
+            "frame 300 channel 0",
+            "frame 300 channel 1",
+            "frame 5000 channel 0",
+            "frame 5000 channel 1",
+            "frame 21350 channel 0",
+            "frame 21350 channel 1"
+        ]));
+    }
+
+    [Test]
+    public void LowQualityTest()
+    {
+        AssetSound sound = CreateClicks(WaveFormat.CreateIeeeFloatWaveFormat(44100, 2), 22050, 300, 5000, 21350);
+
+        AssetSound encoded = SoundEncoder.Encode(sound, 0.0f);
 
         Assert.That(ReadClicks(encoded), Is.EqualTo([
             "44100 Hz, 2 channels, 22050 frames",
@@ -69,7 +87,7 @@ public sealed class SoundEncoderTests
     {
         AssetSound sound = CreateClicks(WaveFormat.CreateIeeeFloatWaveFormat(44100, 1), 22050, 300, 5000, 21350);
 
-        AssetSound encoded = SoundEncoder.Encode(sound);
+        AssetSound encoded = SoundEncoder.Encode(sound, 0.5f);
 
         Assert.That(ReadClicks(encoded), Is.EqualTo([
             "44100 Hz, 2 channels, 22050 frames",
@@ -87,7 +105,7 @@ public sealed class SoundEncoderTests
     {
         AssetSound sound = CreateClicks(WaveFormat.CreateIeeeFloatWaveFormat(22050, 1), 11025, 2500);
 
-        AssetSound encoded = SoundEncoder.Encode(sound);
+        AssetSound encoded = SoundEncoder.Encode(sound, 0.5f);
 
         Assert.That(ReadClicks(encoded), Is.EqualTo([
             "44100 Hz, 2 channels, 22050 frames",
@@ -106,7 +124,7 @@ public sealed class SoundEncoderTests
             Metadata = new AssetSoundMetadata(AnimationFrame: 7, StartTime: TimeSpan.FromMilliseconds(50.0))
         };
 
-        AssetSound encoded = SoundEncoder.Encode(sound);
+        AssetSound encoded = SoundEncoder.Encode(sound, 0.5f);
 
         Assert.That(encoded.Metadata, Is.EqualTo(new AssetSoundMetadata(AnimationFrame: 7, StartTime: TimeSpan.FromMilliseconds(50.0))));
     }

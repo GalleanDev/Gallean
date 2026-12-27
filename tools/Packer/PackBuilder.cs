@@ -54,7 +54,8 @@ internal sealed class PackBuilder(
                     return null;
                 }
 
-                AssetSound encoded = SoundEncoder.Encode(sound);
+                AssetSoundKey soundKey = (AssetSoundKey)entry.Descriptor.Key;
+                AssetSound encoded = SoundEncoder.Encode(sound, SoundQualityMap.GetQuality(soundKey));
 
                 return () => writer.AddSound(id, encoded);
             }
@@ -153,7 +154,8 @@ internal sealed class PackBuilder(
                     return null;
                 }
 
-                AssetSound encoded = SoundEncoder.Encode(sound);
+                AssetSoundKey soundKey = (AssetSoundKey)descriptor.Key;
+                AssetSound encoded = SoundEncoder.Encode(sound, SoundQualityMap.GetQuality(soundKey));
 
                 return () => writer.AddSound(id, encoded);
             }
