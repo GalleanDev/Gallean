@@ -4,7 +4,7 @@ namespace Gallean.Engine;
 
 internal sealed class BoostSpellResolver : WorldAbstractModifierSpellResolver<WorldBoostSpellEffect>, IStaticInstance<BoostSpellResolver>
 {
-    protected override bool IsTarget(
+    public override bool IsTarget(
         WorldState state,
         IGameDefinitionProvider definitions,
         WorldPlayerId casterId,

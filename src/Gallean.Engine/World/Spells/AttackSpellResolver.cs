@@ -4,7 +4,7 @@ namespace Gallean.Engine;
 
 internal sealed class AttackSpellResolver : WorldAbstractUnitSpellResolver<WorldAttackSpellEffect>, IStaticInstance<AttackSpellResolver>
 {
-    protected override bool IsTarget(
+    public override bool IsTarget(
         WorldState state,
         IGameDefinitionProvider definitions,
         WorldPlayerId casterId,
@@ -14,7 +14,7 @@ internal sealed class AttackSpellResolver : WorldAbstractUnitSpellResolver<World
         return DiplomacyCalculator.IsHostile(state, casterId, stack.OwnerId);
     }
 
-    protected override WorldCommandResult OnHit(
+    public override WorldCommandResult Resolve(
         IEngineContext context,
         WorldPlayerId? casterId,
         WorldStack stack,

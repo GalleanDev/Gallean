@@ -34,6 +34,7 @@ internal sealed partial class WorldEngine(IEngineContext context, WorldState ini
             new AllianceStartedAddSpiesRule(context),
             new AllianceEndedRemoveSpiesRule(context),
             new SpellCastEffectRule(context),
+            new SpellHitEffectRule(context),
             new ScenarioEventTriggeringEffectRule(context),
             new TurnEndedEndRoundRule(context),
             new RoundEndedStartRoundRule(context),

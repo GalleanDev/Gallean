@@ -4,7 +4,7 @@ namespace Gallean.Engine;
 
 internal sealed class WeakenSpellResolver : WorldAbstractModifierSpellResolver<WorldWeakenSpellEffect>, IStaticInstance<WeakenSpellResolver>
 {
-    protected override bool IsTarget(
+    public override bool IsTarget(
         WorldState state,
         IGameDefinitionProvider definitions,
         WorldPlayerId casterId,

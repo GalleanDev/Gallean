@@ -5,7 +5,7 @@ namespace Gallean.Engine;
 internal abstract class WorldAbstractModifierSpellResolver<TEffect> : WorldAbstractUnitSpellResolver<TEffect>
     where TEffect : WorldAbstractSpellEffect
 {
-    protected override WorldCommandResult OnHit(
+    public override WorldCommandResult Resolve(
         IEngineContext context,
         WorldPlayerId? casterId,
         WorldStack stack,

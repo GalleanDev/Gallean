@@ -71,6 +71,7 @@ public interface IWorldEventVisitor<in TContext, out TResult>
     TResult Visit(WorldFortificationEnteredEvent ev, TContext context);
     TResult Visit(WorldFortificationExitedEvent ev, TContext context);
     TResult Visit(WorldSpellCastEvent ev, TContext context);
+    TResult Visit(WorldSpellHitEvent ev, TContext context);
     TResult Visit(WorldSpellPurchasedEvent ev, TContext context);
     TResult Visit(WorldSpellResearchedEvent ev, TContext context);
     TResult Visit(WorldQuickcastSpellPinnedEvent ev, TContext context);

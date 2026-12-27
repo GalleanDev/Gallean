@@ -4,7 +4,7 @@ namespace Gallean.Engine;
 
 internal sealed class HealSpellResolver : WorldAbstractUnitSpellResolver<WorldHealSpellEffect>, IStaticInstance<HealSpellResolver>
 {
-    protected override bool IsTarget(
+    public override bool IsTarget(
         WorldState state,
         IGameDefinitionProvider definitions,
         WorldPlayerId casterId,
@@ -14,7 +14,7 @@ internal sealed class HealSpellResolver : WorldAbstractUnitSpellResolver<WorldHe
         return stack.OwnerId == casterId;
     }
 
-    protected override WorldCommandResult OnHit(
+    public override WorldCommandResult Resolve(
         IEngineContext context,
         WorldPlayerId? casterId,
         WorldStack stack,

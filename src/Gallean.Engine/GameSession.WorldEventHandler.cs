@@ -152,6 +152,7 @@ public sealed partial class GameSession
         public Empty Visit(WorldFortificationEnteredEvent ev, Empty context) => Empty.Value;
         public Empty Visit(WorldFortificationExitedEvent ev, Empty context) => Empty.Value;
         public Empty Visit(WorldSpellCastEvent ev, Empty context) => Empty.Value;
+        public Empty Visit(WorldSpellHitEvent ev, Empty context) => Empty.Value;
         public Empty Visit(WorldSpellResearchedEvent ev, Empty context) => Empty.Value;
         public Empty Visit(WorldQuickcastSpellPinnedEvent ev, Empty context) => Empty.Value;
         public Empty Visit(WorldQuickcastSpellUnpinnedEvent ev, Empty context) => Empty.Value;

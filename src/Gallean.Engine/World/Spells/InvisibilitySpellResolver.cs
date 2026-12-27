@@ -4,7 +4,7 @@ namespace Gallean.Engine;
 
 internal sealed class InvisibilitySpellResolver : WorldAbstractUnitSpellResolver<WorldInvisibilitySpellEffect>, IStaticInstance<InvisibilitySpellResolver>
 {
-    protected override bool IsTarget(
+    public override bool IsTarget(
         WorldState state,
         IGameDefinitionProvider definitions,
         WorldPlayerId casterId,
@@ -28,7 +28,7 @@ internal sealed class InvisibilitySpellResolver : WorldAbstractUnitSpellResolver
         }
     }
 
-    protected override WorldCommandResult OnHit(
+    public override WorldCommandResult Resolve(
         IEngineContext context,
         WorldPlayerId? casterId,
         WorldStack stack,
