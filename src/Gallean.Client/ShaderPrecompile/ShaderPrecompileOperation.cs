@@ -6,7 +6,7 @@ namespace Gallean.Client;
 
 internal sealed class ShaderPrecompileOperation(Rect bounds, Action<ImmediateDrawingContext> precompile) : ICustomDrawOperation
 {
-    private bool precompiled;
+    private bool done;
 
     public Rect Bounds => bounds;
 
@@ -26,9 +26,9 @@ internal sealed class ShaderPrecompileOperation(Rect bounds, Action<ImmediateDra
 
     public void Render(ImmediateDrawingContext context)
     {
-        if (!precompiled)
+        if (!done)
         {
-            precompiled = true;
+            done = true;
             precompile(context);
         }
     }

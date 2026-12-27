@@ -9,7 +9,7 @@ namespace Gallean.Client;
 
 internal sealed class BattleTextureUploadOperation(Rect bounds, BattleRenderState state, IAssetProvider assets) : ICustomDrawOperation
 {
-    private bool uploaded;
+    private bool done;
 
     public Rect Bounds => bounds;
 
@@ -29,9 +29,9 @@ internal sealed class BattleTextureUploadOperation(Rect bounds, BattleRenderStat
 
     public void Render(ImmediateDrawingContext context)
     {
-        if (!uploaded)
+        if (!done)
         {
-            uploaded = true;
+            done = true;
 
             using ISkiaSharpApiLease lease = context.GetSkiaApiLease();
 
