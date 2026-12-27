@@ -42,10 +42,10 @@ internal sealed partial class BattleAiPlanner
         private IEnumerable<UtilityScore.Consideration> EnumerateConsiderations(BattleState state, BattleUnit unit)
         {
             yield return NotNeutral(state, unit.Side);
-            yield return Leader(unit);
 
             if (CanDamage(state, unit.Side))
             {
+                yield return Leader(unit);
                 yield return AliveAllies(state, unit);
                 yield return Safe(state, unit);
                 yield return MaxHitpoints(state, unit);
@@ -176,7 +176,7 @@ internal sealed partial class BattleAiPlanner
             {
                 foreach ((BattleUnit enemy, _) in state.GetGrid(side.GetOpposite()).GetUnits())
                 {
-                    if (unit.IsActive() && enemy.IsActive() && CanDamage(state, unit, enemy))
+                    if (unit.IsActive() && !unit.IsRetreating() && enemy.IsActive() && CanDamage(state, unit, enemy))
                     {
                         return true;
                     }
@@ -188,28 +188,28 @@ internal sealed partial class BattleAiPlanner
 
         private bool CanDamage(BattleState state, BattleUnit unit, BattleUnit target)
         {
-            UnitAttackDefinition attack = Context.Definitions.GetUnit(unit.DefinitionId).Attack;
-            UnitAttackStats attackStats = Context.UnitStats.GetBattleAttackStats(state, unit.Id, attack);
+            UnitAttacks attacks = Context.UnitStats.GetBattleUnitAttacks(state, unit.Id);
+            UnitAttackStats attackStats = Context.UnitStats.GetBattleAttackStats(state, unit.Id, attacks.Attack);
 
-            return attack.Type switch
+            return attacks.Attack.Type switch
             {
-                UnitAttackType.Damage => !IsImmune(target, attack, attackStats),
-                UnitAttackType.DrainLife => !IsImmune(target, attack, attackStats),
-                UnitAttackType.DrainLifeOverflow => !IsImmune(target, attack, attackStats),
-                UnitAttackType.Poison => !IsImmune(target, attack, attackStats),
-                UnitAttackType.Frostbite => !IsImmune(target, attack, attackStats),
-                UnitAttackType.Blister => !IsImmune(target, attack, attackStats),
-                UnitAttackType.Fear => !IsImmune(target, attack, attackStats),
+                UnitAttackType.Damage => !IsImmune(target, attacks.Attack, attackStats),
+                UnitAttackType.DrainLife => !IsImmune(target, attacks.Attack, attackStats),
+                UnitAttackType.DrainLifeOverflow => !IsImmune(target, attacks.Attack, attackStats),
+                UnitAttackType.Poison => !IsImmune(target, attacks.Attack, attackStats),
+                UnitAttackType.Frostbite => !IsImmune(target, attacks.Attack, attackStats),
+                UnitAttackType.Blister => !IsImmune(target, attacks.Attack, attackStats),
+                UnitAttackType.Fear => !IsImmune(target, attacks.Attack, attackStats),
                 UnitAttackType.Summon => true,
                 UnitAttackType.Doppelganger => true,
                 UnitAttackType.TransformSelf => true,
+                UnitAttackType.TransformEnemy => !IsImmune(target, attacks.Attack, attackStats),
                 UnitAttackType.ReduceDamage => false,
                 UnitAttackType.ReduceInitiative => false,
                 UnitAttackType.ReduceLevel => false,
                 UnitAttackType.ReduceArmor => false,
                 UnitAttackType.Paralyze => false,
                 UnitAttackType.Petrify => false,
-                UnitAttackType.TransformEnemy => false,
                 UnitAttackType.GiveAdditionalAttack => false,
                 UnitAttackType.Heal => false,
                 UnitAttackType.Cure => false,

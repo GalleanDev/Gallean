@@ -421,6 +421,7 @@ public sealed class BattleEngineAiActionTests
             .WithDefinition(reviverDefinition)
             .WithDefinition(allyDefinition)
             .WithDefinition(defenderDefinition)
+            .WithInfo(new BattleInfo(new BattleSideInfo(IsNeutral: true), new BattleSideInfo(IsNeutral: false)))
             .WithAttacker(reviver, new GridPosition(0, 0))
             .WithAttacker(corpse, new GridPosition(0, 1))
             .WithDefender(defender, new GridPosition(0, 0))
@@ -519,6 +520,7 @@ public sealed class BattleEngineAiActionTests
             .WithDefinition(paralyzerDefinition)
             .WithDefinition(weakDefinition)
             .WithDefinition(strongDefinition)
+            .WithInfo(new BattleInfo(new BattleSideInfo(IsNeutral: true), new BattleSideInfo(IsNeutral: false)))
             .WithAttacker(paralyzer, new GridPosition(0, 0))
             .WithDefender(weak, new GridPosition(0, 0))
             .WithDefender(strong, new GridPosition(0, 1))
@@ -728,7 +730,7 @@ public sealed class BattleEngineAiActionTests
             .Build();
 
         engine.CheckCommand(new BattleAiActionCommand(CanUseItems: true), [
-            new BattleUnitDefendedEvent(attacker.Id),
+            new BattleUnitRetreatingEvent(attacker.Id, 1),
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(immune.Id, BattleUnitTurnType.Normal))
@@ -2407,6 +2409,33 @@ public sealed class BattleEngineAiActionTests
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(healer.Id, BattleUnitTurnType.Normal))
+        ]);
+    }
+
+    [Test]
+    public void RetreatImmuneEnemyWithoutLeaderTest()
+    {
+        UnitDefinition attackerDefinition = TestHelpers.SimpleUnitDefinition("attacker", maxHitpoints: 100, initiative: 60, damage: 10);
+        UnitDefinition immuneDefinition = TestHelpers.SimpleUnitDefinition("immune", maxHitpoints: 100, initiative: 40, damage: 20) with
+        {
+            Wards = [new UnitAttackSourceWard(UnitAttackSource.Weapon, UnitWardCategory.Always)]
+        };
+
+        BattleUnit attacker = Unit(0, attackerDefinition.Id, BattleSide.Attacker, hitpoints: 100);
+        BattleUnit immune = Unit(1, immuneDefinition.Id, BattleSide.Defender, hitpoints: 100);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithDefinition(attackerDefinition)
+            .WithDefinition(immuneDefinition)
+            .WithAttacker(attacker, new GridPosition(0, 0))
+            .WithDefender(immune, new GridPosition(0, 0))
+            .Build();
+
+        engine.CheckCommand(new BattleAiActionCommand(CanUseItems: true), [
+            new BattleUnitRetreatingEvent(attacker.Id, 1),
+            new BattleUnitTurnEndingEvent(attacker.Id),
+            new BattleUnitTurnEndedEvent(attacker.Id),
+            new BattleUnitTurnStartedEvent(new BattleUnitTurn(immune.Id, BattleUnitTurnType.Normal))
         ]);
     }
 }

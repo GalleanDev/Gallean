@@ -364,7 +364,7 @@ public sealed class BattleEngineAutoResolveTests
             TurnQueue: [new BattleUnitTurn(defender.Id, BattleUnitTurnType.Normal)],
             WaitingQueue: [],
             Items: [],
-            CurrentRound: BattleRound.Normal(43),
+            CurrentRound: BattleRound.Normal(2),
             Outcome: new BattleOutcome(BattleSide.Defender),
             Modifiers: BattleModifiers.None,
             Info: TestHelpers.SimpleBattleInfo())));
@@ -496,6 +496,7 @@ public sealed class BattleEngineAutoResolveTests
         BattleEngine engine = new TestBattleEngineBuilder()
             .WithDefinition(attackerDefinition)
             .WithDefinition(defenderDefinition)
+            .WithInfo(new BattleInfo(new BattleSideInfo(IsNeutral: false), new BattleSideInfo(IsNeutral: true)))
             .WithAttacker(attacker, GridPosition.FrontBottom)
             .WithDefender(defender, GridPosition.FrontBottom)
             .Build();
@@ -518,7 +519,7 @@ public sealed class BattleEngineAutoResolveTests
             CurrentRound: BattleRound.Normal(59),
             Outcome: new BattleOutcome(BattleSide.Defender),
             Modifiers: BattleModifiers.None,
-            Info: TestHelpers.SimpleBattleInfo())));
+            Info: new BattleInfo(new BattleSideInfo(IsNeutral: false), new BattleSideInfo(IsNeutral: true)))));
     }
 
     [Test]
