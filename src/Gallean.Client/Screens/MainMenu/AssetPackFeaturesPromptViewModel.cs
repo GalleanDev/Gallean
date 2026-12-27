@@ -35,7 +35,8 @@ internal sealed class AssetPackFeaturesPromptViewModel(ImmutableArray<AssetPackF
             AssetPackFeatureType.CapitalMusic => Tr("New capital music"),
             AssetPackFeatureType.BattleMusic => Tr("New battle music"),
             AssetPackFeatureType.BriefingVideos => Tr("Campaign briefing videos"),
-            AssetPackFeatureType.VictoryVideos => Tr("Campaign ending videos")
+            AssetPackFeatureType.VictoryVideos => Tr("Campaign ending videos"),
+            AssetPackFeatureType.VoiceOver => Tr("Full campaign voice-over")
         };
     }
 }

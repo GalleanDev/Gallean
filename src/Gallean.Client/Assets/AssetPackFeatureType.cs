@@ -6,5 +6,6 @@ internal enum AssetPackFeatureType
     CapitalMusic,
     BattleMusic,
     BriefingVideos,
-    VictoryVideos
+    VictoryVideos,
+    VoiceOver
 }
