@@ -436,4 +436,133 @@ public sealed class WorldEngineAiEnterCityTests
         Assert.That(TestWorldAiTraceFormatter.Format(runner.PlayTurn()), Is.EqualTo(["[P2 932] Move Roam -> (10, 2)"]));
         Assert.That(session.World.State.Stacks.Keys, Is.EquivalentTo([roamStack.Id, weakStack.Id]));
     }
+
+    [Test]
+    public void CaptureCityWoundedTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(16, 6);
+
+        UnitDefinition main = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("main", maxHitpoints: 100, initiative: 50, damage: 50),
+            movementPoints: 20, leadership: 6);
+
+        WorldPlayer aiPlayer = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map) with
+        {
+            IsAi = true,
+            Resources = WorldResourceSet.Empty
+        };
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Heretic, map);
+
+        WorldCityDefinition cityDefinition = TestHelpers.SimpleCityDefinition(new WorldCityDefinitionId(WorldRace.Neutral, 1), WorldResourceSet.Empty);
+        WorldCity city = TestHelpers.SimpleCity(
+            new WorldFortificationId("city"),
+            cityDefinition,
+            player.Id,
+            new WorldPosition(3, 3),
+            UnitGrid<WorldUnit>.Empty);
+        WorldCapital capital = TestHelpers.SimpleCapital(
+            new WorldFortificationId("capital"),
+            aiPlayer.Id,
+            new WorldPosition(12, 4),
+            UnitGrid<WorldUnit>.Empty);
+        WorldStack mainStack = TestHelpers.SimpleStack(
+            new WorldStackId("Main"),
+            aiPlayer.Id,
+            new WorldPosition(8, 3),
+            new UnitGrid<WorldUnit>.Builder()
+                .Place(TestHelpers.SimpleUnit(new WorldUnitId("main"), main) with { Hitpoints = 30 }, GridPosition.FrontBottom, false)
+                .Build(),
+            movementPoints: 8);
+
+        (GameSession session, IEngineContext engine) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(main)
+            .WithDefinition(cityDefinition)
+            .WithDefinition(TestHelpers.SimpleLord(aiPlayer.LordId, aiPlayer.Race, LordCategory.Warrior))
+            .WithPlayer(aiPlayer)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .WithCity(city)
+            .WithCapital(capital)
+            .WithStack(mainStack)
+            .BuildSession();
+
+        TestWorldAiRunner runner = new(session, engine);
+
+        Assert.That(TestWorldAiTraceFormatter.Format(runner.PlayTurn()), Is.EqualTo(["[P3 1000] AutoFit Main", "[P2 1000] Move Main -> (3, 3)"]));
+        Assert.That(session.World.State.Fortifications[city.Id], Is.EqualTo(city with { OwnerId = new WorldPlayerId(1) }));
+    }
+
+    [Test]
+    public void CaptureCityBeforeAttackTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(16, 6);
+
+        UnitDefinition main = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("main", maxHitpoints: 100, initiative: 50, damage: 50),
+            movementPoints: 20, leadership: 6);
+        UnitDefinition weak = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("weak", maxHitpoints: 5, initiative: 40, damage: 1),
+            movementPoints: 6, leadership: 6);
+
+        WorldPlayer aiPlayer = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map) with
+        {
+            IsAi = true,
+            Resources = WorldResourceSet.Empty
+        };
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Heretic, map);
+
+        WorldCityDefinition cityDefinition = TestHelpers.SimpleCityDefinition(new WorldCityDefinitionId(WorldRace.Neutral, 1), WorldResourceSet.Empty);
+        WorldCity city = TestHelpers.SimpleCity(
+            new WorldFortificationId("city"),
+            cityDefinition,
+            player.Id,
+            new WorldPosition(3, 3),
+            UnitGrid<WorldUnit>.Empty);
+        WorldCapital capital = TestHelpers.SimpleCapital(
+            new WorldFortificationId("capital"),
+            aiPlayer.Id,
+            new WorldPosition(12, 4),
+            UnitGrid<WorldUnit>.Empty);
+        WorldStack mainStack = TestHelpers.SimpleStack(
+            new WorldStackId("Main"),
+            aiPlayer.Id,
+            new WorldPosition(8, 3),
+            new UnitGrid<WorldUnit>.Builder()
+                .Place(TestHelpers.SimpleUnit(new WorldUnitId("main"), main), GridPosition.FrontBottom, false)
+                .Build(),
+            movementPoints: 20);
+        WorldStack weakStack = TestHelpers.SimpleStack(
+            new WorldStackId("Weak"),
+            player.Id,
+            new WorldPosition(8, 1),
+            TestHelpers.SingleUnitGrid(new WorldUnitId("weak"), weak),
+            movementPoints: 0);
+
+        (GameSession session, IEngineContext engine) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(main)
+            .WithDefinition(weak)
+            .WithDefinition(cityDefinition)
+            .WithDefinition(TestHelpers.SimpleLord(aiPlayer.LordId, aiPlayer.Race, LordCategory.Warrior))
+            .WithPlayer(aiPlayer)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .WithCity(city)
+            .WithCapital(capital)
+            .WithStack(mainStack)
+            .WithStack(weakStack)
+            .BuildSession();
+
+        TestWorldAiRunner runner = new(session, engine);
+
+        Assert.That(TestWorldAiTraceFormatter.Format(runner.PlayTurn()), Is.EqualTo([
+            "[P3 1000] AutoFit Main",
+            "[P2 1000] Move Main -> (3, 3)",
+            "[P2 972] Move Main -> (8, 1) (Attacker wins)"
+        ]));
+        Assert.That(session.World.State.Fortifications[city.Id], Is.EqualTo(city with { OwnerId = new WorldPlayerId(1) }));
+    }
 }

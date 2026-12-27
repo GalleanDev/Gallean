@@ -1,8 +1,10 @@
+using static Gallean.Engine.WorldAiTargetEnumerator;
+
 namespace Gallean.Engine;
 
 internal sealed partial class WorldAiPlanner
 {
-    private sealed record EnterCityAction(WorldAiContext Context, int Priority) : AbstractStackAction(Context, Priority)
+    private sealed partial record EnterCityAction(WorldAiContext Context, int Priority) : AbstractStackAction(Context, Priority)
     {
         private const int MaxDistance = 250;
         private const int ExitStackDistance = 1;
@@ -10,7 +12,7 @@ internal sealed partial class WorldAiPlanner
 
         public override WorldAiActionPlan? Visit(WorldStackOrder.Normal order, ActionContext context)
         {
-            return null;
+            return PlanCaptureCity(context);
         }
 
         public override WorldAiActionPlan? Visit(WorldStackOrder.Stand order, ActionContext context)
@@ -62,7 +64,7 @@ internal sealed partial class WorldAiPlanner
 
         public override WorldAiActionPlan? Visit(WorldStackOrder.Explore order, ActionContext context)
         {
-            return null;
+            return PlanCaptureCity(context);
         }
 
         public override WorldAiActionPlan? Visit(WorldStackOrder.MoveToLocation order, ActionContext context)
@@ -97,6 +99,13 @@ internal sealed partial class WorldAiPlanner
 
         public override WorldAiActionPlan? Visit(WorldStackOrder.Heal order, ActionContext context)
         {
+            WorldAiActionPlan? capturePlan = PlanCaptureCity(context);
+
+            if (capturePlan is not null)
+            {
+                return capturePlan;
+            }
+
             foreach (WorldFortification fortification in context.State.Fortifications.Values)
             {
                 if (FortificationCalculator.GetOwner(fortification) == context.Stack.OwnerId)
@@ -115,7 +124,7 @@ internal sealed partial class WorldAiPlanner
 
         public override WorldAiActionPlan? Visit(WorldStackOrder.Reinforce order, ActionContext context)
         {
-            return null;
+            return PlanCaptureCity(context);
         }
 
         private WorldAiActionPlan? PlanEnterCity(ActionContext context)
@@ -169,6 +178,74 @@ internal sealed partial class WorldAiPlanner
             }
 
             return null;
+        }
+
+        private WorldAiActionPlan? PlanCaptureCity(ActionContext context)
+        {
+            WorldState state = context.State;
+            WorldStack stack = context.Stack;
+
+            if (stack.MovementPoints <= 0)
+            {
+                return null;
+            }
+
+            WorldPathMap? pathMap = Context.Pathfinding.GetPathMap(state, stack, context.AvoidBattles);
+
+            if (pathMap is null)
+            {
+                return null;
+            }
+
+            WorldPlayer player = state.Players[stack.OwnerId];
+            WorldAiAttitudeDefinition attitude = Context.Engine.Definitions.GetAiAttitude(player.AiAttitude);
+            WorldAiTargetInterestVisitor interestVisitor = new(attitude);
+            WorldAiTargetInterestVisitor.Context interestContext = new(state, stack.OwnerId);
+            IEnumerable<WorldAiTarget> targets = Enumerate(state, stack, TargetType.EnemyFortification, area: null, Context.Engine.Definitions);
+            (int Score, int Cost, WorldPosition Position)? best = null;
+
+            foreach (WorldAiPathfinding.TargetPath targetPath in Context.Pathfinding.GetTargetPaths(state, stack, pathMap, targets))
+            {
+                PathTraversalCalculator.TraversalInfo traversal = Context.Pathfinding.GetTraversalInfo(state, stack, targetPath.Path);
+
+                if (traversal.Encounter is null)
+                {
+                    WorldPosition? movePosition = Context.Pathfinding.FindMoveTowardCell(state, stack, pathMap, targetPath.Position, context.AvoidBattles);
+
+                    if (movePosition == targetPath.Position)
+                    {
+                        int interest = targetPath.Target.Accept(interestVisitor, interestContext);
+                        int cost = targetPath.Path.Cost;
+
+                        int score = UtilityScore.Combine(
+                        [
+                            Considerations.TargetInterest(interest),
+                            Considerations.RouteSafety(context, targetPath.Path),
+                            Considerations.ScenarioObjectiveTarget(context, targetPath.Target),
+                            Considerations.ScenarioBlockedTarget(context, targetPath.Target)
+                        ]);
+
+                        if (score > 0)
+                        {
+                            if (best is null ||
+                                score > best.Value.Score ||
+                                (score == best.Value.Score && cost < best.Value.Cost))
+                            {
+                                best = (score, cost, targetPath.Position);
+                            }
+                        }
+                    }
+                }
+            }
+
+            if (best is null)
+            {
+                return null;
+            }
+
+            WorldAiMoveStackCommand command = new(stack.Id, best.Value.Position, context.AvoidBattles);
+
+            return MakePlan(best.Value.Score, command, context.Memory);
         }
 
         private WorldAiActionPlan? PlanExitStack(ActionContext context, WorldFortification fortification)
