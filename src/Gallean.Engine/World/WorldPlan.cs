@@ -29,6 +29,7 @@ public sealed class WorldPlan
     private readonly Lazy<Dictionary<WorldPlayerId, WorldCapital>> capitals;
     private readonly Lazy<HashSet<WorldPlayerId>> defeatedPlayers;
     private readonly Lazy<Dictionary<WorldPosition, WorldFortification>> fortifications;
+    private readonly Lazy<Dictionary<UnitModifierDefinitionId, ImmutableArray<WorldFortification>>> fortificationsWithModifier;
     private readonly Dictionary<InterceptingCellsKey, ImmutableBitmap> interceptingCells;
     private readonly Lazy<Dictionary<WorldPosition, WorldLandmark>> landmarks;
     private readonly Lazy<ImmutableBitmap> obstacleCells;
@@ -38,6 +39,7 @@ public sealed class WorldPlan
     private readonly Lazy<Dictionary<WorldPosition, WorldRod>> rods;
     private readonly Lazy<Dictionary<WorldPosition, WorldSite>> sites;
     private readonly Lazy<Dictionary<WorldPosition, WorldStack>> stacks;
+    private readonly Lazy<Dictionary<UnitModifierDefinitionId, ImmutableArray<WorldStack>>> stacksWithModifier;
     private readonly Lazy<ImmutableBitmap> structureCells;
     private readonly Lazy<ImmutableBitmap> terminalCells;
     private readonly Lazy<Dictionary<WorldPosition, ImmutableArray<WorldTomb>>> tombs;
@@ -52,6 +54,7 @@ public sealed class WorldPlan
         capitals = new Lazy<Dictionary<WorldPlayerId, WorldCapital>>(BuildCapitals);
         defeatedPlayers = new Lazy<HashSet<WorldPlayerId>>(BuildDefeatedPlayers);
         fortifications = new Lazy<Dictionary<WorldPosition, WorldFortification>>(BuildFortifications);
+        fortificationsWithModifier = new Lazy<Dictionary<UnitModifierDefinitionId, ImmutableArray<WorldFortification>>>(BuildFortificationsWithModifier);
         interceptingCells = [];
         landmarks = new Lazy<Dictionary<WorldPosition, WorldLandmark>>(BuildLandmarks);
         objectives = [];
@@ -61,6 +64,7 @@ public sealed class WorldPlan
         rods = new Lazy<Dictionary<WorldPosition, WorldRod>>(BuildRods);
         sites = new Lazy<Dictionary<WorldPosition, WorldSite>>(BuildSites);
         stacks = new Lazy<Dictionary<WorldPosition, WorldStack>>(BuildStacks);
+        stacksWithModifier = new Lazy<Dictionary<UnitModifierDefinitionId, ImmutableArray<WorldStack>>>(BuildStacksWithModifier);
         structureCells = new Lazy<ImmutableBitmap>(BuildStructureCells);
         terminalCells = new Lazy<ImmutableBitmap>(BuildTerminalCells);
         tombs = new Lazy<Dictionary<WorldPosition, ImmutableArray<WorldTomb>>>(BuildTombs);
@@ -180,6 +184,30 @@ public sealed class WorldPlan
     public ImmutableArray<WorldTomb> GetTombsAt(WorldPosition position)
     {
         if (tombs.Value.TryGetValue(position, out ImmutableArray<WorldTomb> result))
+        {
+            return result;
+        }
+        else
+        {
+            return [];
+        }
+    }
+
+    internal ImmutableArray<WorldStack> GetStacksWithModifier(UnitModifierDefinitionId modifierId)
+    {
+        if (stacksWithModifier.Value.TryGetValue(modifierId, out ImmutableArray<WorldStack> result))
+        {
+            return result;
+        }
+        else
+        {
+            return [];
+        }
+    }
+
+    internal ImmutableArray<WorldFortification> GetFortificationsWithModifier(UnitModifierDefinitionId modifierId)
+    {
+        if (fortificationsWithModifier.Value.TryGetValue(modifierId, out ImmutableArray<WorldFortification> result))
         {
             return result;
         }
@@ -446,6 +474,77 @@ public sealed class WorldPlan
         foreach ((WorldPosition position, ImmutableArray<WorldTomb>.Builder builder) in builders)
         {
             result.Add(position, builder.ToImmutable());
+        }
+
+        return result;
+    }
+
+    private Dictionary<UnitModifierDefinitionId, ImmutableArray<WorldStack>> BuildStacksWithModifier()
+    {
+        Dictionary<UnitModifierDefinitionId, ImmutableArray<WorldStack>.Builder> builders = [];
+
+        foreach (WorldStack stack in state.Stacks.Values)
+        {
+            foreach (UnitModifierDefinitionId modifierId in GetModifierIds(stack.Units))
+            {
+                if (!builders.TryGetValue(modifierId, out ImmutableArray<WorldStack>.Builder? builder))
+                {
+                    builder = ImmutableArray.CreateBuilder<WorldStack>();
+                    builders.Add(modifierId, builder);
+                }
+
+                builder.Add(stack);
+            }
+        }
+
+        Dictionary<UnitModifierDefinitionId, ImmutableArray<WorldStack>> result = new(builders.Count);
+
+        foreach ((UnitModifierDefinitionId modifierId, ImmutableArray<WorldStack>.Builder builder) in builders)
+        {
+            result.Add(modifierId, builder.ToImmutable());
+        }
+
+        return result;
+    }
+
+    private Dictionary<UnitModifierDefinitionId, ImmutableArray<WorldFortification>> BuildFortificationsWithModifier()
+    {
+        Dictionary<UnitModifierDefinitionId, ImmutableArray<WorldFortification>.Builder> builders = [];
+
+        foreach (WorldFortification fortification in state.Fortifications.Values)
+        {
+            foreach (UnitModifierDefinitionId modifierId in GetModifierIds(fortification.Garrison))
+            {
+                if (!builders.TryGetValue(modifierId, out ImmutableArray<WorldFortification>.Builder? builder))
+                {
+                    builder = ImmutableArray.CreateBuilder<WorldFortification>();
+                    builders.Add(modifierId, builder);
+                }
+
+                builder.Add(fortification);
+            }
+        }
+
+        Dictionary<UnitModifierDefinitionId, ImmutableArray<WorldFortification>> result = new(builders.Count);
+
+        foreach ((UnitModifierDefinitionId modifierId, ImmutableArray<WorldFortification>.Builder builder) in builders)
+        {
+            result.Add(modifierId, builder.ToImmutable());
+        }
+
+        return result;
+    }
+
+    private static HashSet<UnitModifierDefinitionId> GetModifierIds(UnitGrid<WorldUnit> units)
+    {
+        HashSet<UnitModifierDefinitionId> result = [];
+
+        foreach ((WorldUnit unit, _) in units.GetUnits())
+        {
+            foreach (UnitModifier modifier in unit.Modifiers)
+            {
+                result.Add(modifier.DefinitionId);
+            }
         }
 
         return result;

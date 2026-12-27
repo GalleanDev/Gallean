@@ -69,14 +69,18 @@ internal static class UnitWorldModifierCalculator
                     foreach (UnitWorldModifier worldModifier in definition.WorldModifiers)
                     {
                         int count = GetCount(worldModifier.Condition, unit, position, ownerId, cell, fortification, footprint, equipment, units, state, definitions, scenario, globals);
-                        UnitModifier unitModifier = UnitModifier.FromWorld(worldModifier.ModifierId) with
-                        {
-                            Multiplier = GetMultiplier(worldModifier.Condition, ownerId, state, scenario)
-                        };
 
-                        for (int index = 0; index < count; index++)
+                        if (count > 0)
                         {
-                            worldModifiers = worldModifiers.Add(unitModifier);
+                            UnitModifier unitModifier = UnitModifier.FromWorld(worldModifier.ModifierId) with
+                            {
+                                Multiplier = GetMultiplier(worldModifier.Condition, ownerId, state, scenario)
+                            };
+
+                            for (int index = 0; index < count; index++)
+                            {
+                                worldModifiers = worldModifiers.Add(unitModifier);
+                            }
                         }
                     }
                 }
@@ -266,7 +270,7 @@ internal static class UnitWorldModifierCalculator
         WorldPlan plan = WorldPlan.For(state);
         int count = 0;
 
-        foreach (WorldStack stack in state.Stacks.Values)
+        foreach (WorldStack stack in plan.GetStacksWithModifier(condition.ModifierId))
         {
             WorldFootprint stackFootprint = GetFootprint(stack, plan);
 
@@ -276,7 +280,7 @@ internal static class UnitWorldModifierCalculator
             }
         }
 
-        foreach (WorldFortification fortification in state.Fortifications.Values)
+        foreach (WorldFortification fortification in plan.GetFortificationsWithModifier(condition.ModifierId))
         {
             WorldPlayerId? fortificationOwnerId = FortificationCalculator.GetOwner(fortification);
 

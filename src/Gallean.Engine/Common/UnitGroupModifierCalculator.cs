@@ -42,6 +42,13 @@ internal static class UnitGroupModifierCalculator
 
     private static UnitGrid<WorldUnit> UpdateUnitModifiers(UnitGrid<WorldUnit> units, IGameDefinitionProvider definitions)
     {
+        Dictionary<GridPosition, ImmutableArray<UnitGroupModifier>> unitGroupModifiers = [];
+
+        foreach ((WorldUnit unit, GridPosition position) in units.GetUnits())
+        {
+            unitGroupModifiers.Add(position, GetGroupModifiers(units, unit, position, definitions));
+        }
+
         UnitGrid<WorldUnit> result = units;
 
         foreach ((WorldUnit target, GridPosition targetPosition) in units.GetUnits())
@@ -50,9 +57,9 @@ internal static class UnitGroupModifierCalculator
 
             if (target.IsAlive)
             {
-                foreach ((WorldUnit unit, GridPosition position) in units.GetUnits())
+                foreach ((_, GridPosition position) in units.GetUnits())
                 {
-                    foreach (UnitGroupModifier groupModifier in GetGroupModifiers(units, unit, position, definitions))
+                    foreach (UnitGroupModifier groupModifier in unitGroupModifiers[position])
                     {
                         if (IsTarget(groupModifier.Type, units, position, targetPosition))
                         {
@@ -73,6 +80,13 @@ internal static class UnitGroupModifierCalculator
 
     private static UnitGrid<BattleUnit> UpdateUnitModifiers(BattleState state, UnitGrid<BattleUnit> units, IGameDefinitionProvider definitions)
     {
+        Dictionary<GridPosition, ImmutableArray<UnitGroupModifier>> unitGroupModifiers = [];
+
+        foreach ((BattleUnit unit, GridPosition position) in units.GetUnits())
+        {
+            unitGroupModifiers.Add(position, GetGroupModifiers(state, unit, definitions));
+        }
+
         UnitGrid<BattleUnit> result = units;
 
         foreach ((BattleUnit target, GridPosition targetPosition) in units.GetUnits())
@@ -85,7 +99,7 @@ internal static class UnitGroupModifierCalculator
                 {
                     if (unit.IsActive() || !unit.IsAlive)
                     {
-                        foreach (UnitGroupModifier groupModifier in GetGroupModifiers(state, unit, definitions))
+                        foreach (UnitGroupModifier groupModifier in unitGroupModifiers[position])
                         {
                             if (IsTarget(groupModifier.Type, units, position, targetPosition))
                             {
