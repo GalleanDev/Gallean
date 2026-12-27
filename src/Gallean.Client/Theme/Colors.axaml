@@ -584,6 +584,8 @@
   <SolidColorBrush x:Key="UnitPortraitLostHitpointsEdgeBrush" Color="{x:Static local:Theme+UnitPortrait.LostHitpointsEdgeColor}" />
   <SolidColorBrush x:Key="UnitPortraitLostHitpointsTopBrush" Color="{x:Static local:Theme+UnitPortrait.LostHitpointsTopColor}" />
   <SolidColorBrush x:Key="UnitPortraitLostHitpointsBottomBrush" Color="{x:Static local:Theme+UnitPortrait.LostHitpointsBottomColor}" />
+  <SolidColorBrush x:Key="UnitPortraitHitpointsDecreaseFillBrush" Color="{x:Static local:Theme+UnitPortrait.HitpointsDecreaseFillColor}" />
+  <SolidColorBrush x:Key="UnitPortraitHitpointsIncreaseFillBrush" Color="{x:Static local:Theme+UnitPortrait.HitpointsIncreaseFillColor}" />
   <SolidColorBrush x:Key="UnitPortraitDeadOverlayTopBrush" Color="{x:Static local:Theme+UnitPortrait.DeadOverlayTopColor}" />
   <SolidColorBrush x:Key="UnitPortraitDeadOverlayBottomBrush" Color="{x:Static local:Theme+UnitPortrait.DeadOverlayBottomColor}" />
   <SolidColorBrush x:Key="UnitPortraitFootOverlayFadeBrush" Color="{x:Static local:Theme+UnitPortrait.FootOverlayFadeColor}" />
@@ -643,6 +645,8 @@
   <SolidColorBrush x:Key="BarTextOutlineBrush" Color="{x:Static local:Theme+Bar.TextOutlineColor}" />
   <SolidColorBrush x:Key="BarHitpointsFillBrush" Color="{x:Static local:Theme+Bar.HitpointsFillColor}" />
   <SolidColorBrush x:Key="BarHitpointsTrackBrush" Color="{x:Static local:Theme+Bar.HitpointsTrackColor}" />
+  <SolidColorBrush x:Key="BarHitpointsDecreaseFillBrush" Color="{x:Static local:Theme+Bar.HitpointsDecreaseFillColor}" />
+  <SolidColorBrush x:Key="BarHitpointsIncreaseFillBrush" Color="{x:Static local:Theme+Bar.HitpointsIncreaseFillColor}" />
   <SolidColorBrush x:Key="BarExperienceFillBrush" Color="{x:Static local:Theme+Bar.ExperienceFillColor}" />
   <SolidColorBrush x:Key="BarExperienceTrackBrush" Color="{x:Static local:Theme+Bar.ExperienceTrackColor}" />
   <SolidColorBrush x:Key="BarExperienceGainFillBrush" Color="{x:Static local:Theme+Bar.ExperienceGainFillColor}" />

@@ -36,6 +36,7 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
     private BattleRenderState? renderState;
     private BattleGridTile? hoveredTile;
     private BattleGridTile? selectedTile;
+    private BattleState? previewState;
     private IReadOnlyDictionary<BattleGridTile, TileAction> attackActions =
         new Dictionary<BattleGridTile, TileAction>();
     private IReadOnlyDictionary<LeaderEquipmentSlot, IReadOnlyDictionary<BattleGridTile, TileAction>> itemActions =
@@ -291,7 +292,7 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
     {
         activeItemSlot = itemSlot;
         tileActions = ComputeTileActions();
-        selectedTile = ResolveSelectedTile();
+        SelectTile(ResolveSelectedTile());
         RefreshView();
     }
 
@@ -315,7 +316,7 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
 
         if (target != selectedTile)
         {
-            selectedTile = target;
+            SelectTile(target);
             RefreshView();
         }
     }
@@ -673,6 +674,7 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
             IsAiTurn,
             selectedTarget,
             actionTargets,
+            previewState,
             renderState);
     }
 
@@ -793,6 +795,7 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
                 viewModel.ColumnSpan,
                 viewModel.Hitpoints,
                 viewModel.MaxHitpoints,
+                viewModel.PreviewHitpoints,
                 viewModel.Presence,
                 viewModel.IsPendingUpgrade,
                 viewModel.HighLevelRank,
@@ -812,7 +815,11 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
     {
         if (card is not null)
         {
-            return card with { HitpointsAnimation = BuildHitpointsAnimation(card.UnitId, properties) };
+            return card with
+            {
+                PreviewHitpoints = null,
+                HitpointsAnimation = BuildHitpointsAnimation(card.UnitId, properties)
+            };
         }
         else
         {
@@ -866,7 +873,7 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
 
     private void ResetTarget()
     {
-        selectedTile = null;
+        SelectTile(null);
         activeItemSlot = null;
     }
 
@@ -1114,13 +1121,36 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
         }
     }
 
+    private void SelectTile(BattleGridTile? tile)
+    {
+        selectedTile = tile;
+        previewState = ComputePreviewState();
+    }
+
+    private BattleState? ComputePreviewState()
+    {
+        BattleState? result = null;
+
+        if (selectedTile is not null && tileActions.TryGetValue(selectedTile, out TileAction? action))
+        {
+            ICommandResult<BattleCommandError, BattleEvent, BattleState> previewResult = battle.DryRunCommand(new BattlePreviewCommand(action.Command));
+
+            if (!previewResult.Failed)
+            {
+                result = previewResult.Data;
+            }
+        }
+
+        return result;
+    }
+
     private void UpdateState()
     {
         activeItemSlot = null;
         attackActions = ComputeAttackActions();
         itemActions = ComputeItemActions();
         tileActions = ComputeTileActions();
-        selectedTile = ResolveSelectedTile();
+        SelectTile(ResolveSelectedTile());
         canWait = ComputeCanWait();
         canRetreat = ComputeCanRetreat();
         HasTargets = attackActions.Count > 0 || itemActions.Values.Any(actions => actions.Count > 0);
@@ -1376,6 +1406,7 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
         UnitStats stats = GameModel.Stats.GetBattleUnitStats(State, unit.Id);
         UnitDefinition definition = GameModel.Definitions.GetUnit(unit.DefinitionId);
         IReadOnlyList<UnitModifierViewModel> modifiers = UnitModifierViewModel.CreateAll(unit, GameModel.Definitions, GameModel.Texts);
+        BattleUnit? previewUnit = previewState?.TryGetUnit(unit.Id);
 
         return new BattleUnitCardViewModel(
             unit.Id,
@@ -1386,6 +1417,7 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
             unit.Level,
             unit.Hitpoints,
             stats.MaxHitpoints,
+            previewUnit?.Hitpoints,
             HitpointsAnimation: AnimationRange.None,
             UnitStatusViewModel.CreateAll(BattleUnitState.StatusEffect.CreateAll(unit.StatusEffects), modifiers));
     }

@@ -11,5 +11,5 @@ internal sealed record TrainerInspectedUnitViewModel(
     bool IsMaxLevel,
     bool IsPendingUpgrade)
 {
-    public bool HasTrainableExperience => TrainableExperience > 0;
+    public int PreviewExperience => Experience + TrainableExperience;
 }

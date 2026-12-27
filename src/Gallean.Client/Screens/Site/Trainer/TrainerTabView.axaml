@@ -71,10 +71,9 @@
                     <local:BarVisual Classes="trainer-experience experience"
                                      Classes.max="{Binding IsMaxLevel}"
                                      Classes.pending="{Binding IsPendingUpgrade}"
-                                     Classes.gain="{Binding HasTrainableExperience}"
                                      Current="{Binding Experience}"
                                      Maximum="{Binding NextLevelExperience}"
-                                     Gain="{Binding TrainableExperience}"
+                                     Preview="{Binding PreviewExperience}"
                                      Text="{Binding ExperienceText}" />
                   </StackPanel>
                 </DataTemplate>

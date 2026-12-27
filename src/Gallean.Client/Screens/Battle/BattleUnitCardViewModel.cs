@@ -9,6 +9,7 @@ internal sealed record BattleUnitCardViewModel(
     int Level,
     int Hitpoints,
     int MaxHitpoints,
+    int? PreviewHitpoints,
     AnimationRange HitpointsAnimation,
     IReadOnlyList<UnitStatusViewModel> Statuses)
 {

@@ -44,6 +44,9 @@ internal sealed partial class UnitPortrait : ContentControl
     [GeneratedStyledProperty]
     public partial double MaxHitpoints { get; set; }
 
+    [GeneratedStyledProperty]
+    public partial double? PreviewHitpoints { get; set; }
+
     public AnimationRange HitpointsAnimation
     {
         get => GetValue(HitpointsAnimationProperty);

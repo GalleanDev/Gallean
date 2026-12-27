@@ -21,6 +21,7 @@ internal sealed class BattleRenderStateBuilder(
     bool isAiTurn,
     BattleActionTarget? selectedTarget,
     IReadOnlyDictionary<BattleGridTile, BattleActionTarget> actionTargets,
+    BattleState? previewState,
     BattleRenderState? previousState)
 {
     private enum HighlightType
@@ -114,6 +115,7 @@ internal sealed class BattleRenderStateBuilder(
             UnitDefinition definition = definitions.GetUnit(unit.DefinitionId);
             int highLevelRank = UnitHighLevelRankResolver.Resolve(definition, unit.Level);
             IReadOnlyList<UnitModifierViewModel> modifiers = UnitModifierViewModel.CreateAll(unit, definitions, texts);
+            BattleUnit? previewUnit = previewState?.TryGetUnit(unit.Id);
 
             units.Add(new BattleGridUnitViewModel(
                 unit.Id,
@@ -125,6 +127,7 @@ internal sealed class BattleRenderStateBuilder(
                 columnSpan,
                 unit.Hitpoints,
                 maxHitpoints,
+                previewUnit?.Hitpoints,
                 presence,
                 experience.IsPendingUpgrade,
                 highLevelRank,

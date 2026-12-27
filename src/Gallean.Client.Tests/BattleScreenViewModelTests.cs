@@ -269,6 +269,7 @@ public sealed class BattleScreenViewModelTests
                 columnSpan: 1,
                 hitpoints: 100,
                 maxHitpoints: 100,
+                previewHitpoints: null,
                 BattleUnitState.Presence.Alive,
                 isPendingUpgrade: false,
                 highLevelRank: 0,
@@ -287,6 +288,7 @@ public sealed class BattleScreenViewModelTests
                 columnSpan: 1,
                 hitpoints: 20,
                 maxHitpoints: 50,
+                previewHitpoints: null,
                 BattleUnitState.Presence.Alive,
                 isPendingUpgrade: false,
                 highLevelRank: 0,
@@ -307,6 +309,7 @@ public sealed class BattleScreenViewModelTests
                 columnSpan: 1,
                 hitpoints: 30,
                 maxHitpoints: 30,
+                previewHitpoints: null,
                 BattleUnitState.Presence.Alive,
                 isPendingUpgrade: false,
                 highLevelRank: 0,
@@ -501,6 +504,7 @@ public sealed class BattleScreenViewModelTests
                 columnSpan: 1,
                 hitpoints: 30,
                 maxHitpoints: 30,
+                previewHitpoints: null,
                 BattleUnitState.Presence.Alive,
                 isPendingUpgrade: false,
                 highLevelRank: 0,
@@ -537,6 +541,7 @@ public sealed class BattleScreenViewModelTests
                 columnSpan: 1,
                 hitpoints: 30,
                 maxHitpoints: 30,
+                previewHitpoints: 0,
                 BattleUnitState.Presence.Alive,
                 isPendingUpgrade: false,
                 highLevelRank: 0,
@@ -556,6 +561,7 @@ public sealed class BattleScreenViewModelTests
         Assert.That(target.Name, Is.EqualTo("name"));
         Assert.That(target.Hitpoints, Is.EqualTo(30));
         Assert.That(target.MaxHitpoints, Is.EqualTo(30));
+        Assert.That(target.PreviewHitpoints, Is.EqualTo(0));
         Assert.That(target.HitpointsAnimation, Is.EqualTo(AnimationRange.None));
         Assert.That(target.Statuses, Is.Empty);
         Assert.That(viewModel.RightUnit, Is.Null);
@@ -573,6 +579,7 @@ public sealed class BattleScreenViewModelTests
                 columnSpan: 1,
                 hitpoints: 30,
                 maxHitpoints: 30,
+                previewHitpoints: null,
                 BattleUnitState.Presence.Alive,
                 isPendingUpgrade: false,
                 highLevelRank: 0,
@@ -584,6 +591,102 @@ public sealed class BattleScreenViewModelTests
         ]));
 
         Assert.That(viewModel.TargetUnit, Is.Null);
+    }
+
+    [Test]
+    public async Task HoverHealTargetTest()
+    {
+        UnitDefinition attackerDefinition = TestHelpers.SimpleUnitDefinition("attacker", maxHitpoints: 100, initiative: 50, damage: 50) with
+        {
+            Attack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("attacker"), initiative: 50, damage: 0, accuracy: 100, reach: UnitAttackReach.Any) with
+            {
+                Type = UnitAttackType.Heal,
+                Heal = 20
+            }
+        };
+        UnitDefinition allyDefinition = TestHelpers.SimpleUnitDefinition("ally", maxHitpoints: 100, initiative: 40, damage: 5);
+        UnitDefinition enemyDefinition = TestHelpers.SimpleUnitDefinition("enemy", maxHitpoints: 30, initiative: 30, damage: 5);
+
+        GlobalVariables globals = new() { BattleInitiativeVariance = 0, BattleDamageVariance = 0 };
+        WorldMap map = TestHelpers.SimpleMap(1, 1);
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
+
+        (GameSession session, IEngineContext engine) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithGlobals(globals)
+            .WithDefinition(attackerDefinition)
+            .WithDefinition(allyDefinition)
+            .WithDefinition(enemyDefinition)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .BuildSession();
+
+        GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
+
+        BattleUnitId attackerId = new(1);
+        BattleUnitId enemyId = new(2);
+        BattleUnitId allyId = new(3);
+
+        BattleUnit attacker = TestHelpers.SimpleBattleUnit(attackerId, null, attackerDefinition.Id, BattleSide.Attacker, hitpoints: 100);
+        BattleUnit ally = TestHelpers.SimpleBattleUnit(allyId, null, allyDefinition.Id, BattleSide.Attacker, hitpoints: 50);
+        BattleUnit enemy = TestHelpers.SimpleBattleUnit(enemyId, null, enemyDefinition.Id, BattleSide.Defender, hitpoints: 30);
+
+        BattleState battleState = new BattleStateBuilder(engine.Definitions)
+            .Add(attacker)
+            .Add(ally)
+            .Add(enemy)
+            .Build(BattleModifiers.None, TestHelpers.SimpleBattleInfo());
+
+        EngineContext battleEngine = new(new RandomProvider(0), engine.Definitions, engine.UnitStats, GameScenarioProvider.Empty, globals);
+        await gameModel.RunAsync(() =>
+        {
+            gameModel.Session.StartBattle(new BattleSession(
+                battleEngine,
+                battleState,
+                NullBattleUnitUpgradeResolver.Instance,
+                _ =>
+                {
+                },
+                isAttackerAi: false,
+                isDefenderAi: false,
+                canAutoResolve: true,
+                new WorldPosition(0,
+                    0)));
+        });
+        BattleModel battle = Assert.NotNull(gameModel.ActiveBattle);
+
+        TestAssetProviderBuilder assetBuilder = new();
+        Sprite sprite = assetBuilder.CreateSprite(SKColors.Transparent, 80, 120);
+        Animation animation = assetBuilder.CreateAnimation(new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null), [sprite]);
+        using TestAssetProvider assets = assetBuilder
+            .ResolveSprite(_ => sprite, long.MaxValue)
+            .ResolveAnimation(_ => animation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
+            .Build();
+
+        GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAssets(assets).Build();
+        IAssetMetadataProvider assetMetadata = new TestMetadataProviderBuilder()
+            .WithAnimation(new AssetAnimationKey.BattleUnit(new UnitDefinitionId("attacker"), AssetAnimationKey.BattleUnitPose.Idle, BattleSide.Attacker) { ModId = null }, new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 375, OffsetY: 420, TriggerFrame: null, SecondTriggerFrame: null))
+            .WithAnimation(new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ally"), AssetAnimationKey.BattleUnitPose.Idle, BattleSide.Attacker) { ModId = null }, new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 375, OffsetY: 420, TriggerFrame: null, SecondTriggerFrame: null))
+            .WithAnimation(new AssetAnimationKey.BattleUnit(new UnitDefinitionId("enemy"), AssetAnimationKey.BattleUnitPose.Idle, BattleSide.Defender) { ModId = null }, new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 375, OffsetY: 420, TriggerFrame: null, SecondTriggerFrame: null))
+            .Build();
+        BattleScreenViewModel viewModel = new(gameModel, battle, gameViewModel, assetMetadata, NullAssetPreloader.Instance, MusicQueue.Create([new AssetSoundKey.BattleMusic(Variant: 0) { ModId = null }], isLooping: true), new RandomProvider(0));
+        await viewModel.CompleteTransitionAsync();
+
+        BattleGridUnitViewModel allyUnit = Assert.NotNull(viewModel.LeftGrid.Units.FirstOrDefault(unit => unit.UnitId == allyId));
+
+        viewModel.Hover(allyUnit.Tile);
+
+        BattleUnitCardViewModel target = Assert.NotNull(viewModel.TargetUnit);
+
+        Assert.That(target.UnitId, Is.EqualTo(allyId));
+        Assert.That(target.Hitpoints, Is.EqualTo(50));
+        Assert.That(target.PreviewHitpoints, Is.EqualTo(70));
+        Assert.That(allyUnit.PreviewHitpoints, Is.EqualTo(70));
+
+        viewModel.Hover(null);
+
+        Assert.That(allyUnit.PreviewHitpoints, Is.Null);
     }
 
     [Test]
@@ -1911,6 +2014,7 @@ public sealed class BattleScreenViewModelTests
                 columnSpan: 1,
                 hitpoints: 30,
                 maxHitpoints: 30,
+                previewHitpoints: null,
                 BattleUnitState.Presence.Alive,
                 isPendingUpgrade: false,
                 highLevelRank: 0,
@@ -2156,6 +2260,7 @@ public sealed class BattleScreenViewModelTests
                 columnSpan: 1,
                 hitpoints: 30,
                 maxHitpoints: 30,
+                previewHitpoints: null,
                 BattleUnitState.Presence.Alive,
                 isPendingUpgrade: false,
                 highLevelRank: 0,
@@ -2174,6 +2279,7 @@ public sealed class BattleScreenViewModelTests
                 columnSpan: 1,
                 hitpoints: 0,
                 maxHitpoints: 40,
+                previewHitpoints: null,
                 BattleUnitState.Presence.Dead,
                 isPendingUpgrade: false,
                 highLevelRank: 0,
@@ -2917,6 +3023,7 @@ public sealed class BattleScreenViewModelTests
                 columnSpan: 1,
                 hitpoints: 20,
                 maxHitpoints: 30,
+                previewHitpoints: 10,
                 BattleUnitState.Presence.Alive,
                 isPendingUpgrade: false,
                 highLevelRank: 0,
@@ -3040,6 +3147,7 @@ public sealed class BattleScreenViewModelTests
                 columnSpan: 1,
                 hitpoints: 30,
                 maxHitpoints: 30,
+                previewHitpoints: 20,
                 BattleUnitState.Presence.Alive,
                 isPendingUpgrade: false,
                 highLevelRank: 0,
@@ -3058,6 +3166,7 @@ public sealed class BattleScreenViewModelTests
                 columnSpan: 1,
                 hitpoints: 30,
                 maxHitpoints: 30,
+                previewHitpoints: 20,
                 BattleUnitState.Presence.Alive,
                 isPendingUpgrade: false,
                 highLevelRank: 0,
@@ -3168,6 +3277,7 @@ public sealed class BattleScreenViewModelTests
                 columnSpan: 2,
                 hitpoints: 300,
                 maxHitpoints: 300,
+                previewHitpoints: 290,
                 BattleUnitState.Presence.Alive,
                 isPendingUpgrade: false,
                 highLevelRank: 0,
@@ -4085,6 +4195,7 @@ public sealed class BattleScreenViewModelTests
                 columnSpan: 1,
                 hitpoints: 100,
                 maxHitpoints: 110,
+                previewHitpoints: null,
                 BattleUnitState.Presence.Alive,
                 isPendingUpgrade: false,
                 highLevelRank: 0,
@@ -4989,6 +5100,7 @@ public sealed class BattleScreenViewModelTests
                 columnSpan: 1,
                 hitpoints: 30,
                 maxHitpoints: 30,
+                previewHitpoints: null,
                 BattleUnitState.Presence.Alive,
                 isPendingUpgrade: false,
                 highLevelRank: 0,
@@ -5007,6 +5119,7 @@ public sealed class BattleScreenViewModelTests
                 columnSpan: 2,
                 hitpoints: 0,
                 maxHitpoints: 60,
+                previewHitpoints: null,
                 BattleUnitState.Presence.Dead,
                 isPendingUpgrade: false,
                 highLevelRank: 0,
@@ -5443,6 +5556,7 @@ public sealed class BattleScreenViewModelTests
                 columnSpan: 1,
                 hitpoints: 30,
                 maxHitpoints: 30,
+                previewHitpoints: null,
                 BattleUnitState.Presence.Alive,
                 isPendingUpgrade: false,
                 highLevelRank: 0,
@@ -5463,6 +5577,7 @@ public sealed class BattleScreenViewModelTests
                 columnSpan: 1,
                 hitpoints: 100,
                 maxHitpoints: 100,
+                previewHitpoints: null,
                 BattleUnitState.Presence.Alive,
                 isPendingUpgrade: false,
                 highLevelRank: 0,
@@ -5564,6 +5679,7 @@ public sealed class BattleScreenViewModelTests
                 columnSpan: 1,
                 hitpoints: 30,
                 maxHitpoints: 30,
+                previewHitpoints: null,
                 BattleUnitState.Presence.Alive,
                 isPendingUpgrade: false,
                 highLevelRank: 0,
@@ -5584,6 +5700,7 @@ public sealed class BattleScreenViewModelTests
                 columnSpan: 1,
                 hitpoints: 100,
                 maxHitpoints: 100,
+                previewHitpoints: null,
                 BattleUnitState.Presence.Alive,
                 isPendingUpgrade: false,
                 highLevelRank: 0,
@@ -5688,6 +5805,7 @@ public sealed class BattleScreenViewModelTests
                 columnSpan: 1,
                 hitpoints: 100,
                 maxHitpoints: 100,
+                previewHitpoints: null,
                 BattleUnitState.Presence.Alive,
                 isPendingUpgrade: false,
                 highLevelRank: 0,
@@ -5708,6 +5826,7 @@ public sealed class BattleScreenViewModelTests
                 columnSpan: 1,
                 hitpoints: 30,
                 maxHitpoints: 30,
+                previewHitpoints: null,
                 BattleUnitState.Presence.Alive,
                 isPendingUpgrade: false,
                 highLevelRank: 0,
@@ -5968,6 +6087,7 @@ public sealed class BattleScreenViewModelTests
                 columnSpan: 1,
                 hitpoints: 100,
                 maxHitpoints: 100,
+                previewHitpoints: null,
                 BattleUnitState.Presence.Alive,
                 isPendingUpgrade: false,
                 highLevelRank: 0,
@@ -5986,6 +6106,7 @@ public sealed class BattleScreenViewModelTests
                 columnSpan: 1,
                 hitpoints: 20,
                 maxHitpoints: 50,
+                previewHitpoints: null,
                 BattleUnitState.Presence.Alive,
                 isPendingUpgrade: false,
                 highLevelRank: 0,
@@ -6010,6 +6131,7 @@ public sealed class BattleScreenViewModelTests
                 columnSpan: 1,
                 hitpoints: 100,
                 maxHitpoints: 100,
+                previewHitpoints: 100,
                 BattleUnitState.Presence.Alive,
                 isPendingUpgrade: false,
                 highLevelRank: 0,
@@ -6028,6 +6150,7 @@ public sealed class BattleScreenViewModelTests
                 columnSpan: 1,
                 hitpoints: 20,
                 maxHitpoints: 50,
+                previewHitpoints: 50,
                 BattleUnitState.Presence.Alive,
                 isPendingUpgrade: false,
                 highLevelRank: 0,
@@ -6055,6 +6178,7 @@ public sealed class BattleScreenViewModelTests
                 columnSpan: 1,
                 hitpoints: 100,
                 maxHitpoints: 100,
+                previewHitpoints: null,
                 BattleUnitState.Presence.Alive,
                 isPendingUpgrade: false,
                 highLevelRank: 0,
@@ -6073,6 +6197,7 @@ public sealed class BattleScreenViewModelTests
                 columnSpan: 1,
                 hitpoints: 20,
                 maxHitpoints: 50,
+                previewHitpoints: null,
                 BattleUnitState.Presence.Alive,
                 isPendingUpgrade: false,
                 highLevelRank: 0,

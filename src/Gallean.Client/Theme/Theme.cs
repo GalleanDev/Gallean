@@ -494,6 +494,8 @@ internal static class Theme
         public static Color LostHitpointsEdgeColor { get; } = Color.FromArgb(230, 255, 122, 98);
         public static Color LostHitpointsTopColor { get; } = Color.FromArgb(120, 190, 34, 32);
         public static Color LostHitpointsBottomColor { get; } = Color.FromArgb(175, 86, 6, 12);
+        public static Color HitpointsDecreaseFillColor { get; } = Color.FromArgb(200, 255, 92, 68);
+        public static Color HitpointsIncreaseFillColor { get; } = Color.FromArgb(200, 86, 214, 98);
         public static Color DeadOverlayTopColor { get; } = Color.FromArgb(70, 10, 11, 14);
         public static Color DeadOverlayBottomColor { get; } = Color.FromArgb(200, 6, 6, 9);
         public static Color FootOverlayFadeColor { get; } = Color.FromArgb(0, 6, 6, 8);
@@ -557,6 +559,8 @@ internal static class Theme
         public static Color TextOutlineColor { get; } = Color.FromArgb(230, 10, 5, 5);
         public static Color HitpointsFillColor { get; } = Color.FromRgb(184, 34, 58);
         public static Color HitpointsTrackColor { get; } = Color.FromRgb(56, 20, 14);
+        public static Color HitpointsDecreaseFillColor { get; } = Color.FromRgb(255, 112, 92);
+        public static Color HitpointsIncreaseFillColor { get; } = Color.FromRgb(112, 220, 120);
         public static Color ExperienceFillColor { get; } = Color.FromRgb(52, 118, 206);
         public static Color ExperienceTrackColor { get; } = Color.FromRgb(16, 28, 48);
         public static Color ExperienceGainFillColor { get; } = Color.FromRgb(132, 196, 255);

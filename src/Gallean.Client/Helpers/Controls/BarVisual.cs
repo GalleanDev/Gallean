@@ -2,13 +2,17 @@ using System.Globalization;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Documents;
+using Avalonia.Controls.Metadata;
 using Avalonia.Interactivity;
 using Avalonia.Media;
 
 namespace Gallean.Client;
 
+[PseudoClasses(IncreasePseudoClass, DecreasePseudoClass)]
 internal sealed partial class BarVisual : Control
 {
+    private const string IncreasePseudoClass = ":increase";
+    private const string DecreasePseudoClass = ":decrease";
     private const double SpikeRatio = 0.5;
     private const double EdgeThickness = 1.5;
     private const double BevelThickness = 1;
@@ -25,11 +29,11 @@ internal sealed partial class BarVisual : Control
         AffectsRender<BarVisual>(
             CurrentProperty,
             MaximumProperty,
-            GainProperty,
-            GainOpacityProperty,
+            PreviewProperty,
+            PreviewOpacityProperty,
             TextProperty,
             FillProperty,
-            GainFillProperty,
+            PreviewFillProperty,
             TrackProperty,
             FillOverlayProperty,
             RelightProperty,
@@ -53,10 +57,10 @@ internal sealed partial class BarVisual : Control
     public partial double Maximum { get; set; }
 
     [GeneratedStyledProperty]
-    public partial double Gain { get; set; }
+    public partial double? Preview { get; set; }
 
     [GeneratedStyledProperty(DefaultValue = 1.0)]
-    public partial double GainOpacity { get; set; }
+    public partial double PreviewOpacity { get; set; }
 
     public AnimationRange Animation
     {
@@ -71,7 +75,7 @@ internal sealed partial class BarVisual : Control
     public partial IBrush? Fill { get; set; }
 
     [GeneratedStyledProperty]
-    public partial IBrush? GainFill { get; set; }
+    public partial IBrush? PreviewFill { get; set; }
 
     [GeneratedStyledProperty]
     public partial IBrush? Track { get; set; }
@@ -158,14 +162,16 @@ internal sealed partial class BarVisual : Control
         Geometry outline = Chevron(outer);
         Geometry face = Chevron(inner);
         double currentRatio = GetRatio(Current);
-        Rect filled = new(inner.Left, inner.Top, inner.Width * currentRatio, inner.Height);
-        Rect gained = new(filled.Right, inner.Top, inner.Width * (GetRatio(Current + Gain) - currentRatio), inner.Height);
+        double previewRatio = GetRatio(Preview ?? Current);
+        double filledRatio = Math.Min(currentRatio, previewRatio);
+        Rect filled = new(inner.Left, inner.Top, inner.Width * filledRatio, inner.Height);
+        Rect preview = new(filled.Right, inner.Top, inner.Width * Math.Abs(previewRatio - currentRatio), inner.Height);
 
         using (context.PushGeometryClip(face))
         {
             FillIfPresent(context, Track, inner);
             FillIfPresent(context, Fill, filled);
-            DrawGain(context, gained);
+            DrawPreview(context, preview);
             FillIfPresent(context, FillOverlay, filled);
             DrawTexture(context, inner);
             FillIfPresent(context, Relight, inner);
@@ -192,6 +198,12 @@ internal sealed partial class BarVisual : Control
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs e)
     {
         base.OnPropertyChanged(e);
+
+        if (e.Property == CurrentProperty || e.Property == PreviewProperty)
+        {
+            PseudoClasses.Set(IncreasePseudoClass, Preview > Current);
+            PseudoClasses.Set(DecreasePseudoClass, Preview < Current);
+        }
 
         if (e.Property == AnimationProperty && IsLoaded)
         {
@@ -220,13 +232,13 @@ internal sealed partial class BarVisual : Control
         maximumPlayer.Start(this, MaximumProperty, Animation.Maximum);
     }
 
-    private void DrawGain(DrawingContext context, Rect rect)
+    private void DrawPreview(DrawingContext context, Rect rect)
     {
         if (rect.Width > 0)
         {
-            using (context.PushOpacity(GainOpacity))
+            using (context.PushOpacity(PreviewOpacity))
             {
-                FillIfPresent(context, GainFill, rect);
+                FillIfPresent(context, PreviewFill, rect);
                 FillIfPresent(context, FillOverlay, rect);
             }
         }

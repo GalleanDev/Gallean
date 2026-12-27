@@ -34,11 +34,17 @@
                   <local:AnimatedFill x:Name="PART_LostHitpoints"
                                       Current="{Binding Hitpoints, RelativeSource={RelativeSource TemplatedParent}}"
                                       Maximum="{Binding MaxHitpoints, RelativeSource={RelativeSource TemplatedParent}}"
+                                      Preview="{TemplateBinding PreviewHitpoints}"
                                       Animation="{TemplateBinding HitpointsAnimation}" />
                   <Panel x:Name="PART_Overlay" IsVisible="{TemplateBinding Overlay, Converter={x:Static ObjectConverters.IsNotNull}}">
                     <Rectangle Fill="{TemplateBinding Overlay}" OpacityMask="{StaticResource UnitPortraitOverlayMaskGradientBrush}" />
                     <Rectangle Fill="{StaticResource UnitPortraitOverlayGlossGradientBrush}" />
                   </Panel>
+                  <local:AnimatedFill x:Name="PART_PreviewHitpoints"
+                                      Current="{Binding Hitpoints, RelativeSource={RelativeSource TemplatedParent}}"
+                                      Maximum="{Binding MaxHitpoints, RelativeSource={RelativeSource TemplatedParent}}"
+                                      Preview="{TemplateBinding PreviewHitpoints}"
+                                      Animation="{TemplateBinding HitpointsAnimation}" />
                   <Rectangle x:Name="PART_FootOverlay" Fill="{StaticResource UnitPortraitFootOverlayGradientBrush}" />
                   <Rectangle x:Name="PART_DeadOverlay" Fill="{StaticResource UnitPortraitDeadOverlayGradientBrush}" />
                   <Panel IsVisible="{TemplateBinding IsHitpointsVisible}">
@@ -226,7 +232,25 @@
           </Transitions>
         </Setter>
       </Style>
-      <Style Selector="^:dead /template/ local|AnimatedFill#PART_LostHitpoints">
+      <Style Selector="^ /template/ local|AnimatedFill#PART_PreviewHitpoints:increase">
+        <Setter Property="PreviewFill" Value="{StaticResource UnitPortraitHitpointsIncreaseFillBrush}" />
+      </Style>
+      <Style Selector="^ /template/ local|AnimatedFill#PART_PreviewHitpoints:decrease">
+        <Setter Property="PreviewFill" Value="{StaticResource UnitPortraitHitpointsDecreaseFillBrush}" />
+      </Style>
+      <Style Selector="^ /template/ local|AnimatedFill#PART_PreviewHitpoints:increase, ^ /template/ local|AnimatedFill#PART_PreviewHitpoints:decrease">
+        <Style.Animations>
+          <Animation Duration="0:0:0.4" IterationCount="Infinite" PlaybackDirection="Alternate" Easing="SineEaseInOut">
+            <KeyFrame Cue="0%">
+              <Setter Property="PreviewOpacity" Value="0.35" />
+            </KeyFrame>
+            <KeyFrame Cue="100%">
+              <Setter Property="PreviewOpacity" Value="1.0" />
+            </KeyFrame>
+          </Animation>
+        </Style.Animations>
+      </Style>
+      <Style Selector="^:dead /template/ local|AnimatedFill#PART_LostHitpoints, ^:dead /template/ local|AnimatedFill#PART_PreviewHitpoints">
         <Setter Property="Opacity" Value="0" />
       </Style>
 

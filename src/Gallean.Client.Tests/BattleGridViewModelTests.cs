@@ -59,6 +59,7 @@ public sealed class BattleGridViewModelTests
             {
                 [new BattleGridTile(BattleSide.Defender, GridPosition.FrontCenter)] = new BattleActionTarget.Unit([new BattleUnitId(2)])
             },
+            previewState: null,
             previousState: null);
 
         BattleGridViewModel attackerGridViewModel = new();
@@ -75,6 +76,7 @@ public sealed class BattleGridViewModelTests
                 columnSpan: 1,
                 hitpoints: 30,
                 maxHitpoints: 60,
+                previewHitpoints: null,
                 presence: BattleUnitState.Presence.Alive,
                 isPendingUpgrade: false,
                 highLevelRank: 0,
@@ -99,6 +101,7 @@ public sealed class BattleGridViewModelTests
                 columnSpan: 1,
                 hitpoints: 40,
                 maxHitpoints: 40,
+                previewHitpoints: null,
                 presence: BattleUnitState.Presence.Alive,
                 isPendingUpgrade: false,
                 highLevelRank: 0,
@@ -162,6 +165,7 @@ public sealed class BattleGridViewModelTests
             {
                 [new BattleGridTile(BattleSide.Defender, GridPosition.FrontCenter)] = new BattleActionTarget.Unit([new BattleUnitId(2)])
             },
+            previewState: null,
             previousState: null);
 
         BattleGridViewModel defenderGridViewModel = new();
@@ -178,6 +182,7 @@ public sealed class BattleGridViewModelTests
                 columnSpan: 1,
                 hitpoints: 40,
                 maxHitpoints: 40,
+                previewHitpoints: null,
                 presence: BattleUnitState.Presence.Alive,
                 isPendingUpgrade: false,
                 highLevelRank: 0,
@@ -244,6 +249,7 @@ public sealed class BattleGridViewModelTests
             isAiTurn: false,
             selectedTarget: null,
             actionTargets: new Dictionary<BattleGridTile, BattleActionTarget>(),
+            previewState: null,
             previousState: null);
 
         BattleGridViewModel attackerGridViewModel = new();
@@ -260,6 +266,7 @@ public sealed class BattleGridViewModelTests
                 columnSpan: 2,
                 hitpoints: 30,
                 maxHitpoints: 60,
+                previewHitpoints: null,
                 presence: BattleUnitState.Presence.Alive,
                 isPendingUpgrade: false,
                 highLevelRank: 0,
@@ -284,6 +291,7 @@ public sealed class BattleGridViewModelTests
                 columnSpan: 2,
                 hitpoints: 40,
                 maxHitpoints: 40,
+                previewHitpoints: null,
                 presence: BattleUnitState.Presence.Alive,
                 isPendingUpgrade: false,
                 highLevelRank: 0,
@@ -358,6 +366,7 @@ public sealed class BattleGridViewModelTests
             isAiTurn: false,
             selectedTarget: null,
             actionTargets: new Dictionary<BattleGridTile, BattleActionTarget>(),
+            previewState: null,
             previousState: null);
 
         BattleGridViewModel attackerGridViewModel = new();
@@ -374,6 +383,7 @@ public sealed class BattleGridViewModelTests
                 columnSpan: 1,
                 hitpoints: 60,
                 maxHitpoints: 60,
+                previewHitpoints: null,
                 presence: BattleUnitState.Presence.Alive,
                 isPendingUpgrade: false,
                 highLevelRank: 0,
@@ -451,6 +461,7 @@ public sealed class BattleGridViewModelTests
             isAiTurn: false,
             selectedTarget: null,
             actionTargets: new Dictionary<BattleGridTile, BattleActionTarget>(),
+            previewState: null,
             previousState: null);
 
         BattleGridViewModel attackerGridViewModel = new();
@@ -467,6 +478,7 @@ public sealed class BattleGridViewModelTests
                 columnSpan: 1,
                 hitpoints: 60,
                 maxHitpoints: 60,
+                previewHitpoints: null,
                 presence: BattleUnitState.Presence.Absent,
                 isPendingUpgrade: false,
                 highLevelRank: 0,
@@ -488,6 +500,7 @@ public sealed class BattleGridViewModelTests
                 columnSpan: 1,
                 hitpoints: 0,
                 maxHitpoints: 40,
+                previewHitpoints: null,
                 presence: BattleUnitState.Presence.Dead,
                 isPendingUpgrade: false,
                 highLevelRank: 0,
@@ -514,6 +527,7 @@ public sealed class BattleGridViewModelTests
             columnSpan: 1,
             hitpoints: 40,
             maxHitpoints: 40,
+            previewHitpoints: null,
             presence: BattleUnitState.Presence.Alive,
             isPendingUpgrade: false,
             highLevelRank: 0,
@@ -533,6 +547,7 @@ public sealed class BattleGridViewModelTests
             columnSpan: 1,
             hitpoints: 40,
             maxHitpoints: 40,
+            previewHitpoints: null,
             presence: BattleUnitState.Presence.Alive,
             isPendingUpgrade: false,
             highLevelRank: 0,
@@ -552,6 +567,7 @@ public sealed class BattleGridViewModelTests
             columnSpan: 1,
             hitpoints: 40,
             maxHitpoints: 40,
+            previewHitpoints: null,
             presence: BattleUnitState.Presence.Alive,
             isPendingUpgrade: false,
             highLevelRank: 0,
@@ -571,6 +587,7 @@ public sealed class BattleGridViewModelTests
             columnSpan: 1,
             hitpoints: 40,
             maxHitpoints: 40,
+            previewHitpoints: null,
             presence: BattleUnitState.Presence.Alive,
             isPendingUpgrade: false,
             highLevelRank: 0,
@@ -602,6 +619,7 @@ public sealed class BattleGridViewModelTests
             columnSpan: 1,
             hitpoints: 40,
             maxHitpoints: 40,
+            previewHitpoints: null,
             presence: BattleUnitState.Presence.Alive,
             isPendingUpgrade: false,
             highLevelRank: 0,
@@ -621,6 +639,7 @@ public sealed class BattleGridViewModelTests
             columnSpan: 1,
             hitpoints: 40,
             maxHitpoints: 40,
+            previewHitpoints: null,
             presence: BattleUnitState.Presence.Alive,
             isPendingUpgrade: false,
             highLevelRank: 0,
@@ -649,6 +668,7 @@ public sealed class BattleGridViewModelTests
             columnSpan: 1,
             hitpoints: 60,
             maxHitpoints: 60,
+            previewHitpoints: null,
             presence: BattleUnitState.Presence.Alive,
             isPendingUpgrade: false,
             highLevelRank: 0,
@@ -715,6 +735,7 @@ public sealed class BattleGridViewModelTests
             isAiTurn: true,
             selectedTarget: null,
             actionTargets: new Dictionary<BattleGridTile, BattleActionTarget>(),
+            previewState: null,
             previousState: null);
 
         BattleGridViewModel attackerGridViewModel = new();
@@ -731,6 +752,7 @@ public sealed class BattleGridViewModelTests
                 columnSpan: 1,
                 hitpoints: 60,
                 maxHitpoints: 60,
+                previewHitpoints: null,
                 presence: BattleUnitState.Presence.Alive,
                 isPendingUpgrade: false,
                 highLevelRank: 0,
@@ -804,6 +826,7 @@ public sealed class BattleGridViewModelTests
             isAiTurn: false,
             selectedTarget: null,
             actionTargets: new Dictionary<BattleGridTile, BattleActionTarget>(),
+            previewState: null,
             previousState: null);
 
         BattleGridViewModel attackerGridViewModel = new();
@@ -820,6 +843,7 @@ public sealed class BattleGridViewModelTests
                 columnSpan: 1,
                 hitpoints: 60,
                 maxHitpoints: 60,
+                previewHitpoints: null,
                 presence: BattleUnitState.Presence.Alive,
                 isPendingUpgrade: false,
                 highLevelRank: 0,
@@ -838,6 +862,7 @@ public sealed class BattleGridViewModelTests
                 columnSpan: 1,
                 hitpoints: 60,
                 maxHitpoints: 60,
+                previewHitpoints: null,
                 presence: BattleUnitState.Presence.Alive,
                 isPendingUpgrade: false,
                 highLevelRank: 0,
@@ -856,6 +881,7 @@ public sealed class BattleGridViewModelTests
                 columnSpan: 1,
                 hitpoints: 0,
                 maxHitpoints: 60,
+                previewHitpoints: null,
                 presence: BattleUnitState.Presence.Dead,
                 isPendingUpgrade: false,
                 highLevelRank: 0,
@@ -874,6 +900,7 @@ public sealed class BattleGridViewModelTests
                 columnSpan: 1,
                 hitpoints: 60,
                 maxHitpoints: 60,
+                previewHitpoints: null,
                 presence: BattleUnitState.Presence.Absent,
                 isPendingUpgrade: false,
                 highLevelRank: 0,
@@ -940,6 +967,7 @@ public sealed class BattleGridViewModelTests
             isAiTurn: false,
             selectedTarget: null,
             actionTargets: new Dictionary<BattleGridTile, BattleActionTarget>(),
+            previewState: null,
             previousState: null);
 
         BattleGridViewModel attackerGridViewModel = new();
@@ -956,6 +984,7 @@ public sealed class BattleGridViewModelTests
                 columnSpan: 1,
                 hitpoints: 60,
                 maxHitpoints: 60,
+                previewHitpoints: null,
                 presence: BattleUnitState.Presence.Alive,
                 isPendingUpgrade: false,
                 highLevelRank: 0,
@@ -1030,6 +1059,7 @@ public sealed class BattleGridViewModelTests
             isAiTurn: false,
             selectedTarget: null,
             actionTargets: new Dictionary<BattleGridTile, BattleActionTarget>(),
+            previewState: null,
             previousState: null);
 
         BattleGridViewModel attackerGridViewModel = new();
@@ -1046,6 +1076,7 @@ public sealed class BattleGridViewModelTests
                 columnSpan: 1,
                 hitpoints: 60,
                 maxHitpoints: 60,
+                previewHitpoints: null,
                 presence: BattleUnitState.Presence.Alive,
                 isPendingUpgrade: false,
                 highLevelRank: 2,
@@ -1064,6 +1095,7 @@ public sealed class BattleGridViewModelTests
                 columnSpan: 1,
                 hitpoints: 80,
                 maxHitpoints: 80,
+                previewHitpoints: null,
                 presence: BattleUnitState.Presence.Alive,
                 isPendingUpgrade: false,
                 highLevelRank: 1,

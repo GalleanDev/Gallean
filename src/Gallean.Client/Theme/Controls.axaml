@@ -2230,19 +2230,25 @@
     <Setter Property="Fill" Value="{StaticResource BarHitpointsFillBrush}" />
     <Setter Property="Track" Value="{StaticResource BarHitpointsTrackBrush}" />
   </Style>
+  <Style Selector="local|BarVisual.hitpoints:increase">
+    <Setter Property="PreviewFill" Value="{StaticResource BarHitpointsIncreaseFillBrush}" />
+  </Style>
+  <Style Selector="local|BarVisual.hitpoints:decrease">
+    <Setter Property="PreviewFill" Value="{StaticResource BarHitpointsDecreaseFillBrush}" />
+  </Style>
   <Style Selector="local|BarVisual.experience">
     <Setter Property="Fill" Value="{StaticResource BarExperienceFillBrush}" />
-    <Setter Property="GainFill" Value="{StaticResource BarExperienceGainFillBrush}" />
+    <Setter Property="PreviewFill" Value="{StaticResource BarExperienceGainFillBrush}" />
     <Setter Property="Track" Value="{StaticResource BarExperienceTrackBrush}" />
   </Style>
-  <Style Selector="local|BarVisual.gain">
+  <Style Selector="local|BarVisual:increase, local|BarVisual:decrease">
     <Style.Animations>
-      <Animation Duration="0:0:0.8" IterationCount="Infinite" PlaybackDirection="Alternate" Easing="SineEaseInOut">
+      <Animation Duration="0:0:0.4" IterationCount="Infinite" PlaybackDirection="Alternate" Easing="SineEaseInOut">
         <KeyFrame Cue="0%">
-          <Setter Property="GainOpacity" Value="0.35" />
+          <Setter Property="PreviewOpacity" Value="0.35" />
         </KeyFrame>
         <KeyFrame Cue="100%">
-          <Setter Property="GainOpacity" Value="1.0" />
+          <Setter Property="PreviewOpacity" Value="1.0" />
         </KeyFrame>
       </Animation>
     </Style.Animations>

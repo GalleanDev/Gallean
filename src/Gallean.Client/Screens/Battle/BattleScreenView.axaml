@@ -165,6 +165,7 @@
                             local:PortraitScope.IsFacingLeft="{Binding Facing, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static contracts:BattleSide.Defender}}"
                             Hitpoints="{Binding Hitpoints}"
                             MaxHitpoints="{Binding MaxHitpoints}"
+                            PreviewHitpoints="{Binding PreviewHitpoints}"
                             HitpointsAnimation="{Binding HitpointsAnimation}"
                             IsHitpointsVisible="{Binding Presence, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static local:BattleUnitState+Presence.Alive}}"
                             IsDead="{Binding Presence, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static local:BattleUnitState+Presence.Dead}}"
@@ -543,6 +544,7 @@
                              Text=""
                              Current="{Binding TargetUnit.Hitpoints}"
                              Maximum="{Binding TargetUnit.MaxHitpoints}"
+                             Preview="{Binding TargetUnit.PreviewHitpoints}"
                              Animation="{Binding TargetUnit.HitpointsAnimation}" />
             <local:OutlinedTextBlock Classes="target-name"><Run Text="{Binding TargetUnit.Name}" /><Run Text="  " /><Run Classes="target-level" Text="{Binding TargetUnit.LevelText}" /></local:OutlinedTextBlock>
             <local:OutlinedTextBlock Classes="target-hitpoints">

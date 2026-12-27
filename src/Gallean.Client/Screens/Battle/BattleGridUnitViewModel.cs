@@ -14,6 +14,7 @@ internal sealed partial class BattleGridUnitViewModel(
     int columnSpan,
     int hitpoints,
     int maxHitpoints,
+    int? previewHitpoints,
     BattleUnitState.Presence presence,
     bool isPendingUpgrade,
     int highLevelRank,
@@ -48,6 +49,9 @@ internal sealed partial class BattleGridUnitViewModel(
 
     [ObservableProperty]
     public partial int MaxHitpoints { get; private set; } = maxHitpoints;
+
+    [ObservableProperty]
+    public partial int? PreviewHitpoints { get; private set; } = previewHitpoints;
 
     [ObservableProperty]
     public partial BattleUnitState.Presence Presence { get; private set; } = presence;
@@ -88,6 +92,7 @@ internal sealed partial class BattleGridUnitViewModel(
         ColumnSpan = other.ColumnSpan;
         Hitpoints = other.Hitpoints;
         MaxHitpoints = other.MaxHitpoints;
+        PreviewHitpoints = other.PreviewHitpoints;
         Presence = other.Presence;
         IsPendingUpgrade = other.IsPendingUpgrade;
         HighLevelRank = other.HighLevelRank;
@@ -119,6 +124,7 @@ internal sealed partial class BattleGridUnitViewModel(
                ColumnSpan == other.ColumnSpan &&
                Hitpoints == other.Hitpoints &&
                MaxHitpoints == other.MaxHitpoints &&
+               PreviewHitpoints == other.PreviewHitpoints &&
                Presence == other.Presence &&
                IsPendingUpgrade == other.IsPendingUpgrade &&
                HighLevelRank == other.HighLevelRank &&
@@ -147,6 +153,7 @@ internal sealed partial class BattleGridUnitViewModel(
         hash.Add(ColumnSpan);
         hash.Add(Hitpoints);
         hash.Add(MaxHitpoints);
+        hash.Add(PreviewHitpoints);
         hash.Add(Presence);
         hash.Add(IsPendingUpgrade);
         hash.Add(HighLevelRank);

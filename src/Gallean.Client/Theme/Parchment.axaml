@@ -55,7 +55,7 @@
     </Style>
     <Style Selector="^ local|BarVisual.experience">
       <Setter Property="Fill" Value="{StaticResource ParchmentBarExperienceFillBrush}" />
-      <Setter Property="GainFill" Value="{StaticResource ParchmentBarExperienceGainFillBrush}" />
+      <Setter Property="PreviewFill" Value="{StaticResource ParchmentBarExperienceGainFillBrush}" />
     </Style>
     <Style Selector="^ local|BarVisual.experience.max">
       <Setter Property="Fill" Value="{StaticResource ParchmentBarMaxExperienceFillBrush}" />

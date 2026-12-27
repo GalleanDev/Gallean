@@ -69,6 +69,7 @@ public sealed class BattleRenderStateBuilderTests
             {
                 [new BattleGridTile(BattleSide.Defender, GridPosition.FrontCenter)] = new BattleActionTarget.Unit([new BattleUnitId(2)])
             },
+            previewState: null,
             previousState: null).BuildState();
 
         BattleRenderState expected = new(
@@ -174,6 +175,7 @@ public sealed class BattleRenderStateBuilderTests
             isAiTurn: false,
             selectedTarget: null,
             actionTargets: new Dictionary<BattleGridTile, BattleActionTarget>(),
+            previewState: null,
             previousState: null).BuildState();
 
         BattleRenderState expected = new(
@@ -286,6 +288,7 @@ public sealed class BattleRenderStateBuilderTests
             {
                 [new BattleGridTile(BattleSide.Attacker, GridPosition.BackCenter)] = new BattleActionTarget.Unit([ally.Id])
             },
+            previewState: null,
             previousState: null).BuildState();
 
         BattleRenderState selectedState = new BattleRenderStateBuilder(
@@ -299,6 +302,7 @@ public sealed class BattleRenderStateBuilderTests
             {
                 [new BattleGridTile(BattleSide.Attacker, GridPosition.BackCenter)] = new BattleActionTarget.Unit([ally.Id])
             },
+            previewState: null,
             previousState: null).BuildState();
 
         Assert.That(reachableState.Units, Is.EqualTo([
@@ -466,6 +470,7 @@ public sealed class BattleRenderStateBuilderTests
             isAiTurn: false,
             selectedTarget: null,
             actionTargets: new Dictionary<BattleGridTile, BattleActionTarget>(),
+            previewState: null,
             previousState: null).BuildState();
 
         BattleRenderState expected = new(
@@ -584,6 +589,7 @@ public sealed class BattleRenderStateBuilderTests
             isAiTurn: false,
             selectedTarget: null,
             actionTargets: new Dictionary<BattleGridTile, BattleActionTarget>(),
+            previewState: null,
             previousState: null).BuildState();
 
         BattleRenderState expected = new(
@@ -702,6 +708,7 @@ public sealed class BattleRenderStateBuilderTests
             isAiTurn: false,
             selectedTarget: null,
             actionTargets: new Dictionary<BattleGridTile, BattleActionTarget>(),
+            previewState: null,
             previousState: null).BuildState();
 
         BattleRenderState expected = new(
@@ -819,6 +826,7 @@ public sealed class BattleRenderStateBuilderTests
             isAiTurn: false,
             selectedTarget: null,
             actionTargets: new Dictionary<BattleGridTile, BattleActionTarget>(),
+            previewState: null,
             previousState: null).BuildState();
 
         BattleRenderState expected = new(
@@ -919,6 +927,7 @@ public sealed class BattleRenderStateBuilderTests
             isAiTurn: false,
             selectedTarget: null,
             actionTargets: new Dictionary<BattleGridTile, BattleActionTarget>(),
+            previewState: null,
             previousState: null).BuildState();
 
         Assert.That(renderState.HitTargets, Is.EqualTo([
@@ -978,6 +987,7 @@ public sealed class BattleRenderStateBuilderTests
             {
                 [new BattleGridTile(BattleSide.Defender, GridPosition.FrontCenter)] = new BattleActionTarget.Unit([new BattleUnitId(2)])
             },
+            previewState: null,
             previousState: null).BuildState();
 
         BattleRenderState expected = new(
@@ -1085,6 +1095,7 @@ public sealed class BattleRenderStateBuilderTests
             isAiTurn: false,
             selectedTarget: null,
             actionTargets: new Dictionary<BattleGridTile, BattleActionTarget>(),
+            previewState: null,
             previousState: null).BuildState();
 
         BattleRenderState expected = new(
@@ -1189,6 +1200,7 @@ public sealed class BattleRenderStateBuilderTests
             isAiTurn: false,
             selectedTarget: null,
             actionTargets: new Dictionary<BattleGridTile, BattleActionTarget>(),
+            previewState: null,
             previousState: null).BuildState();
 
         BattleRenderState expected = new(
@@ -1293,6 +1305,7 @@ public sealed class BattleRenderStateBuilderTests
             isAiTurn: false,
             selectedTarget: null,
             actionTargets: new Dictionary<BattleGridTile, BattleActionTarget>(),
+            previewState: null,
             previousState: null).BuildState();
 
         BattleRenderState expected = new(
@@ -1404,6 +1417,7 @@ public sealed class BattleRenderStateBuilderTests
                 [new BattleGridTile(BattleSide.Defender, GridPosition.FrontTop)] = new BattleActionTarget.Unit([new BattleUnitId(2), new BattleUnitId(3)]),
                 [new BattleGridTile(BattleSide.Defender, GridPosition.FrontCenter)] = new BattleActionTarget.Unit([new BattleUnitId(2), new BattleUnitId(3)])
             },
+            previewState: null,
             previousState: null).BuildState();
 
         BattleRenderState expected = new(
@@ -1527,6 +1541,7 @@ public sealed class BattleRenderStateBuilderTests
             {
                 [new BattleGridTile(BattleSide.Attacker, GridPosition.FrontBottom)] = new BattleActionTarget.Unit([new BattleUnitId(1), new BattleUnitId(3)])
             },
+            previewState: null,
             previousState: null).BuildState();
 
         BattleRenderState expected = new(
@@ -1644,6 +1659,7 @@ public sealed class BattleRenderStateBuilderTests
                 [new BattleGridTile(BattleSide.Attacker, GridPosition.FrontBottom)] = new BattleActionTarget.Unit([new BattleUnitId(3)]),
                 [new BattleGridTile(BattleSide.Attacker, GridPosition.BackBottom)] = new BattleActionTarget.Unit([new BattleUnitId(4)])
             },
+            previewState: null,
             previousState: null).BuildState();
 
         BattleRenderState expected = new(
@@ -1791,6 +1807,7 @@ public sealed class BattleRenderStateBuilderTests
                 [new BattleGridTile(BattleSide.Attacker, GridPosition.FrontTop)] = new BattleActionTarget.Summon([new BattleGridTile(BattleSide.Attacker, GridPosition.FrontTop)]),
                 [new BattleGridTile(BattleSide.Attacker, GridPosition.BackCenter)] = new BattleActionTarget.Summon([new BattleGridTile(BattleSide.Attacker, GridPosition.BackCenter)])
             },
+            previewState: null,
             previousState: null).BuildState();
 
         BattleRenderState expected = new(
@@ -1935,6 +1952,7 @@ public sealed class BattleRenderStateBuilderTests
             isAiTurn: false,
             selectedTarget: null,
             actionTargets: new Dictionary<BattleGridTile, BattleActionTarget>(),
+            previewState: null,
             previousState: null).BuildState();
 
         BattleRenderState expected = new(
@@ -2056,6 +2074,7 @@ public sealed class BattleRenderStateBuilderTests
             isAiTurn: false,
             selectedTarget: null,
             actionTargets: new Dictionary<BattleGridTile, BattleActionTarget>(),
+            previewState: null,
             previousState: null).BuildState();
 
         BattleAnimationState animation = new(
@@ -2097,6 +2116,7 @@ public sealed class BattleRenderStateBuilderTests
             isAiTurn: false,
             selectedTarget: null,
             actionTargets: new Dictionary<BattleGridTile, BattleActionTarget>(),
+            previewState: null,
             previousState: completed).BuildState();
 
         Assert.That(FormatIdleOffsets(first), Is.EqualTo([
@@ -2141,6 +2161,7 @@ public sealed class BattleRenderStateBuilderTests
             isAiTurn: false,
             selectedTarget: null,
             actionTargets: new Dictionary<BattleGridTile, BattleActionTarget>(),
+            previewState: null,
             previousState: null).BuildState();
 
         BattleRenderState expected = new(
@@ -2185,6 +2206,7 @@ public sealed class BattleRenderStateBuilderTests
             isAiTurn: false,
             selectedTarget: null,
             actionTargets: new Dictionary<BattleGridTile, BattleActionTarget>(),
+            previewState: null,
             previousState: null).BuildState();
 
         BattleRenderState expected = new(
@@ -2235,6 +2257,7 @@ public sealed class BattleRenderStateBuilderTests
             isAiTurn: false,
             selectedTarget: null,
             actionTargets: new Dictionary<BattleGridTile, BattleActionTarget>(),
+            previewState: null,
             previousState: null).BuildState();
 
         BattleRenderState expected = new(
@@ -2285,6 +2308,7 @@ public sealed class BattleRenderStateBuilderTests
             isAiTurn: false,
             selectedTarget: null,
             actionTargets: new Dictionary<BattleGridTile, BattleActionTarget>(),
+            previewState: null,
             previousState: null).BuildState();
 
         BattleRenderState expected = new(
@@ -2333,6 +2357,7 @@ public sealed class BattleRenderStateBuilderTests
             isAiTurn: false,
             selectedTarget: null,
             actionTargets: new Dictionary<BattleGridTile, BattleActionTarget>(),
+            previewState: null,
             previousState: null).BuildState();
 
         BattleRenderState expected = new(
@@ -2377,6 +2402,7 @@ public sealed class BattleRenderStateBuilderTests
             isAiTurn: false,
             selectedTarget: null,
             actionTargets: new Dictionary<BattleGridTile, BattleActionTarget>(),
+            previewState: null,
             previousState: null).BuildState();
 
         BattleRenderState expected = new(
@@ -2421,6 +2447,7 @@ public sealed class BattleRenderStateBuilderTests
             isAiTurn: false,
             selectedTarget: null,
             actionTargets: new Dictionary<BattleGridTile, BattleActionTarget>(),
+            previewState: null,
             previousState: null).BuildState();
 
         BattleRenderState expected = new(
@@ -2507,6 +2534,7 @@ public sealed class BattleRenderStateBuilderTests
                 [new BattleGridTile(BattleSide.Attacker, GridPosition.FrontBottom)] = new BattleActionTarget.Unit([new BattleUnitId(2)]),
                 [new BattleGridTile(BattleSide.Defender, GridPosition.FrontCenter)] = new BattleActionTarget.Unit([new BattleUnitId(3)])
             },
+            previewState: null,
             previousState: null).BuildState();
 
         BattleRenderState expected = new(
@@ -2648,6 +2676,7 @@ public sealed class BattleRenderStateBuilderTests
             {
                 [new BattleGridTile(BattleSide.Attacker, GridPosition.BackCenter)] = new BattleActionTarget.Summon([new BattleGridTile(BattleSide.Attacker, GridPosition.BackCenter)])
             },
+            previewState: null,
             previousState: null).BuildState();
 
         BattleRenderState expected = new(
@@ -2733,6 +2762,7 @@ public sealed class BattleRenderStateBuilderTests
             isAiTurn: false,
             selectedTarget: null,
             actionTargets: new Dictionary<BattleGridTile, BattleActionTarget>(),
+            previewState: null,
             previousState: null).BuildState();
 
         BattleRenderState expected = new(
@@ -2777,6 +2807,7 @@ public sealed class BattleRenderStateBuilderTests
             isAiTurn: false,
             selectedTarget: null,
             actionTargets: new Dictionary<BattleGridTile, BattleActionTarget>(),
+            previewState: null,
             previousState: null).BuildState();
 
         BattleRenderState expected = new(
@@ -2821,6 +2852,7 @@ public sealed class BattleRenderStateBuilderTests
             isAiTurn: false,
             selectedTarget: null,
             actionTargets: new Dictionary<BattleGridTile, BattleActionTarget>(),
+            previewState: null,
             previousState: null).BuildState();
 
         BattleRenderState expected = new(
@@ -2865,6 +2897,7 @@ public sealed class BattleRenderStateBuilderTests
             isAiTurn: false,
             selectedTarget: null,
             actionTargets: new Dictionary<BattleGridTile, BattleActionTarget>(),
+            previewState: null,
             previousState: null).BuildState();
 
         BattleRenderState expected = new(
