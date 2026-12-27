@@ -497,7 +497,14 @@ public sealed class ScenarioSelectScreenViewModelTests
 
         GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null);
         GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), modDataPaths: [], new ModInfo(new ModId("renegades"), "Renegades", "1.2", "Ethan Petty", ImmutableSortedDictionary<Language, string>.Empty, [Language.Polish]));
+        using TestAssetProvider assets = new TestAssetProviderBuilder()
+            .ResolveSprite(_ => null, long.MaxValue)
+            .ResolveAnimation(_ => null, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
+            .WithMod(new ModId("renegades"))
+            .Build();
         using GameViewModel gameViewModel = new TestGameViewModelBuilder()
+            .WithAssets(assets)
             .WithGameLoaders([gameLoader, modGameLoader])
             .WithCustomScenarioStore(new CustomScenarioStore(sb.GetPath("scenarios")))
             .Build();
@@ -713,6 +720,46 @@ public sealed class ScenarioSelectScreenViewModelTests
             Is.EqualTo(new GameConfiguration("S217SC0000", new ScenarioConfiguration([new ScenarioPlayerConfiguration(WorldRace.Elf, LordCategory.Warrior, new WorldObjectVariant(0), new UnitDefinitionId("G000UU8009"), LeaderName: "")], WorldDifficulty.Average, Leader: null), CustomScenarioId: null, ModId: null)));
 
         gameViewModel.EscapeCommand.Execute(null);
+
+        Assert.That(gameViewModel.Screens, Is.EqualTo([scenarioSelect]));
+    }
+
+    [Test]
+    public async Task StartGameMissingAssetPackTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        ZipFile.ExtractToDirectory(GameDataCommon.Path, sb.GetPath("Data"));
+        sb.CreateDirectory("Data/Mods/renegades/Scens");
+        sb.WriteTextFile("Data/Mods/renegades/Scens/Sinfo.json", """{"formatVersion":1,"rows":[{"NO_SCEN":"S201SC0000","INFO_ID":"S201IF0000","CUR_TURN":0,"MAP_SEED":20655586,"MAP_SIZE":120,"QTY_CITIES":21,"CREATOR":"Emanuel Wall","SOURCE_M":false,"DIFFGAME":1,"DIFFSCEN":3,"CAMPAIGN":"C000CC0001","MAX_UNIT":5,"MAX_LEADER":40,"MAX_CITY":5,"MAX_SPELL":5,"PLAYER_1":4,"PLAYER_2":0,"PLAYER_3":3,"PLAYER_4":2,"PLAYER_5":5,"PLAYER_6":99,"PLAYER_7":99,"PLAYER_8":99,"PLAYER_9":99,"PLAYER_10":99,"PLAYER_11":99,"PLAYER_12":99,"PLAYER_13":99,"NAME":"A Pact With The Devil ","DESC":null,"BRIEFING":"Defeat every rival.","BRIEFLONG1":null,"BRIEFLONG2":null,"BRIEFLONG3":null,"BRIEFLONG4":null,"BRIEFLONG5":null,"DEBUNKW":"You have won.","DEBUNKW2":null,"DEBUNKW3":null,"DEBUNKW4":null,"DEBUNKW5":null,"DEBUNKL":"You have been defeated.","SUGG_LVL":10,"O":false}]}""");
+        ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
+
+        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null);
+        GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), modDataPaths: [], new ModInfo(new ModId("renegades"), "Renegades", "1.2", "Ethan Petty", ImmutableSortedDictionary<Language, string>.Empty, [Language.Polish]));
+        using TestAssetProvider assets = new TestAssetProviderBuilder()
+            .ResolveSprite(_ => null, long.MaxValue)
+            .ResolveAnimation(_ => null, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
+            .Build();
+        using GameViewModel gameViewModel = new TestGameViewModelBuilder()
+            .WithAssets(assets)
+            .WithGameLoaders([gameLoader, modGameLoader])
+            .WithCustomScenarioStore(new CustomScenarioStore(sb.GetPath("scenarios")))
+            .Build();
+
+        await gameViewModel.ShowScenarioSelectCommand.ExecuteAsync(null);
+
+        ScenarioSelectScreenViewModel scenarioSelect = Assert.IsOfType<ScenarioSelectScreenViewModel>(gameViewModel.RootScreen);
+
+        scenarioSelect.SelectedScenario = scenarioSelect.Scenarios.First(scenario => scenario.Source.Mod is not null);
+        scenarioSelect.StartCommand.Execute(null);
+
+        ErrorScreenViewModel error = Assert.IsOfType<ErrorScreenViewModel>(gameViewModel.TopScreen);
+
+        Assert.That(error.Message, Is.EqualTo("The assets of the mod Renegades are not installed."));
+        Assert.That(gameViewModel.Screens, Is.EqualTo(new AbstractScreenViewModel[] { scenarioSelect, error }));
+
+        await error.ExecuteActionCommand.ExecuteAsync(null);
 
         Assert.That(gameViewModel.Screens, Is.EqualTo([scenarioSelect]));
     }

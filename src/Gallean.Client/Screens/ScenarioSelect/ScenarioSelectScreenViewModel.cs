@@ -207,6 +207,11 @@ internal sealed partial class ScenarioSelectScreenViewModel : AbstractScreenView
         ScenarioSelectSource source = SelectedScenario.Source;
         GameScenario scenario = SelectedScenario.Scenario;
 
+        if (!Game.CheckModAssets(scenario.ModId))
+        {
+            return;
+        }
+
         if (scenario.PlayableRaces.Count == 1)
         {
             Game.OpenScreen(new ScenarioConfigurationScreenViewModel(Game, source.Texts, source.Definitions, source.Stats, scenario, [scenario.PlayableRaces[0]]));

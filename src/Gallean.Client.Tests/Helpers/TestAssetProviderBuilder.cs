@@ -6,6 +6,7 @@ namespace Gallean.Client.Tests;
 internal sealed class TestAssetProviderBuilder
 {
     private readonly CleanupList cleanup = new();
+    private readonly HashSet<ModId> modIds = [];
     private Action<AssetKey>? onRequest;
     private TestAssetProvider.Source<Sprite>? sprites;
     private TestAssetProvider.Source<Animation>? animations;
@@ -33,6 +34,12 @@ internal sealed class TestAssetProviderBuilder
     public TestAssetProviderBuilder ResolveIcon(Func<AssetKey, AssetIcon?> resolver)
     {
         icons = new TestAssetProvider.Source<AssetIcon>(resolver, CacheSizeLimit: 0);
+        return this;
+    }
+
+    public TestAssetProviderBuilder WithMod(ModId modId)
+    {
+        modIds.Add(modId);
         return this;
     }
 
@@ -78,6 +85,7 @@ internal sealed class TestAssetProviderBuilder
             animations ?? throw new InvalidOperationException("An animation resolver is required."),
             sounds ?? throw new InvalidOperationException("A sound resolver is required."),
             icons,
+            modIds,
             onRequest,
             cleanup);
     }

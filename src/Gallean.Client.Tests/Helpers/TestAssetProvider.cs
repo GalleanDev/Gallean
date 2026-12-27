@@ -20,6 +20,7 @@ internal sealed partial class TestAssetProvider : IAssetProvider, IDisposable
         Source<Animation> animations,
         Source<AssetSound> sounds,
         Source<AssetIcon> icons,
+        IReadOnlySet<ModId> modIds,
         Action<AssetKey>? onRequest,
         CleanupList cleanup)
     {
@@ -27,6 +28,7 @@ internal sealed partial class TestAssetProvider : IAssetProvider, IDisposable
         this.animations = animations;
         this.sounds = sounds;
         this.icons = icons;
+        ModIds = modIds;
         this.onRequest = onRequest;
         this.cleanup = cleanup;
 
@@ -39,6 +41,8 @@ internal sealed partial class TestAssetProvider : IAssetProvider, IDisposable
 
     public List<AssetKey> RequiredAssets { get; } = [];
     public List<AssetKey> OptionalAssets { get; } = [];
+
+    public IReadOnlySet<ModId> ModIds { get; }
 
     public AssetCache<Sprite>.Lease GetRequiredSprite(AssetSpriteKey key)
     {

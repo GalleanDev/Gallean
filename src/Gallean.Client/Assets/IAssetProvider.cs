@@ -2,6 +2,8 @@ namespace Gallean.Client;
 
 internal interface IAssetProvider : IAssetMetadataProvider
 {
+    IReadOnlySet<ModId> ModIds { get; }
+
     AssetCache<Sprite>.Lease GetRequiredSprite(AssetSpriteKey key)
     {
         AssetCache<Sprite>.Lease? sprite = GetOptionalSprite(key);

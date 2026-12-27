@@ -62,7 +62,11 @@ public sealed class AssetPackSource<TPixels> : IAssetSource<TPixels>
         animations = animationLookup;
         sounds = soundLookup;
         icons = iconLookup;
+
+        ModIds = GetModIds(packs);
     }
+
+    public IReadOnlySet<ModId> ModIds { get; }
 
     public AssetSprite<TPixels>? TryGetSprite(AssetSpriteKey key)
     {
@@ -278,6 +282,48 @@ public sealed class AssetPackSource<TPixels> : IAssetSource<TPixels>
         {
             pack.Dispose();
         }
+    }
+
+    private static HashSet<ModId> GetModIds(IReadOnlyList<AssetPack> packs)
+    {
+        HashSet<ModId> modIds = [];
+
+        foreach (AssetPack pack in packs)
+        {
+            foreach (AssetManifestSprite sprite in pack.Manifest.Sprites)
+            {
+                if (AssetSpriteKey.TryParse(sprite.Id, null, out AssetSpriteKey? key) && key.ModId is { } modId)
+                {
+                    modIds.Add(modId);
+                }
+            }
+
+            foreach (AssetManifestAnimation animation in pack.Manifest.Animations)
+            {
+                if (AssetAnimationKey.TryParse(animation.Id, null, out AssetAnimationKey? key) && key.ModId is { } modId)
+                {
+                    modIds.Add(modId);
+                }
+            }
+
+            foreach (AssetManifestSound sound in pack.Manifest.Sounds)
+            {
+                if (AssetSoundKey.TryParse(sound.Id, null, out AssetSoundKey? key) && key.ModId is { } modId)
+                {
+                    modIds.Add(modId);
+                }
+            }
+
+            foreach (AssetManifestIcon icon in pack.Manifest.Icons)
+            {
+                if (AssetIconKey.TryParse(icon.Id, null, out AssetIconKey? key) && key.ModId is { } modId)
+                {
+                    modIds.Add(modId);
+                }
+            }
+        }
+
+        return modIds;
     }
 
     private bool TryGetBaseSprite(AssetKey key, out (AssetPack Pack, AssetManifestSprite Sprite) found)

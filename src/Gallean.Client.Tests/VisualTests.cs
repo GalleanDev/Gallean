@@ -882,10 +882,9 @@ public sealed class VisualTests
 
         await CaptureAsync(window, "prompt");
 
-        ModSelectPromptViewModel prompt = Assert.IsOfType<ModSelectPromptViewModel>(gameViewModel.TopScreen);
+        (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = renegadesGameLoader.LoadCampaigns(Language.English);
 
-        prompt.SelectedItem = prompt.Items[2];
-        await prompt.SelectCommand.ExecuteAsync(null);
+        gameViewModel.ShowScreen(new CampaignSelectScreenViewModel(gameViewModel, NullAssetPreloader.Instance, texts, definitions, stats, campaigns, customCampaigns: []));
 
         await CaptureAsync(window, "selected");
     }

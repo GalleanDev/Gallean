@@ -344,6 +344,11 @@ internal sealed partial class GameViewModel : ObservableObject, IDisposable
 
     public async Task ShowModCampaignSelectAsync(ModId? modId)
     {
+        if (!CheckModAssets(modId))
+        {
+            return;
+        }
+
         (IReadOnlyList<GameCampaign> Campaigns, IGameTextProvider Texts, IGameDefinitionProvider Definitions, IUnitStatsProvider Stats)? data = await TryLoadCampaignsAsync(modId);
 
         if (data is not null)
@@ -468,6 +473,24 @@ internal sealed partial class GameViewModel : ObservableObject, IDisposable
         }
 
         return null;
+    }
+
+    public bool CheckModAssets(ModId? modId)
+    {
+        GameLoader? gameLoader = TryGetGameLoader(modId);
+        ModInfo? mod = gameLoader?.Mod;
+
+        if (mod is not null && !assets.ModIds.Contains(mod.Id))
+        {
+            log.Write($"The assets of the mod '{mod.Id}' are not installed.");
+            OpenScreen(new ErrorScreenViewModel(Tr("The assets of the mod {0} are not installed.", mod.Name), Tr("Close")));
+
+            return false;
+        }
+        else
+        {
+            return true;
+        }
     }
 
     private (GameSession Session, IGameTextProvider Texts) StartScenario(GameConfiguration configuration, CustomScenarioFile? customScenario)
@@ -937,6 +960,11 @@ internal sealed partial class GameViewModel : ObservableObject, IDisposable
     private async Task LoadGameAsync(GameSaveEntry? entry)
     {
         if (entry is null)
+        {
+            return;
+        }
+
+        if (entry.Metadata.IsSuccessful && !CheckModAssets(GetModId(entry.Metadata.Value)))
         {
             return;
         }

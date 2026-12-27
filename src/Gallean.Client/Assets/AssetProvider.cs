@@ -6,7 +6,7 @@ namespace Gallean.Client;
 
 internal sealed partial class AssetProvider : IAssetProvider, IDisposable
 {
-    private readonly IAssetSource<SKImage> assetSource;
+    private readonly AssetPackSource<SKImage> assetSource;
     private readonly AssetImageDecoder imageDecoder;
     private readonly GameSettingsSource gameSettingsSource;
     private readonly AssetCache<Sprite> spriteCache;
@@ -14,7 +14,7 @@ internal sealed partial class AssetProvider : IAssetProvider, IDisposable
     private readonly AssetCache<Sound> soundCache;
 
     private AssetProvider(
-        IAssetSource<SKImage> assetSource,
+        AssetPackSource<SKImage> assetSource,
         AssetImageDecoder imageDecoder,
         GameSettingsSource gameSettingsSource,
         GCMemoryInfo memoryInfo)
@@ -42,6 +42,8 @@ internal sealed partial class AssetProvider : IAssetProvider, IDisposable
     {
         return 128L * 1024 * 1024;
     }
+
+    public IReadOnlySet<ModId> ModIds => assetSource.ModIds;
 
     public AssetSpriteMetadata? GetOptionalSpriteMetadata(AssetSpriteKey key)
     {

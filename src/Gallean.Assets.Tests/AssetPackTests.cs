@@ -1241,4 +1241,38 @@ public sealed class AssetPackTests
 
         Assert.That(pack.Manifest.Icons, Is.Empty);
     }
+
+    [Test]
+    public void ModIdsTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        AssetSpriteMetadata metadata = new(10, 12, PixelWidth: 0, PixelHeight: 0, 0, 0, Additive: false);
+
+        using (AssetPack.Writer writer = AssetPack.Writer.Create(sb.GetPath("base.galleanpack"), sparse: false, new DateTimeOffset(2026, 1, 2, 3, 4, 5, TimeSpan.Zero), "0.1.0+2d40300"))
+        {
+            writer.AddSprite("ground/human", MakeFrame(metadata, MakeImage(10, 12, [1])), []);
+            writer.AddSprite("ground/human#alliance", MakeFrame(metadata, MakeImage(10, 12, [2])), []);
+
+            writer.Complete();
+        }
+
+        using (AssetPack.Writer writer = AssetPack.Writer.Create(sb.GetPath("overlay.galleanpack"), sparse: true, new DateTimeOffset(2026, 1, 2, 3, 4, 5, TimeSpan.Zero), "0.1.0+2d40300"))
+        {
+            writer.AddAnimation(
+                "water#renegades",
+                new AssetAnimationMetadata(1, 10, 12, 0, 0, null, null),
+                [MakeFrame(metadata, MakeImage(10, 12, [3]))],
+                []);
+            writer.AddSound("briefing-voice/s108sc0000#clans@de", MakeSound([4]));
+
+            writer.Complete();
+        }
+
+        using AssetPack pack = AssetPack.Read(sb.GetPath("base.galleanpack"));
+        using AssetPack overlayPack = AssetPack.Read(sb.GetPath("overlay.galleanpack"));
+        AssetPackSource<ReadOnlyMemory<byte>> source = new([pack, overlayPack], NullDecoder.Instance);
+
+        Assert.That(source.ModIds, Is.EquivalentTo([new ModId("alliance"), new ModId("renegades"), new ModId("clans")]));
+    }
 }

@@ -311,6 +311,7 @@ public sealed class GameViewModelTests
             .ResolveSprite(_ => null, long.MaxValue)
             .ResolveAnimation(_ => null, long.MaxValue)
             .ResolveSound(_ => null, long.MaxValue)
+            .WithMod(new ModId("renegades"))
             .Build();
         using GameViewModel gameViewModel = new TestGameViewModelBuilder()
             .WithAssets(assets)
@@ -2971,5 +2972,49 @@ public sealed class GameViewModelTests
         gameViewModel.ShowDetails("City details");
 
         Assert.That(gameViewModel.LiveScreen, Is.SameAs(city));
+    }
+
+    [Test]
+    public async Task LoadGameMissingAssetPackTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        ZipFile.ExtractToDirectory(GameDataCommon.Path, sb.GetPath("Data"));
+        sb.CreateDirectory("Data/Mods/renegades");
+        ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
+
+        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null);
+        GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), modDataPaths: [], new ModInfo(new ModId("renegades"), "Renegades", "1.2", "Ethan Petty", ImmutableSortedDictionary<Language, string>.Empty, [Language.Polish]));
+        (GameSession session, _) = gameLoader.LoadScenario("S095SC0000", customScenario: null, worldState: null, Language.English);
+        (GameSession modSession, _) = modGameLoader.LoadScenario("S095SC0000", customScenario: null, worldState: null, Language.English);
+        GameSaveMetadata metadata = new("Saved game", GameSaveType.Manual, "S095SC0000", "Antagonists", 1, new DateTimeOffset(2026, 1, 2, 3, 4, 5, TimeSpan.Zero), "0.1.0+2d40300");
+        GameSaveMetadata modMetadata = new("Saved mod game", GameSaveType.Manual, "S095SC0000", "Antagonists", 1, new DateTimeOffset(2026, 1, 3, 3, 4, 5, TimeSpan.Zero), "0.1.0+2d40300", ModId: "renegades");
+        GameSaveStore saveStore = new(sb.GetPath("saves"), 10);
+
+        await saveStore.SaveAsync(new GameSaveId(1), metadata, session.World.State);
+        await saveStore.SaveAsync(new GameSaveId(2), modMetadata, modSession.World.State);
+
+        using GameViewModel gameViewModel = new TestGameViewModelBuilder()
+            .WithGameLoaders([gameLoader, modGameLoader])
+            .WithSaveStore(saveStore)
+            .Build();
+        await gameViewModel.ShowMainMenuCommand.ExecuteAsync(null);
+        await gameViewModel.LoadGameCommand.ExecuteAsync(new GameSaveEntry(new GameSaveId(1), Result<GameSaveMetadata>.FromValue(metadata)));
+
+        WorldScreenViewModel world = Assert.IsOfType<WorldScreenViewModel>(gameViewModel.RootScreen);
+        world.CompleteGameStart();
+        IReadOnlyList<AbstractScreenViewModel> screens = [.. gameViewModel.Screens];
+
+        await gameViewModel.LoadGameCommand.ExecuteAsync(new GameSaveEntry(new GameSaveId(2), Result<GameSaveMetadata>.FromValue(modMetadata)));
+
+        ErrorScreenViewModel error = Assert.IsOfType<ErrorScreenViewModel>(gameViewModel.TopScreen);
+
+        Assert.That(error.Message, Is.EqualTo("The assets of the mod Renegades are not installed."));
+
+        await error.ExecuteActionCommand.ExecuteAsync(null);
+
+        Assert.That(gameViewModel.Screens, Is.EqualTo(screens));
+        Assert.That(world.IsOpen, Is.True);
+        Assert.That(world.GameModel.ModId, Is.Null);
     }
 }
