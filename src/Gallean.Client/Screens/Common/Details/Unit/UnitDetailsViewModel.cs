@@ -179,6 +179,7 @@ internal sealed record UnitDetailsViewModel(
             definitions,
             texts,
             stats);
+
         bool isUpgradeBlocked = CheckUpgradeBlocked(unit.DefinitionId, unit.IsTypeLocked, experience, owner, stats);
 
         AttackDetails? secondaryAttackDetails;
@@ -248,14 +249,15 @@ internal sealed record UnitDetailsViewModel(
         WorldUnit baseUnit = unit with { Modifiers = GetScenarioModifiers(unit.Modifiers) };
         UnitStats baseStats = stats.GetWorldUnitStats(baseUnit);
         UnitAttacks attacks = stats.GetWorldUnitAttacks(unit);
+        UnitExperience experience = stats.GetWorldUnitExperience(unit);
+
         AttackDetails attackDetails = new(
             attacks.Attack,
             stats.GetWorldAttackStats(baseUnit, attacks.Attack),
             stats.GetWorldAttackStats(unit, attacks.Attack),
             stats.GetWorldAttackReachPreviews(unit, attacks.Attack));
+
         IReadOnlyList<UnitModifierViewModel> modifiers = UnitModifierViewModel.CreateAll(unit, definitions, texts);
-        UnitExperience experience = stats.GetWorldUnitExperience(unit);
-        bool isUpgradeBlocked = CheckUpgradeBlocked(unit.DefinitionId, unit.IsTypeLocked, experience, owner, stats);
         IReadOnlyList<UnitStatusViewModel> statuses = UnitStatusViewModel.CreateAll([], modifiers);
         UnitPermanentModifierListViewModel permanentModifiers = UnitPermanentModifierBuilder.Build(
             stats.GetWorldUnitAbilities(baseUnit),
@@ -265,6 +267,8 @@ internal sealed record UnitDetailsViewModel(
             definitions,
             texts,
             stats);
+
+        bool isUpgradeBlocked = CheckUpgradeBlocked(unit.DefinitionId, unit.IsTypeLocked, experience, owner, stats);
 
         AttackDetails? secondaryAttackDetails;
         if (attacks.SecondaryAttack is not null)
