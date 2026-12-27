@@ -32,21 +32,30 @@ internal sealed class GameLoader(
         IReadOnlyList<string> modDirectories,
         ILog log)
     {
-        List<string> modDataPaths = [];
-
-        for (int index = 0; index < modDirectories.Count && modDataPaths.Count == 0; index++)
-        {
-            modDataPaths = SelectModDataPaths(modDirectories[index], gameDataPath, log);
-        }
-
         List<GameLoader> gameLoaders = [new(random, gameDataPath, modDataPaths: [], mod: null)];
+        HashSet<ModId> modIds = [];
 
-        foreach (ModInfo mod in ScenarioLibrary.LoadMods(gameDataPath, modDataPaths))
+        foreach (string modDirectory in modDirectories)
         {
-            gameLoaders.Add(new GameLoader(random, gameDataPath, modDataPaths, mod));
+            List<string> modDataPaths = SelectModDataPaths(modDirectory, gameDataPath, log);
+
+            foreach (ModInfo mod in ScenarioLibrary.LoadMods(gameDataPath, modDataPaths))
+            {
+                if (modIds.Add(mod.Id))
+                {
+                    gameLoaders.Add(new GameLoader(random, gameDataPath, modDataPaths, mod));
+                }
+            }
         }
+
+        gameLoaders.Sort(CompareGameLoaders);
 
         return gameLoaders;
+    }
+
+    private static int CompareGameLoaders(GameLoader left, GameLoader right)
+    {
+        return string.CompareOrdinal(left.Mod?.Id.Value, right.Mod?.Id.Value);
     }
 
     private static List<string> SelectModDataPaths(string directory, string gameDataPath, ILog log)

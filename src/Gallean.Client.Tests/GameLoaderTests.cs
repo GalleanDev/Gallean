@@ -300,7 +300,30 @@ public sealed class GameLoaderTests
 
         IReadOnlyList<GameLoader> gameLoaders = GameLoader.Load(new RandomProvider(0), sb.GetPath("Game/Data.galleandata"), [sb.GetPath("Game"), sb.GetPath("Mods"), sb.GetPath("Other")], NullLog.Instance);
 
-        Assert.That(FormatMods(gameLoaders), Is.EqualTo(["Original game", "renegades | Renegades | 1.2"]));
+        Assert.That(FormatMods(gameLoaders), Is.EqualTo(["Original game", "alliance | Alliance | 0.9", "renegades | Renegades | 1.2"]));
+    }
+
+    [Test]
+    public void LoadSameModDirectoriesTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        sb.CreateDirectory("Mods");
+        sb.CreateDirectory("Other");
+        sb.CreateDirectory("First/Mods/renegades");
+        sb.CreateDirectory("Second/Mods/renegades/Scens");
+        sb.WriteTextFile("First/Mods/renegades/Mod.json", """{"Name":"Renegades","Version":"1.1","Languages":["pl"]}""");
+        sb.WriteTextFile("Second/Mods/renegades/Mod.json", """{"Name":"Renegades","Version":"1.2","Languages":["pl"]}""");
+        sb.WriteTextFile("Second/Mods/renegades/Scens/Sinfo.json", """{"formatVersion":1,"rows":[]}""");
+        ZipFile.CreateFromDirectory(sb.GetPath("First"), sb.GetPath("Mods/Renegades.galleandata"));
+        ZipFile.CreateFromDirectory(sb.GetPath("Second"), sb.GetPath("Other/Renegades.galleandata"));
+
+        IReadOnlyList<GameLoader> gameLoaders = GameLoader.Load(new RandomProvider(0), GameDataCommon.Path, [sb.GetPath("Mods"), sb.GetPath("Other")], NullLog.Instance);
+
+        (IReadOnlyList<GameCampaign> modCampaigns, _, _, _) = gameLoaders[1].LoadCampaigns(Language.English);
+
+        Assert.That(FormatMods(gameLoaders), Is.EqualTo(["Original game", "renegades | Renegades | 1.1"]));
+        Assert.That(FindScenario(modCampaigns, GameLoader.TutorialScenarioId).Name, Is.EqualTo("Tutorial"));
     }
 
     [Test]
