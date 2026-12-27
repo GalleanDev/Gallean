@@ -10,7 +10,7 @@
   <a href="https://github.com/GalleanDev/Gallean/releases/latest">Download</a>
 </p>
 
-Gallean is a full remake of Disciples II: Rise of the Elves and Gallean's Return, with every campaign and scenario, the original rules, hotseat multiplayer, and visuals rebuilt for 4K with dynamic lighting. It is localized into eight languages, which you can switch in the middle of a game.
+Gallean is a full remake of Disciples II: Rise of the Elves and Gallean's Return, with every campaign and scenario, the original rules, hotseat multiplayer, and visuals rebuilt for 4K with dynamic lighting. Campaign dialogues are fully voiced, and the Dzieje Nevendaar and MNS mods are supported. It is localized into eight languages, which you can switch in the middle of a game.
 
 <p align="center">
   <a href="https://gallean.org/media/brand/gallean-path-plan.webp"><img src="https://gallean.org/media/brand/gallean-path-plan-1920px.webp" alt="Overworld" width="49%" /></a>
@@ -34,6 +34,15 @@ Gallean is fully localized into eight languages, which you can switch in the mid
 | 🇵🇱 | Polish | ✅ Supported |
 | 🇷🇺 | Russian | ✅ Supported |
 | 🇪🇸 | Spanish | ✅ Supported |
+
+Campaign dialogues are fully voiced.
+
+## Mods
+
+Gallean runs the Dzieje Nevendaar and MNS mods, with their new units, items, rules and campaigns. You can pick a mod when you start a new game.
+
+> [!NOTE]
+> Contact me if you would like to have your mod included in Gallean.
 
 ## System requirements
 
