@@ -193,16 +193,16 @@ public sealed class GameViewModelTests
         Assert.That(world.GameModel.Texts.GetGlobalText(new GlobalTextId("x000tg0000")).Text, Is.EqualTo("Empire"));
         Assert.That(world.Status.TurnText, Is.EqualTo("Turn 2"));
 
-        gameViewModel.UpdateSettings(GameSettings.Create(100, 100, false, 100, 5, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, Language.Russian, null, BattlePosition.Left, true, true, false));
+        gameViewModel.UpdateSettings(GameSettings.Create(100, 100, false, 100, 5, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, Language.Russian, null, BattlePosition.Left, true, true, false, true));
 
-        Assert.That(settingsSource.Current, Is.EqualTo(GameSettings.Create(100, 100, false, 100, 5, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, Language.Russian, null, BattlePosition.Left, true, true, false)));
+        Assert.That(settingsSource.Current, Is.EqualTo(GameSettings.Create(100, 100, false, 100, 5, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, Language.Russian, null, BattlePosition.Left, true, true, false, true)));
         Assert.That(gameViewModel.Language, Is.EqualTo(Language.Russian));
         Assert.That(world.GameModel.ScenarioName, Is.EqualTo("Противостояние"));
         Assert.That(world.GameModel.Texts.GetGlobalText(new GlobalTextId("x000tg0000")).Text, Is.EqualTo("Империя"));
         Assert.That(world.GameModel.Texts.GetScenarioText(new ScenarioTextId("S095FT0003:NAME_TXT:0")), Is.EqualTo("Крепость Хазан"));
         Assert.That(world.Status.TurnText, Is.EqualTo("Ход 2"));
 
-        gameViewModel.UpdateSettings(GameSettings.Create(100, 100, false, 100, 5, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, Language.English, null, BattlePosition.Left, true, true, false));
+        gameViewModel.UpdateSettings(GameSettings.Create(100, 100, false, 100, 5, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, Language.English, null, BattlePosition.Left, true, true, false, true));
 
         Assert.That(gameViewModel.Language, Is.EqualTo(Language.English));
         Assert.That(world.GameModel.ScenarioName, Is.EqualTo("Antagonists"));
@@ -1474,6 +1474,54 @@ public sealed class GameViewModelTests
     }
 
     [Test]
+    public async Task ScenarioPopupVoiceOverOffTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(1, 1);
+
+        WorldPlayer human = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
+        WorldPlayer ai = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Heretic, map) with { IsAi = true };
+
+        ScenarioEventDefinition scenarioEvent = new(
+            new ScenarioEventId("Event1"),
+            [WorldRace.Human],
+            [WorldRace.Human],
+            [new ScenarioEventFrequencyCondition(1)],
+            [
+                new ScenarioEventPopupEffect(
+                    new ScenarioTextId("Bethrezen is dead!"),
+                    ScenarioEventPopupAudience.AllPlayers,
+                    null,
+                    IsPortraitLeft: true,
+                    IsPortraitTriggerer: false),
+                new ScenarioEventWinEffect(WinnerId: null)
+            ],
+            Enabled: true,
+            OccurOnce: true,
+            Chance: 100,
+            Order: 0);
+
+        (GameSession session, _) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(TestHelpers.SimpleLord(human.LordId, human.Race, LordCategory.Warrior))
+            .WithPlayer(human)
+            .WithDefinition(TestHelpers.SimpleLord(ai.LordId, ai.Race, LordCategory.Warrior))
+            .WithPlayer(ai)
+            .WithScenarioEvent(scenarioEvent)
+            .BuildSession();
+
+        GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
+        GameViewModel gameViewModel = new TestGameViewModelBuilder().WithSettings(GameSettings.Default with { VoiceOver = false }).Build();
+        WorldScreenViewModel world = new(gameModel, gameViewModel, new RandomProvider(0));
+        gameViewModel.ShowScreen(world);
+        world.CompleteGameStart();
+
+        await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
+
+        ScenarioEventPopupViewModel popup = Assert.IsOfType<ScenarioEventPopupViewModel>(gameViewModel.TopScreen);
+        Assert.That(popup.Voice, Is.Null);
+    }
+
+    [Test]
     public async Task AiTurnAfterDefeatTest()
     {
         WorldMap map = TestHelpers.SimpleMap(5, 5);
@@ -2017,7 +2065,7 @@ public sealed class GameViewModelTests
 
         using GameViewModel gameViewModel = new TestGameViewModelBuilder()
             .WithSaveStore(saveStore)
-            .WithSettings(GameSettings.Create(100, 100, false, 100, 3, 2, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, Language.English, null, BattlePosition.Left, true, true, false))
+            .WithSettings(GameSettings.Create(100, 100, false, 100, 3, 2, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, Language.English, null, BattlePosition.Left, true, true, false, true))
             .Build();
         WorldScreenViewModel world = new(gameModel, gameViewModel, new RandomProvider(0));
         gameViewModel.ShowScreen(world);
@@ -2087,7 +2135,7 @@ public sealed class GameViewModelTests
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         using GameViewModel gameViewModel = new TestGameViewModelBuilder()
             .WithSaveStore(new GameSaveStore(sb.GetPath("saves"), 10))
-            .WithSettings(GameSettings.Create(100, 100, false, 100, 0, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, Language.English, null, BattlePosition.Left, true, true, false))
+            .WithSettings(GameSettings.Create(100, 100, false, 100, 0, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, Language.English, null, BattlePosition.Left, true, true, false, true))
             .Build();
         WorldScreenViewModel world = new(gameModel, gameViewModel, new RandomProvider(0));
         gameViewModel.ShowScreen(world);

@@ -930,12 +930,12 @@ public sealed class VisualTests
 
         (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
 
-        gameViewModel.UpdateSettings(GameSettings.Create(100, 100, false, 100, 5, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, Language.Russian, null, BattlePosition.Left, true, true, false));
+        gameViewModel.UpdateSettings(GameSettings.Create(100, 100, false, 100, 5, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, Language.Russian, null, BattlePosition.Left, true, true, false, true));
         gameViewModel.ShowScreen(new ScenarioSelectScreenViewModel(gameViewModel, NullAssetPreloader.Instance, [new ScenarioSelectSource(Mod: null, texts, definitions, stats, campaigns, CustomScenarios: [])]));
 
         await CaptureAsync(window);
 
-        gameViewModel.UpdateSettings(GameSettings.Create(100, 100, false, 100, 5, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, Language.English, null, BattlePosition.Left, true, true, false));
+        gameViewModel.UpdateSettings(GameSettings.Create(100, 100, false, 100, 5, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, Language.English, null, BattlePosition.Left, true, true, false, true));
     }
 
     [AvaloniaTest]
@@ -1517,7 +1517,8 @@ public sealed class VisualTests
             MakeScenarioPopupMessage(gameModel, "Your scouts serve a new master now. The living will kneel before the risen.", undead, isPortraitLeft: false),
             MakeScenarioPopupMessage(gameModel, "Then we will give them a proper burial. Rally the garrison!", human, isPortraitLeft: true)
         ],
-        modId: null);
+        modId: null,
+        voiceOver: true);
 
         gameViewModel.OpenScreen(popup);
         popup.CloseCommand.Execute(null);
@@ -1573,7 +1574,8 @@ public sealed class VisualTests
                 IsPortraitLeft: true,
                 Voice: new AssetSoundKey.ScenarioEventVoice(new ScenarioId("test-scenario"), new ScenarioTextId("Then the trees will burn with you, as ")) { ModId = null })
         ],
-        modId: null);
+        modId: null,
+        voiceOver: true);
 
         gameViewModel.OpenScreen(popup);
         popup.CloseCommand.Execute(null);
@@ -1605,7 +1607,8 @@ public sealed class VisualTests
         [
             new ScenarioEventPopupMessage([new ScenarioTextSpan("THE SIEGE OF TEMPERANCE", ScenarioTextSpanType.Text)], Emote: null, "", null, true, new AssetSoundKey.ScenarioEventVoice(new ScenarioId("test-scenario"), new ScenarioTextId("THE SIEGE OF TEMPERANCE")) { ModId = null })
         ],
-        modId: null);
+        modId: null,
+        voiceOver: true);
 
         gameViewModel.OpenScreen(popup);
 
@@ -4227,7 +4230,7 @@ public sealed class VisualTests
 
         await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
 
-        gameViewModel.UpdateSettings(GameSettings.Create(100, 100, false, 100, 5, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, Language.German, null, BattlePosition.Left, true, true, false));
+        gameViewModel.UpdateSettings(GameSettings.Create(100, 100, false, 100, 5, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, Language.German, null, BattlePosition.Left, true, true, false, true));
         gameViewModel.OpenScreen(ManagementScreenViewModel.CreateForStack(gameModel, gameViewModel, hero.Id));
 
         await SkipFramesAsync(5);
@@ -4237,7 +4240,7 @@ public sealed class VisualTests
 
         await CaptureAsync(window);
 
-        gameViewModel.UpdateSettings(GameSettings.Create(100, 100, false, 100, 5, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, Language.English, null, BattlePosition.Left, true, true, false));
+        gameViewModel.UpdateSettings(GameSettings.Create(100, 100, false, 100, 5, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, Language.English, null, BattlePosition.Left, true, true, false, true));
     }
 
     [AvaloniaTest]
@@ -6811,7 +6814,7 @@ public sealed class VisualTests
 
         (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
 
-        gameViewModel.UpdateSettings(GameSettings.Create(100, 100, false, 50, 5, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, Language.English, null, BattlePosition.Left, true, true, false));
+        gameViewModel.UpdateSettings(GameSettings.Create(100, 100, false, 50, 5, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, Language.English, null, BattlePosition.Left, true, true, false, true));
         gameViewModel.ShowScreen(new BattleScreenViewModel(gameModel, battle, gameViewModel, assets, NullAssetPreloader.Instance, MusicQueue.Create([new AssetSoundKey.BattleMusic(Variant: 0) { ModId = null }], isLooping: true), new RandomProvider(0)));
 
         await WaitForBattleAsync(window);

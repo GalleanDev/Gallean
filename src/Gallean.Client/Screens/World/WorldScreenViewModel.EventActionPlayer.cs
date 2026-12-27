@@ -121,7 +121,7 @@ internal sealed partial class WorldScreenViewModel
             {
                 WorldEventAction.Loading => new LoadingScreenViewModel(Tr("Loading world…"), TimeSpan.Zero, TimeSpan.Zero),
                 WorldEventAction.HotseatTurn hotseatTurn => new HotseatTurnScreenViewModel(parent.GameModel, hotseatTurn.PlayerId, hotseatTurn.LordName, hotseatTurn.RaceName, hotseatTurn.PortraitKey),
-                WorldEventAction.ScenarioPopup popup => new ScenarioEventPopupViewModel(popup.Messages, parent.GameModel.ModId),
+                WorldEventAction.ScenarioPopup popup => new ScenarioEventPopupViewModel(popup.Messages, parent.GameModel.ModId, parent.Game.Settings.VoiceOver),
                 WorldEventAction.ObjectiveChange change => new ObjectiveChangeScreenViewModel(change.Objective, parent.GameModel.ModId),
                 WorldEventAction.RuinLoot loot => LootScreenViewModel.CreateForRuin(parent.GameModel, loot.Resources, loot.Item),
                 WorldEventAction.ItemsReceive items => LootScreenViewModel.CreateForItems(parent.GameModel, items.Items),

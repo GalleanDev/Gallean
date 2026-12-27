@@ -1,3 +1,4 @@
+using Gallean.Configuration;
 using Gallean.Tests.Common;
 using SkiaSharp;
 
@@ -141,6 +142,30 @@ public sealed class BriefingScreenViewModelTests
         GameViewModel gameViewModel = new TestGameViewModelBuilder()
             .WithAssets(assets)
             .WithAudioPlayer(audioPlayer)
+            .Build();
+
+        await gameViewModel.StartGameCommand.ExecuteAsync(new GameConfiguration("S108SC0000", Configuration: null, CustomScenarioId: null, ModId: null));
+
+        BriefingScreenViewModel briefing = Assert.IsOfType<BriefingScreenViewModel>(gameViewModel.TopScreen);
+
+        Assert.That(briefing.HasVoice, Is.True);
+        Assert.That(audioPlayer.Actions, Is.EqualTo(["Voice:briefing-voice/s108sc0000"]));
+    }
+
+    [Test]
+    public async Task VoiceOverOffTest()
+    {
+        TestAssetProviderBuilder assetsBuilder = new();
+        using TestAssetProvider assets = assetsBuilder
+            .ResolveSprite(_ => null, long.MaxValue)
+            .ResolveAnimation(_ => null, long.MaxValue)
+            .ResolveSound(key => key.CanonicalId == "briefing-voice/s108sc0000" ? assetsBuilder.CreateSound(1, 2, 3) : null, long.MaxValue)
+            .Build();
+        TestAudioPlayer audioPlayer = new();
+        GameViewModel gameViewModel = new TestGameViewModelBuilder()
+            .WithAssets(assets)
+            .WithAudioPlayer(audioPlayer)
+            .WithSettings(GameSettings.Default with { VoiceOver = false })
             .Build();
 
         await gameViewModel.StartGameCommand.ExecuteAsync(new GameConfiguration("S108SC0000", Configuration: null, CustomScenarioId: null, ModId: null));

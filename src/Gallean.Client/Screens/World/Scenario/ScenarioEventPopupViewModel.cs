@@ -7,12 +7,14 @@ internal sealed class ScenarioEventPopupViewModel : AbstractLiveBackgroundScreen
 {
     private readonly ImmutableArray<ScenarioEventPopupMessage> messages;
     private readonly ModId? modId;
+    private readonly bool voiceOver;
     private AssetSoundKey? voice;
 
-    public ScenarioEventPopupViewModel(ImmutableArray<ScenarioEventPopupMessage> messages, ModId? modId)
+    public ScenarioEventPopupViewModel(ImmutableArray<ScenarioEventPopupMessage> messages, ModId? modId, bool voiceOver)
     {
         this.messages = messages;
         this.modId = modId;
+        this.voiceOver = voiceOver;
 
         Reveal(messages[0]);
     }
@@ -23,7 +25,7 @@ internal sealed class ScenarioEventPopupViewModel : AbstractLiveBackgroundScreen
 
     public override TimeSpan RevealDuration => TimeSpan.FromMilliseconds(250);
     public override AssetSoundKey OpenSound => new AssetSoundKey.InterfaceOpen { ModId = modId };
-    public override AssetSoundKey? Voice => voice;
+    public override AssetSoundKey? Voice => voiceOver ? voice : null;
     public override bool CanContinue => true;
 
     protected override bool TryClose()
