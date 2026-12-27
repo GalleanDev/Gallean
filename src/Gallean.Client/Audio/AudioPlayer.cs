@@ -21,6 +21,7 @@ internal sealed class AudioPlayer : IAudioPlayer
     private readonly MixingSampleProvider voices = new(CreateMixerFormat());
     private readonly CubicVolumeSampleProvider soundsVolume;
     private readonly CubicVolumeSampleProvider musicVolume;
+    private readonly CubicVolumeSampleProvider voicesVolume;
     private readonly AudioOutput output;
 
     public AudioPlayer(IAssetProvider assets, AudioOutput output, ILog log, float initialSoundVolume, float initialMusicVolume)
@@ -31,18 +32,23 @@ internal sealed class AudioPlayer : IAudioPlayer
 
         ambientPool = new SoundDecoder.Pool(assets, 64);
         soundsVolume = new CubicVolumeSampleProvider(sounds, initialSoundVolume);
+        musicVolume = new CubicVolumeSampleProvider(new VolumeSampleProvider(music) { Volume = MusicMixLevel }, initialMusicVolume);
+        voicesVolume = new CubicVolumeSampleProvider(voices, initialSoundVolume);
 
-        VoiceOverSampleProvider voiceOver = new(music, voices, VoiceOverMusicMixLevel, VoiceOverFadeDownDuration, VoiceOverFadeUpDuration);
-        musicVolume = new CubicVolumeSampleProvider(new VolumeSampleProvider(voiceOver) { Volume = MusicMixLevel }, initialMusicVolume);
+        VoiceOverSampleProvider voiceOver = new(musicVolume, voicesVolume, VoiceOverMusicMixLevel, VoiceOverFadeDownDuration, VoiceOverFadeUpDuration);
 
         output.AddInput(soundsVolume);
-        output.AddInput(musicVolume);
+        output.AddInput(voiceOver);
     }
 
     public float SoundVolume
     {
         get => soundsVolume.Volume;
-        set => soundsVolume.Volume = value;
+        set
+        {
+            soundsVolume.Volume = value;
+            voicesVolume.Volume = value;
+        }
     }
 
     public float MusicVolume
