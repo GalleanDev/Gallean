@@ -4,8 +4,9 @@ internal partial class BattleEngine
 {
     BattleState IBattleEventVisitor<BattleState, BattleState>.Visit(BattleUnitAttackEvent ev, BattleState state)
     {
-        UnitAttacks attacks = Context.UnitStats.GetBattleUnitAttacks(state, ev.AttackerId);
         UnitStats stats = Context.UnitStats.GetBattleUnitStats(state, ev.AttackerId);
+        UnitAttackDefinition attack = Context.Definitions.GetAttack(ev.AttackIds[0]);
+        IBattleAttackResolver resolver = BattleAttackResolverFactory.Create(attack.Type);
 
         bool hasSecondAttack = stats.AttacksTwice && state.CurrentUnitTurn.Type switch
         {
@@ -16,7 +17,7 @@ internal partial class BattleEngine
             BattleUnitTurnType.Doppelganger => false
         };
 
-        if (hasSecondAttack && ev.AttackIds[0] == attacks.Attack.Id)
+        if (hasSecondAttack && resolver.EndsTurn)
         {
             state = state with
             {

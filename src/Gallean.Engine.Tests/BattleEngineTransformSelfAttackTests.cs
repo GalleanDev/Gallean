@@ -982,4 +982,265 @@ public sealed class BattleEngineTransformSelfAttackTests
                 CurrentUnitTurn = new BattleUnitTurn(attacker.Id, BattleUnitTurnType.Normal)
             }));
     }
+
+    [Test]
+    public void AttacksTwiceTest()
+    {
+        UnitAttackDefinition humanStrike = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("human-strike"), initiative: 50, damage: 7, accuracy: 100, reach: UnitAttackReach.Any);
+        UnitAttackDefinition wolfStrike = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("wolf-strike"), initiative: 50, damage: 9, accuracy: 100, reach: UnitAttackReach.Any);
+        UnitDefinition humanDefinition = TestHelpers.SimpleUnitDefinition("human", maxHitpoints: 100, initiative: 50, damage: 0) with
+        {
+            Attack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("human-transform"), initiative: 50, damage: 0, accuracy: 100, reach: UnitAttackReach.Any) with
+            {
+                Type = UnitAttackType.TransformSelf,
+                Source = UnitAttackSource.Mind,
+                IsInfinite = true,
+                TransformUnitIds = [new UnitDefinitionId("wolf")],
+                AlternativeAttackId = humanStrike.Id
+            },
+            AttacksTwice = true
+        };
+        UnitDefinition wolfDefinition = TestHelpers.SimpleUnitDefinition("wolf", maxHitpoints: 100, initiative: 50, damage: 0) with
+        {
+            Attack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("wolf-transform"), initiative: 50, damage: 0, accuracy: 100, reach: UnitAttackReach.Any) with
+            {
+                Type = UnitAttackType.TransformSelf,
+                Source = UnitAttackSource.Mind,
+                IsInfinite = true,
+                TransformUnitIds = [humanDefinition.Id],
+                AlternativeAttackId = wolfStrike.Id
+            },
+            AttacksTwice = true
+        };
+        UnitDefinition defenderDefinition = TestHelpers.SimpleUnitDefinition("defender", maxHitpoints: 100, initiative: 40, damage: 5);
+
+        BattleUnit attacker = TestHelpers.SimpleBattleUnit(new BattleUnitId(0), null, humanDefinition.Id, BattleSide.Attacker, hitpoints: 100);
+        BattleUnit defender = TestHelpers.SimpleBattleUnit(new BattleUnitId(1), null, defenderDefinition.Id, BattleSide.Defender, hitpoints: 100);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithDefinition(humanDefinition)
+            .WithDefinition(wolfDefinition)
+            .WithDefinition(defenderDefinition)
+            .WithDefinition(humanStrike)
+            .WithDefinition(wolfStrike)
+            .WithAttacker(attacker, GridPosition.FrontBottom)
+            .WithDefender(defender, GridPosition.FrontBottom)
+            .Build();
+
+        engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(defender.Id)),
+        [
+            new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(defender.Id), [humanStrike.Id]),
+            new BattleUnitAttackedEvent(attacker.Id, defender.Id, humanStrike.Id),
+            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, humanStrike.Id, 7, 0),
+            new BattleUnitTurnEndingEvent(attacker.Id),
+            new BattleUnitTurnEndedEvent(attacker.Id),
+            new BattleUnitTurnStartedEvent(new BattleUnitTurn(attacker.Id, BattleUnitTurnType.SecondAttack))
+        ]);
+
+        engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(defender.Id)),
+        [
+            new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(defender.Id), [humanStrike.Id]),
+            new BattleUnitAttackedEvent(attacker.Id, defender.Id, humanStrike.Id),
+            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, humanStrike.Id, 7, 0),
+            new BattleUnitTurnEndingEvent(attacker.Id),
+            new BattleUnitTurnEndedEvent(attacker.Id),
+            new BattleUnitTurnStartedEvent(new BattleUnitTurn(defender.Id, BattleUnitTurnType.Normal))
+        ]);
+
+        Assert.That(engine.State, Is.EqualTo(new BattleState(
+            AttackerGrid: new UnitGrid<BattleUnit>.Builder()
+                .Place(attacker, GridPosition.FrontBottom, false)
+                .Build(),
+            DefenderGrid: new UnitGrid<BattleUnit>.Builder()
+                .Place(defender with { Hitpoints = 86 }, GridPosition.FrontBottom, false)
+                .Build(),
+            CurrentUnitTurn: new BattleUnitTurn(defender.Id, BattleUnitTurnType.Normal),
+            TurnQueue: [],
+            WaitingQueue: [],
+            Items: [],
+            CurrentRound: BattleRound.Normal(1),
+            Outcome: null,
+            Modifiers: BattleModifiers.None,
+            Info: TestHelpers.SimpleBattleInfo())));
+    }
+
+    [Test]
+    public void AttacksTwiceMultipleTest()
+    {
+        UnitAttackDefinition humanStrike = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("human-strike"), initiative: 50, damage: 7, accuracy: 100, reach: UnitAttackReach.Any);
+        UnitAttackDefinition wolfStrike = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("wolf-strike"), initiative: 50, damage: 9, accuracy: 100, reach: UnitAttackReach.Any);
+        UnitDefinition humanDefinition = TestHelpers.SimpleUnitDefinition("human", maxHitpoints: 100, initiative: 50, damage: 0) with
+        {
+            Attack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("human-transform"), initiative: 50, damage: 0, accuracy: 100, reach: UnitAttackReach.Any) with
+            {
+                Type = UnitAttackType.TransformSelf,
+                Source = UnitAttackSource.Mind,
+                IsInfinite = true,
+                TransformUnitIds = [new UnitDefinitionId("wolf")],
+                AlternativeAttackId = humanStrike.Id
+            },
+            AttacksTwice = true
+        };
+        UnitDefinition wolfDefinition = TestHelpers.SimpleUnitDefinition("wolf", maxHitpoints: 100, initiative: 50, damage: 0) with
+        {
+            Attack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("wolf-transform"), initiative: 50, damage: 0, accuracy: 100, reach: UnitAttackReach.Any) with
+            {
+                Type = UnitAttackType.TransformSelf,
+                Source = UnitAttackSource.Mind,
+                IsInfinite = true,
+                TransformUnitIds = [humanDefinition.Id],
+                AlternativeAttackId = wolfStrike.Id
+            },
+            AttacksTwice = true
+        };
+        UnitDefinition defenderDefinition = TestHelpers.SimpleUnitDefinition("defender", maxHitpoints: 100, initiative: 40, damage: 5);
+
+        BattleUnit attacker = TestHelpers.SimpleBattleUnit(new BattleUnitId(0), null, humanDefinition.Id, BattleSide.Attacker, hitpoints: 100);
+        BattleUnit defender = TestHelpers.SimpleBattleUnit(new BattleUnitId(1), null, defenderDefinition.Id, BattleSide.Defender, hitpoints: 100);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithDefinition(humanDefinition)
+            .WithDefinition(wolfDefinition)
+            .WithDefinition(defenderDefinition)
+            .WithDefinition(humanStrike)
+            .WithDefinition(wolfStrike)
+            .WithAttacker(attacker, GridPosition.FrontBottom)
+            .WithDefender(defender, GridPosition.FrontBottom)
+            .Build();
+
+        engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(attacker.Id)),
+        [
+            new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(attacker.Id), [humanDefinition.Attack.Id]),
+            new BattleUnitTransformAppliedEvent(attacker.Id, attacker.Id, BattleTransformType.TransformSelf, wolfDefinition.Id, 1, 100, 100, null)
+        ]);
+
+        engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(attacker.Id)),
+        [
+            new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(attacker.Id), [wolfDefinition.Attack.Id]),
+            new BattleUnitTransformAppliedEvent(attacker.Id, attacker.Id, BattleTransformType.TransformSelf, humanDefinition.Id, 1, 100, 100, null)
+        ]);
+
+        engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(defender.Id)),
+        [
+            new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(defender.Id), [humanStrike.Id]),
+            new BattleUnitAttackedEvent(attacker.Id, defender.Id, humanStrike.Id),
+            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, humanStrike.Id, 7, 0),
+            new BattleUnitTurnEndingEvent(attacker.Id),
+            new BattleUnitTurnEndedEvent(attacker.Id),
+            new BattleUnitTurnStartedEvent(new BattleUnitTurn(attacker.Id, BattleUnitTurnType.SecondAttack))
+        ]);
+
+        engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(defender.Id)),
+        [
+            new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(defender.Id), [humanStrike.Id]),
+            new BattleUnitAttackedEvent(attacker.Id, defender.Id, humanStrike.Id),
+            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, humanStrike.Id, 7, 0),
+            new BattleUnitTurnEndingEvent(attacker.Id),
+            new BattleUnitTurnEndedEvent(attacker.Id),
+            new BattleUnitTurnStartedEvent(new BattleUnitTurn(defender.Id, BattleUnitTurnType.Normal))
+        ]);
+
+        BattleUnit transformed = attacker with
+        {
+            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.TransformSelf, humanDefinition.Id, 1, null)]
+        };
+
+        Assert.That(engine.State, Is.EqualTo(new BattleState(
+            AttackerGrid: new UnitGrid<BattleUnit>.Builder()
+                .Place(transformed, GridPosition.FrontBottom, false)
+                .Build(),
+            DefenderGrid: new UnitGrid<BattleUnit>.Builder()
+                .Place(defender with { Hitpoints = 86 }, GridPosition.FrontBottom, false)
+                .Build(),
+            CurrentUnitTurn: new BattleUnitTurn(defender.Id, BattleUnitTurnType.Normal),
+            TurnQueue: [],
+            WaitingQueue: [],
+            Items: [],
+            CurrentRound: BattleRound.Normal(1),
+            Outcome: null,
+            Modifiers: BattleModifiers.None,
+            Info: TestHelpers.SimpleBattleInfo())));
+    }
+
+    [Test]
+    public void AttacksOnceTest()
+    {
+        UnitAttackDefinition humanStrike = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("human-strike"), initiative: 50, damage: 7, accuracy: 100, reach: UnitAttackReach.Any);
+        UnitAttackDefinition wolfStrike = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("wolf-strike"), initiative: 50, damage: 9, accuracy: 100, reach: UnitAttackReach.Any);
+        UnitDefinition humanDefinition = TestHelpers.SimpleUnitDefinition("human", maxHitpoints: 100, initiative: 50, damage: 0) with
+        {
+            Attack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("human-transform"), initiative: 50, damage: 0, accuracy: 100, reach: UnitAttackReach.Any) with
+            {
+                Type = UnitAttackType.TransformSelf,
+                Source = UnitAttackSource.Mind,
+                IsInfinite = true,
+                TransformUnitIds = [new UnitDefinitionId("wolf")],
+                AlternativeAttackId = humanStrike.Id
+            },
+            AttacksTwice = true
+        };
+        UnitDefinition wolfDefinition = TestHelpers.SimpleUnitDefinition("wolf", maxHitpoints: 100, initiative: 50, damage: 0) with
+        {
+            Attack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("wolf-transform"), initiative: 50, damage: 0, accuracy: 100, reach: UnitAttackReach.Any) with
+            {
+                Type = UnitAttackType.TransformSelf,
+                Source = UnitAttackSource.Mind,
+                IsInfinite = true,
+                TransformUnitIds = [humanDefinition.Id],
+                AlternativeAttackId = wolfStrike.Id
+            }
+        };
+        UnitDefinition defenderDefinition = TestHelpers.SimpleUnitDefinition("defender", maxHitpoints: 100, initiative: 40, damage: 5);
+
+        BattleUnit attacker = TestHelpers.SimpleBattleUnit(new BattleUnitId(0), null, humanDefinition.Id, BattleSide.Attacker, hitpoints: 100);
+        BattleUnit defender = TestHelpers.SimpleBattleUnit(new BattleUnitId(1), null, defenderDefinition.Id, BattleSide.Defender, hitpoints: 100);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithDefinition(humanDefinition)
+            .WithDefinition(wolfDefinition)
+            .WithDefinition(defenderDefinition)
+            .WithDefinition(humanStrike)
+            .WithDefinition(wolfStrike)
+            .WithAttacker(attacker, GridPosition.FrontBottom)
+            .WithDefender(defender, GridPosition.FrontBottom)
+            .Build();
+
+        engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(attacker.Id)),
+        [
+            new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(attacker.Id), [humanDefinition.Attack.Id]),
+            new BattleUnitTransformAppliedEvent(attacker.Id, attacker.Id, BattleTransformType.TransformSelf, wolfDefinition.Id, 1, 100, 100, null)
+        ]);
+
+        engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(defender.Id)),
+        [
+            new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(defender.Id), [wolfStrike.Id]),
+            new BattleUnitAttackedEvent(attacker.Id, defender.Id, wolfStrike.Id),
+            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, wolfStrike.Id, 9, 0),
+            new BattleUnitTurnEndingEvent(attacker.Id),
+            new BattleUnitTurnEndedEvent(attacker.Id),
+            new BattleUnitTurnStartedEvent(new BattleUnitTurn(defender.Id, BattleUnitTurnType.Normal))
+        ]);
+
+        BattleUnit transformed = attacker with
+        {
+            DefinitionId = wolfDefinition.Id,
+            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.TransformSelf, humanDefinition.Id, 1, null)]
+        };
+
+        Assert.That(engine.State, Is.EqualTo(new BattleState(
+            AttackerGrid: new UnitGrid<BattleUnit>.Builder()
+                .Place(transformed, GridPosition.FrontBottom, false)
+                .Build(),
+            DefenderGrid: new UnitGrid<BattleUnit>.Builder()
+                .Place(defender with { Hitpoints = 91 }, GridPosition.FrontBottom, false)
+                .Build(),
+            CurrentUnitTurn: new BattleUnitTurn(defender.Id, BattleUnitTurnType.Normal),
+            TurnQueue: [],
+            WaitingQueue: [],
+            Items: [],
+            CurrentRound: BattleRound.Normal(1),
+            Outcome: null,
+            Modifiers: BattleModifiers.None,
+            Info: TestHelpers.SimpleBattleInfo())));
+    }
 }
