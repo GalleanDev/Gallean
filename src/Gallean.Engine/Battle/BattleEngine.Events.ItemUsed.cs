@@ -18,6 +18,18 @@ internal partial class BattleEngine
             }
         }
 
-        return state with { Items = items.ToImmutable() };
+        state = state with { Items = items.ToImmutable() };
+
+        ItemDefinition itemDefinition = Context.Definitions.GetItem(ev.ItemId);
+        ItemEffect? effect = itemDefinition.Effect;
+
+        if (effect is not null && BattleItemCalculator.EndsTurn(effect, Context.Definitions))
+        {
+            return SpendAttack(state, ev.UnitId);
+        }
+        else
+        {
+            return state;
+        }
     }
 }

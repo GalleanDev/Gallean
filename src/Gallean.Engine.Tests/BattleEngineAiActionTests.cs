@@ -2438,4 +2438,99 @@ public sealed class BattleEngineAiActionTests
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(immune.Id, BattleUnitTurnType.Normal))
         ]);
     }
+
+    [Test]
+    public void HealPotionAttacksTwiceTest()
+    {
+        UnitDefinition leaderDefinition = LeaderDefinition("leader", damage: 10) with { AttacksTwice = true };
+        UnitDefinition allyDefinition = TestHelpers.SimpleUnitDefinition("ally", maxHitpoints: 100, initiative: 30, damage: 10);
+        UnitDefinition defenderDefinition = TestHelpers.SimpleUnitDefinition("defender", maxHitpoints: 50, initiative: 40, damage: 5);
+        ItemDefinition potion = PotionDefinition("potion", ItemCategory.PotionHeal, new HealItemEffect(50));
+
+        BattleUnit leader = Unit(0, leaderDefinition.Id, BattleSide.Attacker, hitpoints: 100);
+        BattleUnit wounded = Unit(1, allyDefinition.Id, BattleSide.Attacker, hitpoints: 20);
+        BattleUnit defender = Unit(2, defenderDefinition.Id, BattleSide.Defender, hitpoints: 50);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithDefinition(leaderDefinition)
+            .WithDefinition(allyDefinition)
+            .WithDefinition(defenderDefinition)
+            .WithDefinition(potion)
+            .WithAttacker(leader, GridPosition.FrontBottom)
+            .WithAttacker(wounded, GridPosition.BackCenter)
+            .WithDefender(defender, GridPosition.FrontBottom)
+            .WithItem(new BattleItem(BattleSide.Attacker, LeaderEquipmentSlot.Battle1, potion.Id, Charges: null, Used: false))
+            .Build();
+
+        engine.CheckCommand(new BattleAiActionCommand(CanUseItems: true), [
+            new BattleItemUsedEvent(BattleSide.Attacker, LeaderEquipmentSlot.Battle1, potion.Id, leader.Id, new BattleAttackUnitTarget(wounded.Id)),
+            new BattleUnitHealedEvent(wounded.Id, 70),
+            new BattleUnitTurnEndingEvent(leader.Id),
+            new BattleUnitTurnEndedEvent(leader.Id),
+            new BattleUnitTurnStartedEvent(new BattleUnitTurn(leader.Id, BattleUnitTurnType.SecondAttack))
+        ]);
+
+        engine.CheckCommand(new BattleAiActionCommand(CanUseItems: true), [
+            new BattleUnitAttackEvent(leader.Id, new BattleAttackUnitTarget(defender.Id), [leaderDefinition.Attack.Id]),
+            new BattleUnitAttackedEvent(leader.Id, defender.Id, leaderDefinition.Attack.Id),
+            new BattleUnitAttackHitEvent(leader.Id, defender.Id, leaderDefinition.Attack.Id, 10, 0),
+            new BattleUnitTurnEndingEvent(leader.Id),
+            new BattleUnitTurnEndedEvent(leader.Id),
+            new BattleUnitTurnStartedEvent(new BattleUnitTurn(defender.Id, BattleUnitTurnType.Normal))
+        ]);
+    }
+
+    [Test]
+    public void DamageTalismanAttacksTwiceTest()
+    {
+        UnitDefinition leaderDefinition = LeaderDefinition("leader", damage: 10) with
+        {
+            AttacksTwice = true,
+            LeaderAbilities = LeaderAbility.TalismanUse
+        };
+        UnitDefinition strongDefinition = TestHelpers.SimpleUnitDefinition("strong", maxHitpoints: 300, initiative: 40, damage: 50);
+        UnitDefinition weakDefinition = TestHelpers.SimpleUnitDefinition("weak", maxHitpoints: 20, initiative: 30, damage: 1);
+        UnitAttackDefinition fireAttack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("fire"), initiative: 50, damage: 25, accuracy: 100, reach: UnitAttackReach.All) with
+        {
+            Source = UnitAttackSource.Fire
+        };
+        ItemDefinition talisman = AttackItemDefinition("talisman", ItemCategory.Talisman, fireAttack);
+
+        BattleUnit leader = Unit(0, leaderDefinition.Id, BattleSide.Attacker, hitpoints: 100);
+        BattleUnit strong = Unit(1, strongDefinition.Id, BattleSide.Defender, hitpoints: 300);
+        BattleUnit weak = Unit(2, weakDefinition.Id, BattleSide.Defender, hitpoints: 20);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithDefinition(leaderDefinition)
+            .WithDefinition(strongDefinition)
+            .WithDefinition(weakDefinition)
+            .WithDefinition(fireAttack)
+            .WithDefinition(talisman)
+            .WithAttacker(leader, GridPosition.FrontBottom)
+            .WithDefender(strong, GridPosition.FrontBottom)
+            .WithDefender(weak, GridPosition.BackBottom)
+            .WithItem(new BattleItem(BattleSide.Attacker, LeaderEquipmentSlot.Battle1, talisman.Id, Charges: 5, Used: false))
+            .Build();
+
+        engine.CheckCommand(new BattleAttackCommand(leader.Id, new BattleAttackUnitTarget(strong.Id)), [
+            new BattleUnitAttackEvent(leader.Id, new BattleAttackUnitTarget(strong.Id), [leaderDefinition.Attack.Id]),
+            new BattleUnitAttackedEvent(leader.Id, strong.Id, leaderDefinition.Attack.Id),
+            new BattleUnitAttackHitEvent(leader.Id, strong.Id, leaderDefinition.Attack.Id, 10, 0),
+            new BattleUnitTurnEndingEvent(leader.Id),
+            new BattleUnitTurnEndedEvent(leader.Id),
+            new BattleUnitTurnStartedEvent(new BattleUnitTurn(leader.Id, BattleUnitTurnType.SecondAttack))
+        ]);
+
+        engine.CheckCommand(new BattleAiActionCommand(CanUseItems: true), [
+            new BattleItemUsedEvent(BattleSide.Attacker, LeaderEquipmentSlot.Battle1, talisman.Id, leader.Id, new BattleAttackUnitTarget(weak.Id)),
+            new BattleUnitAttackedEvent(leader.Id, strong.Id, fireAttack.Id),
+            new BattleUnitAttackHitEvent(leader.Id, strong.Id, fireAttack.Id, 25, 0),
+            new BattleUnitAttackedEvent(leader.Id, weak.Id, fireAttack.Id),
+            new BattleUnitAttackHitEvent(leader.Id, weak.Id, fireAttack.Id, 25, 0),
+            new BattleUnitDiedEvent(weak.Id),
+            new BattleUnitTurnEndingEvent(leader.Id),
+            new BattleUnitTurnEndedEvent(leader.Id),
+            new BattleUnitTurnStartedEvent(new BattleUnitTurn(strong.Id, BattleUnitTurnType.Normal))
+        ]);
+    }
 }

@@ -216,7 +216,7 @@ internal static partial class BattleItemCalculator
         return type switch
         {
             BattleUnitTurnType.Normal => true,
-            BattleUnitTurnType.SecondAttack => false,
+            BattleUnitTurnType.SecondAttack => true,
             BattleUnitTurnType.GrantedAttack => true,
             BattleUnitTurnType.Resumed => true,
             BattleUnitTurnType.Doppelganger => true
@@ -233,7 +233,7 @@ internal static partial class BattleItemCalculator
         };
     }
 
-    private static bool EndsTurn(ItemEffect effect, IGameDefinitionProvider definitions)
+    public static bool EndsTurn(ItemEffect effect, IGameDefinitionProvider definitions)
     {
         return effect switch
         {

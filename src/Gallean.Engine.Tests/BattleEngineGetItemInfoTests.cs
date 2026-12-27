@@ -406,4 +406,71 @@ public sealed class BattleEngineGetItemInfoTests
 
         engine.CheckCommandError(new BattleGetItemInfoCommand(leader.Id), BattleCommandError.NotUnitTurn);
     }
+
+    [Test]
+    public void SecondAttackTest()
+    {
+        UnitDefinition leaderDefinition = TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10) with
+        {
+            AttacksTwice = true,
+            Category = UnitCategory.Leader,
+            LeaderCategory = UnitLeaderCategory.Fighter,
+            Leadership = 1
+        };
+        UnitDefinition defenderDefinition = TestHelpers.SimpleUnitDefinition("defender", maxHitpoints: 100, initiative: 40, damage: 5);
+        ItemDefinition potion = new(
+            new ItemDefinitionId("potion"),
+            new GlobalTextId("name"),
+            new GlobalTextId("desc"),
+            ItemCategory.PotionHeal,
+            WorldResourceSet.Empty,
+            EquipmentModifierId: null,
+            EquipmentAttackId: null,
+            Effect: new HealItemEffect(50),
+            AnimationUnitId: null);
+
+        BattleUnit leader = TestHelpers.SimpleBattleUnit(new BattleUnitId(0), null, leaderDefinition.Id, BattleSide.Attacker, hitpoints: 40);
+        BattleUnit defender = TestHelpers.SimpleBattleUnit(new BattleUnitId(1), null, defenderDefinition.Id, BattleSide.Defender, hitpoints: 100);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithDefinition(leaderDefinition)
+            .WithDefinition(defenderDefinition)
+            .WithDefinition(potion)
+            .WithAttacker(leader, GridPosition.FrontBottom)
+            .WithDefender(defender, GridPosition.FrontBottom)
+            .WithItem(new BattleItem(BattleSide.Attacker, LeaderEquipmentSlot.Battle1, potion.Id, Charges: null, Used: false))
+            .Build();
+
+        engine.CheckCommand(new BattleAttackCommand(leader.Id, new BattleAttackUnitTarget(defender.Id)), [
+            new BattleUnitAttackEvent(leader.Id, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("leader")]),
+            new BattleUnitAttackedEvent(leader.Id, defender.Id, new UnitAttackDefinitionId("leader")),
+            new BattleUnitAttackHitEvent(leader.Id, defender.Id, new UnitAttackDefinitionId("leader"), 10, 0),
+            new BattleUnitTurnEndingEvent(leader.Id),
+            new BattleUnitTurnEndedEvent(leader.Id),
+            new BattleUnitTurnStartedEvent(new BattleUnitTurn(leader.Id, BattleUnitTurnType.SecondAttack))
+        ]);
+
+        BattleGetItemInfoCommand.Result result = engine.CheckCommand(new BattleGetItemInfoCommand(leader.Id), []);
+
+        Assert.That(result, Is.EqualTo(new BattleGetItemInfoCommand.Result(
+        [
+            new BattleGetItemInfoCommand.SlotInfo(LeaderEquipmentSlot.Battle1,
+            [
+                new BattleGetItemInfoCommand.ItemInfo(new BattleAttackUnitTarget(leader.Id), [new BattleAttackUnitTarget(leader.Id)], null),
+                new BattleGetItemInfoCommand.ItemInfo(new BattleAttackUnitTarget(defender.Id), [], BattleCommandError.ItemTargetInvalid),
+                new BattleGetItemInfoCommand.ItemInfo(new BattleAttackTileTarget(BattleSide.Attacker, GridPosition.FrontBottom), [], BattleCommandError.ItemTargetInvalid),
+                new BattleGetItemInfoCommand.ItemInfo(new BattleAttackTileTarget(BattleSide.Attacker, GridPosition.FrontCenter), [], BattleCommandError.ItemTargetInvalid),
+                new BattleGetItemInfoCommand.ItemInfo(new BattleAttackTileTarget(BattleSide.Attacker, GridPosition.FrontTop), [], BattleCommandError.ItemTargetInvalid),
+                new BattleGetItemInfoCommand.ItemInfo(new BattleAttackTileTarget(BattleSide.Attacker, GridPosition.BackBottom), [], BattleCommandError.ItemTargetInvalid),
+                new BattleGetItemInfoCommand.ItemInfo(new BattleAttackTileTarget(BattleSide.Attacker, GridPosition.BackCenter), [], BattleCommandError.ItemTargetInvalid),
+                new BattleGetItemInfoCommand.ItemInfo(new BattleAttackTileTarget(BattleSide.Attacker, GridPosition.BackTop), [], BattleCommandError.ItemTargetInvalid),
+                new BattleGetItemInfoCommand.ItemInfo(new BattleAttackTileTarget(BattleSide.Defender, GridPosition.FrontBottom), [], BattleCommandError.ItemTargetInvalid),
+                new BattleGetItemInfoCommand.ItemInfo(new BattleAttackTileTarget(BattleSide.Defender, GridPosition.FrontCenter), [], BattleCommandError.ItemTargetInvalid),
+                new BattleGetItemInfoCommand.ItemInfo(new BattleAttackTileTarget(BattleSide.Defender, GridPosition.FrontTop), [], BattleCommandError.ItemTargetInvalid),
+                new BattleGetItemInfoCommand.ItemInfo(new BattleAttackTileTarget(BattleSide.Defender, GridPosition.BackBottom), [], BattleCommandError.ItemTargetInvalid),
+                new BattleGetItemInfoCommand.ItemInfo(new BattleAttackTileTarget(BattleSide.Defender, GridPosition.BackCenter), [], BattleCommandError.ItemTargetInvalid),
+                new BattleGetItemInfoCommand.ItemInfo(new BattleAttackTileTarget(BattleSide.Defender, GridPosition.BackTop), [], BattleCommandError.ItemTargetInvalid)
+            ])
+        ])));
+    }
 }
