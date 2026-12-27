@@ -665,6 +665,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             Db.UnitModifierConditionType.HitpointsPercent => false,
             Db.UnitModifierConditionType.HasModifier => false,
             Db.UnitModifierConditionType.NoModifier => false,
+            Db.UnitModifierConditionType.NoLeaderAbility => false,
             Db.UnitModifierConditionType.Armor => false,
             Db.UnitModifierConditionType.Initiative => false,
             Db.UnitModifierConditionType.QuantityDamage => false,
@@ -694,6 +695,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             Db.UnitModifierConditionType.QuantityDamage => true,
             Db.UnitModifierConditionType.Power => true,
             Db.UnitModifierConditionType.NoModifier => true,
+            Db.UnitModifierConditionType.NoLeaderAbility => true,
             Db.UnitModifierConditionType.AttackClass => true,
             Db.UnitModifierConditionType.AttackReach => true,
             Db.UnitModifierConditionType.AttackSource => true,
@@ -800,6 +802,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             UnitModifierCondition.Unit => false,
             UnitModifierCondition.HasModifier => false,
             UnitModifierCondition.NoModifier => false,
+            UnitModifierCondition.NoLeaderAbility => false,
             UnitModifierCondition.BehindFrontLine => false,
             UnitModifierCondition.Transformed => false
         };
@@ -1041,6 +1044,8 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
                 RequiredField(condition.Value)),
             Db.UnitModifierConditionType.NoModifier => new UnitModifierCondition.NoModifier(
                 new UnitModifierDefinitionId(RequiredField(condition.ModifierId))),
+            Db.UnitModifierConditionType.NoLeaderAbility => new UnitModifierCondition.NoLeaderAbility(
+                ConvertLeaderAbility(RequiredField(condition.Ability))),
             Db.UnitModifierConditionType.AttackClass => new UnitModifierCondition.AttackClass(
                 ConvertAttackType(RequiredField(condition.AttackClass))),
             Db.UnitModifierConditionType.AttackReach => new UnitModifierCondition.AttackReach(

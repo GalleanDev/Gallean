@@ -231,6 +231,7 @@ internal static class UnitGroupModifierCalculator
             UnitModifierCondition.HitpointsPercent => false,
             UnitModifierCondition.HasModifier => false,
             UnitModifierCondition.NoModifier => false,
+            UnitModifierCondition.NoLeaderAbility => false,
             UnitModifierCondition.Armor => false,
             UnitModifierCondition.Initiative => false,
             UnitModifierCondition.Damage => false,

@@ -13,6 +13,7 @@ public static partial class Db
         [property: JsonPropertyName("MODIF_ID")] Id? ModifierId = null,
         [property: JsonPropertyName("CLASS")] AttackType? AttackClass = null,
         [property: JsonPropertyName("REACH")] int? AttackReach = null,
-        [property: JsonPropertyName("SOURCE")] int? AttackSource = null
+        [property: JsonPropertyName("SOURCE")] int? AttackSource = null,
+        [property: JsonPropertyName("ABILITY")] LeaderAbilityType? Ability = null
     );
 }

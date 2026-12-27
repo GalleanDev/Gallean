@@ -25,7 +25,7 @@ internal static class UnitModifierCalculator
     {
         ImmutableArray<UnitModifierDefinition> modifierDefinitions = [.. modifiers.Select(modifier => definitions.GetUnitModifier(modifier.DefinitionId))];
 
-        return GetEffects(modifiers, modifierDefinitions, condition => CheckAtAnyHitpoints(condition, modifiers, definition, level), 0, false);
+        return GetEffects(modifiers, modifierDefinitions, condition => CheckAtAnyHitpoints(condition, modifiers, definition, level, definitions), 0, false);
     }
 
     public static ImmutableArray<UnitModifierEffects> GetSecondaryAttackEffects(
@@ -90,7 +90,7 @@ internal static class UnitModifierCalculator
             return GetEffects(
                 modifiers,
                 modifierDefinitions,
-                condition => Check(condition, modifiers, definition, level, hitpoints, maxHitpoints, stats, attacks, attackStats),
+                condition => Check(condition, modifiers, definition, level, hitpoints, maxHitpoints, stats, attacks, attackStats, definitions),
                 woundPercent,
                 isSecondaryAttack);
         }
@@ -102,7 +102,7 @@ internal static class UnitModifierCalculator
             return GetEffects(
                 modifiers,
                 modifierDefinitions,
-                condition => CheckAtAnyStats(condition, modifiers, definition, level, hitpoints, maxHitpoints),
+                condition => CheckAtAnyStats(condition, modifiers, definition, level, hitpoints, maxHitpoints, definitions),
                 woundPercent,
                 isSecondaryAttack);
         }
@@ -111,7 +111,7 @@ internal static class UnitModifierCalculator
             return GetEffects(
                 modifiers,
                 modifierDefinitions,
-                condition => CheckAtAnyHitpoints(condition, modifiers, definition, level),
+                condition => CheckAtAnyHitpoints(condition, modifiers, definition, level, definitions),
                 0,
                 isSecondaryAttack);
         }
@@ -148,6 +148,7 @@ internal static class UnitModifierCalculator
                 UnitModifierCondition.Unit => false,
                 UnitModifierCondition.HasModifier => false,
                 UnitModifierCondition.NoModifier => false,
+                UnitModifierCondition.NoLeaderAbility => false,
                 UnitModifierCondition.Level => false,
                 UnitModifierCondition.BehindFrontLine => false,
                 UnitModifierCondition.Transformed => false
@@ -179,6 +180,7 @@ internal static class UnitModifierCalculator
                 UnitModifierCondition.Unit => false,
                 UnitModifierCondition.HasModifier => false,
                 UnitModifierCondition.NoModifier => false,
+                UnitModifierCondition.NoLeaderAbility => false,
                 UnitModifierCondition.Level => false,
                 UnitModifierCondition.BehindFrontLine => false,
                 UnitModifierCondition.Transformed => false
@@ -354,6 +356,24 @@ internal static class UnitModifierCalculator
         return decimal.Truncate(value * percent / PercentMax);
     }
 
+    private static bool HasLeaderAbility(
+        LeaderAbility ability,
+        UnitDefinition definition,
+        ImmutableArray<UnitModifier> modifiers,
+        IGameDefinitionProvider definitions)
+    {
+        ImmutableArray<UnitModifierDefinition> modifierDefinitions = [.. modifiers.Select(modifier => definitions.GetUnitModifier(modifier.DefinitionId))];
+        ImmutableArray<UnitModifierEffects> unconditionalEffects = GetEffects(modifiers, modifierDefinitions, _ => false, 0, false);
+        LeaderAbility abilities = definition.LeaderAbilities;
+
+        foreach (UnitModifierEffects effects in unconditionalEffects)
+        {
+            abilities |= effects.LeaderAbilities;
+        }
+
+        return abilities.HasFlag(ability);
+    }
+
     private static bool Check(
         UnitModifierCondition condition,
         ImmutableArray<UnitModifier> modifiers,
@@ -363,7 +383,8 @@ internal static class UnitModifierCalculator
         int maxHitpoints,
         UnitStats stats,
         UnitAttacks attacks,
-        UnitAttackStats attackStats)
+        UnitAttackStats attackStats,
+        IGameDefinitionProvider definitions)
     {
         return condition switch
         {
@@ -375,6 +396,7 @@ internal static class UnitModifierCalculator
             UnitModifierCondition.Unit unit => definition.Id == unit.UnitId,
             UnitModifierCondition.HasModifier hasModifier => modifiers.Any(modifier => modifier.DefinitionId == hasModifier.ModifierId),
             UnitModifierCondition.NoModifier noModifier => modifiers.All(modifier => modifier.DefinitionId != noModifier.ModifierId),
+            UnitModifierCondition.NoLeaderAbility noLeaderAbility => !HasLeaderAbility(noLeaderAbility.Ability, definition, modifiers, definitions),
             UnitModifierCondition.Armor armor => Compare(stats.Armor, armor.Value, armor.Comparison),
             UnitModifierCondition.Initiative initiative => Compare(stats.Initiative, initiative.Value, initiative.Comparison),
             UnitModifierCondition.Damage damage => Compare(attackStats.Damage, damage.Value, damage.Comparison),
@@ -395,7 +417,8 @@ internal static class UnitModifierCalculator
         UnitDefinition definition,
         int level,
         int hitpoints,
-        int maxHitpoints)
+        int maxHitpoints,
+        IGameDefinitionProvider definitions)
     {
         return condition switch
         {
@@ -407,6 +430,7 @@ internal static class UnitModifierCalculator
             UnitModifierCondition.Unit unit => definition.Id == unit.UnitId,
             UnitModifierCondition.HasModifier hasModifier => modifiers.Any(modifier => modifier.DefinitionId == hasModifier.ModifierId),
             UnitModifierCondition.NoModifier noModifier => modifiers.All(modifier => modifier.DefinitionId != noModifier.ModifierId),
+            UnitModifierCondition.NoLeaderAbility noLeaderAbility => !HasLeaderAbility(noLeaderAbility.Ability, definition, modifiers, definitions),
             UnitModifierCondition.Armor => false,
             UnitModifierCondition.Initiative => false,
             UnitModifierCondition.Damage => false,
@@ -425,7 +449,8 @@ internal static class UnitModifierCalculator
         UnitModifierCondition condition,
         ImmutableArray<UnitModifier> modifiers,
         UnitDefinition definition,
-        int level)
+        int level,
+        IGameDefinitionProvider definitions)
     {
         return condition switch
         {
@@ -437,6 +462,7 @@ internal static class UnitModifierCalculator
             UnitModifierCondition.Unit unit => definition.Id == unit.UnitId,
             UnitModifierCondition.HasModifier hasModifier => modifiers.Any(modifier => modifier.DefinitionId == hasModifier.ModifierId),
             UnitModifierCondition.NoModifier noModifier => modifiers.All(modifier => modifier.DefinitionId != noModifier.ModifierId),
+            UnitModifierCondition.NoLeaderAbility noLeaderAbility => !HasLeaderAbility(noLeaderAbility.Ability, definition, modifiers, definitions),
             UnitModifierCondition.Armor => false,
             UnitModifierCondition.Initiative => false,
             UnitModifierCondition.Damage => false,

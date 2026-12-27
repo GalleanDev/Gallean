@@ -26,6 +26,8 @@ public closed record UnitModifierCondition
 
     public sealed record NoModifier(UnitModifierDefinitionId ModifierId) : UnitModifierCondition;
 
+    public sealed record NoLeaderAbility(LeaderAbility Ability) : UnitModifierCondition;
+
     public sealed record Armor(ComparisonType Comparison, int Value) : UnitModifierCondition;
 
     public sealed record Initiative(ComparisonType Comparison, int Value) : UnitModifierCondition;

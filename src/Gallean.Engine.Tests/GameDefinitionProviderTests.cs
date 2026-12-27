@@ -3607,7 +3607,8 @@ public sealed class GameDefinitionProviderTests
                     new Db.UnitModifierCondition(Db.UnitModifierConditionType.Large),
                     new Db.UnitModifierCondition(Db.UnitModifierConditionType.LeaderCategory, LeaderCategory: Db.LeaderType.Noble),
                     new Db.UnitModifierCondition(Db.UnitModifierConditionType.Unit, UnitId: new Db.Id("G000UU0001")),
-                    new Db.UnitModifierCondition(Db.UnitModifierConditionType.HasModifier, ModifierId: new Db.Id("G000UM9037"))
+                    new Db.UnitModifierCondition(Db.UnitModifierConditionType.HasModifier, ModifierId: new Db.Id("G000UM9037")),
+                    new Db.UnitModifierCondition(Db.UnitModifierConditionType.NoLeaderAbility, Ability: Db.LeaderAbilityType.TalismanUse)
                 ],
                 [])
         ];
@@ -3629,7 +3630,8 @@ public sealed class GameDefinitionProviderTests
                 new UnitModifierCondition.Size(IsLarge: true),
                 new UnitModifierCondition.LeaderCategory(UnitLeaderCategory.Thief),
                 new UnitModifierCondition.Unit(new UnitDefinitionId("G000UU0001")),
-                new UnitModifierCondition.HasModifier(new UnitModifierDefinitionId("G000UM9037"))
+                new UnitModifierCondition.HasModifier(new UnitModifierDefinitionId("G000UM9037")),
+                new UnitModifierCondition.NoLeaderAbility(LeaderAbility.TalismanUse)
             ]
         }));
     }

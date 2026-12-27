@@ -514,7 +514,9 @@ public sealed class DatabaseTests
                     { "TYPE": "Large" },
                     { "TYPE": "LeaderCategory", "LEADER_CAT": "Explorer" },
                     { "TYPE": "Unit", "UNIT_ID": "g000uu0001" },
-                    { "TYPE": "HasModifier", "MODIF_ID": "g000um9036" }
+                    { "TYPE": "HasModifier", "MODIF_ID": "g000um9036" },
+                    { "TYPE": "NoLeaderAbility", "ABILITY": 15 },
+                    { "TYPE": "NoLeaderAbility", "ABILITY": "OrbUse" }
                   ],
                   "EFFECTS": [
                     { "TYPE": "Immunity", "IMMUNITY": 4, "IMMUNECAT": "Once" },
@@ -543,7 +545,9 @@ public sealed class DatabaseTests
                 new Db.UnitModifierCondition(Db.UnitModifierConditionType.Large),
                 new Db.UnitModifierCondition(Db.UnitModifierConditionType.LeaderCategory, LeaderCategory: Db.LeaderType.Explorer),
                 new Db.UnitModifierCondition(Db.UnitModifierConditionType.Unit, UnitId: new Db.Id("g000uu0001")),
-                new Db.UnitModifierCondition(Db.UnitModifierConditionType.HasModifier, ModifierId: new Db.Id("g000um9036"))
+                new Db.UnitModifierCondition(Db.UnitModifierConditionType.HasModifier, ModifierId: new Db.Id("g000um9036")),
+                new Db.UnitModifierCondition(Db.UnitModifierConditionType.NoLeaderAbility, Ability: Db.LeaderAbilityType.TalismanUse),
+                new Db.UnitModifierCondition(Db.UnitModifierConditionType.NoLeaderAbility, Ability: Db.LeaderAbilityType.OrbUse)
             ]
         }));
         Assert.That(modDb.UnitModifierConditionalEffects.Select(entry => entry.Effects), Is.EqualTo(new Db.UnitModifierConditionalEffect[][]

@@ -4476,4 +4476,336 @@ public sealed class UnitStatsCalculatorTests
         Assert.That(wards, Is.EqualTo([new UnitAttackSourceWard(UnitAttackSource.Weapon, UnitWardCategory.Once)]));
         Assert.That(weakestWards, Is.Empty);
     }
+
+    [Test]
+    public void NoLeaderAbilityConditionTest()
+    {
+        UnitAttackDefinition attack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("attack"), initiative: 50, damage: 40, accuracy: 80, reach: UnitAttackReach.Any);
+        UnitAttackDefinition poison = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("poison"), initiative: 50, damage: 10, accuracy: 60, reach: UnitAttackReach.Any) with
+        {
+            Type = UnitAttackType.Poison
+        };
+        UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(BaseUnit() with { Attack = attack, SecondaryAttack = poison }, movementPoints: 20, leadership: 3) with
+        {
+            LeaderAbilities = LeaderAbility.JewelryUse
+        };
+        UnitDefinition orbLeader = leader with { LeaderAbilities = LeaderAbility.OrbUse };
+        UnitDefinition skilledLeader = leader with
+        {
+            LeaderAbilities = LeaderAbility.TalismanUse | LeaderAbility.OrbUse | LeaderAbility.TravelItemUse | LeaderAbility.BannerUse | LeaderAbility.WeaponArmorUse
+        };
+        UnitModifierDefinition book = TestHelpers.SimpleModifier("book") with
+        {
+            ConditionalEffects =
+            [
+                new UnitModifierConditionalEffects(
+                    [new UnitModifierCondition.NoLeaderAbility(LeaderAbility.TalismanUse)],
+                    TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(0, 10, 0) },
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false),
+                new UnitModifierConditionalEffects(
+                    [new UnitModifierCondition.NoLeaderAbility(LeaderAbility.OrbUse)],
+                    TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(10, 0, 0) },
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false),
+                new UnitModifierConditionalEffects(
+                    [new UnitModifierCondition.NoLeaderAbility(LeaderAbility.TravelItemUse)],
+                    TestHelpers.SimpleModifierEffects() with { MaxMovement = new UnitStatModifier(4, 0, 0) },
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false),
+                new UnitModifierConditionalEffects(
+                    [new UnitModifierCondition.NoLeaderAbility(LeaderAbility.BannerUse)],
+                    TestHelpers.SimpleModifierEffects() with { Initiative = new UnitStatModifier(0, 20, 0) },
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false),
+                new UnitModifierConditionalEffects(
+                    [new UnitModifierCondition.NoLeaderAbility(LeaderAbility.WeaponArmorUse)],
+                    TestHelpers.SimpleModifierEffects() with { Accuracy = new UnitStatModifier(0, 10, 0) },
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false),
+                new UnitModifierConditionalEffects(
+                    [new UnitModifierCondition.NoLeaderAbility(LeaderAbility.WeaponArmorUse)],
+                    TestHelpers.SimpleModifierEffects() with { Accuracy = new UnitStatModifier(0, 10, 0) },
+                    IsSecondaryAttack: true,
+                    IsWoundScaled: false)
+            ]
+        };
+
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
+            .AddUnitModifier(book)
+            .Build();
+
+        UnitStats stats = UnitStatsCalculator.GetStats(leader, leader.Level, leader.MaxHitpoints, [UnitModifier.FromEquipment(book.Id)], definitions, new GlobalVariables());
+        UnitStats orbStats = UnitStatsCalculator.GetStats(orbLeader, orbLeader.Level, orbLeader.MaxHitpoints, [UnitModifier.FromEquipment(book.Id)], definitions, new GlobalVariables());
+        UnitStats skilledStats = UnitStatsCalculator.GetStats(skilledLeader, skilledLeader.Level, skilledLeader.MaxHitpoints, [UnitModifier.FromEquipment(book.Id)], definitions, new GlobalVariables());
+        int movement = UnitStatsCalculator.GetMaxMovementPoints(leader, leader.Level, leader.MaxHitpoints, [UnitModifier.FromEquipment(book.Id)], definitions, new GlobalVariables());
+        int orbMovement = UnitStatsCalculator.GetMaxMovementPoints(orbLeader, orbLeader.Level, orbLeader.MaxHitpoints, [UnitModifier.FromEquipment(book.Id)], definitions, new GlobalVariables());
+        int skilledMovement = UnitStatsCalculator.GetMaxMovementPoints(skilledLeader, skilledLeader.Level, skilledLeader.MaxHitpoints, [UnitModifier.FromEquipment(book.Id)], definitions, new GlobalVariables());
+        UnitAttackStats attackStats = UnitAttackStatsCalculator.CalculateForUnit(
+            leader,
+            attack,
+            leader.Level,
+            leader.MaxHitpoints,
+            [UnitModifier.FromEquipment(book.Id)],
+            leader.LeaderAbilities,
+            definitions,
+            new GlobalVariables());
+        UnitAttackStats secondaryAttackStats = UnitAttackStatsCalculator.CalculateForUnitSecondaryAttack(
+            leader,
+            poison,
+            leader.Level,
+            leader.MaxHitpoints,
+            [UnitModifier.FromEquipment(book.Id)],
+            leader.LeaderAbilities,
+            definitions,
+            new GlobalVariables());
+        UnitAttackStats skilledAttackStats = UnitAttackStatsCalculator.CalculateForUnit(
+            skilledLeader,
+            attack,
+            skilledLeader.Level,
+            skilledLeader.MaxHitpoints,
+            [UnitModifier.FromEquipment(book.Id)],
+            skilledLeader.LeaderAbilities,
+            definitions,
+            new GlobalVariables());
+        UnitAttackStats skilledSecondaryAttackStats = UnitAttackStatsCalculator.CalculateForUnitSecondaryAttack(
+            skilledLeader,
+            poison,
+            skilledLeader.Level,
+            skilledLeader.MaxHitpoints,
+            [UnitModifier.FromEquipment(book.Id)],
+            skilledLeader.LeaderAbilities,
+            definitions,
+            new GlobalVariables());
+
+        Assert.That(stats, Is.EqualTo(new UnitStats(
+            MaxHitpoints: 110,
+            Armor: 20,
+            Regeneration: 5,
+            Initiative: 60,
+            ExperienceKilled: 0,
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
+        Assert.That(orbStats, Is.EqualTo(new UnitStats(
+            MaxHitpoints: 110,
+            Armor: 10,
+            Regeneration: 5,
+            Initiative: 60,
+            ExperienceKilled: 0,
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
+        Assert.That(skilledStats, Is.EqualTo(new UnitStats(
+            MaxHitpoints: 100,
+            Armor: 10,
+            Regeneration: 5,
+            Initiative: 50,
+            ExperienceKilled: 0,
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
+        Assert.That(movement, Is.EqualTo(24));
+        Assert.That(orbMovement, Is.EqualTo(24));
+        Assert.That(skilledMovement, Is.EqualTo(20));
+        Assert.That(attackStats, Is.EqualTo(new UnitAttackStats(
+            Source: UnitAttackSource.Weapon,
+            Reach: UnitAttackReach.Any,
+            IsInfinite: false,
+            InfiniteChancePercent: 0,
+            Accuracy: 88,
+            AccuracyReductionPerTarget: 0,
+            Damage: 40,
+            MaxDamage: 300,
+            Heal: 0,
+            DrainPercent: 0,
+            IncreaseDamagePercent: 0,
+            ReduceDamagePercent: 0,
+            ReduceInitiativePercent: 0,
+            CriticalHitDamagePercent: 0,
+            CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
+            DamageRatio: new UnitAttackDamageRatio.Additional(100),
+            DamageShare: 1.0,
+            WardModifierIds: [])));
+        Assert.That(secondaryAttackStats, Is.EqualTo(new UnitAttackStats(
+            Source: UnitAttackSource.Weapon,
+            Reach: UnitAttackReach.Any,
+            IsInfinite: false,
+            InfiniteChancePercent: 0,
+            Accuracy: 66,
+            AccuracyReductionPerTarget: 0,
+            Damage: 10,
+            MaxDamage: 300,
+            Heal: 0,
+            DrainPercent: 0,
+            IncreaseDamagePercent: 0,
+            ReduceDamagePercent: 0,
+            ReduceInitiativePercent: 0,
+            CriticalHitDamagePercent: 0,
+            CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
+            DamageRatio: new UnitAttackDamageRatio.Additional(100),
+            DamageShare: 1.0,
+            WardModifierIds: [])));
+        Assert.That(skilledAttackStats, Is.EqualTo(new UnitAttackStats(
+            Source: UnitAttackSource.Weapon,
+            Reach: UnitAttackReach.Any,
+            IsInfinite: false,
+            InfiniteChancePercent: 0,
+            Accuracy: 80,
+            AccuracyReductionPerTarget: 0,
+            Damage: 40,
+            MaxDamage: 300,
+            Heal: 0,
+            DrainPercent: 0,
+            IncreaseDamagePercent: 0,
+            ReduceDamagePercent: 0,
+            ReduceInitiativePercent: 0,
+            CriticalHitDamagePercent: 0,
+            CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
+            DamageRatio: new UnitAttackDamageRatio.Additional(100),
+            DamageShare: 1.0,
+            WardModifierIds: [])));
+        Assert.That(skilledSecondaryAttackStats, Is.EqualTo(new UnitAttackStats(
+            Source: UnitAttackSource.Weapon,
+            Reach: UnitAttackReach.Any,
+            IsInfinite: false,
+            InfiniteChancePercent: 0,
+            Accuracy: 60,
+            AccuracyReductionPerTarget: 0,
+            Damage: 10,
+            MaxDamage: 300,
+            Heal: 0,
+            DrainPercent: 0,
+            IncreaseDamagePercent: 0,
+            ReduceDamagePercent: 0,
+            ReduceInitiativePercent: 0,
+            CriticalHitDamagePercent: 0,
+            CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
+            DamageRatio: new UnitAttackDamageRatio.Additional(100),
+            DamageShare: 1.0,
+            WardModifierIds: [])));
+    }
+
+    [Test]
+    public void NoLeaderAbilityConditionGrantedAbilityTest()
+    {
+        UnitDefinition definition = TestHelpers.SimpleLeaderDefinition(BaseUnit(), movementPoints: 20, leadership: 3);
+        UnitModifierDefinition book = TestHelpers.SimpleModifier("book") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { LeaderAbilities = LeaderAbility.BannerUse },
+            ConditionalEffects =
+            [
+                new UnitModifierConditionalEffects(
+                    [new UnitModifierCondition.NoLeaderAbility(LeaderAbility.OrbUse)],
+                    TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(10, 0, 0) },
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false),
+                new UnitModifierConditionalEffects(
+                    [new UnitModifierCondition.NoLeaderAbility(LeaderAbility.BannerUse)],
+                    TestHelpers.SimpleModifierEffects() with { Initiative = new UnitStatModifier(0, 20, 0) },
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false)
+            ]
+        };
+        UnitModifierDefinition potion = TestHelpers.SimpleModifier("potion") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { LeaderAbilities = LeaderAbility.OrbUse }
+        };
+        UnitModifierDefinition rage = TestHelpers.SimpleModifier("rage") with
+        {
+            ConditionalEffects =
+            [
+                new UnitModifierConditionalEffects(
+                    [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.GreaterOrEqual, 50)],
+                    TestHelpers.SimpleModifierEffects() with { Initiative = new UnitStatModifier(1, 0, 0) },
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false)
+            ]
+        };
+        UnitModifierDefinition guard = TestHelpers.SimpleModifier("guard") with
+        {
+            ConditionalEffects =
+            [
+                new UnitModifierConditionalEffects(
+                    [new UnitModifierCondition.Armor(UnitModifierCondition.ComparisonType.GreaterOrEqual, 20)],
+                    TestHelpers.SimpleModifierEffects() with { Initiative = new UnitStatModifier(2, 0, 0) },
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false)
+            ]
+        };
+
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
+            .AddUnit(definition)
+            .AddUnitModifier(book)
+            .AddUnitModifier(potion)
+            .AddUnitModifier(rage)
+            .AddUnitModifier(guard)
+            .Build();
+
+        UnitStats stats = UnitStatsCalculator.GetStats(definition, definition.Level, definition.MaxHitpoints, [UnitModifier.FromEquipment(book.Id)], definitions, new GlobalVariables());
+        UnitStats potionStats = UnitStatsCalculator.GetStats(definition, definition.Level, definition.MaxHitpoints, [UnitModifier.FromEquipment(book.Id), UnitModifier.Permanent(potion.Id)], definitions, new GlobalVariables());
+        UnitStats potionFirstStats = UnitStatsCalculator.GetStats(definition, definition.Level, definition.MaxHitpoints, [UnitModifier.Permanent(potion.Id), UnitModifier.FromEquipment(book.Id)], definitions, new GlobalVariables());
+        UnitStats rageStats = UnitStatsCalculator.GetStats(definition, definition.Level, definition.MaxHitpoints, [UnitModifier.FromEquipment(book.Id), UnitModifier.Permanent(rage.Id)], definitions, new GlobalVariables());
+        UnitStats ragePotionStats = UnitStatsCalculator.GetStats(definition, definition.Level, definition.MaxHitpoints, [UnitModifier.FromEquipment(book.Id), UnitModifier.Permanent(rage.Id), UnitModifier.Permanent(potion.Id)], definitions, new GlobalVariables());
+        UnitStats guardStats = UnitStatsCalculator.GetStats(definition, definition.Level, definition.MaxHitpoints, [UnitModifier.FromEquipment(book.Id), UnitModifier.Permanent(guard.Id)], definitions, new GlobalVariables());
+        UnitStats guardPotionStats = UnitStatsCalculator.GetStats(definition, definition.Level, definition.MaxHitpoints, [UnitModifier.FromEquipment(book.Id), UnitModifier.Permanent(guard.Id), UnitModifier.Permanent(potion.Id)], definitions, new GlobalVariables());
+
+        Assert.That(stats, Is.EqualTo(new UnitStats(
+            MaxHitpoints: 100,
+            Armor: 20,
+            Regeneration: 5,
+            Initiative: 50,
+            ExperienceKilled: 0,
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
+        Assert.That(potionStats, Is.EqualTo(new UnitStats(
+            MaxHitpoints: 100,
+            Armor: 10,
+            Regeneration: 5,
+            Initiative: 50,
+            ExperienceKilled: 0,
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
+        Assert.That(potionFirstStats, Is.EqualTo(new UnitStats(
+            MaxHitpoints: 100,
+            Armor: 10,
+            Regeneration: 5,
+            Initiative: 50,
+            ExperienceKilled: 0,
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
+        Assert.That(rageStats, Is.EqualTo(new UnitStats(
+            MaxHitpoints: 100,
+            Armor: 20,
+            Regeneration: 5,
+            Initiative: 51,
+            ExperienceKilled: 0,
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
+        Assert.That(ragePotionStats, Is.EqualTo(new UnitStats(
+            MaxHitpoints: 100,
+            Armor: 10,
+            Regeneration: 5,
+            Initiative: 51,
+            ExperienceKilled: 0,
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
+        Assert.That(guardStats, Is.EqualTo(new UnitStats(
+            MaxHitpoints: 100,
+            Armor: 20,
+            Regeneration: 5,
+            Initiative: 52,
+            ExperienceKilled: 0,
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
+        Assert.That(guardPotionStats, Is.EqualTo(new UnitStats(
+            MaxHitpoints: 100,
+            Armor: 10,
+            Regeneration: 5,
+            Initiative: 50,
+            ExperienceKilled: 0,
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
+    }
 }

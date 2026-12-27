@@ -472,4 +472,110 @@ public sealed class WorldEngineBoostPotionTests
                 })
             }));
     }
+
+    [Test]
+    public void LeaderAbilityTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(2, 2);
+
+        UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 6, leadership: 3) with
+        {
+            LeaderAbilities = LeaderAbility.JewelryUse
+        };
+        UnitModifierDefinition bookModifier = TestHelpers.SimpleModifier("book") with
+        {
+            ConditionalEffects =
+            [
+                new UnitModifierConditionalEffects(
+                    [new UnitModifierCondition.NoLeaderAbility(LeaderAbility.TalismanUse)],
+                    TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(0, 10, 0) },
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false),
+                new UnitModifierConditionalEffects(
+                    [new UnitModifierCondition.NoLeaderAbility(LeaderAbility.OrbUse)],
+                    TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(10, 0, 0) },
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false)
+            ]
+        };
+        UnitModifierDefinition talismanModifier = TestHelpers.SimpleModifier("talismans") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { LeaderAbilities = LeaderAbility.TalismanUse }
+        };
+        ItemDefinition book = TestHelpers.SimpleItemDefinition(new ItemDefinitionId("book1"), ItemCategory.Jewel) with { EquipmentModifierId = bookModifier.Id };
+        ItemDefinition potion = Potion("potion1", ItemCategory.PotionPermanentBoost, talismanModifier.Id);
+        WorldItem bookItem = new(new WorldItemId("Book"), book.Id, Charges: null);
+        WorldItem potionItem = new(new WorldItemId("Potion"), potion.Id, Charges: null);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+
+        WorldUnit leader = TestHelpers.SimpleUnit(new WorldUnitId("leader"), leaderDefinition) with
+        {
+            Hitpoints = 110,
+            Modifiers = [UnitModifier.FromEquipment(bookModifier.Id)]
+        };
+        WorldStack stack = TestHelpers.SimpleStack(
+                new WorldStackId("Stack1"),
+                player.Id,
+                new WorldPosition(0, 0),
+                new UnitGrid<WorldUnit>.Builder().Place(leader, GridPosition.BackBottom, false).Build(),
+                movementPoints: 6) with
+            {
+                Inventory = new WorldInventory([potionItem]),
+                Equipment = LeaderEquipment.Empty.With(LeaderEquipmentSlot.Tome, bookItem)
+            };
+
+        (WorldEngine engine, IEngineContext context) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leaderDefinition)
+            .WithDefinition(bookModifier)
+            .WithDefinition(talismanModifier)
+            .WithDefinition(book)
+            .WithDefinition(potion)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithStack(stack)
+            .BuildEngineWithContext();
+
+        engine.CheckCommand(
+            new WorldUseItemCommand(new WorldUnitGroup.Stack(stack.Id), potionItem.Id, new WorldItemTarget.Unit(new WorldUnitGroup.Stack(stack.Id), leader.Id)),
+            [
+                new WorldItemUsedEvent(new WorldUnitGroup.Stack(stack.Id), potionItem, RemainingCharges: null, Consumed: true),
+                new WorldUnitModifierAppliedEvent(new WorldUnitGroup.Stack(stack.Id), leader.Id, UnitModifier.Permanent(talismanModifier.Id))
+            ]);
+
+        WorldUnit skilled = leader with
+        {
+            Hitpoints = 100,
+            Modifiers = [UnitModifier.FromEquipment(bookModifier.Id), UnitModifier.Permanent(talismanModifier.Id)]
+        };
+
+        Assert.That(engine.State, Is.EqualTo(
+            engine.State with
+            {
+                Stacks = engine.State.Stacks.SetItem(stack.Id, stack with
+                {
+                    Inventory = WorldInventory.Empty,
+                    Units = new UnitGrid<WorldUnit>.Builder().Place(skilled, GridPosition.BackBottom, false).Build()
+                })
+            }));
+        Assert.That(context.UnitStats.GetWorldUnitStats(leader), Is.EqualTo(new UnitStats(
+            MaxHitpoints: 110,
+            Armor: 10,
+            Regeneration: 5,
+            Initiative: 50,
+            ExperienceKilled: 0,
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
+        Assert.That(context.UnitStats.GetWorldUnitStats(skilled), Is.EqualTo(new UnitStats(
+            MaxHitpoints: 100,
+            Armor: 10,
+            Regeneration: 5,
+            Initiative: 50,
+            ExperienceKilled: 0,
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
+    }
 }
