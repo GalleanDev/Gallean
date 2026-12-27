@@ -69,20 +69,20 @@
 
             <UniformGrid Columns="2" ColumnSpacing="16">
               <StackPanel Spacing="2" Margin="0,0,0,14" IsVisible="{Binding SelectedItem.Author, Converter={x:Static ObjectConverters.IsNotNull}}">
-                <TextBlock Text="{local:Text 'Authors'}" Classes="caption" Foreground="{StaticResource ParchmentMutedInkBrush}" />
+                <TextBlock Text="{local:Text 'Authors'}" Classes="caption" FontWeight="Bold" Foreground="{StaticResource ParchmentMutedInkBrush}" />
                 <TextBlock Text="{Binding SelectedItem.Author}"
                            Classes="body"
                            Foreground="{StaticResource ParchmentInkBrush}"
                            TextWrapping="Wrap" />
               </StackPanel>
               <StackPanel Spacing="2" Margin="0,0,0,14" IsVisible="{Binding SelectedItem.Version, Converter={x:Static ObjectConverters.IsNotNull}}">
-                <TextBlock Text="{local:Text 'Version'}" Classes="caption" Foreground="{StaticResource ParchmentMutedInkBrush}" />
+                <TextBlock Text="{local:Text 'Version'}" Classes="caption" FontWeight="Bold" Foreground="{StaticResource ParchmentMutedInkBrush}" />
                 <TextBlock Text="{Binding SelectedItem.Version}" Classes="body" Foreground="{StaticResource ParchmentInkBrush}" />
               </StackPanel>
             </UniformGrid>
 
             <StackPanel Spacing="4">
-              <TextBlock Text="{local:Text 'Languages'}" Classes="caption" Foreground="{StaticResource ParchmentMutedInkBrush}" />
+              <TextBlock Text="{local:Text 'Languages'}" Classes="caption" FontWeight="Bold" Foreground="{StaticResource ParchmentMutedInkBrush}" />
               <ItemsControl ItemsSource="{Binding SelectedItem.Languages}">
                 <ItemsControl.ItemsPanel>
                   <ItemsPanelTemplate>
