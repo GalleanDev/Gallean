@@ -3432,4 +3432,58 @@ public sealed class CityTabViewModelTests
         ]));
         Assert.That(screen.Game.Alert.Current, Is.Null);
     }
+
+    [Test]
+    public void OpenNextCityTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(24, 24);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
+
+        WorldCityDefinition cityDefinition = TestHelpers.SimpleCityDefinition(
+            new WorldCityDefinitionId(WorldRace.Human, 3),
+            WorldResourceSet.Empty);
+
+        WorldCity city = TestHelpers.SimpleCity(
+            new WorldFortificationId("Milonia"),
+            cityDefinition,
+            player.Id,
+            new WorldPosition(6, 6),
+            UnitGrid<WorldUnit>.Empty);
+
+        WorldCity otherCity = TestHelpers.SimpleCity(
+            new WorldFortificationId("Temperance"),
+            cityDefinition,
+            player.Id,
+            new WorldPosition(16, 6),
+            UnitGrid<WorldUnit>.Empty);
+
+        (GameSession session, _) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithDefinition(cityDefinition)
+            .WithCity(city)
+            .WithCity(otherCity)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .BuildSession();
+
+        session.World.DispatchCommand(new WorldStartGameCommand());
+
+        GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
+        GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
+        WorldScreenViewModel world = new(gameModel, gameViewModel, new RandomProvider(0));
+        gameViewModel.ShowScreen(world);
+
+        ManagementScreenViewModel management = ManagementScreenViewModel.CreateForFortification(gameModel, gameViewModel, city.Id);
+        gameViewModel.OpenScreen(management);
+
+        CityTabViewModel screen = Assert.IsOfType<CityTabViewModel>(management.Tab);
+        screen.OpenNextCityCommand.Execute(null);
+
+        ManagementScreenViewModel opened = Assert.IsOfType<ManagementScreenViewModel>(gameViewModel.TopScreen);
+
+        Assert.That(opened.FortificationId, Is.EqualTo(new WorldFortificationId("Temperance")));
+        Assert.That(world.CameraFocus, Is.EqualTo(new WorldPosition(16, 6)));
+    }
 }

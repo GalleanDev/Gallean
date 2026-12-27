@@ -9,6 +9,8 @@
     <KeyBinding Gesture="R" Command="{Binding ResurrectCommand}" />
     <KeyBinding Gesture="Delete" Command="{Binding DismissCommand}" />
     <KeyBinding Gesture="Y" Command="{Binding ExitStackCommand}" />
+    <KeyBinding Gesture="Shift+N" Command="{Binding OpenPreviousCityCommand}" />
+    <KeyBinding Gesture="N" Command="{Binding OpenNextCityCommand}" />
     <KeyBinding Gesture="C" Command="{Binding Screen.CloseCommand}" />
   </UserControl.KeyBindings>
 
@@ -85,6 +87,16 @@
     <Style Selector="Panel.iron-socket-row local|HotkeyHint /template/ Panel#PART_Hint">
       <Setter Property="Margin" Value="0,-12,0,0" />
       <Setter Property="VerticalAlignment" Value="Top" />
+    </Style>
+
+    <Style Selector="Button.city-arrow">
+      <Setter Property="Margin" Value="6,0,0,0" />
+      <Setter Property="VerticalAlignment" Value="Top" />
+      <Setter Property="ToolTip.Placement" Value="Top" />
+      <Setter Property="ToolTip.VerticalOffset" Value="-8" />
+    </Style>
+    <Style Selector="Button.city-arrow:disabled">
+      <Setter Property="IsVisible" Value="False" />
     </Style>
 
     <Style Selector="Panel.ui-toggle">
@@ -351,13 +363,45 @@
 
         <ContentControl Grid.Column="2" Classes="ornament-panel" Classes.inactive="{Binding TargetedAction, Converter={x:Static ObjectConverters.IsNotNull}}" VerticalAlignment="Top">
           <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto" Margin="6,6">
-            <local:OutlinedTextBlock Grid.Column="0"
-                                     Grid.ColumnSpan="2"
-                                     Grid.Row="0"
-                                     Margin="0,0,0,8"
-                                     Text="{Binding CityTitle}"
-                                     Classes="object-name title"
-                                     TextWrapping="Wrap" />
+            <Grid Grid.Column="0" Grid.ColumnSpan="2" Grid.Row="0" Classes="focus-group" ColumnDefinitions="*,Auto,Auto" Margin="0,0,0,8">
+              <local:OutlinedTextBlock Grid.Column="0"
+                                       Text="{Binding CityTitle}"
+                                       Classes="object-name title"
+                                       TextWrapping="Wrap"
+                                       VerticalAlignment="Center" />
+              <Button Grid.Column="1"
+                      Classes="icon-button iron city-arrow"
+                      local:PlateChrome.TextureSeed="1"
+                      Command="{Binding OpenPreviousCityCommand}">
+                <ToolTip.Tip>
+                  <ToolTip Classes="action-caption">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                      <local:OutlinedTextBlock Classes="action-caption" Text="{local:Text 'Previous city'}" />
+                      <Border Classes="keycap">
+                        <TextBlock Text="{local:Text 'Shift+N'}" />
+                      </Border>
+                    </StackPanel>
+                  </ToolTip>
+                </ToolTip.Tip>
+                <local:IconVisual Moniker="ChevronLeft" />
+              </Button>
+              <Button Grid.Column="2"
+                      Classes="icon-button iron city-arrow"
+                      local:PlateChrome.TextureSeed="2"
+                      Command="{Binding OpenNextCityCommand}">
+                <ToolTip.Tip>
+                  <ToolTip Classes="action-caption">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                      <local:OutlinedTextBlock Classes="action-caption" Text="{local:Text 'Next city'}" />
+                      <Border Classes="keycap">
+                        <TextBlock Text="{local:Text 'N'}" />
+                      </Border>
+                    </StackPanel>
+                  </ToolTip>
+                </ToolTip.Tip>
+                <local:IconVisual Moniker="ChevronRight" />
+              </Button>
+            </Grid>
             <Panel Grid.Column="0" Grid.Row="1" Width="96" Height="96" VerticalAlignment="Top">
               <local:SpriteVisual SpriteKey="{Binding CityImageKey}" Stretch="UniformToFill">
                 <local:SpriteVisual.Clip>

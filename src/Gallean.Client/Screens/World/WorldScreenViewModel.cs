@@ -1214,7 +1214,7 @@ internal sealed partial class WorldScreenViewModel :
         SetCursor(cursor with { Path = path });
     }
 
-    private void FocusCamera(WorldPosition position, TimeSpan duration)
+    public void FocusCamera(WorldPosition position, TimeSpan duration)
     {
         CameraFocus = position;
         CameraFocusRequested?.Invoke(position, duration);

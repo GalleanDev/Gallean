@@ -21,6 +21,7 @@ internal sealed partial class CityTabViewModel
     private readonly UnitGridSelectionViewModel unitSelection;
     private WorldFortification? fortification;
     private WorldStack? visitingStack;
+    private ImmutableArray<WorldFortificationId> cityIds = [];
     private WorldGetCityInfoCommand.Result cityInfo = new(Growth: null, HealError: null, ArmorBonus: 0, Regeneration: 0);
     private WorldGetStackInfoCommand.Result stackInfo = new([], OccupiedLeadership: 0, TotalLeadership: 0);
     private WorldGetGarrisonInfoCommand.Result garrisonInfo = new([], OccupiedCapacity: 0, TotalCapacity: 0);
@@ -44,6 +45,8 @@ internal sealed partial class CityTabViewModel
 
         RegisterSnapshotGatedCommands(
             ExitStackCommand,
+            OpenPreviousCityCommand,
+            OpenNextCityCommand,
             UpgradeCommand,
             TransferAllCommand);
     }
@@ -365,6 +368,39 @@ internal sealed partial class CityTabViewModel
     private bool CanExitStack()
     {
         return visitingStack is not null;
+    }
+
+    [RelayCommand(CanExecute = nameof(CanOpenCity))]
+    private void OpenPreviousCity()
+    {
+        int index = cityIds.IndexOf(fortificationId);
+
+        OpenCity(cityIds[(index - 1).Mod(cityIds.Length)]);
+    }
+
+    [RelayCommand(CanExecute = nameof(CanOpenCity))]
+    private void OpenNextCity()
+    {
+        int index = cityIds.IndexOf(fortificationId);
+
+        OpenCity(cityIds[(index + 1).Mod(cityIds.Length)]);
+    }
+
+    private bool CanOpenCity()
+    {
+        return cityIds.Length > 1;
+    }
+
+    private void OpenCity(WorldFortificationId cityId)
+    {
+        WorldFortification city = WorldState.Fortifications[cityId];
+
+        Game.ReplaceScreen(Screen, ManagementScreenViewModel.CreateForFortification(GameModel, Game, cityId));
+
+        if (Game.RootScreen is WorldScreenViewModel world)
+        {
+            world.FocusCamera(city.Entrance, TimeSpan.Zero);
+        }
     }
 
     [RelayCommand]
@@ -972,9 +1008,10 @@ internal sealed partial class CityTabViewModel
         }
 
         visitingStack = ResolveVisitingStack(fortification);
+        cityIds = ResolveCityIds();
+        cityInfo = ResolveCityInfo();
         stackInfo = ResolveStackInfo(visitingStack);
         garrisonInfo = ResolveGarrisonInfo();
-        cityInfo = ResolveCityInfo();
 
         UnitGrid<WorldUnit> garrison = fortification.Garrison;
         UnitGrid<WorldUnit> stackUnits = visitingStack?.Units ?? UnitGrid<WorldUnit>.Empty;
@@ -1091,6 +1128,21 @@ internal sealed partial class CityTabViewModel
         {
             return null;
         }
+    }
+
+    private ImmutableArray<WorldFortificationId> ResolveCityIds()
+    {
+        ImmutableArray<WorldFortificationId>.Builder ids = ImmutableArray.CreateBuilder<WorldFortificationId>();
+
+        foreach (WorldFortification candidate in WorldState.Fortifications.Values)
+        {
+            if (candidate is (WorldCity or WorldCapital) && candidate.Owner == ViewPlayerId)
+            {
+                ids.Add(candidate.Id);
+            }
+        }
+
+        return ids.ToImmutable();
     }
 
     private static string FormatStackLeadership(WorldGetStackInfoCommand.Result info)
