@@ -875,7 +875,7 @@ internal sealed partial class PackEnhancer(AssetPack pack, Action<PackEnhancerPr
         {
             if (prepared is not null)
             {
-                prepared.Entry.Write(writer, prepared.Frames, prepared.Transforms);
+                prepared.Entry.Write(pack, writer, prepared.Frames, prepared.Transforms);
 
                 written++;
 

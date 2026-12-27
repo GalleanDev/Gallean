@@ -58,7 +58,8 @@ public sealed class PreviewBuilderTests
             key.CanonicalId,
             new AssetAnimationMetadata(frames.Count, 3, 3, 0, 0, TriggerFrame: null, SecondTriggerFrame: null),
             encoded,
-            []);
+            [],
+            colorTable: null);
 
         writer.Complete();
     }

@@ -35,7 +35,11 @@ public sealed partial class AssetPack
             return new Writer(file, sparse, createdAt, createdBy);
         }
 
-        public void AddSprite(string id, EncodedFrame frame, IReadOnlyList<AssetTransform> transforms)
+        public void AddSprite(
+            string id,
+            EncodedFrame frame,
+            IReadOnlyList<AssetTransform> transforms,
+            EncodedColorTable? colorTable)
         {
             (long Offset, int Length) location = WriteImage(id, frame.Metadata, frame.Image);
 
@@ -45,14 +49,20 @@ public sealed partial class AssetPack
                 PixelHeight = frame.Image.PixelHeight
             };
 
-            sprites.Add(new AssetManifestSprite(id, stored, location.Offset, location.Length, transforms, WriteSpriteLayers(id, frame)));
+            AssetManifestSprite sprite = new(id, stored, location.Offset, location.Length, transforms, WriteSpriteLayers(id, frame))
+            {
+                ColorTable = WriteColorTable(colorTable)
+            };
+
+            sprites.Add(sprite);
         }
 
         public void AddAnimation(
             string id,
             AssetAnimationMetadata animationMetadata,
             IReadOnlyList<EncodedFrame> frames,
-            IReadOnlyList<AssetTransform> transforms)
+            IReadOnlyList<AssetTransform> transforms,
+            EncodedColorTable? colorTable)
         {
             if (frames.Count <= 0)
             {
@@ -79,7 +89,12 @@ public sealed partial class AssetPack
                 manifestFrames.Add(new AssetManifestAnimationFrame(frameMetadata, location.Offset, location.Length, WriteSpriteLayers(id, frame)));
             }
 
-            animations.Add(new AssetManifestAnimation(id, animationMetadata, manifestFrames, transforms));
+            AssetManifestAnimation animation = new(id, animationMetadata, manifestFrames, transforms)
+            {
+                ColorTable = WriteColorTable(colorTable)
+            };
+
+            animations.Add(animation);
         }
 
         public void AddDerivedSprite(string id, string baseId, EncodedColorTable? colorTable)

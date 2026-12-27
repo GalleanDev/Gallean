@@ -78,10 +78,11 @@ internal closed partial record PackImageEntry
                 frames.Add(new AssetPack.Writer.EncodedFrame(frame.Metadata, image, ReadSpriteLayers(pack, frame.Layers)));
             }
 
-            writer.AddAnimation(Id, Manifest.Metadata, frames, Transforms);
+            writer.AddAnimation(Id, Manifest.Metadata, frames, Transforms, ReadColorTable(pack, Manifest.ColorTable));
         }
 
         public override void Write(
+            AssetPack pack,
             AssetPack.Writer writer,
             IReadOnlyList<AssetPack.Writer.EncodedFrame> frames,
             IReadOnlyList<AssetTransform> transforms)
@@ -93,7 +94,12 @@ internal closed partial record PackImageEntry
                 metadata.Add(frame.Metadata);
             }
 
-            writer.AddAnimation(Id, FrameEncoder.ExpandBounds(Manifest.Metadata, metadata), frames, transforms);
+            writer.AddAnimation(
+                Id,
+                FrameEncoder.ExpandBounds(Manifest.Metadata, metadata),
+                frames,
+                transforms,
+                ReadColorTable(pack, Manifest.ColorTable));
         }
     }
 }

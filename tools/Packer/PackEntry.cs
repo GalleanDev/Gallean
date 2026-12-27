@@ -38,9 +38,14 @@ internal closed partial record PackEntry(string Id)
                 yield return new SoundEntry(sound);
             }
         }
+
+        foreach (AssetManifestIcon icon in pack.Manifest.Icons)
+        {
+            yield return new IconEntry(icon);
+        }
     }
 
-    private static AssetPack.Writer.EncodedColorTable? ReadColorTable(AssetPack pack, AssetManifestColorTable? colorTable)
+    protected static AssetPack.Writer.EncodedColorTable? ReadColorTable(AssetPack pack, AssetManifestColorTable? colorTable)
     {
         if (colorTable is not null)
         {

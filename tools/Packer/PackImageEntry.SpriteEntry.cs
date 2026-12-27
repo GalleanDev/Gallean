@@ -36,15 +36,17 @@ internal closed partial record PackImageEntry
             writer.AddSprite(
                 Id,
                 new AssetPack.Writer.EncodedFrame(Manifest.Metadata, image, ReadSpriteLayers(pack, Manifest.Layers)),
-                Transforms);
+                Transforms,
+                ReadColorTable(pack, Manifest.ColorTable));
         }
 
         public override void Write(
+            AssetPack pack,
             AssetPack.Writer writer,
             IReadOnlyList<AssetPack.Writer.EncodedFrame> frames,
             IReadOnlyList<AssetTransform> transforms)
         {
-            writer.AddSprite(Id, frames[0], transforms);
+            writer.AddSprite(Id, frames[0], transforms, ReadColorTable(pack, Manifest.ColorTable));
         }
     }
 }

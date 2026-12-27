@@ -11,6 +11,7 @@ internal closed partial record PackImageEntry(string Id, IReadOnlyList<AssetTran
     public abstract IReadOnlyList<AssetPack.Writer.EncodedImage> ReadEncodedFrames(AssetPack pack);
 
     public abstract void Write(
+        AssetPack pack,
         AssetPack.Writer writer,
         IReadOnlyList<AssetPack.Writer.EncodedFrame> frames,
         IReadOnlyList<AssetTransform> transforms);

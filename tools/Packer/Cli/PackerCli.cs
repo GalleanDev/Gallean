@@ -34,6 +34,7 @@ internal static class PackerCli
         rootCommand.Subcommands.Add(CreateSetupEnvCommand(output, httpClient, downloadStore, libraryStore, modelStore));
         rootCommand.Subcommands.Add(CreateEnhanceCommand(output, libraryLoader, modelStore));
         rootCommand.Subcommands.Add(CreatePreviewCommand(output, libraryLoader));
+        rootCommand.Subcommands.Add(CreateMergeCommand(output));
 
         return rootCommand;
     }
@@ -244,5 +245,37 @@ internal static class PackerCli
         });
 
         return previewCommand;
+    }
+
+    private static Command CreateMergeCommand(PackerOutput output)
+    {
+        Option<string[]> packOption = new("--pack")
+        {
+            Description = "The two .galleanpack files to merge.",
+            Arity = new ArgumentArity(2, 2),
+            AllowMultipleArgumentsPerToken = true,
+            Required = true
+        };
+
+        Option<string> outputOption = new("--out", "-o")
+        {
+            Description = "Output .galleanpack path.",
+            Required = true
+        };
+
+        Command mergeCommand = new("merge", "Merge two packs into one.");
+        mergeCommand.Options.Add(packOption);
+        mergeCommand.Options.Add(outputOption);
+
+        mergeCommand.SetAction(parseResult =>
+        {
+            string[] packPaths = parseResult.GetRequiredValue(packOption);
+            MergeCommandOptions options = new(packPaths[0], packPaths[1], parseResult.GetRequiredValue(outputOption));
+            MergeCommandHandler handler = new(output);
+
+            return handler.Run(options);
+        });
+
+        return mergeCommand;
     }
 }

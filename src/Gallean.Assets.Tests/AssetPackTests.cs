@@ -227,7 +227,8 @@ public sealed class AssetPackTests
                 MakeFrame(
                     new AssetSpriteMetadata(10, 12, PixelWidth: 0, PixelHeight: 0, 5, 6, Additive: false),
                     MakeImage(10, 12, [1, 2, 3])),
-                [new AssetTransform(new Guid("11111111-1111-1111-1111-111111111111"), 1)]);
+                [new AssetTransform(new Guid("11111111-1111-1111-1111-111111111111"), 1)],
+                colorTable: null);
 
             writer.AddAnimation("water/0/0", new AssetAnimationMetadata(2, 20, 24, -2, -3, null, null), [
                 MakeFrame(
@@ -239,7 +240,7 @@ public sealed class AssetPackTests
             ], [
                 new AssetTransform(new Guid("22222222-2222-2222-2222-222222222222"), 1),
                 new AssetTransform(new Guid("33333333-3333-3333-3333-333333333333"), 4)
-            ]);
+            ], colorTable: null);
 
             writer.AddSound("battle-unit-attack/x/0", MakeSound([7, 7]));
 
@@ -278,7 +279,8 @@ public sealed class AssetPackTests
                 new AssetPack.Writer.EncodedFrame(spriteMetadata, MakeImage(16, 16, [1, 2]), [
                     new AssetPack.Writer.EncodedSpriteLayer(AssetSpriteLayerType.Normal, MakeImage(8, 8, [3, 4]))
                 ]),
-                []);
+                [],
+                colorTable: null);
 
             writer.AddAnimation(
                 "battle-unit/x/idle/attacker",
@@ -288,7 +290,8 @@ public sealed class AssetPackTests
                         new AssetPack.Writer.EncodedSpriteLayer(AssetSpriteLayerType.Normal, MakeImage(6, 6, [8]))
                     ])
                 ],
-                []);
+                [],
+                colorTable: null);
 
             writer.Complete();
         }
@@ -321,9 +324,10 @@ public sealed class AssetPackTests
                 new AssetPack.Writer.EncodedFrame(metadata, MakeImage(8, 8, [1]), [
                     new AssetPack.Writer.EncodedSpriteLayer(AssetSpriteLayerType.Normal, MakeImage(4, 4, [2, 3]))
                 ]),
-                []);
+                [],
+                colorTable: null);
 
-            writer.AddSprite(plainSpriteKey.CanonicalId, new AssetPack.Writer.EncodedFrame(metadata, MakeImage(8, 8, [9]), []), []);
+            writer.AddSprite(plainSpriteKey.CanonicalId, new AssetPack.Writer.EncodedFrame(metadata, MakeImage(8, 8, [9]), []), [], colorTable: null);
 
             writer.AddAnimation(
                 animationKey.CanonicalId,
@@ -336,7 +340,8 @@ public sealed class AssetPackTests
                         new AssetPack.Writer.EncodedSpriteLayer(AssetSpriteLayerType.Normal, MakeImage(2, 2, [8]))
                     ])
                 ],
-                []);
+                [],
+                colorTable: null);
 
             writer.AddAnimation(
                 partialAnimationKey.CanonicalId,
@@ -347,7 +352,8 @@ public sealed class AssetPackTests
                     ]),
                     new AssetPack.Writer.EncodedFrame(metadata, MakeImage(4, 4, [12]), [])
                 ],
-                []);
+                [],
+                colorTable: null);
 
             writer.Complete();
         }
@@ -390,7 +396,8 @@ public sealed class AssetPackTests
                     new AssetPack.Writer.EncodedSpriteLayer(AssetSpriteLayerType.Normal, MakeImage(4, 4, [2])),
                     new AssetPack.Writer.EncodedSpriteLayer(AssetSpriteLayerType.Normal, MakeImage(4, 4, [3]))
                 ]),
-                []),
+                [],
+                colorTable: null),
             Throws.ArgumentException);
     }
 
@@ -409,7 +416,8 @@ public sealed class AssetPackTests
                 new AssetPack.Writer.EncodedFrame(metadata, MakeImage(8, 4, [1]), [
                     new AssetPack.Writer.EncodedSpriteLayer(AssetSpriteLayerType.Normal, MakeImage(8, 16, [2]))
                 ]),
-                []),
+                [],
+                colorTable: null),
             Throws.ArgumentException);
     }
 
@@ -426,7 +434,8 @@ public sealed class AssetPackTests
                 "world-spell-effect/g000ss0008/under/0",
                 metadata with { FrameCount = 1 },
                 [MakeFrame(new AssetSpriteMetadata(8, 8, PixelWidth: 0, PixelHeight: 0, 0, 0, Additive: false), MakeImage(8, 8, [1, 2]))],
-                []);
+                [],
+                colorTable: null);
 
             writer.Complete();
         }
@@ -453,7 +462,7 @@ public sealed class AssetPackTests
                 MakeFrame(
                     new AssetSpriteMetadata(8, 8, PixelWidth: 0, PixelHeight: 0, 0, 0, Additive: false),
                     MakeImage(16, 16, [6, 7, 8]))
-            ], []);
+            ], [], colorTable: null);
 
             writer.Complete();
         }
@@ -478,9 +487,9 @@ public sealed class AssetPackTests
 
         using (AssetPack.Writer writer = AssetPack.Writer.Create(sb.GetPath("test.galleanpack"), sparse: false, new DateTimeOffset(2026, 1, 2, 3, 4, 5, TimeSpan.Zero), "0.1.0+2d40300"))
         {
-            writer.AddAnimation("battle-unit/x/idle/attacker", new AssetAnimationMetadata(1, 4, 4, 0, 0, null, null), [MakeFrame(new AssetSpriteMetadata(4, 4, PixelWidth: 0, PixelHeight: 0, 0, 0, Additive: false), MakeImage(4, 4, [9, 9, 9]))], []);
-            writer.AddAnimation("battle-unit/x/attack/attacker", new AssetAnimationMetadata(1, 4, 4, 0, 0, null, null), [MakeFrame(new AssetSpriteMetadata(4, 4, PixelWidth: 0, PixelHeight: 0, 0, 0, Additive: false), MakeImage(4, 4, [9, 9, 9]))], []);
-            writer.AddSprite("unit-face/x", MakeFrame(new AssetSpriteMetadata(4, 4, PixelWidth: 0, PixelHeight: 0, 0, 0, Additive: false), MakeImage(4, 4, [9, 9, 9])), []);
+            writer.AddAnimation("battle-unit/x/idle/attacker", new AssetAnimationMetadata(1, 4, 4, 0, 0, null, null), [MakeFrame(new AssetSpriteMetadata(4, 4, PixelWidth: 0, PixelHeight: 0, 0, 0, Additive: false), MakeImage(4, 4, [9, 9, 9]))], [], colorTable: null);
+            writer.AddAnimation("battle-unit/x/attack/attacker", new AssetAnimationMetadata(1, 4, 4, 0, 0, null, null), [MakeFrame(new AssetSpriteMetadata(4, 4, PixelWidth: 0, PixelHeight: 0, 0, 0, Additive: false), MakeImage(4, 4, [9, 9, 9]))], [], colorTable: null);
+            writer.AddSprite("unit-face/x", MakeFrame(new AssetSpriteMetadata(4, 4, PixelWidth: 0, PixelHeight: 0, 0, 0, Additive: false), MakeImage(4, 4, [9, 9, 9])), [], colorTable: null);
 
             writer.Complete();
         }
@@ -503,7 +512,7 @@ public sealed class AssetPackTests
 
         using (AssetPack.Writer writer = AssetPack.Writer.Create(sb.GetPath("test.galleanpack"), sparse: false, new DateTimeOffset(2026, 1, 2, 3, 4, 5, TimeSpan.Zero), "0.1.0+2d40300"))
         {
-            writer.AddAnimation("battle-unit/x/idle/attacker", new AssetAnimationMetadata(1, 4, 4, 0, 0, null, null), [MakeFrame(new AssetSpriteMetadata(4, 4, PixelWidth: 0, PixelHeight: 0, 0, 0, Additive: false), MakeImage(4, 4, [9, 9, 9]))], []);
+            writer.AddAnimation("battle-unit/x/idle/attacker", new AssetAnimationMetadata(1, 4, 4, 0, 0, null, null), [MakeFrame(new AssetSpriteMetadata(4, 4, PixelWidth: 0, PixelHeight: 0, 0, 0, Additive: false), MakeImage(4, 4, [9, 9, 9]))], [], colorTable: null);
 
             writer.AddSound("battle-unit-attack/x/0", MakeSound([8, 8, 8]));
             writer.AddSound("battle-unit-attack/x/1", MakeSound([8, 8, 8]));
@@ -533,8 +542,8 @@ public sealed class AssetPackTests
         AssetPack.Writer.EncodedFrame frame = MakeFrame(
             new AssetSpriteMetadata(4, 4, PixelWidth: 0, PixelHeight: 0, 0, 0, Additive: false), MakeImage(4, 4, [1]));
 
-        Assert.That(() => writer.AddAnimation("water/0/0", new AssetAnimationMetadata(0, 4, 4, 0, 0, null, null), [], []), Throws.ArgumentException);
-        Assert.That(() => writer.AddAnimation("water/0/0", new AssetAnimationMetadata(2, 4, 4, 0, 0, null, null), [frame], []), Throws.ArgumentException);
+        Assert.That(() => writer.AddAnimation("water/0/0", new AssetAnimationMetadata(0, 4, 4, 0, 0, null, null), [], [], colorTable: null), Throws.ArgumentException);
+        Assert.That(() => writer.AddAnimation("water/0/0", new AssetAnimationMetadata(2, 4, 4, 0, 0, null, null), [frame], [], colorTable: null), Throws.ArgumentException);
     }
 
     [Test]
@@ -545,14 +554,15 @@ public sealed class AssetPackTests
         using AssetPack.Writer writer = AssetPack.Writer.Create(sb.GetPath("test.galleanpack"), sparse: false, new DateTimeOffset(2026, 1, 2, 3, 4, 5, TimeSpan.Zero), "0.1.0+2d40300");
 
         Assert.That(
-            () => writer.AddSprite("unit-face/x", MakeFrame(new AssetSpriteMetadata(8, 4, PixelWidth: 0, PixelHeight: 0, 0, 0, Additive: false), MakeImage(16, 12, [1])), []),
+            () => writer.AddSprite("unit-face/x", MakeFrame(new AssetSpriteMetadata(8, 4, PixelWidth: 0, PixelHeight: 0, 0, 0, Additive: false), MakeImage(16, 12, [1])), [], colorTable: null),
             Throws.ArgumentException);
         Assert.That(
             () => writer.AddAnimation(
                 "water/0/0",
                 new AssetAnimationMetadata(1, 8, 4, 0, 0, null, null),
                 [MakeFrame(new AssetSpriteMetadata(8, 4, PixelWidth: 0, PixelHeight: 0, 0, 0, Additive: false), MakeImage(8, 16, [1]))],
-                []),
+                [],
+                colorTable: null),
             Throws.ArgumentException);
     }
 
@@ -596,13 +606,15 @@ public sealed class AssetPackTests
             writer.AddSprite(
                 spriteKey.CanonicalId,
                 MakeFrame(new AssetSpriteMetadata(10, 12, PixelWidth: 0, PixelHeight: 0, 0, 0, Additive: false), MakeImage(10, 12, [1, 2, 3])),
-                []);
+                [],
+                colorTable: null);
 
             writer.AddAnimation(
                 animationKey.CanonicalId,
                 new AssetAnimationMetadata(1, 8, 8, 0, 0, null, null),
                 [MakeFrame(new AssetSpriteMetadata(8, 8, PixelWidth: 0, PixelHeight: 0, 0, 0, Additive: false), MakeImage(8, 8, [4, 5]))],
-                []);
+                [],
+                colorTable: null);
 
             writer.AddSound(soundKey.CanonicalId, MakeSound([7, 7]));
 
@@ -657,7 +669,7 @@ public sealed class AssetPackTests
 
         using (AssetPack.Writer writer = AssetPack.Writer.Create(sb.GetPath("done.galleanpack"), sparse: false, new DateTimeOffset(2026, 1, 2, 3, 4, 5, TimeSpan.Zero), "0.1.0+2d40300"))
         {
-            writer.AddSprite("unit-face/x", MakeFrame(new AssetSpriteMetadata(4, 4, PixelWidth: 0, PixelHeight: 0, 0, 0, Additive: false), MakeImage(4, 4, [1, 2, 3])), []);
+            writer.AddSprite("unit-face/x", MakeFrame(new AssetSpriteMetadata(4, 4, PixelWidth: 0, PixelHeight: 0, 0, 0, Additive: false), MakeImage(4, 4, [1, 2, 3])), [], colorTable: null);
 
             Assert.That(sb.GetTree(), Is.EquivalentTo(["done.galleanpack.tmp"]));
 
@@ -666,7 +678,7 @@ public sealed class AssetPackTests
 
         using (AssetPack.Writer writer = AssetPack.Writer.Create(sb.GetPath("abandoned.galleanpack"), sparse: false, new DateTimeOffset(2026, 1, 2, 3, 4, 5, TimeSpan.Zero), "0.1.0+2d40300"))
         {
-            writer.AddSprite("unit-face/x", MakeFrame(new AssetSpriteMetadata(4, 4, PixelWidth: 0, PixelHeight: 0, 0, 0, Additive: false), MakeImage(4, 4, [1, 2, 3])), []);
+            writer.AddSprite("unit-face/x", MakeFrame(new AssetSpriteMetadata(4, 4, PixelWidth: 0, PixelHeight: 0, 0, 0, Additive: false), MakeImage(4, 4, [1, 2, 3])), [], colorTable: null);
         }
 
         Assert.That(sb.GetTree(), Is.EquivalentTo(["done.galleanpack"]));
@@ -768,9 +780,10 @@ public sealed class AssetPackTests
                 new AssetPack.Writer.EncodedFrame(metadata, MakeImage(10, 12, [1]), [
                     new AssetPack.Writer.EncodedSpriteLayer(AssetSpriteLayerType.Normal, MakeImage(10, 12, [2]))
                 ]),
-                []);
+                [],
+                colorTable: null);
 
-            writer.AddSprite(keptKey.CanonicalId, MakeFrame(metadata, MakeImage(10, 12, [3])), []);
+            writer.AddSprite(keptKey.CanonicalId, MakeFrame(metadata, MakeImage(10, 12, [3])), [], colorTable: null);
             writer.AddSound(soundKey.CanonicalId, MakeSound([7, 7]));
 
             writer.Complete();
@@ -778,13 +791,14 @@ public sealed class AssetPackTests
 
         using (AssetPack.Writer writer = AssetPack.Writer.Create(sb.GetPath("overlay.galleanpack"), sparse: false, new DateTimeOffset(2026, 1, 2, 3, 4, 5, TimeSpan.Zero), "0.1.0+2d40300"))
         {
-            writer.AddSprite(replacedKey.CanonicalId, MakeFrame(metadata, MakeImage(20, 24, [4])), []);
+            writer.AddSprite(replacedKey.CanonicalId, MakeFrame(metadata, MakeImage(20, 24, [4])), [], colorTable: null);
 
             writer.AddAnimation(
                 addedKey.CanonicalId,
                 new AssetAnimationMetadata(1, 10, 12, 0, 0, null, null),
                 [MakeFrame(metadata, MakeImage(10, 12, [5]))],
-                []);
+                [],
+                colorTable: null);
 
             writer.Complete();
         }
@@ -821,7 +835,8 @@ public sealed class AssetPackTests
             writer.AddSprite(
                 "ground/human/0/0",
                 MakeFrame(new AssetSpriteMetadata(10, 12, PixelWidth: 0, PixelHeight: 0, 0, 0, Additive: false), MakeImage(10, 12, [1])),
-                []);
+                [],
+                colorTable: null);
 
             writer.Complete();
         }
@@ -890,7 +905,8 @@ public sealed class AssetPackTests
                         new AssetPack.Writer.EncodedSpriteLayer(AssetSpriteLayerType.Normal, MakeImage(2, 2, [5]))
                     ])
                 ],
-                []);
+                [],
+                colorTable: null);
 
             writer.Complete();
         }
@@ -947,15 +963,16 @@ public sealed class AssetPackTests
 
         using (AssetPack.Writer writer = AssetPack.Writer.Create(sb.GetPath("test.galleanpack"), sparse: false, new DateTimeOffset(2026, 1, 2, 3, 4, 5, TimeSpan.Zero), "0.1.0+2d40300"))
         {
-            writer.AddSprite("ground/human#renegades", MakeFrame(metadata, MakeImage(20, 24, [4])), []);
-            writer.AddSprite("ground/human#alliance", MakeFrame(metadata, MakeImage(30, 36, [6])), []);
-            writer.AddSprite("ground/human", MakeFrame(metadata, MakeImage(10, 12, [1])), []);
-            writer.AddSprite("ground/elf", MakeFrame(metadata, MakeImage(10, 12, [3])), []);
+            writer.AddSprite("ground/human#renegades", MakeFrame(metadata, MakeImage(20, 24, [4])), [], colorTable: null);
+            writer.AddSprite("ground/human#alliance", MakeFrame(metadata, MakeImage(30, 36, [6])), [], colorTable: null);
+            writer.AddSprite("ground/human", MakeFrame(metadata, MakeImage(10, 12, [1])), [], colorTable: null);
+            writer.AddSprite("ground/elf", MakeFrame(metadata, MakeImage(10, 12, [3])), [], colorTable: null);
             writer.AddAnimation(
                 "water#renegades",
                 new AssetAnimationMetadata(1, 10, 12, 0, 0, null, null),
                 [MakeFrame(metadata, MakeImage(10, 12, [5]))],
-                []);
+                [],
+                colorTable: null);
             writer.AddSound("briefing-voice/s108sc0000#renegades", MakeSound([8, 8]));
             writer.AddSound("briefing-voice/s108sc0000", MakeSound([1, 1]));
             writer.AddSound("briefing-voice/s108sc0000@de", MakeSound([2, 2]));
@@ -992,7 +1009,7 @@ public sealed class AssetPackTests
 
         using (AssetPack.Writer writer = AssetPack.Writer.Create(sb.GetPath("test.galleanpack"), sparse: true, new DateTimeOffset(2026, 1, 2, 3, 4, 5, TimeSpan.Zero), "0.1.0+2d40300"))
         {
-            writer.AddSprite("unit-face/g000uu7561#mns", MakeFrame(metadata, MakeImage(10, 12, [1])), []);
+            writer.AddSprite("unit-face/g000uu7561#mns", MakeFrame(metadata, MakeImage(10, 12, [1])), [], colorTable: null);
             writer.AddDerivedSprite("unit-face/g000uu7562#mns", "unit-face/g000uu0007", colorTable: null);
             writer.AddDerivedSprite("unit-face/g000uu7563#mns", "unit-face/g000uu0007", MakeColorTable(2, [2, 3]));
             writer.AddDerivedAnimation("battle-unit/g000uu7562/idle/attacker#mns", "battle-unit/g000uu0007/idle/attacker", colorTable: null);
@@ -1040,14 +1057,16 @@ public sealed class AssetPackTests
                         new AssetPack.Writer.EncodedSpriteLayer(AssetSpriteLayerType.Normal, MakeImage(10, 12, [2]))
                     ])
                 ],
-                []);
+                [],
+                colorTable: null);
 
             writer.AddSprite(
                 "unit-face/g000uu0007",
                 new AssetPack.Writer.EncodedFrame(metadata, MakeImage(10, 12, [3]), [
                     new AssetPack.Writer.EncodedSpriteLayer(AssetSpriteLayerType.Normal, MakeImage(10, 12, [4]))
                 ]),
-                []);
+                [],
+                colorTable: null);
 
             writer.Complete();
         }

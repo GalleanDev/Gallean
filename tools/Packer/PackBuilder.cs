@@ -97,7 +97,7 @@ internal sealed class PackBuilder(
 
                 AssetPack.Writer.EncodedFrame frame = BackgroundBuilder.Build(image, entry.SceneWidth);
 
-                return () => writer.AddSprite(id, frame, []);
+                return () => writer.AddSprite(id, frame, [], colorTable: null);
             }
 
             Action? PrepareBackgroundOverlay(PackBuilderEntry.BackgroundOverlay entry, string id)
@@ -129,7 +129,7 @@ internal sealed class PackBuilder(
                 FrameEncoder.EncodedEntry encoded = FrameEncoder.EncodeFrames([sprite], descriptor.Key, applied: [], EncodingType.None, source, quantizers);
                 AssetPack.Writer.EncodedFrame frame = new(encoded.Metadata[0], encoded.Images[0], []);
 
-                return () => writer.AddSprite(id, frame, encoded.Transforms);
+                return () => writer.AddSprite(id, frame, encoded.Transforms, colorTable: null);
             }
 
             Action? PrepareAnimation(GameAssetDescriptor.Animation descriptor, string id)
@@ -179,7 +179,7 @@ internal sealed class PackBuilder(
 
                 AssetAnimationMetadata metadata = FrameEncoder.FitBounds(animation.Metadata, unfiltered, encoded.Metadata);
 
-                return () => writer.AddAnimation(id, metadata, frames, encoded.Transforms);
+                return () => writer.AddAnimation(id, metadata, frames, encoded.Transforms, colorTable: null);
             }
 
             Stopwatch progressTimer = Stopwatch.StartNew();

@@ -28,6 +28,11 @@ internal sealed class PackerOutput(TextWriter output, TextWriter error) : IProgr
         output.WriteLine(message);
     }
 
+    public void ReportProgress(PackMergerProgress progress)
+    {
+        output.WriteLine(FormatProgress(progress.Processed, progress.Total));
+    }
+
     public void Report(DownloadProgress progress)
     {
         output.WriteLine(

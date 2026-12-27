@@ -86,7 +86,8 @@ public sealed class PackEnhancerTests
             writer.AddSprite(
                 new AssetSpriteKey.UnitFace(unitDefinitionId) { ModId = null }.CanonicalId,
                 new AssetPack.Writer.EncodedFrame(metadata, first, []),
-                []);
+                [],
+                colorTable: null);
 
             writer.AddAnimation(
                 new AssetAnimationKey.BattleUnit(unitDefinitionId, AssetAnimationKey.BattleUnitPose.Idle, BattleSide.Attacker) { ModId = null }.CanonicalId,
@@ -95,7 +96,8 @@ public sealed class PackEnhancerTests
                     new AssetPack.Writer.EncodedFrame(metadata, first, []),
                     new AssetPack.Writer.EncodedFrame(metadata, second, [])
                 ],
-                []);
+                [],
+                colorTable: null);
 
             writer.AddAnimation(
                 new AssetAnimationKey.BattleUnitShadow(unitDefinitionId, AssetAnimationKey.BattleUnitPose.Idle, BattleSide.Attacker) { ModId = null }.CanonicalId,
@@ -104,7 +106,8 @@ public sealed class PackEnhancerTests
                     new AssetPack.Writer.EncodedFrame(metadata, shadowFirst, []),
                     new AssetPack.Writer.EncodedFrame(metadata, shadowSecond, [])
                 ],
-                []);
+                [],
+                colorTable: null);
 
             writer.AddSound(
                 new AssetSoundKey.BattleUnitAttack(unitDefinitionId, Variant: 0) { ModId = null }.CanonicalId,
@@ -499,13 +502,15 @@ public sealed class PackEnhancerTests
                 writer.AddSprite(
                     new AssetSpriteKey.UnitFace(unitDefinitionId) { ModId = null }.CanonicalId,
                     new AssetPack.Writer.EncodedFrame(metadata, sprite, []),
-                    []);
+                    [],
+                    colorTable: null);
 
                 writer.AddAnimation(
                     new AssetAnimationKey.BattleUnitShadow(unitDefinitionId, AssetAnimationKey.BattleUnitPose.Idle, BattleSide.Attacker) { ModId = null }.CanonicalId,
                     new AssetAnimationMetadata(1, 2, 2, 0, 0, TriggerFrame: null, SecondTriggerFrame: null),
                     [new AssetPack.Writer.EncodedFrame(metadata, frame, [])],
-                    []);
+                    [],
+                    colorTable: null);
             }
 
             writer.Complete();
@@ -691,7 +696,8 @@ public sealed class PackEnhancerTests
                 new AssetAnimationKey.Water { ModId = null }.CanonicalId,
                 new AssetAnimationMetadata(1, 2, 2, 0, 0, TriggerFrame: null, SecondTriggerFrame: null),
                 [new AssetPack.Writer.EncodedFrame(metadata, frame, [])],
-                []);
+                [],
+                colorTable: null);
 
             writer.Complete();
         }
@@ -822,7 +828,8 @@ public sealed class PackEnhancerTests
                 new AssetSpriteKey.Tree(WorldMapTerrain.Human, Variant: 0) { ModId = null }.CanonicalId,
                 new AssetPack.Writer.EncodedFrame(
                     metadata, EncodePng(6, 6, MakePixels(6, 6, [90, 120, 60, 255])), []),
-                []);
+                [],
+                colorTable: null);
 
             writer.Complete();
         }
