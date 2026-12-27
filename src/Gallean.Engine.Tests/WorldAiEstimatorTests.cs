@@ -43,10 +43,11 @@ public sealed class WorldAiEstimatorTests
         BattleStateBuilder battleBuilder = new(context.Definitions);
         battleBuilder.Add(CreateUnit(0, definition, BattleSide.Attacker, 100), GridPosition.FrontTop);
         battleBuilder.Add(CreateUnit(1, definition, BattleSide.Attacker, 0), GridPosition.FrontBottom);
+        battleBuilder.Add(CreateUnit(2, definition, BattleSide.Defender, 100), GridPosition.FrontBottom);
         BattleState state = battleBuilder.Build(BattleModifiers.None, TestHelpers.SimpleBattleInfo());
         WorldAiEstimator estimator = new(context);
 
-        Assert.That(estimator.EstimatePower(state), Is.EqualTo(new WorldAiEstimator.PowerEstimate(50, 0)));
+        Assert.That(estimator.EstimatePower(state), Is.EqualTo(new WorldAiEstimator.PowerEstimate(50, 50)));
     }
 
     [Test]
@@ -251,5 +252,24 @@ public sealed class WorldAiEstimatorTests
             ExperienceLost: 0,
             ExperienceGained: 1,
             IsLeaderAlive: true)));
+    }
+
+    [Test]
+    public void ImmuneTargetTest()
+    {
+        UnitDefinition definition = TestHelpers.SimpleUnitDefinition("unit", maxHitpoints: 100, initiative: 50, damage: 25);
+        UnitDefinition immune = TestHelpers.SimpleUnitDefinition("immune", maxHitpoints: 100, initiative: 50, damage: 25) with
+        {
+            Wards = [new UnitAttackSourceWard(UnitAttackSource.Weapon, UnitWardCategory.Always)]
+        };
+        IEngineContext context = BuildContext(new TestGameDefinitionProviderBuilder().AddUnit(definition).AddUnit(immune));
+        BattleStateBuilder battleBuilder = new(context.Definitions);
+        battleBuilder.Add(CreateUnit(0, definition, BattleSide.Attacker, 100), GridPosition.FrontTop);
+        battleBuilder.Add(CreateUnit(1, definition, BattleSide.Attacker, 100), GridPosition.FrontBottom);
+        battleBuilder.Add(CreateUnit(2, immune, BattleSide.Defender, 100), GridPosition.FrontBottom);
+        BattleState state = battleBuilder.Build(BattleModifiers.None, TestHelpers.SimpleBattleInfo());
+        WorldAiEstimator estimator = new(context);
+
+        Assert.That(estimator.EstimatePower(state), Is.EqualTo(new WorldAiEstimator.PowerEstimate(0, 50)));
     }
 }

@@ -5799,8 +5799,8 @@ public sealed class WorldEngineAiTests
         TestWorldAiRunner runner = new(session, engine);
 
         Assert.That(TestWorldAiTraceFormatter.Format(runner.PlayTurn()), Is.EqualTo([
-            "[P2 714] Move Main -> (3, 1) (Attacker wins)",
-            "[P2 671] Move Main -> (1, 1) (Attacker wins)"
+            "[P2 936] Move Main -> (1, 1) (Attacker wins)",
+            "[P2 936] Move Main -> (3, 1) (Attacker wins)"
         ]));
     }
 
@@ -5851,5 +5851,41 @@ public sealed class WorldEngineAiTests
             Direction = WorldStackDirection.SouthEast,
             MovementPoints = 0
         }));
+    }
+
+    [Test]
+    public void ImmuneEnemyTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(3, 1);
+
+        UnitDefinition main = Leader("main", damage: 50, movementPoints: 6);
+        UnitDefinition immune = Leader("immune", damage: 10, movementPoints: 6) with
+        {
+            Wards = [new UnitAttackSourceWard(UnitAttackSource.Weapon, UnitWardCategory.Always)]
+        };
+
+        WorldPlayer player1 = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map) with { IsAi = true };
+        WorldPlayer player2 = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Heretic, map) with { IsAi = true };
+
+        WorldStack mainStack = MyStack(new WorldUnitId("mainLeader"), "Main", player1.Id, new WorldPosition(0, 0), main, 100, 6, WorldStackOrder.Normal.Instance);
+        WorldStack immuneStack = EnemyStack(new WorldUnitId("immuneUnit"), "Immune", player2.Id, new WorldPosition(2, 0), immune, 20);
+
+        (GameSession session, IEngineContext engine) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(main)
+            .WithDefinition(immune)
+            .WithDefinition(TestHelpers.SimpleLord(player1.LordId, player1.Race, LordCategory.Warrior))
+            .WithPlayer(player1)
+            .WithDefinition(TestHelpers.SimpleLord(player2.LordId, player2.Race, LordCategory.Warrior))
+            .WithPlayer(player2)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .WithStack(mainStack)
+            .WithStack(immuneStack)
+            .BuildSession();
+
+        TestWorldAiRunner runner = new(session, engine);
+
+        Assert.That(TestWorldAiTraceFormatter.Format(runner.PlayTurn()), Is.Empty);
+        Assert.That(session.World.State.Stacks[mainStack.Id], Is.EqualTo(mainStack));
     }
 }

@@ -200,25 +200,88 @@ internal sealed partial class WorldAiEstimator(IEngineContext context)
 
     private int EstimateStackPower(BattleState state, BattleSide side)
     {
-        UnitGrid<BattleUnit> units = state.GetGrid(side);
-        UnitGrid<BattleUnit> targets = state.GetGrid(side.GetOpposite());
-        int targetCount = targets.GetUnits().Count(entry => entry.Unit.IsActive());
-
-        int power = 0;
-
-        foreach ((BattleUnit unit, _) in units.GetUnits())
+        if (CanDamage(state, side))
         {
-            if (unit.IsActive())
+            UnitGrid<BattleUnit> units = state.GetGrid(side);
+            UnitGrid<BattleUnit> targets = state.GetGrid(side.GetOpposite());
+            int targetCount = targets.GetUnits().Count(entry => entry.Unit.IsActive());
+
+            int power = 0;
+
+            foreach ((BattleUnit unit, _) in units.GetUnits())
             {
-                UnitDefinition definition = context.Definitions.GetUnit(unit.DefinitionId);
-                UnitStats stats = context.UnitStats.GetBattleUnitStats(state, unit.Id);
-                UnitAttacks attacks = context.UnitStats.GetBattleUnitAttacks(state, unit.Id);
-                UnitAttackStats attackStats = context.UnitStats.GetBattleAttackStats(state, unit.Id, attacks.Attack);
-                power += EstimateUnitPower(unit.Hitpoints, definition, attacks.Attack, stats, attackStats, targetCount);
+                if (unit.IsActive())
+                {
+                    UnitDefinition definition = context.Definitions.GetUnit(unit.DefinitionId);
+                    UnitStats stats = context.UnitStats.GetBattleUnitStats(state, unit.Id);
+                    UnitAttacks attacks = context.UnitStats.GetBattleUnitAttacks(state, unit.Id);
+                    UnitAttackStats attackStats = context.UnitStats.GetBattleAttackStats(state, unit.Id, attacks.Attack);
+                    power += EstimateUnitPower(unit.Hitpoints, definition, attacks.Attack, stats, attackStats, targetCount);
+                }
+            }
+
+            return power;
+        }
+        else
+        {
+            return 0;
+        }
+    }
+
+    private bool CanDamage(BattleState state, BattleSide side)
+    {
+        foreach ((BattleUnit unit, _) in state.GetGrid(side).GetUnits())
+        {
+            foreach ((BattleUnit enemy, _) in state.GetGrid(side.GetOpposite()).GetUnits())
+            {
+                if (unit.IsActive() && !unit.IsRetreating() && enemy.IsActive() && CanDamage(state, unit, enemy))
+                {
+                    return true;
+                }
             }
         }
 
-        return power;
+        return false;
+    }
+
+    private bool CanDamage(BattleState state, BattleUnit unit, BattleUnit target)
+    {
+        UnitAttacks attacks = context.UnitStats.GetBattleUnitAttacks(state, unit.Id);
+        UnitAttackStats attackStats = context.UnitStats.GetBattleAttackStats(state, unit.Id, attacks.Attack);
+
+        return attacks.Attack.Type switch
+        {
+            UnitAttackType.Damage => !IsImmune(target, attacks.Attack, attackStats),
+            UnitAttackType.DrainLife => !IsImmune(target, attacks.Attack, attackStats),
+            UnitAttackType.DrainLifeOverflow => !IsImmune(target, attacks.Attack, attackStats),
+            UnitAttackType.Poison => !IsImmune(target, attacks.Attack, attackStats),
+            UnitAttackType.Frostbite => !IsImmune(target, attacks.Attack, attackStats),
+            UnitAttackType.Blister => !IsImmune(target, attacks.Attack, attackStats),
+            UnitAttackType.Fear => !IsImmune(target, attacks.Attack, attackStats),
+            UnitAttackType.Summon => true,
+            UnitAttackType.Doppelganger => true,
+            UnitAttackType.TransformSelf => true,
+            UnitAttackType.TransformEnemy => !IsImmune(target, attacks.Attack, attackStats),
+            UnitAttackType.ReduceDamage => false,
+            UnitAttackType.ReduceInitiative => false,
+            UnitAttackType.ReduceLevel => false,
+            UnitAttackType.ReduceArmor => false,
+            UnitAttackType.Paralyze => false,
+            UnitAttackType.Petrify => false,
+            UnitAttackType.GiveAdditionalAttack => false,
+            UnitAttackType.Heal => false,
+            UnitAttackType.Cure => false,
+            UnitAttackType.Revive => false,
+            UnitAttackType.GiveProtection => false,
+            UnitAttackType.IncreaseDamage => false
+        };
+    }
+
+    private bool IsImmune(BattleUnit target, UnitAttackDefinition attack, UnitAttackStats attackStats)
+    {
+        UnitWard? ward = BattleUnitWardCalculator.FindBlockingWard(target, attack, attackStats, context.Definitions, context.Globals);
+
+        return ward is { Category: UnitWardCategory.Always };
     }
 
     private int EstimateUnitPower(
