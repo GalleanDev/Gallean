@@ -13,6 +13,14 @@ internal sealed class BattleAiEstimator(IEngineContext context)
         return GetPower(definition, attacks, attackStats);
     }
 
+    public int EstimateAttackPower(BattleState state, BattleUnit unit)
+    {
+        UnitAttacks attacks = context.UnitStats.GetBattleUnitAttacks(state, unit.Id);
+        UnitAttackStats attackStats = context.UnitStats.GetBattleAttackStats(state, unit.Id, attacks.Attack);
+
+        return GetAttackPower(attacks, attackStats);
+    }
+
     public int EstimateDoppelgangerPower(BattleState state, BattleUnit unit, BattleUnit target)
     {
         UnitDefinition definition = context.Definitions.GetUnit(target.DefinitionId);
@@ -59,12 +67,19 @@ internal sealed class BattleAiEstimator(IEngineContext context)
 
     private static int GetPower(UnitDefinition definition, UnitAttacks attacks, UnitAttackStats attackStats)
     {
-        int power = attackStats.Damage;
+        int power = GetAttackPower(attacks, attackStats);
 
         if (definition.AttacksTwice)
         {
             power *= 2;
         }
+
+        return power;
+    }
+
+    private static int GetAttackPower(UnitAttacks attacks, UnitAttackStats attackStats)
+    {
+        int power = attackStats.Damage;
 
         if (attacks.Attack.Reach.Area is UnitAttackArea.All)
         {

@@ -61,7 +61,7 @@ internal sealed partial class BattleAiPlanner
         {
             UnitStats targetStats = Context.UnitStats.GetBattleUnitStats(state, target.Id);
             int heal = Math.Min(effect.Hitpoints, targetStats.MaxHitpoints - target.Hitpoints);
-            int power = Estimator.EstimateUnitPower(state, unit);
+            int power = Estimator.EstimateAttackPower(state, unit);
 
             return UtilityScore.Flag(heal > power);
         }

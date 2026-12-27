@@ -2445,7 +2445,7 @@ public sealed class BattleEngineAiActionTests
         UnitDefinition leaderDefinition = LeaderDefinition("leader", damage: 10) with { AttacksTwice = true };
         UnitDefinition allyDefinition = TestHelpers.SimpleUnitDefinition("ally", maxHitpoints: 100, initiative: 30, damage: 10);
         UnitDefinition defenderDefinition = TestHelpers.SimpleUnitDefinition("defender", maxHitpoints: 50, initiative: 40, damage: 5);
-        ItemDefinition potion = PotionDefinition("potion", ItemCategory.PotionHeal, new HealItemEffect(50));
+        ItemDefinition potion = PotionDefinition("potion", ItemCategory.PotionHeal, new HealItemEffect(15));
 
         BattleUnit leader = Unit(0, leaderDefinition.Id, BattleSide.Attacker, hitpoints: 100);
         BattleUnit wounded = Unit(1, allyDefinition.Id, BattleSide.Attacker, hitpoints: 20);
@@ -2464,7 +2464,7 @@ public sealed class BattleEngineAiActionTests
 
         engine.CheckCommand(new BattleAiActionCommand(CanUseItems: true), [
             new BattleItemUsedEvent(BattleSide.Attacker, LeaderEquipmentSlot.Battle1, potion.Id, leader.Id, new BattleAttackUnitTarget(wounded.Id)),
-            new BattleUnitHealedEvent(wounded.Id, 70),
+            new BattleUnitHealedEvent(wounded.Id, 35),
             new BattleUnitTurnEndingEvent(leader.Id),
             new BattleUnitTurnEndedEvent(leader.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(leader.Id, BattleUnitTurnType.SecondAttack))
