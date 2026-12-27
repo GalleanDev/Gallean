@@ -26,6 +26,7 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
     private readonly CleanupList assetLeases;
     private readonly AssetPreloadPlan assetPlan;
     private readonly string? fortificationName;
+    private readonly TaskCompletionSource transitionStartCompletionSource = new();
     private LeaderEquipmentSlot? activeItemSlot;
     private TaskCompletionSource<TimeSpan>? animationCompletionSource;
     private BattleUnitId? inspectedUnitId;
@@ -182,6 +183,11 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
     public async Task LoadAsync()
     {
         await PreloadAssetsAsync([.. assetPlan.InitialRequired, .. assetPlan.InitialOptional]);
+    }
+
+    public async Task WaitTransitionStartAsync()
+    {
+        await transitionStartCompletionSource.Task;
     }
 
     protected override void OnDispose()
@@ -374,6 +380,11 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
     public void CompleteAnimation(TimeSpan loopTime)
     {
         animationCompletionSource?.TrySetResult(loopTime);
+    }
+
+    public void StartTransition()
+    {
+        transitionStartCompletionSource.TrySetResult();
     }
 
     public async Task CompleteTransitionAsync()

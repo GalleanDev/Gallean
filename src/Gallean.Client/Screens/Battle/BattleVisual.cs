@@ -2,6 +2,8 @@ using System.Diagnostics;
 using Avalonia;
 using Avalonia.Input;
 using Avalonia.Media;
+using Avalonia.Rendering.Composition;
+using Avalonia.Rendering.Composition.Transport;
 using Avalonia.VisualTree;
 using Gallean.Configuration;
 
@@ -20,6 +22,7 @@ internal sealed partial class BattleVisual : AbstractAnimatedVisual, IDropTarget
     private BattleRenderState? lastRenderState;
     private Exception? renderException;
     private Task? contentBuildTask;
+    private BattleTextureUploadOperation? textureUploadOperation;
     private int lastFrameIndex = -1;
     private bool lastFrameDidRedraw;
     private long lastFrameTimestamp;
@@ -168,7 +171,11 @@ internal sealed partial class BattleVisual : AbstractAnimatedVisual, IDropTarget
 
             if (IsContentBuilt)
             {
-                transitionPlayback.Register(ViewModel.TransitionState, now);
+                if (transitionPlayback.Register(ViewModel.TransitionState, now) && transitionPlayback.IsPlaying)
+                {
+                    ViewModel.StartTransition();
+                }
+
                 sideSwitchPlayback.Register(ViewModel.SideSwitchState, now);
             }
 
@@ -290,6 +297,10 @@ internal sealed partial class BattleVisual : AbstractAnimatedVisual, IDropTarget
                 IsHitboxOverlayVisible,
                 Diagnostics));
         }
+        else if (textureUploadOperation is not null)
+        {
+            context.Custom(textureUploadOperation);
+        }
     }
 
     private async Task BuildContentAsync(BattleRenderState state, IAssetProvider assets)
@@ -297,10 +308,26 @@ internal sealed partial class BattleVisual : AbstractAnimatedVisual, IDropTarget
         try
         {
             await Task.Run(() => contentProvider.Get(state, assets));
+            await UploadTexturesAsync(state, assets);
         }
         catch (Exception ex)
         {
             renderException = ex;
+        }
+    }
+
+    private async Task UploadTexturesAsync(BattleRenderState state, IAssetProvider assets)
+    {
+        CompositionVisual? visual = ElementComposition.GetElementVisual(this);
+
+        if (visual is not null)
+        {
+            textureUploadOperation = new BattleTextureUploadOperation(GetSurfaceBounds(), state, assets);
+            InvalidateVisual();
+
+            CompositionBatch batch = visual.Compositor.RequestCompositionBatchCommitAsync();
+
+            await batch.Rendered;
         }
     }
 

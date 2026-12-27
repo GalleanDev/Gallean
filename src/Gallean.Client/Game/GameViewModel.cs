@@ -206,6 +206,8 @@ internal sealed partial class GameViewModel : ObservableObject, IDisposable
             {
                 OpenScreen(screen);
 
+                await screen.WaitTransitionStartAsync();
+
                 return screen;
             }
             else
