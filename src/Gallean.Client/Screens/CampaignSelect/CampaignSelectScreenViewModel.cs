@@ -47,7 +47,7 @@ internal sealed partial class CampaignSelectScreenViewModel : AbstractScreenView
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(FirstScenario))]
-    [NotifyPropertyChangedFor(nameof(IsCustomCampaignSelected))]
+    [NotifyPropertyChangedFor(nameof(CanDelete))]
     [NotifyCanExecuteChangedFor(nameof(StartCommand))]
     [NotifyCanExecuteChangedFor(nameof(DeleteCommand))]
     public partial CampaignSelectItemViewModel? SelectedCampaign { get; set; }
@@ -69,7 +69,7 @@ internal sealed partial class CampaignSelectScreenViewModel : AbstractScreenView
     public IReadOnlyList<CampaignSelectItemViewModel> ExpansionCampaigns { get; }
     public GameViewModel Game { get; }
     public ModInfo? Mod { get; }
-    public bool IsCustomCampaignSelected => SelectedCampaign?.Campaign.CustomScenarioId is not null;
+    public bool CanDelete => SelectedCampaign?.Campaign.CustomScenarioId is not null;
 
     public GameScenario? FirstScenario
     {
@@ -408,11 +408,6 @@ internal sealed partial class CampaignSelectScreenViewModel : AbstractScreenView
                 ConfirmPromptType.Danger,
                 () => DeleteAsync(id)));
         }
-    }
-
-    private bool CanDelete()
-    {
-        return IsCustomCampaignSelected;
     }
 
     private async Task DeleteAsync(CustomScenarioId id)

@@ -261,7 +261,7 @@ public sealed class ScenarioSelectScreenViewModelTests
 
         ScenarioSelectScreenViewModel viewModel = Assert.IsOfType<ScenarioSelectScreenViewModel>(gameViewModel.RootScreen);
 
-        Assert.That(viewModel.IsCustomScenarioSelected, Is.False);
+        Assert.That(viewModel.CanDelete, Is.False);
 
         await viewModel.ImportCommand.ExecuteAsync([
             new("Greywater Crossing.sg", File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "TestScenarios", "GreywaterCrossing.sg")))
@@ -275,7 +275,7 @@ public sealed class ScenarioSelectScreenViewModelTests
         Assert.That(FormatCustomScenarios([selected]), Is.EqualTo([
             "Greywater Crossing | S900SC0000 | Gallean Contributors | 88b11601e7d7d3088a528cc3127feb1485f0646b879d44d87ff628ebbd0d6809"
         ]));
-        Assert.That(viewModel.IsCustomScenarioSelected, Is.True);
+        Assert.That(viewModel.CanDelete, Is.True);
         Assert.That(gameViewModel.Screens, Is.EqualTo([viewModel]));
         Assert.That(sb.GetTree(), Is.EquivalentTo([
             "scenarios/",

@@ -72,7 +72,7 @@ internal sealed partial class ScenarioSelectScreenViewModel : AbstractScreenView
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(StartCommand))]
     [NotifyCanExecuteChangedFor(nameof(DeleteCommand))]
-    [NotifyPropertyChangedFor(nameof(IsCustomScenarioSelected))]
+    [NotifyPropertyChangedFor(nameof(CanDelete))]
     [NotifyPropertyChangedFor(nameof(SelectedScenarioName))]
     [NotifyPropertyChangedFor(nameof(SelectedScenarioDescription))]
     [NotifyPropertyChangedFor(nameof(SelectedScenarioObjective))]
@@ -86,7 +86,7 @@ internal sealed partial class ScenarioSelectScreenViewModel : AbstractScreenView
     public GameViewModel Game { get; }
     public MainMenuBackgroundViewModel Background { get; }
 
-    public bool IsCustomScenarioSelected => SelectedScenario?.Scenario.CustomScenarioId is not null;
+    public bool CanDelete => SelectedScenario?.Scenario.CustomScenarioId is not null;
     public string? SelectedScenarioName => SelectedScenario?.Scenario.Name;
     public string? SelectedScenarioDescription => SelectedScenario?.Scenario.Description;
     public string? SelectedScenarioObjective => FormatObjective(SelectedScenario?.Scenario);
@@ -308,11 +308,6 @@ internal sealed partial class ScenarioSelectScreenViewModel : AbstractScreenView
                 ConfirmPromptType.Danger,
                 () => DeleteAsync(item)));
         }
-    }
-
-    private bool CanDelete()
-    {
-        return IsCustomScenarioSelected;
     }
 
     private async Task DeleteAsync(ScenarioSelectItemViewModel item)

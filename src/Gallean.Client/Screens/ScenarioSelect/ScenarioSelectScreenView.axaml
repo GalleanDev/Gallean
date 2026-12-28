@@ -76,7 +76,7 @@
                 Classes="link"
                 Content="{local:Text 'Delete'}"
                 Command="{Binding DeleteCommand}"
-                IsVisible="{Binding IsCustomScenarioSelected}"
+                IsVisible="{Binding CanDelete}"
                 VerticalAlignment="Bottom" />
         <Button Grid.Column="2"
                 Classes="link"

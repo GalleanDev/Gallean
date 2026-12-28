@@ -239,7 +239,7 @@ public sealed class CampaignSelectScreenViewModelTests
         Assert.That(FormatItems(viewModel.CustomCampaigns), Is.EqualTo([
             "C000CC0900 Undead Hordes | The Greywater Chronicle | e5bc0f28c999c93934e5db08a2da2e401763a1cc5f11f365f2a159fe94dd3726"
         ]));
-        Assert.That(viewModel.IsCustomCampaignSelected, Is.False);
+        Assert.That(viewModel.CanDelete, Is.False);
     }
 
     [Test]
@@ -271,7 +271,7 @@ public sealed class CampaignSelectScreenViewModelTests
         Assert.That(
             $"{firstScenario.CustomScenarioId} | {firstScenario.Id} | {firstScenario.Name}",
             Is.EqualTo("e5bc0f28c999c93934e5db08a2da2e401763a1cc5f11f365f2a159fe94dd3726 | S900SC0000 | Greywater Crossing"));
-        Assert.That(viewModel.IsCustomCampaignSelected, Is.True);
+        Assert.That(viewModel.CanDelete, Is.True);
         Assert.That(gameViewModel.Screens, Is.EqualTo([viewModel]));
         Assert.That(sb.GetTree(), Is.EquivalentTo([
             "scenarios/",
@@ -322,7 +322,7 @@ public sealed class CampaignSelectScreenViewModelTests
 
         Assert.That(error.Message, Is.EqualTo("Failed to import Greywater Crossing.sg.\nArchive does not start with 'MQDB'."));
         Assert.That(gameViewModel.Screens, Is.EqualTo(new AbstractScreenViewModel[] { viewModel, error }));
-        Assert.That(viewModel.IsCustomCampaignSelected, Is.False);
+        Assert.That(viewModel.CanDelete, Is.False);
         Assert.That(sb.GetTree(), Is.Empty);
     }
 

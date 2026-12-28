@@ -299,7 +299,7 @@
             <Button Classes="link"
                     Content="{local:Text 'Delete'}"
                     Command="{Binding DeleteCommand}"
-                    IsVisible="{Binding IsCustomCampaignSelected}" />
+                    IsVisible="{Binding CanDelete}" />
             <Button Classes="link" Content="{local:Text 'Import custom saga'}" Click="OnImportClick" />
           </StackPanel>
         </Grid>
