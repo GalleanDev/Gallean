@@ -6,22 +6,35 @@ internal static class WorldHitTester
 {
     public static WorldPosition? HitTest(IReadOnlyList<WorldRenderContent.HitTarget> targets, Point world)
     {
-        for (int index = targets.Count - 1; index >= 0; index--)
-        {
-            WorldRenderContent.HitTarget target = targets[index];
-            int column = (int)Math.Floor(world.X - target.Bounds.X);
-            int row = (int)Math.Floor(world.Y - target.Bounds.Y);
+        WorldPosition? nearestPosition = null;
+        double nearestDistance = double.PositiveInfinity;
 
-            if (column >= 0 &&
-                row >= 0 &&
-                column < target.Mask.Width &&
-                row < target.Mask.Height &&
-                target.Mask.Get(column, row))
+        foreach (WorldRenderContent.HitTarget target in targets)
+        {
+            if (Contains(target, world))
             {
-                return target.Position;
+                double distance = Point.Distance(target.Bounds.Center, world);
+
+                if (distance <= nearestDistance)
+                {
+                    nearestPosition = target.Position;
+                    nearestDistance = distance;
+                }
             }
         }
 
-        return null;
+        return nearestPosition;
+    }
+
+    private static bool Contains(WorldRenderContent.HitTarget target, Point world)
+    {
+        int column = (int)Math.Floor(world.X - target.Bounds.X);
+        int row = (int)Math.Floor(world.Y - target.Bounds.Y);
+
+        return column >= 0 &&
+               row >= 0 &&
+               column < target.Mask.Width &&
+               row < target.Mask.Height &&
+               target.Mask.Get(column, row);
     }
 }
