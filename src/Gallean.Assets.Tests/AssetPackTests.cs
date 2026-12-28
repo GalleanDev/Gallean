@@ -1306,4 +1306,32 @@ public sealed class AssetPackTests
 
         Assert.That(source.ModIds, Is.EquivalentTo([new ModId("alliance"), new ModId("renegades"), new ModId("clans")]));
     }
+
+    [Test]
+    public void ReadStreamTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        using (AssetPack.Writer writer = AssetPack.Writer.Create(sb.GetPath("test.galleanpack"), sparse: true, new DateTimeOffset(2026, 1, 2, 3, 4, 5, TimeSpan.Zero), "0.1.0+2d40300"))
+        {
+            writer.AddSprite(
+                "ground/human",
+                MakeFrame(new AssetSpriteMetadata(10, 12, PixelWidth: 0, PixelHeight: 0, 0, 0, Additive: false), MakeImage(10, 12, [1, 2, 3])),
+                [],
+                colorTable: null);
+            writer.AddSound("battle-unit-attack/x/0", MakeSound([4, 5]));
+
+            writer.Complete();
+        }
+
+        byte[] bytes = File.ReadAllBytes(sb.GetPath("test.galleanpack"));
+
+        using AssetPack pack = AssetPack.Read(new MemoryStream(bytes));
+
+        Assert.That(pack.Manifest.Sparse, Is.True);
+        Assert.That(FormatPack(pack), Is.EqualTo([
+            "ground/human sprite 10x12 px 10x12 @0,0 - [1,2,3]",
+            "battle-unit-attack/x/0 sound [4,5]"
+        ]));
+    }
 }

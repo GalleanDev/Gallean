@@ -12,11 +12,11 @@ public sealed partial class AssetPack : IDisposable
 
     private static readonly byte[] Magic = "GALLEANPACK"u8.ToArray();
 
-    private readonly SafeFileHandle handle;
+    private readonly AbstractBlobReader reader;
 
-    private AssetPack(SafeFileHandle handle, AssetManifest manifest)
+    private AssetPack(AbstractBlobReader reader, AssetManifest manifest)
     {
-        this.handle = handle;
+        this.reader = reader;
 
         Manifest = manifest;
     }
@@ -25,7 +25,7 @@ public sealed partial class AssetPack : IDisposable
 
     public void Dispose()
     {
-        handle.Dispose();
+        reader.Dispose();
     }
 
     public ReadOnlyMemory<byte> ReadSprite(AssetManifestSprite sprite)
@@ -62,23 +62,23 @@ public sealed partial class AssetPack : IDisposable
     {
         byte[] buffer = new byte[length];
 
-        ReadExactly(handle, buffer, HeaderLength + offset);
+        ReadExactly(reader, buffer, HeaderLength + offset);
 
         return buffer;
     }
 
     private AssetStream OpenBlob(long offset, int length)
     {
-        return new AssetStream(() => new AssetBlobStream(handle, HeaderLength + offset, length));
+        return new AssetStream(() => new BlobStream(reader, HeaderLength + offset, length));
     }
 
-    private static void ReadExactly(SafeFileHandle handle, Span<byte> buffer, long offset)
+    private static void ReadExactly(AbstractBlobReader reader, Span<byte> buffer, long offset)
     {
         int read = 0;
 
         while (read < buffer.Length)
         {
-            int current = RandomAccess.Read(handle, buffer[read..], offset + read);
+            int current = reader.Read(buffer[read..], offset + read);
 
             if (current <= 0)
             {
@@ -93,16 +93,28 @@ public sealed partial class AssetPack : IDisposable
     {
         SafeFileHandle handle = File.OpenHandle(path, FileMode.Open, FileAccess.Read, FileShare.Read, FileOptions.RandomAccess);
 
+        return Read(new BlobFileReader(handle));
+    }
+
+    public static AssetPack Read(Stream stream)
+    {
+        return Read(new BlobStreamReader(stream));
+    }
+
+    private static AssetPack Read(AbstractBlobReader reader)
+    {
         try
         {
-            if (RandomAccess.GetLength(handle) < HeaderLength)
+            long length = reader.Length;
+
+            if (length < HeaderLength)
             {
                 throw new InvalidDataException("The data is not a valid Gallean asset pack.");
             }
 
             byte[] header = new byte[HeaderLength];
 
-            ReadExactly(handle, header, 0);
+            ReadExactly(reader, header, 0);
 
             if (!header.AsSpan(0, Magic.Length).SequenceEqual(Magic))
             {
@@ -118,21 +130,20 @@ public sealed partial class AssetPack : IDisposable
 
             long manifestOffset = BinaryPrimitives.ReadInt64LittleEndian(header.AsSpan(16));
             long manifestLength = BinaryPrimitives.ReadInt64LittleEndian(header.AsSpan(24));
-            long fileLength = RandomAccess.GetLength(handle);
 
-            if (manifestOffset < HeaderLength || manifestOffset > fileLength)
+            if (manifestOffset < HeaderLength || manifestOffset > length)
             {
                 throw new InvalidDataException($"The asset pack manifest offset '{manifestOffset}' is out of range.");
             }
 
-            if (manifestLength < 0 || manifestLength > MaxManifestLength || manifestOffset > fileLength - manifestLength)
+            if (manifestLength < 0 || manifestLength > MaxManifestLength || manifestOffset > length - manifestLength)
             {
                 throw new InvalidDataException($"The asset pack manifest length '{manifestLength}' is out of range.");
             }
 
             byte[] manifestBytes = new byte[manifestLength];
 
-            ReadExactly(handle, manifestBytes, manifestOffset);
+            ReadExactly(reader, manifestBytes, manifestOffset);
 
             AssetManifest? manifest = JsonSerializer.Deserialize(manifestBytes, AssetPackJsonContext.Default.AssetManifest);
 
@@ -141,11 +152,11 @@ public sealed partial class AssetPack : IDisposable
                 throw new InvalidDataException("The asset pack manifest is empty.");
             }
 
-            return new AssetPack(handle, manifest);
+            return new AssetPack(reader, manifest);
         }
         catch
         {
-            handle.Dispose();
+            reader.Dispose();
             throw;
         }
     }

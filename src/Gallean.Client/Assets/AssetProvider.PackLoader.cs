@@ -1,3 +1,5 @@
+using System.Reflection;
+using Gallean.Client.Assets;
 using Gallean.Configuration;
 
 namespace Gallean.Client;
@@ -45,6 +47,13 @@ internal sealed partial class AssetProvider
                 {
                     packs.Add(ReadPack(path));
                 }
+
+                Assembly assembly = typeof(ClientAssets).Assembly;
+
+                foreach (string name in assembly.GetManifestResourceNames())
+                {
+                    packs.Add(ReadEmbeddedPack(assembly, name));
+                }
             }
             catch
             {
@@ -69,6 +78,18 @@ internal sealed partial class AssetProvider
             {
                 throw new InstalledAssetPackIncompatibleException(path, ex);
             }
+        }
+
+        private static AssetPack ReadEmbeddedPack(Assembly assembly, string name)
+        {
+            Stream? stream = assembly.GetManifestResourceStream(name);
+
+            if (stream is null)
+            {
+                throw new InvalidOperationException($"No embedded asset pack named '{name}'.");
+            }
+
+            return AssetPack.Read(stream);
         }
 
         private static List<AssetPack> SelectPacks(IReadOnlyList<AssetPack> packs)

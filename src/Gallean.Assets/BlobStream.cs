@@ -1,8 +1,6 @@
-using Microsoft.Win32.SafeHandles;
-
 namespace Gallean.Assets;
 
-internal sealed class AssetBlobStream(SafeFileHandle handle, long start, int length) : Stream
+internal sealed class BlobStream(AbstractBlobReader reader, long start, int length) : Stream
 {
     private int position;
 
@@ -38,7 +36,7 @@ internal sealed class AssetBlobStream(SafeFileHandle handle, long start, int len
             buffer = buffer[..remaining];
         }
 
-        int read = RandomAccess.Read(handle, buffer, start + position);
+        int read = reader.Read(buffer, start + position);
         position += read;
 
         return read;

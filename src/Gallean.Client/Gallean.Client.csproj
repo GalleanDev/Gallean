@@ -32,6 +32,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Gallean.Assets\Gallean.Assets.csproj" />
+    <ProjectReference Include="..\Gallean.Client.Assets\Gallean.Client.Assets.csproj" />
     <ProjectReference Include="..\Gallean.Client.Shaders\Gallean.Client.Shaders.csproj" />
     <ProjectReference Include="..\Gallean.Client.Texts\Gallean.Client.Texts.csproj" />
     <ProjectReference Include="..\Gallean.Common\Gallean.Common.csproj" />

@@ -3,6 +3,7 @@
   <Project Path="src/Gallean.Assets.Tests/Gallean.Assets.Tests.csproj" />
   <Project Path="src/Gallean.Client/Gallean.Client.csproj" />
   <Project Path="src/Gallean.Client.Tests/Gallean.Client.Tests.csproj" />
+  <Project Path="src/Gallean.Client.Assets/Gallean.Client.Assets.csproj" />
   <Project Path="src/Gallean.Client.Linux/Gallean.Client.Linux.csproj" />
   <Project Path="src/Gallean.Client.MacOS/Gallean.Client.MacOS.csproj" />
   <Project Path="src/Gallean.Client.Shaders/Gallean.Client.Shaders.csproj" />
