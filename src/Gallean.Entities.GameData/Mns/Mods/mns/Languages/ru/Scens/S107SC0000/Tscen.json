@@ -257,7 +257,7 @@
       "NO_SCEN": "S107SC0000",
       "ID_OBJECT": "S107EV0015",
       "ID_STRING": "NAME_TXT",
-      "TEXT": "СобытиеDouble",
+      "TEXT": "EventDouble",
       "SEQ_NUM": 0
     },
     {
@@ -271,7 +271,7 @@
       "NO_SCEN": "S107SC0000",
       "ID_OBJECT": "S107EV0016",
       "ID_STRING": "NAME_TXT",
-      "TEXT": "StartСобытие",
+      "TEXT": "StartEvent",
       "SEQ_NUM": 0
     },
     {
@@ -292,7 +292,7 @@
       "NO_SCEN": "S107SC0000",
       "ID_OBJECT": "S107EV0018",
       "ID_STRING": "NAME_TXT",
-      "TEXT": "SubQuestСобытие",
+      "TEXT": "SubQuestEvent",
       "SEQ_NUM": 0
     },
     {
@@ -593,7 +593,7 @@
       "NO_SCEN": "S107SC0000",
       "ID_OBJECT": "S107LO000b",
       "ID_STRING": "NAME_TXT",
-      "TEXT": "СобытиеDouble",
+      "TEXT": "EventDouble",
       "SEQ_NUM": 0
     },
     {
@@ -607,7 +607,7 @@
       "NO_SCEN": "S107SC0000",
       "ID_OBJECT": "S107LO0016",
       "ID_STRING": "NAME_TXT",
-      "TEXT": "StoneStatueСобытие",
+      "TEXT": "StoneStatueEvent",
       "SEQ_NUM": 0
     },
     {
