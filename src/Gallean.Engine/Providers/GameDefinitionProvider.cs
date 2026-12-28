@@ -532,9 +532,9 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             Db.UnitWorldModifierConditionType.EquipmentItem =>
                 CreateEquipmentItemCondition(globalDb, worldModifier),
             Db.UnitWorldModifierConditionType.EquipmentOccupied => new UnitWorldModifierCondition.EquipmentOccupied(
-                ConvertLeaderEquipmentSlot(RequiredField(worldModifier.Slot))),
+                ConvertLeaderEquipmentSlots(RequiredField(worldModifier.Slots))),
             Db.UnitWorldModifierConditionType.EquipmentEmpty => new UnitWorldModifierCondition.EquipmentEmpty(
-                ConvertLeaderEquipmentSlot(RequiredField(worldModifier.Slot))),
+                ConvertLeaderEquipmentSlots(RequiredField(worldModifier.Slots))),
             Db.UnitWorldModifierConditionType.Pick => new UnitWorldModifierCondition.Pick(pickIndex, pickCount),
             Db.UnitWorldModifierConditionType.ScenarioVariable => CreateScenarioVariableCondition(globalDb, worldModifier)
         };
@@ -571,7 +571,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
 
     private static UnitWorldModifierCondition CreateEquipmentItemCondition(GlobalDatabase globalDb, Db.UnitWorldModifier worldModifier)
     {
-        LeaderEquipmentSlot slot = ConvertLeaderEquipmentSlot(RequiredField(worldModifier.Slot));
+        ImmutableArray<LeaderEquipmentSlot> slots = ConvertLeaderEquipmentSlots(RequiredField(worldModifier.Slots));
         Db.Id itemId = RequiredField(worldModifier.ItemId);
 
         if (!globalDb.Items.ContainsKey(itemId))
@@ -579,7 +579,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             throw new InvalidDataException($"Equipment item '{itemId}' was not found.");
         }
 
-        return new UnitWorldModifierCondition.EquipmentItem(slot, new ItemDefinitionId(itemId));
+        return new UnitWorldModifierCondition.EquipmentItem(slots, new ItemDefinitionId(itemId));
     }
 
     private static UnitWorldModifierCondition CreateScenarioVariableCondition(GlobalDatabase globalDb, Db.UnitWorldModifier worldModifier)
@@ -597,6 +597,18 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
         }
 
         return new UnitWorldModifierCondition.ScenarioVariable(RequiredField(worldModifier.VariableName), ignoredByModifierIds.ToImmutable());
+    }
+
+    private static ImmutableArray<LeaderEquipmentSlot> ConvertLeaderEquipmentSlots(IReadOnlyList<Db.LeaderEquipmentSlotType> slots)
+    {
+        ImmutableArray<LeaderEquipmentSlot>.Builder result = ImmutableArray.CreateBuilder<LeaderEquipmentSlot>(slots.Count);
+
+        foreach (Db.LeaderEquipmentSlotType slot in slots)
+        {
+            result.Add(ConvertLeaderEquipmentSlot(slot));
+        }
+
+        return result.MoveToImmutable();
     }
 
     private static LeaderEquipmentSlot ConvertLeaderEquipmentSlot(Db.LeaderEquipmentSlotType slot)
@@ -2444,6 +2456,16 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
     }
 
     private static string RequiredField(string? field)
+    {
+        if (field is not null)
+        {
+            return field;
+        }
+
+        throw new InvalidDataException("Required game data field is missing.");
+    }
+
+    private static IReadOnlyList<T> RequiredField<T>(IReadOnlyList<T>? field)
     {
         if (field is not null)
         {

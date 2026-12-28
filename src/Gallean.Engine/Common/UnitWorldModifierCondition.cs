@@ -27,11 +27,88 @@ public closed record UnitWorldModifierCondition
 
     public sealed record NearbyResourceNode(int Radius) : UnitWorldModifierCondition;
 
-    public sealed record EquipmentItem(LeaderEquipmentSlot Slot, ItemDefinitionId ItemId) : UnitWorldModifierCondition;
+    public sealed record EquipmentItem(ImmutableArray<LeaderEquipmentSlot> Slots, ItemDefinitionId ItemId) : UnitWorldModifierCondition
+    {
+        public bool Equals(EquipmentItem? other)
+        {
+            if (other is null)
+            {
+                return false;
+            }
 
-    public sealed record EquipmentOccupied(LeaderEquipmentSlot Slot) : UnitWorldModifierCondition;
+            if (ReferenceEquals(this, other))
+            {
+                return true;
+            }
 
-    public sealed record EquipmentEmpty(LeaderEquipmentSlot Slot) : UnitWorldModifierCondition;
+            return Slots.SequenceEqual(other.Slots) &&
+                   ItemId == other.ItemId;
+        }
+
+        public override int GetHashCode()
+        {
+            HashCode hash = new();
+
+            hash.AddSequence(Slots);
+            hash.Add(ItemId);
+
+            return hash.ToHashCode();
+        }
+    }
+
+    public sealed record EquipmentOccupied(ImmutableArray<LeaderEquipmentSlot> Slots) : UnitWorldModifierCondition
+    {
+        public bool Equals(EquipmentOccupied? other)
+        {
+            if (other is null)
+            {
+                return false;
+            }
+
+            if (ReferenceEquals(this, other))
+            {
+                return true;
+            }
+
+            return Slots.SequenceEqual(other.Slots);
+        }
+
+        public override int GetHashCode()
+        {
+            HashCode hash = new();
+
+            hash.AddSequence(Slots);
+
+            return hash.ToHashCode();
+        }
+    }
+
+    public sealed record EquipmentEmpty(ImmutableArray<LeaderEquipmentSlot> Slots) : UnitWorldModifierCondition
+    {
+        public bool Equals(EquipmentEmpty? other)
+        {
+            if (other is null)
+            {
+                return false;
+            }
+
+            if (ReferenceEquals(this, other))
+            {
+                return true;
+            }
+
+            return Slots.SequenceEqual(other.Slots);
+        }
+
+        public override int GetHashCode()
+        {
+            HashCode hash = new();
+
+            hash.AddSequence(Slots);
+
+            return hash.ToHashCode();
+        }
+    }
 
     public sealed record Pick(int Index, int Count) : UnitWorldModifierCondition;
 

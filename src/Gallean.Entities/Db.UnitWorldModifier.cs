@@ -18,7 +18,7 @@ public static partial class Db
         [property: JsonPropertyName("NEAR_MODIF")] Id? NearbyModifierId = null,
         [property: JsonPropertyName("RADIUS")] int? Radius = null,
         [property: JsonPropertyName("HOSTILE")] bool? IsHostile = null,
-        [property: JsonPropertyName("SLOT")] LeaderEquipmentSlotType? Slot = null,
+        [property: JsonPropertyName("SLOTS")] IReadOnlyList<LeaderEquipmentSlotType>? Slots = null,
         [property: JsonPropertyName("ITEM_ID")] Id? ItemId = null,
         [property: JsonPropertyName("VARIABLE")] string? VariableName = null,
         [property: JsonPropertyName("IGNORED_BY")] IReadOnlyList<Id>? IgnoredByModifierIds = null

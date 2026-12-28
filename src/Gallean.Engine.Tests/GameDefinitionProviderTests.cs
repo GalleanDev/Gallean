@@ -4229,9 +4229,9 @@ public sealed class GameDefinitionProviderTests
             new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.Position, new Db.Id("g000um0005"), Position: 3),
             new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.Pick, new Db.Id("g000um0003")),
             new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.Nearby, new Db.Id("g000um0005"), NearbyModifierId: new Db.Id("g000um0002"), Radius: 4, IsHostile: true),
-            new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.EquipmentOccupied, new Db.Id("g000um0005"), Slot: Db.LeaderEquipmentSlotType.Banner),
-            new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.EquipmentItem, new Db.Id("g000um0005"), Slot: Db.LeaderEquipmentSlotType.Artifact2, ItemId: new Db.Id("g000ig2001")),
-            new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.EquipmentEmpty, new Db.Id("g000um0005"), Slot: Db.LeaderEquipmentSlotType.Boots),
+            new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.EquipmentOccupied, new Db.Id("g000um0005"), Slots: [Db.LeaderEquipmentSlotType.Banner]),
+            new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.EquipmentItem, new Db.Id("g000um0005"), Slots: [Db.LeaderEquipmentSlotType.Artifact2, Db.LeaderEquipmentSlotType.Artifact1], ItemId: new Db.Id("g000ig2001")),
+            new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.EquipmentEmpty, new Db.Id("g000um0005"), Slots: [Db.LeaderEquipmentSlotType.Boots]),
             new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.Pick, new Db.Id("g000um0005")),
             new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.OwnTerrain, new Db.Id("g000um0002")),
             new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.Ruin, new Db.Id("g000um0003")),
@@ -4267,9 +4267,9 @@ public sealed class GameDefinitionProviderTests
             new UnitWorldModifier(new UnitWorldModifierCondition.Position(GridPosition.BackCenter), new UnitModifierDefinitionId("g000um0005")),
             new UnitWorldModifier(new UnitWorldModifierCondition.Pick(0, 2), new UnitModifierDefinitionId("g000um0003")),
             new UnitWorldModifier(new UnitWorldModifierCondition.Nearby(new UnitModifierDefinitionId("g000um0002"), 4, true), new UnitModifierDefinitionId("g000um0005")),
-            new UnitWorldModifier(new UnitWorldModifierCondition.EquipmentOccupied(LeaderEquipmentSlot.Banner), new UnitModifierDefinitionId("g000um0005")),
-            new UnitWorldModifier(new UnitWorldModifierCondition.EquipmentItem(LeaderEquipmentSlot.Artifact2, new ItemDefinitionId("g000ig2001")), new UnitModifierDefinitionId("g000um0005")),
-            new UnitWorldModifier(new UnitWorldModifierCondition.EquipmentEmpty(LeaderEquipmentSlot.Boots), new UnitModifierDefinitionId("g000um0005")),
+            new UnitWorldModifier(new UnitWorldModifierCondition.EquipmentOccupied([LeaderEquipmentSlot.Banner]), new UnitModifierDefinitionId("g000um0005")),
+            new UnitWorldModifier(new UnitWorldModifierCondition.EquipmentItem([LeaderEquipmentSlot.Artifact2, LeaderEquipmentSlot.Artifact1], new ItemDefinitionId("g000ig2001")), new UnitModifierDefinitionId("g000um0005")),
+            new UnitWorldModifier(new UnitWorldModifierCondition.EquipmentEmpty([LeaderEquipmentSlot.Boots]), new UnitModifierDefinitionId("g000um0005")),
             new UnitWorldModifier(new UnitWorldModifierCondition.Pick(1, 2), new UnitModifierDefinitionId("g000um0005")),
             new UnitWorldModifier(new UnitWorldModifierCondition.OwnTerrain(), new UnitModifierDefinitionId("g000um0002")),
             new UnitWorldModifier(new UnitWorldModifierCondition.Ruin(), new UnitModifierDefinitionId("g000um0003")),
@@ -4861,7 +4861,7 @@ public sealed class GameDefinitionProviderTests
 
         List<Db.UnitWorldModifier> worldModifiers =
         [
-            new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.EquipmentItem, new Db.Id("g000um0005"), Slot: Db.LeaderEquipmentSlotType.Artifact1, ItemId: new Db.Id("g000ig9999"))
+            new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.EquipmentItem, new Db.Id("g000um0005"), Slots: [Db.LeaderEquipmentSlotType.Artifact1], ItemId: new Db.Id("g000ig9999"))
         ];
 
         GlobalDatabase globalDb = commonDb with
@@ -4876,7 +4876,7 @@ public sealed class GameDefinitionProviderTests
     }
 
     [Test]
-    public void EquipmentEmptyWithoutSlotTest()
+    public void EquipmentEmptyWithoutSlotsTest()
     {
         GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
 
@@ -4999,7 +4999,7 @@ public sealed class GameDefinitionProviderTests
 
         List<Db.UnitWorldModifier> worldModifiers =
         [
-            new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.EquipmentItem, new Db.Id("g000um0005"), Slot: Db.LeaderEquipmentSlotType.Artifact1)
+            new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.EquipmentItem, new Db.Id("g000um0005"), Slots: [Db.LeaderEquipmentSlotType.Artifact1])
         ];
 
         GlobalDatabase globalDb = commonDb with

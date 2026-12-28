@@ -123,9 +123,9 @@ internal static class UnitWorldModifierCalculator
             UnitWorldModifierCondition.NearbyRuin data => Count(HasNearbyRuin(data, fortification, footprint, state)),
             UnitWorldModifierCondition.NearbyFortification data => Count(HasNearbyFortification(data, fortification, footprint, state)),
             UnitWorldModifierCondition.NearbyResourceNode data => CountNearbyResourceNodes(data, footprint, state),
-            UnitWorldModifierCondition.EquipmentItem data => Count(HasEquipmentItem(equipment, data)),
-            UnitWorldModifierCondition.EquipmentOccupied data => Count(equipment[data.Slot] is not null),
-            UnitWorldModifierCondition.EquipmentEmpty data => Count(equipment[data.Slot] is null && CanUseEquipment(units, data.Slot, definitions)),
+            UnitWorldModifierCondition.EquipmentItem data => CountEquipmentItems(data, equipment),
+            UnitWorldModifierCondition.EquipmentOccupied data => CountOccupiedEquipment(data, equipment),
+            UnitWorldModifierCondition.EquipmentEmpty data => CountEmptyEquipment(data, equipment, units, definitions),
             UnitWorldModifierCondition.Pick data => Count(GetIdNumber(unit.Id) % data.Count == data.Index),
             UnitWorldModifierCondition.ScenarioVariable data => Count(GetBonus(data, ownerId, state, scenario) != 0 && !IsIgnored(data, unit, ownerId, state, scenario, globals))
         };
@@ -247,11 +247,55 @@ internal static class UnitWorldModifierCalculator
         }
     }
 
-    private static bool HasEquipmentItem(LeaderEquipment equipment, UnitWorldModifierCondition.EquipmentItem condition)
+    private static int CountEquipmentItems(UnitWorldModifierCondition.EquipmentItem condition, LeaderEquipment equipment)
     {
-        WorldItem? item = equipment[condition.Slot];
+        int count = 0;
 
-        return item is not null && item.DefinitionId == condition.ItemId;
+        foreach (LeaderEquipmentSlot slot in condition.Slots)
+        {
+            WorldItem? item = equipment[slot];
+
+            if (item is not null && item.DefinitionId == condition.ItemId)
+            {
+                count++;
+            }
+        }
+
+        return count;
+    }
+
+    private static int CountOccupiedEquipment(UnitWorldModifierCondition.EquipmentOccupied condition, LeaderEquipment equipment)
+    {
+        int count = 0;
+
+        foreach (LeaderEquipmentSlot slot in condition.Slots)
+        {
+            if (equipment[slot] is not null)
+            {
+                count++;
+            }
+        }
+
+        return count;
+    }
+
+    private static int CountEmptyEquipment(
+        UnitWorldModifierCondition.EquipmentEmpty condition,
+        LeaderEquipment equipment,
+        UnitGrid<WorldUnit> units,
+        IGameDefinitionProvider definitions)
+    {
+        int count = 0;
+
+        foreach (LeaderEquipmentSlot slot in condition.Slots)
+        {
+            if (equipment[slot] is null && CanUseEquipment(units, slot, definitions))
+            {
+                count++;
+            }
+        }
+
+        return count;
     }
 
     private static bool CanUseEquipment(UnitGrid<WorldUnit> units, LeaderEquipmentSlot slot, IGameDefinitionProvider definitions)
