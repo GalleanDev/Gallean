@@ -7,6 +7,8 @@ internal sealed partial class WorldAiPlanner
     private sealed partial record AttackAction(WorldAiContext Context, int Priority) : AbstractStackAction(Context, Priority)
     {
         private const int BlockingRadius = 1;
+        private const int DefaultTargetPriority = 3;
+        private const int TargetPriorityScore = 132;
 
         public override WorldAiActionPlan? Visit(WorldStackOrder.Normal order, ActionContext context)
         {
@@ -316,11 +318,25 @@ internal sealed partial class WorldAiPlanner
             return scoring switch
             {
                 BattleScoringType.Ordered => ScoreOrderedBattle(context, battle),
-                BattleScoringType.Roaming => ScoreRoamingBattle(context, battle),
-                BattleScoringType.Prefiltered => ScorePrefilteredBattle(context, battle),
-                BattleScoringType.Simulated => ScoreSimulatedBattle(context, battle),
-                BattleScoringType.Summon => ScoreSummonBattle(context, battle)
+                BattleScoringType.Roaming => WithTargetPriority(context, battle, ScoreRoamingBattle(context, battle)),
+                BattleScoringType.Prefiltered => WithTargetPriority(context, battle, ScorePrefilteredBattle(context, battle)),
+                BattleScoringType.Simulated => WithTargetPriority(context, battle, ScoreSimulatedBattle(context, battle)),
+                BattleScoringType.Summon => WithTargetPriority(context, battle, ScoreSummonBattle(context, battle))
             };
+
+            static int WithTargetPriority(ActionContext context, BattleInfo battle, int score)
+            {
+                if (score > 0)
+                {
+                    int priority = battle.BattleTarget.Accept(new WorldAiTargetPriorityVisitor(), new WorldAiTargetPriorityVisitor.Context(context.State));
+
+                    return Math.Max(score + ((priority - DefaultTargetPriority) * TargetPriorityScore), 0);
+                }
+                else
+                {
+                    return 0;
+                }
+            }
         }
 
         private int ScoreOrderedBattle(ActionContext context, BattleInfo battle)

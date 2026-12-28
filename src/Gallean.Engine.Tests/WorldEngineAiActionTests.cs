@@ -632,4 +632,85 @@ public sealed class WorldEngineAiActionTests
             new WorldAiActionEndedEvent(ai.Id, memory)
         ]);
     }
+
+    [Test]
+    public void LowTargetPriorityTest()
+    {
+        WorldMap map = TestHelpers.BuildMap([
+            "...........",
+            "..........."
+        ]);
+
+        UnitDefinition mover = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("mover", maxHitpoints: 100, initiative: 50, damage: 50),
+            movementPoints: 4, leadership: 6);
+        UnitDefinition enemy = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("enemy", maxHitpoints: 10, initiative: 40, damage: 5),
+            movementPoints: 6, leadership: 6);
+
+        WorldPlayer player1 = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map) with { IsAi = true };
+        WorldPlayer player2 = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Heretic, map);
+        WorldPlayer neutral = TestHelpers.SimplePlayer(new WorldPlayerId(3), WorldRace.Neutral, map);
+
+        WorldStack moverStack = TestHelpers.SimpleStack(
+            new WorldStackId("Mover"),
+            player1.Id,
+            new WorldPosition(5, 1),
+            new UnitGrid<WorldUnit>.Builder().Place(TestHelpers.SimpleUnit(new WorldUnitId("mover"), mover), GridPosition.FrontBottom, false).Build(),
+            movementPoints: 2);
+
+        WorldStack nearTarget = TestHelpers.SimpleStack(
+                new WorldStackId("Alpha"),
+                neutral.Id,
+                new WorldPosition(4, 1),
+                new UnitGrid<WorldUnit>.Builder().Place(TestHelpers.SimpleUnit(new WorldUnitId("enemy"), enemy), GridPosition.FrontBottom, false).Build(),
+                movementPoints: 0) with
+            {
+                AiPriority = 1,
+                Order = WorldStackOrder.Stand.Instance
+            };
+
+        WorldStack farTarget = TestHelpers.SimpleStack(
+                new WorldStackId("Beta"),
+                neutral.Id,
+                new WorldPosition(10, 1),
+                new UnitGrid<WorldUnit>.Builder().Place(TestHelpers.SimpleUnit(new WorldUnitId("enemy2"), enemy), GridPosition.FrontBottom, false).Build(),
+                movementPoints: 0) with
+            {
+                AiPriority = 3,
+                Order = WorldStackOrder.Stand.Instance
+            };
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(mover)
+            .WithDefinition(enemy)
+            .WithDefinition(TestHelpers.SimpleLord(player1.LordId, player1.Race, LordCategory.Warrior))
+            .WithPlayer(player1)
+            .WithDefinition(TestHelpers.SimpleLord(player2.LordId, player2.Race, LordCategory.Warrior))
+            .WithPlayer(player2)
+            .WithDefinition(TestHelpers.SimpleLord(neutral.LordId, neutral.Race, LordCategory.Warrior))
+            .WithPlayer(neutral)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .WithStack(moverStack)
+            .WithStack(nearTarget)
+            .WithStack(farTarget)
+            .Build();
+
+        WorldAiMemory memory = new WorldAiMemory(
+                new WorldAiTurnMemory(1, player1.Id, 1, 0, 0, []))
+            .WithStackMemory(moverStack.Id, new WorldAiStackMemory(WorldStackOrder.Normal.Instance, null));
+
+        WorldAiActionPlan plan = new(
+            new WorldAiActionScore(1, 1000),
+            new WorldAiMoveStackCommand(moverStack.Id, new WorldPosition(6, 1), AvoidBattles: true),
+            memory);
+
+        engine.CheckCommand(new WorldAiActionCommand(), [
+            new WorldAiActionStartedEvent(plan),
+            new WorldStackMovingEvent(moverStack.Id, new WorldPosition(5, 1), new WorldPosition(6, 1), WorldStackDirection.SouthEast, 0, [], null),
+            new WorldStackMovedEvent(moverStack.Id, new WorldPosition(5, 1), new WorldPosition(6, 1), WorldStackDirection.SouthEast, 0, [], null),
+            new WorldAiActionEndedEvent(player1.Id, memory)
+        ]);
+    }
 }
