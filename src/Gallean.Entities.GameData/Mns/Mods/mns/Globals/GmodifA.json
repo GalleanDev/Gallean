@@ -96571,6 +96571,37 @@
       "ATTACK2": true
     },
     {
+      "BELONGS_TO": "g040um0387",
+      "CONDITIONS": [
+        {
+          "TYPE": "AttackClass",
+          "CLASS": 10
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackInfinite",
+          "INFINITE": true
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0387",
+      "CONDITIONS": [
+        {
+          "TYPE": "SecondaryAttackClass",
+          "CLASS": 10
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackInfinite",
+          "INFINITE": true
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
       "BELONGS_TO": "g040um0394",
       "CONDITIONS": [],
       "EFFECTS": [
