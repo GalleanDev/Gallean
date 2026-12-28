@@ -428,7 +428,7 @@ public sealed class WorldEngineConstructBuildingTests
             WorldAiAttitudeType.Medium,
             IsAi: false,
             Resources: WorldResourceSet.Empty,
-            Buildings: new WorldPlayerBuildings([buildingId], []),
+            Buildings: new WorldPlayerBuildings([buildingId, prerequisiteId], []),
             Spellbook: new WorldPlayerSpellbook([], []),
             FogOfWar: ImmutableBitmap.Create(map.Width, map.Height, true),
             SpiedPlayers: [],

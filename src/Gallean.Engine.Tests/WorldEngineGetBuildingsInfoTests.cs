@@ -114,4 +114,40 @@ public sealed class WorldEngineGetBuildingsInfoTests
             new WorldGetBuildingsInfoCommand.Building(trainingGroundId, null, [])
         ])));
     }
+
+    [Test]
+    public void UnavailablePrerequisiteTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(1, 1);
+        WorldPlayerBuildingDefinitionId stableId = new("Stable");
+        WorldPlayerBuildingDefinitionId barrowId = new("Barrow");
+        WorldPlayerBuildingDefinitionId tombId = new("Tomb");
+        WorldPlayerBuildingDefinitionId cryptId = new("Crypt");
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map) with
+        {
+            Resources = new WorldResourceSet(Gold: 500, DeathMana: 0, RuneMana: 0, LifeMana: 0, InfernalMana: 0, GroveMana: 0),
+            Buildings = new WorldPlayerBuildings([stableId, tombId, cryptId], [])
+        };
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithDefinition(BuildingDefinition(stableId, null, UnitBranch.Fighter, 2))
+            .WithDefinition(BuildingDefinition(barrowId, null, UnitBranch.Sideshow, 5))
+            .WithDefinition(BuildingDefinition(tombId, barrowId, UnitBranch.Sideshow, 1))
+            .WithDefinition(BuildingDefinition(cryptId, tombId, UnitBranch.Sideshow, 2))
+            .WithPlayer(player)
+            .Build();
+
+        WorldGetBuildingsInfoCommand.Result result = engine.CheckCommand(
+            new WorldGetBuildingsInfoCommand(player.Id),
+            []);
+
+        Assert.That(result, Is.EqualTo(new WorldGetBuildingsInfoCommand.Result([
+            new WorldGetBuildingsInfoCommand.Building(stableId, null, [])
+        ])));
+
+        engine.CheckCommandError(new WorldConstructBuildingCommand(player.Id, tombId), WorldCommandError.BuildingNotFound);
+    }
 }

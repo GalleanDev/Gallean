@@ -80,10 +80,14 @@ public sealed record WorldGetBuildingsInfoCommand(WorldPlayerId PlayerId) : IWor
 
         foreach (WorldPlayerBuildingDefinitionId buildingId in player.Buildings.Available)
         {
-            WorldCommandResult constructResult = new WorldConstructBuildingCommand(PlayerId, buildingId).Execute(state, context);
             PlayerBuildingsCalculator.BuildingInfo info = PlayerBuildingsCalculator.GetInfo(player.Buildings, buildingId, context.Definitions);
 
-            available.Add(new Building(buildingId, constructResult.Error, info.LockedIds));
+            if (info.Status != WorldPlayerBuildingStatus.ScenarioLocked)
+            {
+                WorldCommandResult constructResult = new WorldConstructBuildingCommand(PlayerId, buildingId).Execute(state, context);
+
+                available.Add(new Building(buildingId, constructResult.Error, info.LockedIds));
+            }
         }
 
         return CommandResult.Success(new Result(available.ToImmutable()), []);

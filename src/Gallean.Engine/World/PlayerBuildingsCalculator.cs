@@ -61,7 +61,7 @@ internal static partial class PlayerBuildingsCalculator
         {
             return WorldPlayerBuildingStatus.Acquired;
         }
-        else if (!buildings.Available.Contains(buildingId))
+        else if (IsScenarioLocked(buildings, buildingId, definitions))
         {
             return WorldPlayerBuildingStatus.ScenarioLocked;
         }
@@ -87,6 +87,28 @@ internal static partial class PlayerBuildingsCalculator
         WorldPlayerBuildingDefinition building = definitions.GetPlayerBuilding(buildingId);
 
         return building.RequiredId is not null && !buildings.Acquired.Contains(building.RequiredId.Value);
+    }
+
+    private static bool IsScenarioLocked(
+        WorldPlayerBuildings buildings,
+        WorldPlayerBuildingDefinitionId buildingId,
+        IGameDefinitionProvider definitions)
+    {
+        WorldPlayerBuildingDefinitionId? currentId = buildingId;
+
+        while (currentId is not null && !buildings.Acquired.Contains(currentId.Value))
+        {
+            if (!buildings.Available.Contains(currentId.Value))
+            {
+                return true;
+            }
+
+            WorldPlayerBuildingDefinition building = definitions.GetPlayerBuilding(currentId.Value);
+
+            currentId = building.RequiredId;
+        }
+
+        return false;
     }
 
     private static bool IsBranchLocked(

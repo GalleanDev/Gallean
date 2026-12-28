@@ -140,6 +140,38 @@ public sealed class WorldBattleUnitUpgradeResolverTests
     }
 
     [Test]
+    public void UnavailablePrerequisiteBuildingTest()
+    {
+        UnitDefinition squireDefinition = TestHelpers.SimpleUnitDefinition("squire", maxHitpoints: 10, initiative: 50, damage: 5);
+        UnitDefinition knightDefinition = TestHelpers.SimpleUnitDefinition("knight", maxHitpoints: 20, initiative: 60, damage: 10);
+        WorldPlayerBuildingDefinitionId barracksId = new("barracks");
+        WorldPlayerBuildingDefinitionId keepId = new("keep");
+
+        WorldPlayer human = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, TestHelpers.SimpleMap(1, 1));
+
+        IEngineContext context = new TestWorldEngineBuilder()
+            .WithMap(TestHelpers.SimpleMap(1, 1))
+            .WithDefinition(squireDefinition)
+            .WithDefinition(knightDefinition)
+            .WithUnitDynamicUpgrade(new UnitDynamicUpgradeDefinition(
+                squireDefinition.Id,
+                UpgradeChangeLevel: 3,
+                UnitDynamicUpgrade.Empty with { MaxHitpoints = 10, Damage = 3, ExperienceKilled = 2, ExperienceNextLevel = 5 },
+                UnitDynamicUpgrade.Empty with { MaxHitpoints = 5, Damage = 1, ExperienceKilled = 1, ExperienceNextLevel = 5 }))
+            .WithUnitUpgrade(new UnitUpgradeDefinition(squireDefinition.Id, knightDefinition.Id, barracksId))
+            .WithDefinition(TestHelpers.SimpleBuildingDefinition(keepId, WorldPlayerBuildingCategory.Unit))
+            .WithDefinition(TestHelpers.SimpleBuildingDefinition(barracksId, WorldPlayerBuildingCategory.Unit) with { RequiredId = keepId })
+            .WithDefinition(TestHelpers.SimpleLord(human.LordId, human.Race, LordCategory.Warrior))
+            .WithPlayer(human)
+            .BuildContext();
+
+        WorldBattleUnitUpgradeResolver resolver = new(new WorldPlayerBuildings([barracksId], []), new WorldPlayerBuildings([], []), context);
+
+        BattleUnit unit = TestHelpers.SimpleBattleUnit(new BattleUnitId(0), null, squireDefinition.Id, BattleSide.Attacker, hitpoints: 10);
+        Assert.That(resolver.UpgradeUnit(unit), Is.EqualTo(new BattleUnitUpgrade(squireDefinition.Id, 2, 20, 20)));
+    }
+
+    [Test]
     public void BranchLockedUpgradeBuildingTest()
     {
         UnitDefinition squireDefinition = TestHelpers.SimpleUnitDefinition("squire", maxHitpoints: 10, initiative: 50, damage: 5);
