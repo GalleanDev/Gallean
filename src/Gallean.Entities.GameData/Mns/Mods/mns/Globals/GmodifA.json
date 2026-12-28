@@ -110886,6 +110886,203 @@
       ]
     },
     {
+      "BELONGS_TO": "g451um0402",
+      "CONDITIONS": [
+        {
+          "TYPE": "HasModifier",
+          "MODIF_ID": "g452um0402"
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Hitpoints",
+          "PERCENT": -15,
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g452um0402",
+      "CONDITIONS": [
+        {
+          "TYPE": "HasModifier",
+          "MODIF_ID": "g451um0402"
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "QuantityDamage",
+          "PERCENT": -8
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g452um0402",
+      "CONDITIONS": [
+        {
+          "TYPE": "HasModifier",
+          "MODIF_ID": "g451um0402"
+        },
+        {
+          "TYPE": "SecondaryAttackClass",
+          "CLASS": 1
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "QuantityDamage",
+          "PERCENT": -8
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g452um0402",
+      "CONDITIONS": [
+        {
+          "TYPE": "HasModifier",
+          "MODIF_ID": "g451um0402"
+        },
+        {
+          "TYPE": "SecondaryAttackClass",
+          "CLASS": 2
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "QuantityDamage",
+          "PERCENT": -8
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g452um0402",
+      "CONDITIONS": [
+        {
+          "TYPE": "HasModifier",
+          "MODIF_ID": "g451um0402"
+        },
+        {
+          "TYPE": "SecondaryAttackClass",
+          "CLASS": 15
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "QuantityDamage",
+          "PERCENT": -8
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g452um0402",
+      "CONDITIONS": [
+        {
+          "TYPE": "HasModifier",
+          "MODIF_ID": "g451um0402"
+        },
+        {
+          "TYPE": "SecondaryAttackClass",
+          "CLASS": 12
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "QuantityDamage",
+          "PERCENT": -8
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g452um0402",
+      "CONDITIONS": [
+        {
+          "TYPE": "HasModifier",
+          "MODIF_ID": "g451um0402"
+        },
+        {
+          "TYPE": "SecondaryAttackClass",
+          "CLASS": 13
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "QuantityDamage",
+          "PERCENT": -8
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g452um0402",
+      "CONDITIONS": [
+        {
+          "TYPE": "HasModifier",
+          "MODIF_ID": "g451um0402"
+        },
+        {
+          "TYPE": "SecondaryAttackClass",
+          "CLASS": 23
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "QuantityDamage",
+          "PERCENT": -8
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g452um0402",
+      "CONDITIONS": [
+        {
+          "TYPE": "HasModifier",
+          "MODIF_ID": "g451um0402"
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "QuantityHeal",
+          "PERCENT": -8
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g452um0402",
+      "CONDITIONS": [
+        {
+          "TYPE": "HasModifier",
+          "MODIF_ID": "g451um0402"
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "QuantityHeal",
+          "PERCENT": -8
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g452um0402",
+      "CONDITIONS": [
+        {
+          "TYPE": "HasModifier",
+          "MODIF_ID": "g451um0402"
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Initiative",
+          "PERCENT": -8
+        }
+      ]
+    },
+    {
       "BELONGS_TO": "g451um0404",
       "CONDITIONS": [],
       "EFFECTS": [
