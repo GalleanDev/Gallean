@@ -5,6 +5,7 @@ using System.Text;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Controls.Primitives;
 using Avalonia.Headless;
 using Avalonia.Headless.NUnit;
 using Avalonia.Input;
@@ -2476,7 +2477,8 @@ public sealed class VisualTests
 
         HotkeyHint inspectHint = Assert.IsOfType<HotkeyHint>(inspect.Parent);
         Panel inspectSlot = Assert.IsOfType<Panel>(inspectHint.Parent);
-        OutlinedTextBlock caption = inspectSlot.GetVisualDescendants().OfType<OutlinedTextBlock>().First();
+        Control inspectCaption = Assert.NotNull(AdornerLayer.GetAdorner(inspectSlot));
+        OutlinedTextBlock caption = inspectCaption.GetVisualDescendants().OfType<OutlinedTextBlock>().First();
 
         Assert.That(inspect.IsPointerOver, Is.True);
         Assert.That(caption.IsEffectivelyVisible, Is.True);
@@ -2525,7 +2527,8 @@ public sealed class VisualTests
 
         HotkeyHint doneHint = Assert.IsOfType<HotkeyHint>(done.Parent);
         Panel doneSlot = Assert.IsOfType<Panel>(doneHint.Parent);
-        OutlinedTextBlock caption = doneSlot.GetVisualDescendants().OfType<OutlinedTextBlock>().First();
+        Control doneCaption = Assert.NotNull(AdornerLayer.GetAdorner(doneSlot));
+        OutlinedTextBlock caption = doneCaption.GetVisualDescendants().OfType<OutlinedTextBlock>().First();
 
         Assert.That(done.IsPointerOver, Is.True);
         Assert.That(caption.IsEffectivelyVisible, Is.True);
