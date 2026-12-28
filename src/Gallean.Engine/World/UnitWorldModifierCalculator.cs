@@ -318,7 +318,7 @@ internal static class UnitWorldModifierCalculator
             }
             else
             {
-                return true;
+                return GetRace(ownerId, state) != GetRace(otherOwnerId, state);
             }
         }
     }

@@ -1101,4 +1101,135 @@ public sealed class WorldEngineWorldModifierTests
             ExperienceNextLevel: 1000,
             AttacksTwice: false)));
     }
+
+    [Test]
+    public void NearbyRuinGarrisonTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(9, 9);
+
+        UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 20, leadership: 6);
+        UnitDefinition soldierDefinition = TestHelpers.SimpleUnitDefinition("soldier", maxHitpoints: 50, initiative: 40, damage: 5);
+
+        UnitModifierDefinition mark = TestHelpers.SimpleModifier("mark");
+        UnitModifierDefinition blessing = TestHelpers.SimpleModifier("blessing");
+        UnitModifierDefinition curse = TestHelpers.SimpleModifier("curse");
+        UnitModifierDefinition aura = TestHelpers.SimpleModifier("aura") with
+        {
+            WorldModifiers =
+            [
+                new UnitWorldModifier(new UnitWorldModifierCondition.Nearby(mark.Id, 1, false), blessing.Id),
+                new UnitWorldModifier(new UnitWorldModifierCondition.Nearby(mark.Id, 1, true), curse.Id)
+            ]
+        };
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
+        WorldPlayer neutralPlayer = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Neutral, map);
+
+        WorldUnit leader = TestHelpers.SimpleUnit(new WorldUnitId("leader"), leaderDefinition) with
+        {
+            Modifiers = [UnitModifier.Permanent(aura.Id), UnitModifier.Permanent(mark.Id)]
+        };
+        WorldUnit neutralLeader = TestHelpers.SimpleUnit(new WorldUnitId("neutral"), leaderDefinition) with
+        {
+            Modifiers = [UnitModifier.Permanent(aura.Id), UnitModifier.Permanent(mark.Id)]
+        };
+        WorldUnit guard = TestHelpers.SimpleUnit(new WorldUnitId("guard"), soldierDefinition) with
+        {
+            Modifiers = [UnitModifier.Permanent(aura.Id), UnitModifier.Permanent(mark.Id)]
+        };
+
+        WorldRuin ruin = new(
+            Id: new WorldFortificationId("ruin"),
+            NameTextId: new ScenarioTextId("Ruin"),
+            Footprint: FortificationCalculator.CreateFootprint(new WorldPosition(4, 4), FortificationCalculator.RuinFootprint),
+            Variant: new WorldObjectVariant(0),
+            Garrison: new UnitGrid<WorldUnit>.Builder()
+                .Place(guard, GridPosition.FrontBottom, false)
+                .Build(),
+            Resources: new WorldResourceSet(200, 0, 0, 0, 0, 0),
+            Item: null,
+            LooterId: null,
+            AiPriority: 3);
+
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("stack"),
+            player.Id,
+            new WorldPosition(0, 0),
+            new UnitGrid<WorldUnit>.Builder()
+                .Place(leader, GridPosition.FrontBottom, false)
+                .Build(),
+            movementPoints: 20);
+        WorldStack neutralStack = TestHelpers.SimpleStack(
+            new WorldStackId("neutral"),
+            neutralPlayer.Id,
+            new WorldPosition(5, 5),
+            new UnitGrid<WorldUnit>.Builder()
+                .Place(neutralLeader, GridPosition.FrontBottom, false)
+                .Build(),
+            movementPoints: 20);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leaderDefinition)
+            .WithDefinition(soldierDefinition)
+            .WithDefinition(mark)
+            .WithDefinition(blessing)
+            .WithDefinition(curse)
+            .WithDefinition(aura)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithDefinition(TestHelpers.SimpleLord(neutralPlayer.LordId, neutralPlayer.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithPlayer(neutralPlayer)
+            .WithStack(stack)
+            .WithStack(neutralStack)
+            .WithRuin(ruin)
+            .Build();
+
+        _ = engine.DispatchCommand(new WorldStartGameCommand());
+        _ = engine.DispatchCommand(new WorldMoveStackCommand(stack.Id, new WorldPosition(1, 1), AvoidBattles: false));
+
+        WorldUnit cursedLeader = leader with
+        {
+            Modifiers =
+            [
+                UnitModifier.Permanent(aura.Id),
+                UnitModifier.Permanent(mark.Id),
+                UnitModifier.FromWorld(blessing.Id),
+                UnitModifier.FromWorld(curse.Id)
+            ]
+        };
+        WorldUnit blessedNeutralLeader = neutralLeader with
+        {
+            Modifiers =
+            [
+                UnitModifier.Permanent(aura.Id),
+                UnitModifier.Permanent(mark.Id),
+                UnitModifier.FromWorld(blessing.Id),
+                UnitModifier.FromWorld(blessing.Id)
+            ]
+        };
+        WorldUnit blessedGuard = guard with
+        {
+            Modifiers =
+            [
+                UnitModifier.Permanent(aura.Id),
+                UnitModifier.Permanent(mark.Id),
+                UnitModifier.FromWorld(blessing.Id),
+                UnitModifier.FromWorld(blessing.Id),
+                UnitModifier.FromWorld(curse.Id)
+            ]
+        };
+
+        Assert.That(engine.State.Stacks[stack.Id].Units, Is.EqualTo(new UnitGrid<WorldUnit>.Builder()
+            .Place(cursedLeader, GridPosition.FrontBottom, false)
+            .Build()));
+        Assert.That(engine.State.Stacks[neutralStack.Id].Units, Is.EqualTo(new UnitGrid<WorldUnit>.Builder()
+            .Place(blessedNeutralLeader, GridPosition.FrontBottom, false)
+            .Build()));
+        Assert.That(engine.State.Fortifications[ruin.Id].Garrison, Is.EqualTo(new UnitGrid<WorldUnit>.Builder()
+            .Place(blessedGuard, GridPosition.FrontBottom, false)
+            .Build()));
+    }
 }
