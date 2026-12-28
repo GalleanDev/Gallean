@@ -96716,6 +96716,606 @@
       "ATTACK2": true
     },
     {
+      "BELONGS_TO": "g451um0390",
+      "CONDITIONS": [
+        {
+          "TYPE": "HasModifier",
+          "MODIF_ID": "g040um0392"
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0390",
+      "CONDITIONS": [
+        {
+          "TYPE": "HasModifier",
+          "MODIF_ID": "g040um0392"
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackProtection",
+          "PERCENT": 5
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g452um0390",
+      "CONDITIONS": [
+        {
+          "TYPE": "HasModifier",
+          "MODIF_ID": "g040um0392"
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": 2
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g452um0390",
+      "CONDITIONS": [
+        {
+          "TYPE": "HasModifier",
+          "MODIF_ID": "g040um0392"
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackProtection",
+          "PERCENT": 10
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g453um0390",
+      "CONDITIONS": [
+        {
+          "TYPE": "HasModifier",
+          "MODIF_ID": "g040um0392"
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": 3
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g453um0390",
+      "CONDITIONS": [
+        {
+          "TYPE": "HasModifier",
+          "MODIF_ID": "g040um0392"
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackProtection",
+          "PERCENT": 15
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g454um0390",
+      "CONDITIONS": [
+        {
+          "TYPE": "HasModifier",
+          "MODIF_ID": "g040um0392"
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": 4
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g454um0390",
+      "CONDITIONS": [
+        {
+          "TYPE": "HasModifier",
+          "MODIF_ID": "g040um0392"
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackProtection",
+          "PERCENT": 20
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g455um0390",
+      "CONDITIONS": [
+        {
+          "TYPE": "HasModifier",
+          "MODIF_ID": "g040um0392"
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": 5
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g455um0390",
+      "CONDITIONS": [
+        {
+          "TYPE": "HasModifier",
+          "MODIF_ID": "g040um0392"
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackProtection",
+          "PERCENT": 25
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g456um0390",
+      "CONDITIONS": [
+        {
+          "TYPE": "HasModifier",
+          "MODIF_ID": "g040um0392"
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": 6
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g456um0390",
+      "CONDITIONS": [
+        {
+          "TYPE": "HasModifier",
+          "MODIF_ID": "g040um0392"
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackProtection",
+          "PERCENT": 30
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g457um0390",
+      "CONDITIONS": [
+        {
+          "TYPE": "HasModifier",
+          "MODIF_ID": "g040um0392"
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": 7
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g457um0390",
+      "CONDITIONS": [
+        {
+          "TYPE": "HasModifier",
+          "MODIF_ID": "g040um0392"
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackProtection",
+          "PERCENT": 35
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g458um0390",
+      "CONDITIONS": [
+        {
+          "TYPE": "HasModifier",
+          "MODIF_ID": "g040um0392"
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": 8
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g458um0390",
+      "CONDITIONS": [
+        {
+          "TYPE": "HasModifier",
+          "MODIF_ID": "g040um0392"
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackProtection",
+          "PERCENT": 40
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g459um0390",
+      "CONDITIONS": [
+        {
+          "TYPE": "HasModifier",
+          "MODIF_ID": "g040um0392"
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": 9
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g459um0390",
+      "CONDITIONS": [
+        {
+          "TYPE": "HasModifier",
+          "MODIF_ID": "g040um0392"
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackProtection",
+          "PERCENT": 45
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g460um0390",
+      "CONDITIONS": [
+        {
+          "TYPE": "HasModifier",
+          "MODIF_ID": "g040um0392"
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": 10
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g460um0390",
+      "CONDITIONS": [
+        {
+          "TYPE": "HasModifier",
+          "MODIF_ID": "g040um0392"
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackProtection",
+          "PERCENT": 50
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g461um0390",
+      "CONDITIONS": [
+        {
+          "TYPE": "HasModifier",
+          "MODIF_ID": "g040um0392"
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": 11
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g461um0390",
+      "CONDITIONS": [
+        {
+          "TYPE": "HasModifier",
+          "MODIF_ID": "g040um0392"
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackProtection",
+          "PERCENT": 55
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g462um0390",
+      "CONDITIONS": [
+        {
+          "TYPE": "HasModifier",
+          "MODIF_ID": "g040um0392"
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": 12
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g462um0390",
+      "CONDITIONS": [
+        {
+          "TYPE": "HasModifier",
+          "MODIF_ID": "g040um0392"
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackProtection",
+          "PERCENT": 60
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g463um0390",
+      "CONDITIONS": [
+        {
+          "TYPE": "HasModifier",
+          "MODIF_ID": "g040um0392"
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": 13
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g463um0390",
+      "CONDITIONS": [
+        {
+          "TYPE": "HasModifier",
+          "MODIF_ID": "g040um0392"
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackProtection",
+          "PERCENT": 65
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g464um0390",
+      "CONDITIONS": [
+        {
+          "TYPE": "HasModifier",
+          "MODIF_ID": "g040um0392"
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": 14
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g464um0390",
+      "CONDITIONS": [
+        {
+          "TYPE": "HasModifier",
+          "MODIF_ID": "g040um0392"
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackProtection",
+          "PERCENT": 70
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g465um0390",
+      "CONDITIONS": [
+        {
+          "TYPE": "HasModifier",
+          "MODIF_ID": "g040um0392"
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": 15
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g465um0390",
+      "CONDITIONS": [
+        {
+          "TYPE": "HasModifier",
+          "MODIF_ID": "g040um0392"
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackProtection",
+          "PERCENT": 75
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g466um0390",
+      "CONDITIONS": [
+        {
+          "TYPE": "HasModifier",
+          "MODIF_ID": "g040um0392"
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": 16
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g466um0390",
+      "CONDITIONS": [
+        {
+          "TYPE": "HasModifier",
+          "MODIF_ID": "g040um0392"
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackProtection",
+          "PERCENT": 80
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g467um0390",
+      "CONDITIONS": [
+        {
+          "TYPE": "HasModifier",
+          "MODIF_ID": "g040um0392"
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": 17
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g467um0390",
+      "CONDITIONS": [
+        {
+          "TYPE": "HasModifier",
+          "MODIF_ID": "g040um0392"
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackProtection",
+          "PERCENT": 85
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g468um0390",
+      "CONDITIONS": [
+        {
+          "TYPE": "HasModifier",
+          "MODIF_ID": "g040um0392"
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": 18
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g468um0390",
+      "CONDITIONS": [
+        {
+          "TYPE": "HasModifier",
+          "MODIF_ID": "g040um0392"
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackProtection",
+          "PERCENT": 90
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g469um0390",
+      "CONDITIONS": [
+        {
+          "TYPE": "HasModifier",
+          "MODIF_ID": "g040um0392"
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": 19
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g469um0390",
+      "CONDITIONS": [
+        {
+          "TYPE": "HasModifier",
+          "MODIF_ID": "g040um0392"
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackProtection",
+          "PERCENT": 95
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g470um0390",
+      "CONDITIONS": [
+        {
+          "TYPE": "HasModifier",
+          "MODIF_ID": "g040um0392"
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": 20
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g470um0390",
+      "CONDITIONS": [
+        {
+          "TYPE": "HasModifier",
+          "MODIF_ID": "g040um0392"
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackProtection",
+          "PERCENT": 100
+        }
+      ]
+    },
+    {
       "BELONGS_TO": "g040um0399",
       "CONDITIONS": [
         {

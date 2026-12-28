@@ -1790,6 +1790,441 @@
       ]
     },
     {
+      "BELONGS_TO": "g040um0390",
+      "MODIF_ID": "g451um0390",
+      "TYPE": "All",
+      "CONDITIONS": [
+        {
+          "TYPE": "Hitpoints",
+          "COMPARE": "Greater",
+          "VALUE": 0
+        },
+        {
+          "TYPE": "Level",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 1
+        },
+        {
+          "TYPE": "Level",
+          "COMPARE": "Less",
+          "VALUE": 2
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0390",
+      "MODIF_ID": "g452um0390",
+      "TYPE": "All",
+      "CONDITIONS": [
+        {
+          "TYPE": "Hitpoints",
+          "COMPARE": "Greater",
+          "VALUE": 0
+        },
+        {
+          "TYPE": "Level",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 2
+        },
+        {
+          "TYPE": "Level",
+          "COMPARE": "Less",
+          "VALUE": 3
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0390",
+      "MODIF_ID": "g453um0390",
+      "TYPE": "All",
+      "CONDITIONS": [
+        {
+          "TYPE": "Hitpoints",
+          "COMPARE": "Greater",
+          "VALUE": 0
+        },
+        {
+          "TYPE": "Level",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 3
+        },
+        {
+          "TYPE": "Level",
+          "COMPARE": "Less",
+          "VALUE": 4
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0390",
+      "MODIF_ID": "g454um0390",
+      "TYPE": "All",
+      "CONDITIONS": [
+        {
+          "TYPE": "Hitpoints",
+          "COMPARE": "Greater",
+          "VALUE": 0
+        },
+        {
+          "TYPE": "Level",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 4
+        },
+        {
+          "TYPE": "Level",
+          "COMPARE": "Less",
+          "VALUE": 5
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0390",
+      "MODIF_ID": "g455um0390",
+      "TYPE": "All",
+      "CONDITIONS": [
+        {
+          "TYPE": "Hitpoints",
+          "COMPARE": "Greater",
+          "VALUE": 0
+        },
+        {
+          "TYPE": "Level",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 5
+        },
+        {
+          "TYPE": "Level",
+          "COMPARE": "Less",
+          "VALUE": 6
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0390",
+      "MODIF_ID": "g456um0390",
+      "TYPE": "All",
+      "CONDITIONS": [
+        {
+          "TYPE": "Hitpoints",
+          "COMPARE": "Greater",
+          "VALUE": 0
+        },
+        {
+          "TYPE": "Level",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 6
+        },
+        {
+          "TYPE": "Level",
+          "COMPARE": "Less",
+          "VALUE": 7
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0390",
+      "MODIF_ID": "g457um0390",
+      "TYPE": "All",
+      "CONDITIONS": [
+        {
+          "TYPE": "Hitpoints",
+          "COMPARE": "Greater",
+          "VALUE": 0
+        },
+        {
+          "TYPE": "Level",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 7
+        },
+        {
+          "TYPE": "Level",
+          "COMPARE": "Less",
+          "VALUE": 8
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0390",
+      "MODIF_ID": "g458um0390",
+      "TYPE": "All",
+      "CONDITIONS": [
+        {
+          "TYPE": "Hitpoints",
+          "COMPARE": "Greater",
+          "VALUE": 0
+        },
+        {
+          "TYPE": "Level",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 8
+        },
+        {
+          "TYPE": "Level",
+          "COMPARE": "Less",
+          "VALUE": 9
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0390",
+      "MODIF_ID": "g459um0390",
+      "TYPE": "All",
+      "CONDITIONS": [
+        {
+          "TYPE": "Hitpoints",
+          "COMPARE": "Greater",
+          "VALUE": 0
+        },
+        {
+          "TYPE": "Level",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 9
+        },
+        {
+          "TYPE": "Level",
+          "COMPARE": "Less",
+          "VALUE": 10
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0390",
+      "MODIF_ID": "g460um0390",
+      "TYPE": "All",
+      "CONDITIONS": [
+        {
+          "TYPE": "Hitpoints",
+          "COMPARE": "Greater",
+          "VALUE": 0
+        },
+        {
+          "TYPE": "Level",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 10
+        },
+        {
+          "TYPE": "Level",
+          "COMPARE": "Less",
+          "VALUE": 11
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0390",
+      "MODIF_ID": "g461um0390",
+      "TYPE": "All",
+      "CONDITIONS": [
+        {
+          "TYPE": "Hitpoints",
+          "COMPARE": "Greater",
+          "VALUE": 0
+        },
+        {
+          "TYPE": "Level",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 11
+        },
+        {
+          "TYPE": "Level",
+          "COMPARE": "Less",
+          "VALUE": 12
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0390",
+      "MODIF_ID": "g462um0390",
+      "TYPE": "All",
+      "CONDITIONS": [
+        {
+          "TYPE": "Hitpoints",
+          "COMPARE": "Greater",
+          "VALUE": 0
+        },
+        {
+          "TYPE": "Level",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 12
+        },
+        {
+          "TYPE": "Level",
+          "COMPARE": "Less",
+          "VALUE": 13
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0390",
+      "MODIF_ID": "g463um0390",
+      "TYPE": "All",
+      "CONDITIONS": [
+        {
+          "TYPE": "Hitpoints",
+          "COMPARE": "Greater",
+          "VALUE": 0
+        },
+        {
+          "TYPE": "Level",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 13
+        },
+        {
+          "TYPE": "Level",
+          "COMPARE": "Less",
+          "VALUE": 14
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0390",
+      "MODIF_ID": "g464um0390",
+      "TYPE": "All",
+      "CONDITIONS": [
+        {
+          "TYPE": "Hitpoints",
+          "COMPARE": "Greater",
+          "VALUE": 0
+        },
+        {
+          "TYPE": "Level",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 14
+        },
+        {
+          "TYPE": "Level",
+          "COMPARE": "Less",
+          "VALUE": 15
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0390",
+      "MODIF_ID": "g465um0390",
+      "TYPE": "All",
+      "CONDITIONS": [
+        {
+          "TYPE": "Hitpoints",
+          "COMPARE": "Greater",
+          "VALUE": 0
+        },
+        {
+          "TYPE": "Level",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 15
+        },
+        {
+          "TYPE": "Level",
+          "COMPARE": "Less",
+          "VALUE": 16
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0390",
+      "MODIF_ID": "g466um0390",
+      "TYPE": "All",
+      "CONDITIONS": [
+        {
+          "TYPE": "Hitpoints",
+          "COMPARE": "Greater",
+          "VALUE": 0
+        },
+        {
+          "TYPE": "Level",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 16
+        },
+        {
+          "TYPE": "Level",
+          "COMPARE": "Less",
+          "VALUE": 17
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0390",
+      "MODIF_ID": "g467um0390",
+      "TYPE": "All",
+      "CONDITIONS": [
+        {
+          "TYPE": "Hitpoints",
+          "COMPARE": "Greater",
+          "VALUE": 0
+        },
+        {
+          "TYPE": "Level",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 17
+        },
+        {
+          "TYPE": "Level",
+          "COMPARE": "Less",
+          "VALUE": 18
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0390",
+      "MODIF_ID": "g468um0390",
+      "TYPE": "All",
+      "CONDITIONS": [
+        {
+          "TYPE": "Hitpoints",
+          "COMPARE": "Greater",
+          "VALUE": 0
+        },
+        {
+          "TYPE": "Level",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 18
+        },
+        {
+          "TYPE": "Level",
+          "COMPARE": "Less",
+          "VALUE": 19
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0390",
+      "MODIF_ID": "g469um0390",
+      "TYPE": "All",
+      "CONDITIONS": [
+        {
+          "TYPE": "Hitpoints",
+          "COMPARE": "Greater",
+          "VALUE": 0
+        },
+        {
+          "TYPE": "Level",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 19
+        },
+        {
+          "TYPE": "Level",
+          "COMPARE": "Less",
+          "VALUE": 20
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0390",
+      "MODIF_ID": "g470um0390",
+      "TYPE": "All",
+      "CONDITIONS": [
+        {
+          "TYPE": "Hitpoints",
+          "COMPARE": "Greater",
+          "VALUE": 0
+        },
+        {
+          "TYPE": "Level",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 20
+        }
+      ]
+    },
+    {
       "BELONGS_TO": "g040um0403",
       "MODIF_ID": "g451um0403",
       "TYPE": "LineNeighbor",
