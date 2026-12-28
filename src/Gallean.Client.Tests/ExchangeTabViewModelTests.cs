@@ -502,6 +502,7 @@ public sealed class ExchangeTabViewModelTests
                 null,
                 null,
                 null,
+                null,
                 [
                     new StatRowViewModel(IconMoniker.Target, null, "Targets", new StatValueViewModel(new TextSpans([new TextSpan("1", TextStyle.Bold), new TextSpan(" ", TextStyle.None), new TextSpan("(Ranged)", TextStyle.Italic)]), 0), null, null, null),
                     new StatRowViewModel(IconMoniker.Armor, null, "Armor", new StatValueViewModel(TextSpans.FromText("0"), 0), null, null, null),
@@ -542,6 +543,7 @@ public sealed class ExchangeTabViewModelTests
                 new UnitAttackViewModel("attack", new UnitAttackSourceViewModel(IconMoniker.AttackSourceWeapon, new AssetIconKey.AttackSource(UnitAttackSource.Weapon) { ModId = null }, "Weapon", Theme.AttackSource.WeaponColor), false, null, null),
                 new StatValueViewModel(TextSpans.FromText("10"), 0),
                 false,
+                null,
                 null,
                 null,
                 null,

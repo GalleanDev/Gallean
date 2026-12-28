@@ -86,6 +86,7 @@ public sealed class UnitDetailsViewModelTests
             null,
             null,
             null,
+            null,
             [
                 new StatRowViewModel(IconMoniker.Target, null, "Targets", new StatValueViewModel(new TextSpans([new TextSpan("1", TextStyle.Bold), new TextSpan(" ", TextStyle.None), new TextSpan("(Melee)", TextStyle.Italic)]), 0), null, null, null),
                 new StatRowViewModel(IconMoniker.Armor, null, "Armor", new StatValueViewModel(TextSpans.FromText("0"), 0), null, null, null),
@@ -256,5 +257,60 @@ public sealed class UnitDetailsViewModelTests
         Assert.That(details.PermanentModifiers.Modifiers, Is.EqualTo([
             new UnitPermanentModifierViewModel(IconMoniker.ModifierArmor, null, "+70 armor", "City walls increase this unit's armor.", "From equipment +20, From city +50", null, 1)
         ]));
+    }
+
+    [Test]
+    public void SecondaryDamageTest()
+    {
+        UnitDefinition definition = TestHelpers.SimpleUnitDefinition("archer", maxHitpoints: 100, initiative: 50, damage: 45) with
+        {
+            SecondaryAttack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("arrow"), initiative: 50, damage: 10, accuracy: 60, reach: UnitAttackReach.Any) with
+            {
+                Source = UnitAttackSource.Air
+            }
+        };
+
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
+            .AddUnit(definition)
+            .Build();
+        IUnitStatsProvider stats = new UnitStatsProvider(definitions, new GlobalVariables(), GameScenarioProvider.Empty.Definition);
+        WorldUnit unit = new(new WorldUnitId("archer"), definition.Id, 100, 0, definition.Level, [], null, false);
+
+        UnitDetailsViewModel details = UnitDetailsViewModel.CreateFromWorld(unit, null, definitions, TestGameTextProvider.Instance, stats);
+
+        Assert.That(details, Is.EqualTo(new UnitDetailsViewModel(
+            new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(definition.Id)) { ModId = null },
+            "name",
+            TextSpans.FromText("description"),
+            1,
+            100,
+            100,
+            0,
+            1000,
+            false,
+            false,
+            false,
+            false,
+            new UnitAttackViewModel("attack", new UnitAttackSourceViewModel(IconMoniker.AttackSourceWeapon, new AssetIconKey.AttackSource(UnitAttackSource.Weapon) { ModId = null }, "Weapon", Theme.AttackSource.WeaponColor), false, null, null),
+            new StatValueViewModel(TextSpans.FromText("45"), 0),
+            false,
+            null,
+            10,
+            new UnitAttackViewModel("Damage", new UnitAttackSourceViewModel(IconMoniker.AttackSourceAir, new AssetIconKey.AttackSource(UnitAttackSource.Air) { ModId = null }, "Air", Theme.AttackSource.AirColor), false, null, null),
+            null,
+            [
+                new StatRowViewModel(IconMoniker.Target, null, "Targets", new StatValueViewModel(new TextSpans([new TextSpan("1", TextStyle.Bold), new TextSpan(" ", TextStyle.None), new TextSpan("(Ranged)", TextStyle.Italic)]), 0), null, null, null),
+                new StatRowViewModel(IconMoniker.Armor, null, "Armor", new StatValueViewModel(TextSpans.FromText("0"), 0), null, null, null),
+                new StatRowViewModel(IconMoniker.Accuracy, null, "Accuracy", new StatValueViewModel(TextSpans.FromText("100%"), 0), new StatValueViewModel(TextSpans.FromText("60%"), 0), null, null),
+                new StatRowViewModel(IconMoniker.Initiative, null, "Initiative", new StatValueViewModel(TextSpans.FromText("50"), 0), null, null, null)
+            ],
+            null,
+            null,
+            null,
+            [],
+            new UnitPermanentModifierListViewModel([]),
+            Summons: null,
+            GrantedWards: null,
+            BattleItems: [])));
     }
 }

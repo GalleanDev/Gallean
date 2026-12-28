@@ -153,17 +153,17 @@
       <Setter Property="Height" Value="11" />
       <Setter Property="Margin" Value="3,0,2,-1" />
     </Style>
-    <Style Selector="StackPanel.damage-over-time">
+    <Style Selector="StackPanel.secondary-damage">
       <Setter Property="Margin" Value="6,6,0,0" />
       <Setter Property="Orientation" Value="Horizontal" />
       <Setter Property="Spacing" Value="5" />
       <Setter Property="VerticalAlignment" Value="Center" />
       <Setter Property="Background" Value="Transparent" />
     </Style>
-    <Style Selector="StackPanel.damage-over-time > local|OutlinedTextBlock">
+    <Style Selector="StackPanel.secondary-damage > local|OutlinedTextBlock">
       <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
-    <Style Selector="StackPanel.damage-over-time > local|OutlinedTextBlock.separator">
+    <Style Selector="StackPanel.secondary-damage > local|OutlinedTextBlock.separator">
       <Setter Property="Foreground" Value="{StaticResource ParchmentMutedInkBrush}" />
     </Style>
 
@@ -260,7 +260,7 @@
 
           <Rectangle Classes="details-rule" />
 
-          <Grid ColumnDefinitions="Auto,Auto,Auto,Auto,Auto,*">
+          <Grid ColumnDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,*">
             <local:OutlinedTextBlock Grid.Column="0"
                                      Classes="h1 primary-stat"
                                      Text="{Binding Damage.Text.Text}"
@@ -281,7 +281,7 @@
                                      VerticalAlignment="Center"
                                      IsVisible="{Binding Attack.AttacksTwice}" />
             <StackPanel Grid.Column="4"
-                        Classes="damage-over-time"
+                        Classes="secondary-damage"
                         ToolTip.Tip="{Binding DamageOverTime.Text}"
                         IsVisible="{Binding DamageOverTime, Converter={x:Static ObjectConverters.IsNotNull}}">
               <local:OutlinedTextBlock Classes="h3 separator" Text="/" />
@@ -289,7 +289,15 @@
                                        Text="{Binding DamageOverTime.Damage}"
                                        Foreground="{Binding DamageOverTime.Status.Color, Converter={x:Static local:ColorToParchmentInkBrushConverter.Instance}}" />
             </StackPanel>
-            <StackPanel Grid.Column="5" Margin="14,0,0,0" VerticalAlignment="Center" Spacing="2">
+            <StackPanel Grid.Column="5"
+                        Classes="secondary-damage"
+                        IsVisible="{Binding SecondaryDamage, Converter={x:Static ObjectConverters.IsNotNull}}">
+              <local:OutlinedTextBlock Classes="h3 separator" Text="/" />
+              <local:OutlinedTextBlock Classes="h3"
+                                       Text="{Binding SecondaryDamage}"
+                                       Foreground="{Binding SecondaryAttack.Source.Color, Converter={x:Static local:ColorToParchmentInkBrushConverter.Instance}}" />
+            </StackPanel>
+            <StackPanel Grid.Column="6" Margin="14,0,0,0" VerticalAlignment="Center" Spacing="2">
               <local:UnitAttackLabel Classes="body"
                                      Attack="{Binding Attack}"
                                      SourceBrush="{Binding Attack.Source.Color, Converter={x:Static local:ColorToParchmentInkBrushConverter.Instance}}" />

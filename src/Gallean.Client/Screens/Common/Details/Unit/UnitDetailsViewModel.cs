@@ -21,6 +21,7 @@ internal sealed record UnitDetailsViewModel(
     StatValueViewModel Damage,
     bool IsMaxDamage,
     UnitDamageOverTimeViewModel? DamageOverTime,
+    int? SecondaryDamage,
     UnitAttackViewModel? SecondaryAttack,
     UnitAttackViewModel? AlternativeAttack,
     IReadOnlyList<StatRowViewModel> Stats,
@@ -117,6 +118,7 @@ internal sealed record UnitDetailsViewModel(
                Damage == other.Damage &&
                IsMaxDamage == other.IsMaxDamage &&
                DamageOverTime == other.DamageOverTime &&
+               SecondaryDamage == other.SecondaryDamage &&
                SecondaryAttack == other.SecondaryAttack &&
                AlternativeAttack == other.AlternativeAttack &&
                Stats.SequenceEqual(other.Stats) &&
@@ -410,6 +412,7 @@ internal sealed record UnitDetailsViewModel(
         UnitAttackViewModel? secondaryAttack;
         StatValueViewModel? secondaryAccuracy;
         UnitDamageOverTimeViewModel? damageOverTime;
+        int? secondaryDamage;
         if (secondaryAttackDetails is not null)
         {
             secondaryAttack = new UnitAttackViewModel(
@@ -420,12 +423,14 @@ internal sealed record UnitDetailsViewModel(
                 null);
             secondaryAccuracy = CreateAccuracy(secondaryAttackDetails);
             damageOverTime = UnitDamageOverTimeViewModel.Create(secondaryAttackDetails.Attack, secondaryAttackDetails.Stats.Damage);
+            secondaryDamage = GetSecondaryDamage(secondaryAttackDetails);
         }
         else
         {
             secondaryAttack = null;
             secondaryAccuracy = null;
             damageOverTime = null;
+            secondaryDamage = null;
         }
 
         UnitAttackViewModel? alternativeAttack;
@@ -516,6 +521,7 @@ internal sealed record UnitDetailsViewModel(
             damage,
             isMaxDamage,
             damageOverTime,
+            secondaryDamage,
             secondaryAttack,
             alternativeAttack,
             rows,
@@ -710,6 +716,36 @@ internal sealed record UnitDetailsViewModel(
         }
     }
 
+    private static int? GetSecondaryDamage(AttackDetails attackDetails)
+    {
+        return attackDetails.Attack.Type switch
+        {
+            UnitAttackType.Damage => attackDetails.Stats.Damage,
+            UnitAttackType.DrainLife => attackDetails.Stats.Damage,
+            UnitAttackType.DrainLifeOverflow => attackDetails.Stats.Damage,
+            UnitAttackType.Paralyze => null,
+            UnitAttackType.Heal => null,
+            UnitAttackType.Fear => null,
+            UnitAttackType.IncreaseDamage => null,
+            UnitAttackType.Petrify => null,
+            UnitAttackType.ReduceDamage => null,
+            UnitAttackType.ReduceInitiative => null,
+            UnitAttackType.Poison => null,
+            UnitAttackType.Frostbite => null,
+            UnitAttackType.Revive => null,
+            UnitAttackType.Cure => null,
+            UnitAttackType.Summon => null,
+            UnitAttackType.ReduceLevel => null,
+            UnitAttackType.GiveAdditionalAttack => null,
+            UnitAttackType.Doppelganger => null,
+            UnitAttackType.TransformSelf => null,
+            UnitAttackType.TransformEnemy => null,
+            UnitAttackType.Blister => null,
+            UnitAttackType.GiveProtection => null,
+            UnitAttackType.ReduceArmor => null
+        };
+    }
+
     private static string FormatSecondaryAttack(AttackDetails attackDetails)
     {
         if (attackDetails.Stats.ReduceDamagePercent > 0)
@@ -815,6 +851,7 @@ internal sealed record UnitDetailsViewModel(
         hash.Add(Damage);
         hash.Add(IsMaxDamage);
         hash.Add(DamageOverTime);
+        hash.Add(SecondaryDamage);
         hash.Add(SecondaryAttack);
         hash.Add(AlternativeAttack);
         hash.AddSequence(Stats);
