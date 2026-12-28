@@ -516,7 +516,8 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             Db.UnitWorldModifierConditionType.OwnTerrain => new UnitWorldModifierCondition.OwnTerrain(),
             Db.UnitWorldModifierConditionType.Ground =>
                 ConvertGroundCondition(RequiredField(worldModifier.Ground)),
-            Db.UnitWorldModifierConditionType.Fortification => new UnitWorldModifierCondition.Fortification(),
+            Db.UnitWorldModifierConditionType.Fortification =>
+                CreateFortificationCondition(worldModifier),
             Db.UnitWorldModifierConditionType.Ruin => new UnitWorldModifierCondition.Ruin(),
             Db.UnitWorldModifierConditionType.Position => new UnitWorldModifierCondition.Position(
                 ConvertPosition(RequiredField(worldModifier.Position))),
@@ -539,6 +540,18 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
         };
 
         return new UnitWorldModifier(condition, new UnitModifierDefinitionId(worldModifier.ModifierId));
+    }
+
+    private static UnitWorldModifierCondition CreateFortificationCondition(Db.UnitWorldModifier worldModifier)
+    {
+        if (worldModifier.Race is not null)
+        {
+            return new UnitWorldModifierCondition.Fortification(ConvertRace(worldModifier.Race.Value));
+        }
+        else
+        {
+            return new UnitWorldModifierCondition.Fortification(OwnerRace: null);
+        }
     }
 
     private static UnitWorldModifierCondition CreateNearbyCondition(GlobalDatabase globalDb, Db.UnitWorldModifier worldModifier)

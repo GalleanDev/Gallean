@@ -107,7 +107,7 @@ public sealed class WorldEngineWorldModifierTests
         };
         UnitModifierDefinition defender = TestHelpers.SimpleModifier("defender") with
         {
-            WorldModifiers = [new UnitWorldModifier(new UnitWorldModifierCondition.Fortification(), walls.Id)]
+            WorldModifiers = [new UnitWorldModifier(new UnitWorldModifierCondition.Fortification(OwnerRace: null), walls.Id)]
         };
 
         WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
@@ -1230,6 +1230,94 @@ public sealed class WorldEngineWorldModifierTests
             .Build()));
         Assert.That(engine.State.Fortifications[ruin.Id].Garrison, Is.EqualTo(new UnitGrid<WorldUnit>.Builder()
             .Place(blessedGuard, GridPosition.FrontBottom, false)
+            .Build()));
+    }
+
+    [Test]
+    public void FortificationOwnerRaceTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(9, 9);
+
+        UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 20, leadership: 6);
+        UnitDefinition soldierDefinition = TestHelpers.SimpleUnitDefinition("soldier", maxHitpoints: 50, initiative: 40, damage: 5);
+
+        UnitModifierDefinition grove = TestHelpers.SimpleModifier("grove");
+        UnitModifierDefinition crypt = TestHelpers.SimpleModifier("crypt");
+        UnitModifierDefinition dweller = TestHelpers.SimpleModifier("dweller") with
+        {
+            WorldModifiers =
+            [
+                new UnitWorldModifier(new UnitWorldModifierCondition.Fortification(WorldRace.Elf), grove.Id),
+                new UnitWorldModifier(new UnitWorldModifierCondition.Fortification(WorldRace.Undead), crypt.Id)
+            ]
+        };
+
+        WorldPlayer elfPlayer = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Elf, map);
+        WorldPlayer undeadPlayer = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Undead, map);
+
+        WorldUnit elfLeader = TestHelpers.SimpleUnit(new WorldUnitId("elfLeader"), leaderDefinition) with { Modifiers = [UnitModifier.Permanent(dweller.Id)] };
+        WorldUnit elfGuard = TestHelpers.SimpleUnit(new WorldUnitId("elfGuard"), soldierDefinition) with { Modifiers = [UnitModifier.Permanent(dweller.Id)] };
+        WorldUnit undeadGuard = TestHelpers.SimpleUnit(new WorldUnitId("undeadGuard"), soldierDefinition) with { Modifiers = [UnitModifier.Permanent(dweller.Id)] };
+
+        WorldCityDefinition elfCityDefinition = TestHelpers.SimpleCityDefinition(new WorldCityDefinitionId(WorldRace.Elf, 1), WorldResourceSet.Empty);
+        WorldCityDefinition undeadCityDefinition = TestHelpers.SimpleCityDefinition(new WorldCityDefinitionId(WorldRace.Undead, 1), WorldResourceSet.Empty);
+        WorldCity elfCity = TestHelpers.SimpleCity(
+            new WorldFortificationId("elfCity"),
+            elfCityDefinition,
+            elfPlayer.Id,
+            new WorldPosition(3, 3),
+            new UnitGrid<WorldUnit>.Builder()
+                .Place(elfGuard, GridPosition.FrontBottom, false)
+                .Build());
+        WorldCity undeadCity = TestHelpers.SimpleCity(
+            new WorldFortificationId("undeadCity"),
+            undeadCityDefinition,
+            undeadPlayer.Id,
+            new WorldPosition(8, 8),
+            new UnitGrid<WorldUnit>.Builder()
+                .Place(undeadGuard, GridPosition.FrontBottom, false)
+                .Build());
+
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("stack"),
+            elfPlayer.Id,
+            new WorldPosition(4, 4),
+            new UnitGrid<WorldUnit>.Builder()
+                .Place(elfLeader, GridPosition.FrontBottom, false)
+                .Build(),
+            movementPoints: 20);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leaderDefinition)
+            .WithDefinition(soldierDefinition)
+            .WithDefinition(grove)
+            .WithDefinition(crypt)
+            .WithDefinition(dweller)
+            .WithDefinition(elfCityDefinition)
+            .WithDefinition(undeadCityDefinition)
+            .WithDefinition(TestHelpers.SimpleLord(elfPlayer.LordId, elfPlayer.Race, LordCategory.Warrior))
+            .WithDefinition(TestHelpers.SimpleLord(undeadPlayer.LordId, undeadPlayer.Race, LordCategory.Warrior))
+            .WithPlayer(elfPlayer)
+            .WithPlayer(undeadPlayer)
+            .WithStack(stack)
+            .WithCity(elfCity)
+            .WithCity(undeadCity)
+            .Build();
+
+        _ = engine.DispatchCommand(new WorldStartGameCommand());
+        _ = engine.DispatchCommand(new WorldMoveStackCommand(stack.Id, new WorldPosition(3, 3), AvoidBattles: false));
+
+        Assert.That(engine.State.Stacks[stack.Id].Units, Is.EqualTo(new UnitGrid<WorldUnit>.Builder()
+            .Place(elfLeader with { Modifiers = [UnitModifier.Permanent(dweller.Id), UnitModifier.FromWorld(grove.Id)] }, GridPosition.FrontBottom, false)
+            .Build()));
+        Assert.That(engine.State.Fortifications[elfCity.Id].Garrison, Is.EqualTo(new UnitGrid<WorldUnit>.Builder()
+            .Place(elfGuard with { Modifiers = [UnitModifier.Permanent(dweller.Id), UnitModifier.FromWorld(grove.Id)] }, GridPosition.FrontBottom, false)
+            .Build()));
+        Assert.That(engine.State.Fortifications[undeadCity.Id].Garrison, Is.EqualTo(new UnitGrid<WorldUnit>.Builder()
+            .Place(undeadGuard with { Modifiers = [UnitModifier.Permanent(dweller.Id), UnitModifier.FromWorld(crypt.Id)] }, GridPosition.FrontBottom, false)
             .Build()));
     }
 }

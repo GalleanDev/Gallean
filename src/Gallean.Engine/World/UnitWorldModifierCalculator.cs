@@ -116,7 +116,7 @@ internal static class UnitWorldModifierCalculator
             UnitWorldModifierCondition.Terrain data => Count(cell is not null && cell.Value.Terrain == data.Value),
             UnitWorldModifierCondition.OwnTerrain => Count(cell is not null && ownerId is not null && cell.Value.Terrain == GetNativeTerrain(ownerId.Value, state)),
             UnitWorldModifierCondition.Feature data => Count(cell is not null && cell.Value.Feature == data.Value),
-            UnitWorldModifierCondition.Fortification => Count(fortification is WorldCapital or WorldCity),
+            UnitWorldModifierCondition.Fortification data => Count(IsFortification(data, fortification, state)),
             UnitWorldModifierCondition.Ruin => Count(fortification is WorldRuin),
             UnitWorldModifierCondition.Position data => Count(position == data.Value),
             UnitWorldModifierCondition.Nearby data => CountNearbyModifiers(data, ownerId, footprint, state),
@@ -230,6 +230,20 @@ internal static class UnitWorldModifierCalculator
         else
         {
             return WorldRace.Neutral;
+        }
+    }
+
+    private static bool IsFortification(UnitWorldModifierCondition.Fortification condition, WorldFortification? fortification, WorldState state)
+    {
+        if (fortification is WorldCapital or WorldCity)
+        {
+            WorldPlayerId? fortificationOwnerId = FortificationCalculator.GetOwner(fortification);
+
+            return condition.OwnerRace is null || GetRace(fortificationOwnerId, state) == condition.OwnerRace;
+        }
+        else
+        {
+            return false;
         }
     }
 
