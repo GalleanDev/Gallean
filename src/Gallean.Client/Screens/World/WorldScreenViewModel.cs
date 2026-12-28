@@ -1085,7 +1085,18 @@ internal sealed partial class WorldScreenViewModel :
     {
         if (action is not null)
         {
-            SetCursor(cursor.SelectStack(action.SelectedStackId) with
+            WorldCursor selection;
+
+            if (action.SelectedStackId is not null)
+            {
+                selection = cursor.SelectStack(action.SelectedStackId);
+            }
+            else
+            {
+                selection = cursor;
+            }
+
+            SetCursor(selection with
             {
                 Action = action,
                 HoverArea = ResolveHoverArea(action, cursor.HoverTile)
