@@ -134,21 +134,11 @@
     <Style Selector="local|UnitAttackLabel">
       <Setter Property="TextElement.Foreground" Value="{StaticResource ParchmentInkBrush}" />
     </Style>
-    <Style Selector="local|UnitAttackLabel.secondary">
-      <Setter Property="TextElement.Foreground" Value="{StaticResource ParchmentMutedInkBrush}" />
-    </Style>
-    <Style Selector="local|UnitAttackLabel Run.detail">
-      <Setter Property="FontSize" Value="{StaticResource FontSizeSm}" />
-      <Setter Property="Foreground" Value="{StaticResource ParchmentMutedInkBrush}" />
-    </Style>
-    <Style Selector="local|UnitAttackLabel.secondary Run.detail">
-      <Setter Property="FontSize" Value="{StaticResource FontSizeXs}" />
-    </Style>
-    <Style Selector="local|UnitAttackLabel Run.detail.increase">
+    <Style Selector="local|UnitAttackLabel Run.increase">
       <Setter Property="Foreground" Value="{StaticResource ParchmentIncreaseBrush}" />
       <Setter Property="FontWeight" Value="Bold" />
     </Style>
-    <Style Selector="local|UnitAttackLabel Run.detail.decrease">
+    <Style Selector="local|UnitAttackLabel Run.decrease">
       <Setter Property="Foreground" Value="{StaticResource ParchmentDecreaseBrush}" />
       <Setter Property="FontWeight" Value="Bold" />
     </Style>

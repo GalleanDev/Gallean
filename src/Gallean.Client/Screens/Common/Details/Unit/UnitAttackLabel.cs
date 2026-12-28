@@ -48,31 +48,31 @@ internal sealed partial class UnitAttackLabel : Decorator
         [
             new Run(attack.Text),
             new Run(" "),
-            new Run("(") { Classes = { "detail" } },
+            new Run("("),
             new InlineUIContainer(new IconVisual { Moniker = attack.Source.Icon, IconKey = attack.Source.IconKey, Foreground = sourceBrush }),
-            new Run(attack.Source.Text) { Classes = { "detail" }, Foreground = sourceBrush }
+            new Run(attack.Source.Text) { Foreground = sourceBrush }
         ];
 
         if (attack.Drain is not null)
         {
-            inlines.Add(new Run(", ") { Classes = { "detail" } });
+            inlines.Add(new Run(", "));
             inlines.Add(CreateValue(attack.Drain));
         }
 
         if (attack.CriticalHit is not null)
         {
-            inlines.Add(new Run(", ") { Classes = { "detail" } });
+            inlines.Add(new Run(", "));
             inlines.Add(CreateValue(attack.CriticalHit));
         }
 
-        inlines.Add(new Run(" )") { Classes = { "detail" } });
+        inlines.Add(new Run(" )"));
 
         return inlines;
     }
 
     private static Run CreateValue(StatValueViewModel value)
     {
-        Run run = new(value.Text.Text) { Classes = { "detail" } };
+        Run run = new(value.Text.Text);
 
         if (value.Change > 0)
         {
