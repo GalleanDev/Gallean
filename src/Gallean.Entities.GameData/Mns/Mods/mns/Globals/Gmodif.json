@@ -2060,7 +2060,7 @@
     {
       "MODIF_ID": "g002um0001",
       "SOURCE": 4,
-      "COMMENTS": "°ыхь яЁюъы Єюую",
+      "COMMENTS": "шлем проклятого",
       "SCRIPT": "items\\relic_helmetofthedamned.lua",
       "DESC_TXT": "x030tg3010",
       "DISPLAY": true
@@ -2068,7 +2068,7 @@
     {
       "MODIF_ID": "g002um0002",
       "SOURCE": 4,
-      "COMMENTS": "Є цхы√х ырЄ√",
+      "COMMENTS": "тяжелые латы",
       "SCRIPT": "items\\relic_heavyarmor.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -2076,7 +2076,7 @@
     {
       "MODIF_ID": "g002um0003",
       "SOURCE": 4,
-      "COMMENTS": "ъюы№Ўю яыєЄр",
+      "COMMENTS": "кольцо плута",
       "SCRIPT": "items\\art_roguering.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -2084,7 +2084,7 @@
     {
       "MODIF_ID": "g002um0004",
       "SOURCE": 4,
-      "COMMENTS": "яхЁёЄхэ№ яхёўрэющ сєЁш",
+      "COMMENTS": "перстень песчаной бури",
       "SCRIPT": "drawing\\resist_source_earth_once.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -2092,7 +2092,7 @@
     {
       "MODIF_ID": "g002um0005",
       "SOURCE": 4,
-      "COMMENTS": "ўхЁхя °рьрэр",
+      "COMMENTS": "череп шамана",
       "SCRIPT": "drawing\\resist_source_air_once.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -2100,7 +2100,7 @@
     {
       "MODIF_ID": "g002um0006",
       "SOURCE": 4,
-      "COMMENTS": "ъы√ъш схчфэ√",
+      "COMMENTS": "клыки бездны",
       "SCRIPT": "items\\art_abyssfangs.lua",
       "DESC_TXT": "x012tg1238",
       "DISPLAY": true
@@ -2108,7 +2108,7 @@
     {
       "MODIF_ID": "g002um0007",
       "SOURCE": 4,
-      "COMMENTS": "ью∙№ фЁръюэр",
+      "COMMENTS": "мощь дракона",
       "SCRIPT": "items\\art_dragonpower.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -2116,7 +2116,7 @@
     {
       "MODIF_ID": "g002um0008",
       "SOURCE": 1,
-      "COMMENTS": "ёхЁфЎх юъхрэр",
+      "COMMENTS": "сердце океана",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null
@@ -2124,7 +2124,7 @@
     {
       "MODIF_ID": "g002um0009",
       "SOURCE": 4,
-      "COMMENTS": "ъЁют№ ёт Єюую",
+      "COMMENTS": "кровь святого",
       "SCRIPT": "items\\art_saintblood.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -2132,7 +2132,7 @@
     {
       "MODIF_ID": "g002um0010",
       "SOURCE": 4,
-      "COMMENTS": "ъЁют№ тырф√ъш",
+      "COMMENTS": "кровь владыки",
       "SCRIPT": "items\\art_overlordblood.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -2140,7 +2140,7 @@
     {
       "MODIF_ID": "g002um0011",
       "SOURCE": 4,
-      "COMMENTS": "Ёєэр цшчэш",
+      "COMMENTS": "руна жизни",
       "SCRIPT": "items\\art_runeoflife.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -2148,7 +2148,7 @@
     {
       "MODIF_ID": "g002um0012",
       "SOURCE": 4,
-      "COMMENTS": "рьєыхЄ ъЁръхэр",
+      "COMMENTS": "амулет кракена",
       "SCRIPT": "items\\art_krakenamulet.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -2196,7 +2196,7 @@
     {
       "MODIF_ID": "g002um0013",
       "SOURCE": 1,
-      "COMMENTS": "ёряюуш яхЁтюяЁюїюфЎр",
+      "COMMENTS": "сапоги первопроходца",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null
@@ -2204,7 +2204,7 @@
     {
       "MODIF_ID": "g002um0014",
       "SOURCE": 4,
-      "COMMENTS": "╟эрь  т√эюёыштюёЄш",
+      "COMMENTS": "Знамя выносливости",
       "SCRIPT": "items\\banner_endurance.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -2212,7 +2212,7 @@
     {
       "MODIF_ID": "g002um0015",
       "SOURCE": 4,
-      "COMMENTS": "╟э ь  ёЄющъшї",
+      "COMMENTS": "Знямя стойких",
       "SCRIPT": "items\\banner_steadfast.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -2236,7 +2236,7 @@
     {
       "MODIF_ID": "g002um0018",
       "SOURCE": 4,
-      "COMMENTS": "+3 юсчюЁр",
+      "COMMENTS": "+3 обзора",
       "SCRIPT": "spells\\buff_scout+3.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -2244,7 +2244,7 @@
     {
       "MODIF_ID": "g002um0019",
       "SOURCE": 4,
-      "COMMENTS": "-3 юсчюЁр",
+      "COMMENTS": "-3 обзора",
       "SCRIPT": "spells\\debuff_scout-3.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -2252,7 +2252,7 @@
     {
       "MODIF_ID": "g002um0020",
       "SOURCE": 4,
-      "COMMENTS": "╥√ё ўр ўх°єхъ",
+      "COMMENTS": "Тысяча чешуек",
       "SCRIPT": "items\\art_thousandofflakes.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -2260,7 +2260,7 @@
     {
       "MODIF_ID": "g002um0021",
       "SOURCE": 4,
-      "COMMENTS": "╩ЁшЄ",
+      "COMMENTS": "Крит",
       "SCRIPT": "drawing\\critdmg1AddDefault.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -2268,7 +2268,7 @@
     {
       "MODIF_ID": "g002um0022",
       "SOURCE": 4,
-      "COMMENTS": "-10% фьу, +10 шэш",
+      "COMMENTS": "-10% дмг, +10 ини",
       "SCRIPT": "items\\potion_zeal.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -2276,7 +2276,7 @@
     {
       "MODIF_ID": "g002um0023",
       "SOURCE": 3,
-      "COMMENTS": "+10 шэш",
+      "COMMENTS": "+10 ини",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null
@@ -2284,7 +2284,7 @@
     {
       "MODIF_ID": "g002um0024",
       "SOURCE": 3,
-      "COMMENTS": "+20% шэш, +15% єЁюэ",
+      "COMMENTS": "+20% ини, +15% урон",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null
@@ -2292,7 +2292,7 @@
     {
       "MODIF_ID": "g002um0025",
       "SOURCE": 3,
-      "COMMENTS": "+20% шэш",
+      "COMMENTS": "+20% ини",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null
@@ -2308,7 +2308,7 @@
     {
       "MODIF_ID": "g002um0027",
       "SOURCE": 3,
-      "COMMENTS": "-20% Єюўэ",
+      "COMMENTS": "-20% точн",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null
@@ -2316,7 +2316,7 @@
     {
       "MODIF_ID": "g003um0001",
       "SOURCE": 4,
-      "COMMENTS": "╧╙╤╥╬╔ ┬└╨─",
+      "COMMENTS": "ПУСТОЙ ВАРД",
       "SCRIPT": "no_effect.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -2324,7 +2324,7 @@
     {
       "MODIF_ID": "g003um0002",
       "SOURCE": 4,
-      "COMMENTS": "╧╙╤╥╬╔ ┬└╨─",
+      "COMMENTS": "ПУСТОЙ ВАРД",
       "SCRIPT": "no_effect.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -2332,7 +2332,7 @@
     {
       "MODIF_ID": "g003um0003",
       "SOURCE": 4,
-      "COMMENTS": "╧╙╤╥╬╔ ┬└╨─",
+      "COMMENTS": "ПУСТОЙ ВАРД",
       "SCRIPT": "no_effect.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -2340,7 +2340,7 @@
     {
       "MODIF_ID": "g003um0004",
       "SOURCE": 4,
-      "COMMENTS": "╧╙╤╥╬╔ ┬└╨─",
+      "COMMENTS": "ПУСТОЙ ВАРД",
       "SCRIPT": "no_effect.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -2348,7 +2348,7 @@
     {
       "MODIF_ID": "g003um0005",
       "SOURCE": 4,
-      "COMMENTS": "╧╙╤╥╬╔ ┬└╨─",
+      "COMMENTS": "ПУСТОЙ ВАРД",
       "SCRIPT": "no_effect.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -2356,7 +2356,7 @@
     {
       "MODIF_ID": "g003um0006",
       "SOURCE": 4,
-      "COMMENTS": "╧╙╤╥╬╔ ┬└╨─",
+      "COMMENTS": "ПУСТОЙ ВАРД",
       "SCRIPT": "no_effect.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -2364,7 +2364,7 @@
     {
       "MODIF_ID": "g003um0007",
       "SOURCE": 4,
-      "COMMENTS": "╧╙╤╥╬╔ ┬└╨─",
+      "COMMENTS": "ПУСТОЙ ВАРД",
       "SCRIPT": "no_effect.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -2372,7 +2372,7 @@
     {
       "MODIF_ID": "g003um0008",
       "SOURCE": 4,
-      "COMMENTS": "╧╙╤╥╬╔ ┬└╨─",
+      "COMMENTS": "ПУСТОЙ ВАРД",
       "SCRIPT": "no_effect.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -2380,7 +2380,7 @@
     {
       "MODIF_ID": "g003um0009",
       "SOURCE": 4,
-      "COMMENTS": "╧╙╤╥╬╔ ┬└╨─",
+      "COMMENTS": "ПУСТОЙ ВАРД",
       "SCRIPT": "no_effect.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -2388,7 +2388,7 @@
     {
       "MODIF_ID": "g002um0028",
       "SOURCE": 3,
-      "COMMENTS": "+75% єЁюэ",
+      "COMMENTS": "+75% урон",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null
@@ -2396,7 +2396,7 @@
     {
       "MODIF_ID": "g002um0029",
       "SOURCE": 0,
-      "COMMENTS": "+40 сЁюэш",
+      "COMMENTS": "+40 брони",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null
@@ -2412,7 +2412,7 @@
     {
       "MODIF_ID": "g002um0031",
       "SOURCE": 4,
-      "COMMENTS": "+10% фьу, +10 шэш",
+      "COMMENTS": "+10% дмг, +10 ини",
       "SCRIPT": "items\\relic_duelistgloves.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -2420,7 +2420,7 @@
     {
       "MODIF_ID": "g002um0032",
       "SOURCE": 4,
-      "COMMENTS": "+10% фьу",
+      "COMMENTS": "+10% дмг",
       "SCRIPT": "items\\art_khanflail.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -2428,7 +2428,7 @@
     {
       "MODIF_ID": "g002um0033",
       "SOURCE": 4,
-      "COMMENTS": "+30 їя",
+      "COMMENTS": "+30 хп",
       "SCRIPT": "items\\art_khanskull.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -2436,7 +2436,7 @@
     {
       "MODIF_ID": "g002um0034",
       "SOURCE": 4,
-      "COMMENTS": "+50 їя",
+      "COMMENTS": "+50 хп",
       "SCRIPT": "items\\art_devourerclaw.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -2444,7 +2444,7 @@
     {
       "MODIF_ID": "g002um0035",
       "SOURCE": 4,
-      "COMMENTS": "чєс ы■фюхфр",
+      "COMMENTS": "зуб людоеда",
       "SCRIPT": "items\\relic_maneatertooth.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -2452,7 +2452,7 @@
     {
       "MODIF_ID": "g002um0036",
       "SOURCE": 4,
-      "COMMENTS": "+10 шэш",
+      "COMMENTS": "+10 ини",
       "SCRIPT": "items\\boots_lite.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -2460,7 +2460,7 @@
     {
       "MODIF_ID": "g002um0037",
       "SOURCE": 4,
-      "COMMENTS": "+15 шэш",
+      "COMMENTS": "+15 ини",
       "SCRIPT": "items\\boots_assasin.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -2468,7 +2468,7 @@
     {
       "MODIF_ID": "g002um0038",
       "SOURCE": 4,
-      "COMMENTS": "+20 шэш",
+      "COMMENTS": "+20 ини",
       "SCRIPT": "items\\boots_angelwings.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -2476,7 +2476,7 @@
     {
       "MODIF_ID": "g002um0039",
       "SOURCE": 4,
-      "COMMENTS": "+10 сЁюэш",
+      "COMMENTS": "+10 брони",
       "SCRIPT": "items\\boots_fortified.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -2484,7 +2484,7 @@
     {
       "MODIF_ID": "g002um0040",
       "SOURCE": 4,
-      "COMMENTS": "+15 сЁюэш",
+      "COMMENTS": "+15 брони",
       "SCRIPT": "items\\boots_heavy.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -2492,7 +2492,7 @@
     {
       "MODIF_ID": "g002um0041",
       "SOURCE": 4,
-      "COMMENTS": "+20 сЁюэш",
+      "COMMENTS": "+20 брони",
       "SCRIPT": "items\\boots_ironstep.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -2500,7 +2500,7 @@
     {
       "MODIF_ID": "g002um0042",
       "SOURCE": 4,
-      "COMMENTS": "+100 їя",
+      "COMMENTS": "+100 хп",
       "SCRIPT": "items\\relic_platearmor.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -2508,7 +2508,7 @@
     {
       "MODIF_ID": "g004um0001",
       "SOURCE": 4,
-      "COMMENTS": "+10 сЁюэш",
+      "COMMENTS": "+10 брони",
       "SCRIPT": "items\\potion_armor_+10.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -2516,7 +2516,7 @@
     {
       "MODIF_ID": "g004um0002",
       "SOURCE": 4,
-      "COMMENTS": "+10% їя",
+      "COMMENTS": "+10% хп",
       "SCRIPT": "items\\potion_hit_points_percent_+10.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -2524,7 +2524,7 @@
     {
       "MODIF_ID": "g004um0003",
       "SOURCE": 4,
-      "COMMENTS": "+10% ЄюўэюёЄ№",
+      "COMMENTS": "+10% точность",
       "SCRIPT": "items\\potion_accuracy_+10.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -2532,7 +2532,7 @@
     {
       "MODIF_ID": "g004um0004",
       "SOURCE": 4,
-      "COMMENTS": "+10% шэш",
+      "COMMENTS": "+10% ини",
       "SCRIPT": "items\\potion_initiative_+10.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -2540,7 +2540,7 @@
     {
       "MODIF_ID": "g004um0005",
       "SOURCE": 3,
-      "COMMENTS": "+10% єЁюэ",
+      "COMMENTS": "+10% урон",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null
@@ -2548,7 +2548,7 @@
     {
       "MODIF_ID": "g004um0006",
       "SOURCE": 4,
-      "COMMENTS": "15% Ёхухэ",
+      "COMMENTS": "15% реген",
       "SCRIPT": "items\\potion_regen_+15.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -2564,7 +2564,7 @@
     {
       "MODIF_ID": "g201um9036",
       "SOURCE": 4,
-      "COMMENTS": "юсчюЁ +1",
+      "COMMENTS": "обзор +1",
       "SCRIPT": "items\\potion_scout1.lua",
       "DESC_TXT": "x000tg0662",
       "DISPLAY": null
@@ -2572,7 +2572,7 @@
     {
       "MODIF_ID": "g201um9037",
       "SOURCE": 4,
-      "COMMENTS": "юсчюЁ -1",
+      "COMMENTS": "обзор -1",
       "SCRIPT": "items\\potion_scout-1.lua",
       "DESC_TXT": "x000tg0663",
       "DISPLAY": null
@@ -2580,7 +2580,7 @@
     {
       "MODIF_ID": "g002um0044",
       "SOURCE": 0,
-      "COMMENTS": "шььєэ юуюэ№",
+      "COMMENTS": "иммун огонь",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null
@@ -2588,7 +2588,7 @@
     {
       "MODIF_ID": "g002um0045",
       "SOURCE": 0,
-      "COMMENTS": "шььєэ тючфєї",
+      "COMMENTS": "иммун воздух",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null
@@ -2596,7 +2596,7 @@
     {
       "MODIF_ID": "g002um0046",
       "SOURCE": 0,
-      "COMMENTS": "шььєэ чхьы",
+      "COMMENTS": "иммун земл",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null
@@ -2604,7 +2604,7 @@
     {
       "MODIF_ID": "g002um0047",
       "SOURCE": 0,
-      "COMMENTS": "шььєэ тюфр",
+      "COMMENTS": "иммун вода",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null
@@ -2612,7 +2612,7 @@
     {
       "MODIF_ID": "g002um0048",
       "SOURCE": 0,
-      "COMMENTS": "шььєэ ёьхЁЄ№",
+      "COMMENTS": "иммун смерть",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null
@@ -2620,7 +2620,7 @@
     {
       "MODIF_ID": "g002um0049",
       "SOURCE": 0,
-      "COMMENTS": "шььєэ юЁєцшх",
+      "COMMENTS": "иммун оружие",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null
@@ -2628,7 +2628,7 @@
     {
       "MODIF_ID": "g002um0050",
       "SOURCE": 0,
-      "COMMENTS": "шььєэ Ёрчєь",
+      "COMMENTS": "иммун разум",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null
@@ -2636,7 +2636,7 @@
     {
       "MODIF_ID": "g002um0051",
       "SOURCE": 0,
-      "COMMENTS": "шььєэ чфюЁют№х",
+      "COMMENTS": "иммун здоровье",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null
@@ -2660,7 +2660,7 @@
     {
       "MODIF_ID": "g201um9038",
       "SOURCE": 4,
-      "COMMENTS": "+1% трьяшЁшчьр",
+      "COMMENTS": "+1% вампиризма",
       "SCRIPT": "drawing\\vampirism1.lua",
       "DESC_TXT": "x000tg0736",
       "DISPLAY": null
@@ -2668,7 +2668,7 @@
     {
       "MODIF_ID": "g201um9039",
       "SOURCE": 4,
-      "COMMENTS": "+10% трьяшЁшчьр",
+      "COMMENTS": "+10% вампиризма",
       "SCRIPT": "drawing\\vampirism10.lua",
       "DESC_TXT": "x000tg0737",
       "DISPLAY": null
@@ -2676,7 +2676,7 @@
     {
       "MODIF_ID": "g201um9040",
       "SOURCE": 4,
-      "COMMENTS": "шэёЄЁєъЄюЁ",
+      "COMMENTS": "инструктор",
       "SCRIPT": "leaderMods\\WeaponMaster.lua",
       "DESC_TXT": "x010tg1920",
       "DISPLAY": null
@@ -2684,7 +2684,7 @@
     {
       "MODIF_ID": "g201um9041",
       "SOURCE": 4,
-      "COMMENTS": "+5%ЄюЁуютхЎ",
+      "COMMENTS": "+5%торговец",
       "SCRIPT": "drawing\\lower_cost_increase5.lua",
       "DESC_TXT": "x000tg0740",
       "DISPLAY": null
@@ -2700,7 +2700,7 @@
     {
       "MODIF_ID": "g002um0055",
       "SOURCE": 4,
-      "COMMENTS": "+15Єюўэ,+15єЁюэ,+15шэш",
+      "COMMENTS": "+15точн,+15урон,+15ини",
       "SCRIPT": "items\\relic_divinationbox.lua",
       "DESC_TXT": "x012tg1237",
       "DISPLAY": true
@@ -2724,7 +2724,7 @@
     {
       "MODIF_ID": "g002um0056",
       "SOURCE": 4,
-      "COMMENTS": "+15% єЁюэ",
+      "COMMENTS": "+15% урон",
       "SCRIPT": "items\\art_axeoffear.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -2732,7 +2732,7 @@
     {
       "MODIF_ID": "g002um0057",
       "SOURCE": 4,
-      "COMMENTS": "+20% шэш",
+      "COMMENTS": "+20% ини",
       "SCRIPT": "spells\\buff_initiative_+20.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -2740,7 +2740,7 @@
     {
       "MODIF_ID": "g002um0058",
       "SOURCE": 3,
-      "COMMENTS": "+20% єЁюэр",
+      "COMMENTS": "+20% урона",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null
@@ -2748,7 +2748,7 @@
     {
       "MODIF_ID": "g002um0059",
       "SOURCE": 4,
-      "COMMENTS": "+20 сЁюэш",
+      "COMMENTS": "+20 брони",
       "SCRIPT": "spells\\buff_armor_+20.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -2756,7 +2756,7 @@
     {
       "MODIF_ID": "g002um0060",
       "SOURCE": 4,
-      "COMMENTS": "+20% Єюўэ",
+      "COMMENTS": "+20% точн",
       "SCRIPT": "spells\\buff_accuracy_+20.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -2884,7 +2884,7 @@
     {
       "MODIF_ID": "g002um0064",
       "SOURCE": 4,
-      "COMMENTS": "+25% єЁюэр",
+      "COMMENTS": "+25% урона",
       "SCRIPT": "items\\art_herbalistbelt.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -2892,7 +2892,7 @@
     {
       "MODIF_ID": "g002um0065",
       "SOURCE": 4,
-      "COMMENTS": "+50% єЁюэр",
+      "COMMENTS": "+50% урона",
       "SCRIPT": "items\\art_divinechalice.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -2900,7 +2900,7 @@
     {
       "MODIF_ID": "g002um0066",
       "SOURCE": 4,
-      "COMMENTS": "+30Єюўэ,+30єЁюэ",
+      "COMMENTS": "+30точн,+30урон",
       "SCRIPT": "items\\art_combatscythe.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -2908,7 +2908,7 @@
     {
       "MODIF_ID": "g000um4027",
       "SOURCE": 4,
-      "COMMENTS": "ьєфЁюёЄ№",
+      "COMMENTS": "мудрость",
       "SCRIPT": "leaderMods\\restricted_WandScrollUse.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -2916,7 +2916,7 @@
     {
       "MODIF_ID": "g002um0067",
       "SOURCE": 4,
-      "COMMENTS": "+50 їя 20% Ёхухэ",
+      "COMMENTS": "+50 хп 20% реген",
       "SCRIPT": "items\\relic_medicaltreatise.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -2924,7 +2924,7 @@
     {
       "MODIF_ID": "g002um0068",
       "SOURCE": 4,
-      "COMMENTS": "+15% Єюўэ +10% єЁюэр",
+      "COMMENTS": "+15% точн +10% урона",
       "SCRIPT": "items\\art_luckybone.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -2940,7 +2940,7 @@
     {
       "MODIF_ID": "g200um0018",
       "SOURCE": 4,
-      "COMMENTS": "+10 ┴Ёюэш ш +10% ╒╧",
+      "COMMENTS": "+10 Брони и +10% ХП",
       "SCRIPT": "perks\\durability.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -2964,7 +2964,7 @@
     {
       "MODIF_ID": "g000um4107",
       "SOURCE": 1,
-      "COMMENTS": "шэёЄЁєъЄюЁ",
+      "COMMENTS": "инструктор",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null
@@ -2972,7 +2972,7 @@
     {
       "MODIF_ID": "g000um4108",
       "SOURCE": 1,
-      "COMMENTS": "ЄюЁуютхЎ 15%",
+      "COMMENTS": "торговец 15%",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null
@@ -2980,7 +2980,7 @@
     {
       "MODIF_ID": "g000um4109",
       "SOURCE": 1,
-      "COMMENTS": "ўЄхэшх яхЁурьхэЄют",
+      "COMMENTS": "чтение пергаментов",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null
@@ -2988,7 +2988,7 @@
     {
       "MODIF_ID": "g002um0069",
       "SOURCE": 4,
-      "COMMENTS": "+10% єЁюэр",
+      "COMMENTS": "+10% урона",
       "SCRIPT": "items\\art_runemaul.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -2996,7 +2996,7 @@
     {
       "MODIF_ID": "g002um0070",
       "SOURCE": 4,
-      "COMMENTS": "+10% ЄюўэюёЄш",
+      "COMMENTS": "+10% точности",
       "SCRIPT": "items\\art_cursedash.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -3004,7 +3004,7 @@
     {
       "MODIF_ID": "g002um0071",
       "SOURCE": 3,
-      "COMMENTS": "+33% єЁюэр",
+      "COMMENTS": "+33% урона",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null
@@ -3020,7 +3020,7 @@
     {
       "MODIF_ID": "g005um0178",
       "SOURCE": 4,
-      "COMMENTS": "-10% ЄюўэюёЄш",
+      "COMMENTS": "-10% точности",
       "SCRIPT": "no_effect.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -3028,7 +3028,7 @@
     {
       "MODIF_ID": "g005um0179",
       "SOURCE": 4,
-      "COMMENTS": "-10% шэш",
+      "COMMENTS": "-10% ини",
       "SCRIPT": "no_effect.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -3036,7 +3036,7 @@
     {
       "MODIF_ID": "g005um0180",
       "SOURCE": 4,
-      "COMMENTS": "трЁф юЄ тюф√",
+      "COMMENTS": "вард от воды",
       "SCRIPT": "drawing\\resist_source_water_once.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -3044,7 +3044,7 @@
     {
       "MODIF_ID": "g005um0181",
       "SOURCE": 4,
-      "COMMENTS": "+10 сЁюэш",
+      "COMMENTS": "+10 брони",
       "SCRIPT": "spells\\buff_armor_+10.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -3052,7 +3052,7 @@
     {
       "MODIF_ID": "g005um0182",
       "SOURCE": 4,
-      "COMMENTS": "трЁф юЄ юуэ",
+      "COMMENTS": "вард от огн",
       "SCRIPT": "drawing\\resist_source_fire_once.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -3060,7 +3060,7 @@
     {
       "MODIF_ID": "g005um0183",
       "SOURCE": 4,
-      "COMMENTS": "-15 сЁюэш",
+      "COMMENTS": "-15 брони",
       "SCRIPT": "no_effect.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -3068,7 +3068,7 @@
     {
       "MODIF_ID": "g005um0184",
       "SOURCE": 3,
-      "COMMENTS": "-15% єЁюэр",
+      "COMMENTS": "-15% урона",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null
@@ -3076,7 +3076,7 @@
     {
       "MODIF_ID": "g005um0185",
       "SOURCE": 4,
-      "COMMENTS": "+15% ЄюўэюёЄш",
+      "COMMENTS": "+15% точности",
       "SCRIPT": "spells\\buff_accuracy_+15.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -3084,7 +3084,7 @@
     {
       "MODIF_ID": "g005um0186",
       "SOURCE": 4,
-      "COMMENTS": "+15% шэш",
+      "COMMENTS": "+15% ини",
       "SCRIPT": "spells\\buff_initiative_+15.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -3092,7 +3092,7 @@
     {
       "MODIF_ID": "g005um0187",
       "SOURCE": 3,
-      "COMMENTS": "+15% єЁюэр",
+      "COMMENTS": "+15% урона",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null
@@ -3100,7 +3100,7 @@
     {
       "MODIF_ID": "g006um0010",
       "SOURCE": 0,
-      "COMMENTS": "чэрь  юЄ юЁєцш",
+      "COMMENTS": "знамя от оружи",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null
@@ -3108,7 +3108,7 @@
     {
       "MODIF_ID": "g006um0011",
       "SOURCE": 0,
-      "COMMENTS": "чэрь  юЄ Ёрчєьр",
+      "COMMENTS": "знамя от разума",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null
@@ -3116,7 +3116,7 @@
     {
       "MODIF_ID": "g006um0012",
       "SOURCE": 0,
-      "COMMENTS": "чэрь  юЄ ёьхЁЄш",
+      "COMMENTS": "знамя от смерти",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null
@@ -3124,7 +3124,7 @@
     {
       "MODIF_ID": "g006um0013",
       "SOURCE": 0,
-      "COMMENTS": "чэрь  юЄ юуэ",
+      "COMMENTS": "знамя от огн",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null
@@ -3132,7 +3132,7 @@
     {
       "MODIF_ID": "g006um0014",
       "SOURCE": 0,
-      "COMMENTS": "чэрь  юЄ тюф√",
+      "COMMENTS": "знамя от воды",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null
@@ -3140,7 +3140,7 @@
     {
       "MODIF_ID": "g006um0015",
       "SOURCE": 0,
-      "COMMENTS": "чэрь  юЄ чхьыш",
+      "COMMENTS": "знамя от земли",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null
@@ -3148,7 +3148,7 @@
     {
       "MODIF_ID": "g006um0016",
       "SOURCE": 0,
-      "COMMENTS": "чэрь  юЄ тючфєїр",
+      "COMMENTS": "знамя от воздуха",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null
@@ -3156,7 +3156,7 @@
     {
       "MODIF_ID": "g006um0022",
       "SOURCE": 4,
-      "COMMENTS": "ёряюуш юЄ ёьхЁЄш",
+      "COMMENTS": "сапоги от смерти",
       "SCRIPT": "items\\boots_death.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -3164,7 +3164,7 @@
     {
       "MODIF_ID": "g006um0023",
       "SOURCE": 4,
-      "COMMENTS": "ёряюуш юЄ юуэ",
+      "COMMENTS": "сапоги от огн",
       "SCRIPT": "items\\boots_fire.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -3172,7 +3172,7 @@
     {
       "MODIF_ID": "g006um0024",
       "SOURCE": 4,
-      "COMMENTS": "ёряюуш юЄ тюф√",
+      "COMMENTS": "сапоги от воды",
       "SCRIPT": "items\\boots_water.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -3180,7 +3180,7 @@
     {
       "MODIF_ID": "g006um0025",
       "SOURCE": 4,
-      "COMMENTS": "ёряюуш юЄ чхьыш",
+      "COMMENTS": "сапоги от земли",
       "SCRIPT": "items\\boots_earth.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -3188,7 +3188,7 @@
     {
       "MODIF_ID": "g006um0026",
       "SOURCE": 4,
-      "COMMENTS": "ёряюуш юЄ тючфєїр",
+      "COMMENTS": "сапоги от воздуха",
       "SCRIPT": "items\\boots_air.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -3196,7 +3196,7 @@
     {
       "MODIF_ID": "g201um9045",
       "SOURCE": 4,
-      "COMMENTS": "25% Ёхухэ",
+      "COMMENTS": "25% реген",
       "SCRIPT": "drawing\\regen_increase25.lua",
       "DESC_TXT": "x000tg0490",
       "DISPLAY": null
@@ -3204,7 +3204,7 @@
     {
       "MODIF_ID": "g201um9046",
       "SOURCE": 4,
-      "COMMENTS": "50% Ёхухэ",
+      "COMMENTS": "50% реген",
       "SCRIPT": "drawing\\regen_increase50.lua",
       "DESC_TXT": "x000tg0491",
       "DISPLAY": null
@@ -3212,7 +3212,7 @@
     {
       "MODIF_ID": "g201um9047",
       "SOURCE": 4,
-      "COMMENTS": "75% Ёхухэ",
+      "COMMENTS": "75% реген",
       "SCRIPT": "drawing\\regen_increase75.lua",
       "DESC_TXT": "x000tg0492",
       "DISPLAY": null
@@ -3220,7 +3220,7 @@
     {
       "MODIF_ID": "g201um9048",
       "SOURCE": 4,
-      "COMMENTS": "100% Ёхухэ",
+      "COMMENTS": "100% реген",
       "SCRIPT": "drawing\\regen_increase100.lua",
       "DESC_TXT": "x000tg0493",
       "DISPLAY": null
@@ -3228,7 +3228,7 @@
     {
       "MODIF_ID": "g000um1222",
       "SOURCE": 4,
-      "COMMENTS": "чэрь  чфюЁют№",
+      "COMMENTS": "знамя здоровь",
       "SCRIPT": "items\\banner_helth.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -3236,7 +3236,7 @@
     {
       "MODIF_ID": "g006um0027",
       "SOURCE": 0,
-      "COMMENTS": "рєЁр эр +100 їя",
+      "COMMENTS": "аура на +100 хп",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null
@@ -3244,7 +3244,7 @@
     {
       "MODIF_ID": "g006um0028",
       "SOURCE": 4,
-      "COMMENTS": "чэрь  10 сЁюэш ш 5% їя",
+      "COMMENTS": "знамя 10 брони и 5% хп",
       "SCRIPT": "items\\banner_cityguards.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -3252,7 +3252,7 @@
     {
       "MODIF_ID": "g006um0029",
       "SOURCE": 4,
-      "COMMENTS": "чэрь  10 сЁюэш ш 25 їя",
+      "COMMENTS": "знамя 10 брони и 25 хп",
       "SCRIPT": "items\\banner_intransigence.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -3260,7 +3260,7 @@
     {
       "MODIF_ID": "g006um0030",
       "SOURCE": 4,
-      "COMMENTS": "чэрь  10 сЁюэш ш 10% їя",
+      "COMMENTS": "знамя 10 брони и 10% хп",
       "SCRIPT": "items\\banner_equilibrium.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -3268,7 +3268,7 @@
     {
       "MODIF_ID": "g006um0031",
       "SOURCE": 4,
-      "COMMENTS": "чэрь  10% єЁюэр ш 5% ЄюўэюёЄш",
+      "COMMENTS": "знамя 10% урона и 5% точности",
       "SCRIPT": "items\\banner_concentration.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -3276,7 +3276,7 @@
     {
       "MODIF_ID": "g006um0032",
       "SOURCE": 4,
-      "COMMENTS": "чэрь  10% єЁюэр ш 5% шэш",
+      "COMMENTS": "знамя 10% урона и 5% ини",
       "SCRIPT": "items\\banner_irrepressible.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -3284,7 +3284,7 @@
     {
       "MODIF_ID": "g006um0033",
       "SOURCE": 4,
-      "COMMENTS": "ьюЁхяыртрэшх",
+      "COMMENTS": "мореплавание",
       "SCRIPT": "leaderMods\\restricted_MoveWater.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -3292,7 +3292,7 @@
     {
       "MODIF_ID": "g201um9049",
       "SOURCE": 4,
-      "COMMENTS": "шььєэшЄхЄ: юс√ўэ√щ єЁюэ",
+      "COMMENTS": "иммунитет: обычный урон",
       "SCRIPT": "drawing\\resist_attack_damage_always.lua",
       "DESC_TXT": "x008tg0101",
       "DISPLAY": null
@@ -3300,7 +3300,7 @@
     {
       "MODIF_ID": "g201um9050",
       "SOURCE": 4,
-      "COMMENTS": "шььєэшЄхЄ: трьяшЁшчь",
+      "COMMENTS": "иммунитет: вампиризм",
       "SCRIPT": "drawing\\resist_attack_drain_always.lua",
       "DESC_TXT": "x008tg0102",
       "DISPLAY": null
@@ -3308,7 +3308,7 @@
     {
       "MODIF_ID": "g201um9051",
       "SOURCE": 4,
-      "COMMENTS": "шььєэшЄхЄ: ярЁрышў",
+      "COMMENTS": "иммунитет: паралич",
       "SCRIPT": "drawing\\resist_attack_paralyze_always.lua",
       "DESC_TXT": "x008tg0103",
       "DISPLAY": null
@@ -3316,7 +3316,7 @@
     {
       "MODIF_ID": "g201um9055",
       "SOURCE": 4,
-      "COMMENTS": "шььєэшЄхЄ: ёЄЁрї",
+      "COMMENTS": "иммунитет: страх",
       "SCRIPT": "drawing\\resist_attack_fear_always.lua",
       "DESC_TXT": "x008tg0107",
       "DISPLAY": null
@@ -3324,7 +3324,7 @@
     {
       "MODIF_ID": "g201um9057",
       "SOURCE": 4,
-      "COMMENTS": "шььєэшЄхЄ: юърьхэхэшх",
+      "COMMENTS": "иммунитет: окаменение",
       "SCRIPT": "drawing\\resist_attack_petrify_always.lua",
       "DESC_TXT": "x008tg0109",
       "DISPLAY": null
@@ -3332,7 +3332,7 @@
     {
       "MODIF_ID": "g201um9058",
       "SOURCE": 4,
-      "COMMENTS": "шььєэшЄхЄ: юёырсыхэшх",
+      "COMMENTS": "иммунитет: ослабление",
       "SCRIPT": "drawing\\resist_attack_lowerdamage_always.lua",
       "DESC_TXT": "x008tg0110",
       "DISPLAY": null
@@ -3340,7 +3340,7 @@
     {
       "MODIF_ID": "g201um9059",
       "SOURCE": 4,
-      "COMMENTS": "шььєэшЄхЄ: чрьхфыхэшх",
+      "COMMENTS": "иммунитет: замедление",
       "SCRIPT": "drawing\\resist_attack_lowerinitiative_always.lua",
       "DESC_TXT": "x008tg0111",
       "DISPLAY": null
@@ -3348,7 +3348,7 @@
     {
       "MODIF_ID": "g201um9060",
       "SOURCE": 4,
-      "COMMENTS": "шььєэшЄхЄ:  ф",
+      "COMMENTS": "иммунитет: яд",
       "SCRIPT": "drawing\\resist_attack_poison_always.lua",
       "DESC_TXT": "x008tg0112",
       "DISPLAY": null
@@ -3356,7 +3356,7 @@
     {
       "MODIF_ID": "g201um9061",
       "SOURCE": 4,
-      "COMMENTS": "шььєэшЄхЄ: ьюЁюч",
+      "COMMENTS": "иммунитет: мороз",
       "SCRIPT": "drawing\\resist_attack_frostbite_always.lua",
       "DESC_TXT": "x008tg0113",
       "DISPLAY": null
@@ -3364,7 +3364,7 @@
     {
       "MODIF_ID": "g201um9063",
       "SOURCE": 4,
-      "COMMENTS": "шььєэшЄхЄ: ЄрєьрЄєЁуш",
+      "COMMENTS": "иммунитет: тауматурги",
       "SCRIPT": "drawing\\resist_attack_drainoverflow_always.lua",
       "DESC_TXT": "x008tg0115",
       "DISPLAY": null
@@ -3372,7 +3372,7 @@
     {
       "MODIF_ID": "g201um9066",
       "SOURCE": 4,
-      "COMMENTS": "шььєэшЄхЄ: ёэшцхэшх єЁютэ",
+      "COMMENTS": "иммунитет: снижение уровн",
       "SCRIPT": "drawing\\resist_attack_drainlevel_always.lua",
       "DESC_TXT": "x008tg0118",
       "DISPLAY": null
@@ -3380,7 +3380,7 @@
     {
       "MODIF_ID": "g201um9070",
       "SOURCE": 4,
-      "COMMENTS": "шььєэшЄхЄ: яЁхтЁр∙хэшх",
+      "COMMENTS": "иммунитет: превращение",
       "SCRIPT": "drawing\\resist_attack_transformother_always.lua",
       "DESC_TXT": "x008tg0122",
       "DISPLAY": null
@@ -3388,7 +3388,7 @@
     {
       "MODIF_ID": "g201um9071",
       "SOURCE": 4,
-      "COMMENTS": "шььєэшЄхЄ: юцюу",
+      "COMMENTS": "иммунитет: ожог",
       "SCRIPT": "drawing\\resist_attack_blister_always.lua",
       "DESC_TXT": "x008tg0123",
       "DISPLAY": null
@@ -3396,7 +3396,7 @@
     {
       "MODIF_ID": "g201um9073",
       "SOURCE": 4,
-      "COMMENTS": "шььєэшЄхЄ: ЁрчЁє°хэшх",
+      "COMMENTS": "иммунитет: разрушение",
       "SCRIPT": "drawing\\resist_attack_shatter_always.lua",
       "DESC_TXT": "x008tg0125",
       "DISPLAY": null
@@ -3404,7 +3404,7 @@
     {
       "MODIF_ID": "g201um9081",
       "SOURCE": 4,
-      "COMMENTS": "чр∙шЄр: юс√ўэ√щ єЁюэ",
+      "COMMENTS": "защита: обычный урон",
       "SCRIPT": "drawing\\resist_attack_damage_once.lua",
       "DESC_TXT": "x009tg0101",
       "DISPLAY": null
@@ -3412,7 +3412,7 @@
     {
       "MODIF_ID": "g201um9082",
       "SOURCE": 4,
-      "COMMENTS": "чр∙шЄр: трьяшЁшчь",
+      "COMMENTS": "защита: вампиризм",
       "SCRIPT": "drawing\\resist_attack_drain_once.lua",
       "DESC_TXT": "x009tg0102",
       "DISPLAY": null
@@ -3420,7 +3420,7 @@
     {
       "MODIF_ID": "g201um9083",
       "SOURCE": 4,
-      "COMMENTS": "чр∙шЄр: ярЁрышў",
+      "COMMENTS": "защита: паралич",
       "SCRIPT": "drawing\\resist_attack_paralyze_once.lua",
       "DESC_TXT": "x009tg0103",
       "DISPLAY": null
@@ -3428,7 +3428,7 @@
     {
       "MODIF_ID": "g201um9087",
       "SOURCE": 4,
-      "COMMENTS": "чр∙шЄр: ёЄЁрї",
+      "COMMENTS": "защита: страх",
       "SCRIPT": "drawing\\resist_attack_fear_once.lua",
       "DESC_TXT": "x009tg0107",
       "DISPLAY": null
@@ -3436,7 +3436,7 @@
     {
       "MODIF_ID": "g201um9089",
       "SOURCE": 4,
-      "COMMENTS": "чр∙шЄр: юърьхэхэшх",
+      "COMMENTS": "защита: окаменение",
       "SCRIPT": "drawing\\resist_attack_petrify_once.lua",
       "DESC_TXT": "x009tg0109",
       "DISPLAY": null
@@ -3444,7 +3444,7 @@
     {
       "MODIF_ID": "g201um9090",
       "SOURCE": 4,
-      "COMMENTS": "чр∙шЄр: юёырсыхэшх",
+      "COMMENTS": "защита: ослабление",
       "SCRIPT": "drawing\\resist_attack_lowerdamage_once.lua",
       "DESC_TXT": "x009tg0110",
       "DISPLAY": null
@@ -3452,7 +3452,7 @@
     {
       "MODIF_ID": "g201um9091",
       "SOURCE": 4,
-      "COMMENTS": "чр∙шЄр: чрьхфыхэшх",
+      "COMMENTS": "защита: замедление",
       "SCRIPT": "drawing\\resist_attack_lowerinitiative_once.lua",
       "DESC_TXT": "x009tg0111",
       "DISPLAY": null
@@ -3460,7 +3460,7 @@
     {
       "MODIF_ID": "g201um9092",
       "SOURCE": 4,
-      "COMMENTS": "чр∙шЄр:  ф",
+      "COMMENTS": "защита: яд",
       "SCRIPT": "drawing\\resist_attack_poison_once.lua",
       "DESC_TXT": "x009tg0112",
       "DISPLAY": null
@@ -3468,7 +3468,7 @@
     {
       "MODIF_ID": "g201um9093",
       "SOURCE": 4,
-      "COMMENTS": "чр∙шЄр: ьюЁюч",
+      "COMMENTS": "защита: мороз",
       "SCRIPT": "drawing\\resist_attack_frostbite_once.lua",
       "DESC_TXT": "x009tg0113",
       "DISPLAY": null
@@ -3476,7 +3476,7 @@
     {
       "MODIF_ID": "g201um9095",
       "SOURCE": 4,
-      "COMMENTS": "чр∙шЄр: ЄрєьрЄєЁуш",
+      "COMMENTS": "защита: тауматурги",
       "SCRIPT": "drawing\\resist_attack_drainoverflow_once.lua",
       "DESC_TXT": "x009tg0115",
       "DISPLAY": null
@@ -3484,7 +3484,7 @@
     {
       "MODIF_ID": "g201um9098",
       "SOURCE": 4,
-      "COMMENTS": "чр∙шЄр: ёэшцхэшх єЁютэ",
+      "COMMENTS": "защита: снижение уровн",
       "SCRIPT": "drawing\\resist_attack_drainlevel_once.lua",
       "DESC_TXT": "x009tg0118",
       "DISPLAY": null
@@ -3492,7 +3492,7 @@
     {
       "MODIF_ID": "g201um9102",
       "SOURCE": 4,
-      "COMMENTS": "чр∙шЄр: яЁхтЁр∙хэшх",
+      "COMMENTS": "защита: превращение",
       "SCRIPT": "drawing\\resist_attack_transformother_once.lua",
       "DESC_TXT": "x009tg0122",
       "DISPLAY": null
@@ -3500,7 +3500,7 @@
     {
       "MODIF_ID": "g201um9103",
       "SOURCE": 4,
-      "COMMENTS": "чр∙шЄр: юцюу",
+      "COMMENTS": "защита: ожог",
       "SCRIPT": "drawing\\resist_attack_blister_once.lua",
       "DESC_TXT": "x009tg0123",
       "DISPLAY": null
@@ -3508,7 +3508,7 @@
     {
       "MODIF_ID": "g201um9105",
       "SOURCE": 4,
-      "COMMENTS": "чр∙шЄр: ЁрчЁє°хэшх",
+      "COMMENTS": "защита: разрушение",
       "SCRIPT": "drawing\\resist_attack_shatter_once.lua",
       "DESC_TXT": "x009tg0125",
       "DISPLAY": null
@@ -3516,7 +3516,7 @@
     {
       "MODIF_ID": "g014um1000",
       "SOURCE": 4,
-      "COMMENTS": "сЁюэ",
+      "COMMENTS": "брон",
       "SCRIPT": "items\\potion_armor_+5.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -3532,7 +3532,7 @@
     {
       "MODIF_ID": "g014um1002",
       "SOURCE": 4,
-      "COMMENTS": "шэш",
+      "COMMENTS": "ини",
       "SCRIPT": "items\\potion_initiative_+5.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -3548,7 +3548,7 @@
     {
       "MODIF_ID": "g014um1004",
       "SOURCE": 4,
-      "COMMENTS": "ЄюўэюёЄ№",
+      "COMMENTS": "точность",
       "SCRIPT": "items\\potion_accuracy_+5.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -3564,7 +3564,7 @@
     {
       "MODIF_ID": "g014um1006",
       "SOURCE": 3,
-      "COMMENTS": "єЁюэ",
+      "COMMENTS": "урон",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null
@@ -3580,7 +3580,7 @@
     {
       "MODIF_ID": "g014um1008",
       "SOURCE": 4,
-      "COMMENTS": "% їя",
+      "COMMENTS": "% хп",
       "SCRIPT": "items\\potion_hit_points_percent_+5.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -3596,7 +3596,7 @@
     {
       "MODIF_ID": "g014um1010",
       "SOURCE": 4,
-      "COMMENTS": "трьяшЁшчь",
+      "COMMENTS": "вампиризм",
       "SCRIPT": "items\\potion_vampirism_+15.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -3612,7 +3612,7 @@
     {
       "MODIF_ID": "g014um1013",
       "SOURCE": 4,
-      "COMMENTS": "ЁхчшёЄ тюфр",
+      "COMMENTS": "резист вода",
       "SCRIPT": "drawing\\resist_source_water_once.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -3620,7 +3620,7 @@
     {
       "MODIF_ID": "g014um1014",
       "SOURCE": 4,
-      "COMMENTS": "ЁхчшёЄ тючфєї",
+      "COMMENTS": "резист воздух",
       "SCRIPT": "drawing\\resist_source_air_once.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -3628,7 +3628,7 @@
     {
       "MODIF_ID": "g014um1015",
       "SOURCE": 4,
-      "COMMENTS": "ЁхчшёЄ чхьы",
+      "COMMENTS": "резист земл",
       "SCRIPT": "drawing\\resist_source_earth_once.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -3636,7 +3636,7 @@
     {
       "MODIF_ID": "g014um1016",
       "SOURCE": 4,
-      "COMMENTS": "ЁхчшёЄ юуюэ№",
+      "COMMENTS": "резист огонь",
       "SCRIPT": "drawing\\resist_source_fire_once.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -3644,7 +3644,7 @@
     {
       "MODIF_ID": "g014um1017",
       "SOURCE": 4,
-      "COMMENTS": "ЁхчшёЄ юЁєцшх",
+      "COMMENTS": "резист оружие",
       "SCRIPT": "drawing\\resist_source_weapon_once.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -3652,7 +3652,7 @@
     {
       "MODIF_ID": "g014um1018",
       "SOURCE": 4,
-      "COMMENTS": "ЁхчшёЄ Ёрчєь",
+      "COMMENTS": "резист разум",
       "SCRIPT": "drawing\\resist_source_mind_once.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -3660,7 +3660,7 @@
     {
       "MODIF_ID": "g014um1019",
       "SOURCE": 4,
-      "COMMENTS": "ЁхчшёЄ ёьхЁЄ№",
+      "COMMENTS": "резист смерть",
       "SCRIPT": "drawing\\resist_source_death_once.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -3668,7 +3668,7 @@
     {
       "MODIF_ID": "g014um1020",
       "SOURCE": 4,
-      "COMMENTS": "ьюЁюч",
+      "COMMENTS": "мороз",
       "SCRIPT": "drawing\\resist_attack_frostbite_once.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -3684,7 +3684,7 @@
     {
       "MODIF_ID": "g014um1022",
       "SOURCE": 4,
-      "COMMENTS": "юцюу",
+      "COMMENTS": "ожог",
       "SCRIPT": "drawing\\resist_attack_blister_once.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -3700,7 +3700,7 @@
     {
       "MODIF_ID": "g014um1024",
       "SOURCE": 4,
-      "COMMENTS": " ф",
+      "COMMENTS": "яд",
       "SCRIPT": "drawing\\resist_attack_poison_once.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -3716,7 +3716,7 @@
     {
       "MODIF_ID": "g014um1026",
       "SOURCE": 4,
-      "COMMENTS": "фюяяхы№",
+      "COMMENTS": "доппель",
       "SCRIPT": "drawing\\resist_attack_doppelganger_always.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -3732,7 +3732,7 @@
     {
       "MODIF_ID": "g014um1028",
       "SOURCE": 4,
-      "COMMENTS": "юърьхэхэшх",
+      "COMMENTS": "окаменение",
       "SCRIPT": "drawing\\resist_attack_petrify_once.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -3748,7 +3748,7 @@
     {
       "MODIF_ID": "g014um1030",
       "SOURCE": 4,
-      "COMMENTS": "ярЁрышў",
+      "COMMENTS": "паралич",
       "SCRIPT": "drawing\\resist_attack_paralyze_once.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -3764,7 +3764,7 @@
     {
       "MODIF_ID": "g014um1032",
       "SOURCE": 4,
-      "COMMENTS": "яЁхтЁр∙хэшх",
+      "COMMENTS": "превращение",
       "SCRIPT": "drawing\\resist_attack_transformother_once.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -3780,7 +3780,7 @@
     {
       "MODIF_ID": "g014um1034",
       "SOURCE": 4,
-      "COMMENTS": "ёЄЁрї",
+      "COMMENTS": "страх",
       "SCRIPT": "drawing\\resist_attack_fear_once.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -3796,7 +3796,7 @@
     {
       "MODIF_ID": "g014um1036",
       "SOURCE": 4,
-      "COMMENTS": "чрьхфыхэшх",
+      "COMMENTS": "замедление",
       "SCRIPT": "drawing\\resist_attack_lowerinitiative_once.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -3812,7 +3812,7 @@
     {
       "MODIF_ID": "g014um1038",
       "SOURCE": 4,
-      "COMMENTS": "юёырсыхэшх",
+      "COMMENTS": "ослабление",
       "SCRIPT": "drawing\\resist_attack_lowerdamage_once.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -3828,7 +3828,7 @@
     {
       "MODIF_ID": "g014um1040",
       "SOURCE": 4,
-      "COMMENTS": "яюэшцхэшх єЁютэ",
+      "COMMENTS": "понижение уровн",
       "SCRIPT": "drawing\\resist_attack_drainlevel_once.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -3844,7 +3844,7 @@
     {
       "MODIF_ID": "g014um1042",
       "SOURCE": 4,
-      "COMMENTS": "трьяшЁшчь",
+      "COMMENTS": "вампиризм",
       "SCRIPT": "drawing\\resist_attack_drain_once.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -3860,7 +3860,7 @@
     {
       "MODIF_ID": "g014um1044",
       "SOURCE": 4,
-      "COMMENTS": "ЄрєьрЄєЁуш",
+      "COMMENTS": "тауматурги",
       "SCRIPT": "drawing\\resist_attack_drainoverflow_once.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -3876,7 +3876,7 @@
     {
       "MODIF_ID": "g014um1046",
       "SOURCE": 4,
-      "COMMENTS": "ЁрчЁє°хэшх",
+      "COMMENTS": "разрушение",
       "SCRIPT": "drawing\\resist_attack_shatter_once.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -3892,7 +3892,7 @@
     {
       "MODIF_ID": "g014um1048",
       "SOURCE": 4,
-      "COMMENTS": "юс√ўэ√щ єЁюэ",
+      "COMMENTS": "обычный урон",
       "SCRIPT": "drawing\\resist_attack_damage_once.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -3908,7 +3908,7 @@
     {
       "MODIF_ID": "g014um1050",
       "SOURCE": 4,
-      "COMMENTS": "10 шэш 5 Єюўэ",
+      "COMMENTS": "10 ини 5 точн",
       "SCRIPT": "items\\banner_frenzy.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -3916,7 +3916,7 @@
     {
       "MODIF_ID": "g014um1051",
       "SOURCE": 4,
-      "COMMENTS": "10 шэш 10 Єюўэ",
+      "COMMENTS": "10 ини 10 точн",
       "SCRIPT": "items\\banner_rage.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -3924,7 +3924,7 @@
     {
       "MODIF_ID": "g014um1052",
       "SOURCE": 4,
-      "COMMENTS": "20 Єюўэ",
+      "COMMENTS": "20 точн",
       "SCRIPT": "items\\banner_inevitability.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -3932,7 +3932,7 @@
     {
       "MODIF_ID": "g014um1053",
       "SOURCE": 4,
-      "COMMENTS": "15 трья 10 єЁюэ",
+      "COMMENTS": "15 вамп 10 урон",
       "SCRIPT": "items\\banner_ghoul.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -3940,7 +3940,7 @@
     {
       "MODIF_ID": "g014um1054",
       "SOURCE": 4,
-      "COMMENTS": "юцюу + 10% їя",
+      "COMMENTS": "ожог + 10% хп",
       "SCRIPT": "items\\banner_bugle.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -3948,7 +3948,7 @@
     {
       "MODIF_ID": "g014um1055",
       "SOURCE": 4,
-      "COMMENTS": "юърьхэхэшх 5 сЁюэш  5% їя",
+      "COMMENTS": "окаменение 5 брони  5% хп",
       "SCRIPT": "items\\banner_swamp.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -3956,7 +3956,7 @@
     {
       "MODIF_ID": "g014um1056",
       "SOURCE": 4,
-      "COMMENTS": "ярЁрышў 10% їя",
+      "COMMENTS": "паралич 10% хп",
       "SCRIPT": "items\\banner_courage.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -3964,7 +3964,7 @@
     {
       "MODIF_ID": "g014um1057",
       "SOURCE": 4,
-      "COMMENTS": "чрьхфыхэшх 10 сЁюэш",
+      "COMMENTS": "замедление 10 брони",
       "SCRIPT": "items\\banner_windofchange.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -3972,7 +3972,7 @@
     {
       "MODIF_ID": "g014um1058",
       "SOURCE": 4,
-      "COMMENTS": "шььєэ ёЄЁрї",
+      "COMMENTS": "иммун страх",
       "SCRIPT": "items\\banner_nightmarecatcher.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -3980,7 +3980,7 @@
     {
       "MODIF_ID": "g014um1059",
       "SOURCE": 4,
-      "COMMENTS": "ЄрєьрЄєЁуш  20 Ёхухэ",
+      "COMMENTS": "тауматургия 20 реген",
       "SCRIPT": "items\\banner_crimsonrivers.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -3988,7 +3988,7 @@
     {
       "MODIF_ID": "g014um1060",
       "SOURCE": 4,
-      "COMMENTS": " ф + 20% Ёхухэ",
+      "COMMENTS": "яд + 20% реген",
       "SCRIPT": "items\\banner_plaguehosts.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -3996,7 +3996,7 @@
     {
       "MODIF_ID": "g014um1061",
       "SOURCE": 4,
-      "COMMENTS": "юс√ўэ√щ єЁюэ",
+      "COMMENTS": "обычный урон",
       "SCRIPT": "items\\banner_heavenlyshield.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -4004,7 +4004,7 @@
     {
       "MODIF_ID": "g014um1062",
       "SOURCE": 4,
-      "COMMENTS": "ьюЁюч + 25 чя",
+      "COMMENTS": "мороз + 25 зп",
       "SCRIPT": "items\\banner_snowhunt.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -4012,7 +4012,7 @@
     {
       "MODIF_ID": "g014um1063",
       "SOURCE": 4,
-      "COMMENTS": "ЄЁрэёЇюЁьрЎш  25 їя",
+      "COMMENTS": "трансформация 25 хп",
       "SCRIPT": "items\\banner_heresyiradicator.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -4020,7 +4020,7 @@
     {
       "MODIF_ID": "g014um1064",
       "SOURCE": 4,
-      "COMMENTS": "юёырсыхэшх + 10% їя",
+      "COMMENTS": "ослабление + 10% хп",
       "SCRIPT": "items\\banner_decisivebattle.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -4028,7 +4028,7 @@
     {
       "MODIF_ID": "g014um1065",
       "SOURCE": 4,
-      "COMMENTS": "ёэшцхэшх єЁютэ  +25 їя",
+      "COMMENTS": "снижение уровня +25 хп",
       "SCRIPT": "items\\banner_glory.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -4036,7 +4036,7 @@
     {
       "MODIF_ID": "g014um1066",
       "SOURCE": 4,
-      "COMMENTS": "трьяшЁшчь 25  Ёхухэ",
+      "COMMENTS": "вампиризм 25  реген",
       "SCRIPT": "items\\banner_bloodoath.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -4044,7 +4044,7 @@
     {
       "MODIF_ID": "g014um1067",
       "SOURCE": 4,
-      "COMMENTS": "ЁрчЁє°хэшх + 10 сЁюэш",
+      "COMMENTS": "разрушение + 10 брони",
       "SCRIPT": "items\\banner_steelleaffall.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -4052,7 +4052,7 @@
     {
       "MODIF_ID": "g014um1068",
       "SOURCE": 4,
-      "COMMENTS": "шььєэ ъ фюяяхы■",
+      "COMMENTS": "иммун к доппелю",
       "SCRIPT": "items\\banner_heritage.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -4060,7 +4060,7 @@
     {
       "MODIF_ID": "g014um1069",
       "SOURCE": 4,
-      "COMMENTS": "Ёхухэ 30",
+      "COMMENTS": "реген 30",
       "SCRIPT": "items\\potion_regen_+30.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -4068,7 +4068,7 @@
     {
       "MODIF_ID": "g014um1070",
       "SOURCE": 4,
-      "COMMENTS": "Ёхухэ 45",
+      "COMMENTS": "реген 45",
       "SCRIPT": "items\\potion_regen_+45.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -4076,7 +4076,7 @@
     {
       "MODIF_ID": "g006um0035",
       "SOURCE": 4,
-      "COMMENTS": "15 Єюўэ",
+      "COMMENTS": "15 точн",
       "SCRIPT": "items\\art_outworldmace.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -4084,7 +4084,7 @@
     {
       "MODIF_ID": "g006um0036",
       "SOURCE": 4,
-      "COMMENTS": "15 єЁюэр",
+      "COMMENTS": "15 урона",
       "SCRIPT": "items\\art_edgeofreality.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -4092,7 +4092,7 @@
     {
       "MODIF_ID": "g006um0037",
       "SOURCE": 4,
-      "COMMENTS": "50 трья",
+      "COMMENTS": "50 вамп",
       "SCRIPT": "items\\art_bladeofthesin.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -4100,7 +4100,7 @@
     {
       "MODIF_ID": "g006um0038",
       "SOURCE": 4,
-      "COMMENTS": "25 трья 15 Єюўэ",
+      "COMMENTS": "25 вамп 15 точн",
       "SCRIPT": "items\\art_tribbogroots.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -4108,7 +4108,7 @@
     {
       "MODIF_ID": "g006um0039",
       "SOURCE": 4,
-      "COMMENTS": "10 шэш",
+      "COMMENTS": "10 ини",
       "SCRIPT": "items\\art_poisonedravenclaw.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -4116,7 +4116,7 @@
     {
       "MODIF_ID": "g006um0040",
       "SOURCE": 4,
-      "COMMENTS": "15 єЁюэр",
+      "COMMENTS": "15 урона",
       "SCRIPT": "items\\art_tyaccirune.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -4124,7 +4124,7 @@
     {
       "MODIF_ID": "g006um0041",
       "SOURCE": 4,
-      "COMMENTS": "20% їя  30 Ёхухэ ЁхчшёЄ ьюЁюч",
+      "COMMENTS": "20% хп  30 реген резист мороз",
       "SCRIPT": "items\\art_runeofforsight.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -4132,7 +4132,7 @@
     {
       "MODIF_ID": "g006um0042",
       "SOURCE": 4,
-      "COMMENTS": "10% юч, ЁхчшёЄ  ф",
+      "COMMENTS": "10% оз, резист яд",
       "SCRIPT": "items\\art_runeoffidelity.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -4140,7 +4140,7 @@
     {
       "MODIF_ID": "g006um0043",
       "SOURCE": 0,
-      "COMMENTS": "ЁхчшёЄ чхьы  юцюу",
+      "COMMENTS": "резист земля ожог",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null
@@ -4148,7 +4148,7 @@
     {
       "MODIF_ID": "g006um0044",
       "SOURCE": 4,
-      "COMMENTS": "25 єЁюэр",
+      "COMMENTS": "25 урона",
       "SCRIPT": "items\\relic_warmasterhelmet.lua",
       "DESC_TXT": "x030tg6005",
       "DISPLAY": true
@@ -4156,7 +4156,7 @@
     {
       "MODIF_ID": "g006um0045",
       "SOURCE": 4,
-      "COMMENTS": "10 сЁюэш, 15% юч ЁхчшёЄ ЁрчЁє°хэшх",
+      "COMMENTS": "10 брони, 15% оз резист разрушение",
       "SCRIPT": "items\\relic_eternalarmor.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -4164,7 +4164,7 @@
     {
       "MODIF_ID": "g006um0046",
       "SOURCE": 4,
-      "COMMENTS": "10 сЁюэш ЁхчшёЄ тюфр шььєэ юърьхэхэшх",
+      "COMMENTS": "10 брони резист вода иммун окаменение",
       "SCRIPT": "items\\relic_ymirsbeard.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -4172,7 +4172,7 @@
     {
       "MODIF_ID": "g006um0047",
       "SOURCE": 4,
-      "COMMENTS": "50 юч ььєэ ярЁрышў",
+      "COMMENTS": "50 оз ммун паралич",
       "SCRIPT": "items\\relic_bloodshroud.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -4180,7 +4180,7 @@
     {
       "MODIF_ID": "g006um0048",
       "SOURCE": 4,
-      "COMMENTS": "20% юч ЁхчшёЄ Ёрчєь шььєэ яюэшцхэшх",
+      "COMMENTS": "20% оз резист разум иммун понижение",
       "SCRIPT": "items\\relic_plateofthesavior.lua",
       "DESC_TXT": "x010tg3510",
       "DISPLAY": true
@@ -4188,7 +4188,7 @@
     {
       "MODIF_ID": "g006um0049",
       "SOURCE": 4,
-      "COMMENTS": "20% єЁюэ 15% шэш",
+      "COMMENTS": "20% урон 15% ини",
       "SCRIPT": "items\\relic_angelhands.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -4196,7 +4196,7 @@
     {
       "MODIF_ID": "g006um0050",
       "SOURCE": 4,
-      "COMMENTS": "35% ьєтют +3 юсчюЁ",
+      "COMMENTS": "35% мувов +3 обзор",
       "SCRIPT": "items\\relic_caftanofdiscoverer.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -4204,7 +4204,7 @@
     {
       "MODIF_ID": "g006um0051",
       "SOURCE": 4,
-      "COMMENTS": "40% ёъшфър",
+      "COMMENTS": "40% скидка",
       "SCRIPT": "items\\relic_merchantcap.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -4212,7 +4212,7 @@
     {
       "MODIF_ID": "g006um0052",
       "SOURCE": 4,
-      "COMMENTS": "+15 сЁюэш ЁхчшёЄ юЁєцшх шььєэ юёырсыхэшх",
+      "COMMENTS": "+15 брони резист оружие иммун ослабление",
       "SCRIPT": "items\\relic_guardiansbreastplate.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -4220,7 +4220,7 @@
     {
       "MODIF_ID": "g006um0053",
       "SOURCE": 4,
-      "COMMENTS": "45 юч шььєэ чрьхфыхэшх",
+      "COMMENTS": "45 оз иммун замедление",
       "SCRIPT": "items\\relic_elvenleatherarmor.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -4228,7 +4228,7 @@
     {
       "MODIF_ID": "g006um0054",
       "SOURCE": 4,
-      "COMMENTS": "-20 шэш +10 Єюўэ +40 єЁюэ",
+      "COMMENTS": "-20 ини +10 точн +40 урон",
       "SCRIPT": "items\\relic_beastskinrobe.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -4236,7 +4236,7 @@
     {
       "MODIF_ID": "g006um0055",
       "SOURCE": 4,
-      "COMMENTS": "+25 шэш +20 Єюўэ",
+      "COMMENTS": "+25 ини +20 точн",
       "SCRIPT": "items\\relic_assasinrobe.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -4268,7 +4268,7 @@
     {
       "MODIF_ID": "g006um0059",
       "SOURCE": 0,
-      "COMMENTS": "ЁхчшёЄ юўш∙хэшх",
+      "COMMENTS": "резист очищение",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null
@@ -4276,7 +4276,7 @@
     {
       "MODIF_ID": "g006um0060",
       "SOURCE": 0,
-      "COMMENTS": "ЁхчшёЄ ыхўхэшх",
+      "COMMENTS": "резист лечение",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null
@@ -4284,7 +4284,7 @@
     {
       "MODIF_ID": "g006um0061",
       "SOURCE": 0,
-      "COMMENTS": "ЁхчшёЄ єтхышўхэшх ёшы√",
+      "COMMENTS": "резист увеличение силы",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null
@@ -4292,7 +4292,7 @@
     {
       "MODIF_ID": "g006um0062",
       "SOURCE": 0,
-      "COMMENTS": "ЁхчшёЄ фрЁ",
+      "COMMENTS": "резист дар",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null
@@ -4300,7 +4300,7 @@
     {
       "MODIF_ID": "g006um0063",
       "SOURCE": 0,
-      "COMMENTS": "ЁхчшёЄ яЁшсртыхэшх рЄръш",
+      "COMMENTS": "резист прибавление атаки",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null
@@ -4308,7 +4308,7 @@
     {
       "MODIF_ID": "g024um0019",
       "SOURCE": 0,
-      "COMMENTS": "30 сЁюэш",
+      "COMMENTS": "30 брони",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null
@@ -4316,7 +4316,7 @@
     {
       "MODIF_ID": "g024um0020",
       "SOURCE": 0,
-      "COMMENTS": "60 сЁюэш",
+      "COMMENTS": "60 брони",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null
@@ -4324,7 +4324,7 @@
     {
       "MODIF_ID": "g024um0021",
       "SOURCE": 4,
-      "COMMENTS": "30 трья",
+      "COMMENTS": "30 вамп",
       "SCRIPT": "items\\sphere_vampirism_+30.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -4332,7 +4332,7 @@
     {
       "MODIF_ID": "g024um0022",
       "SOURCE": 4,
-      "COMMENTS": "60 трья",
+      "COMMENTS": "60 вамп",
       "SCRIPT": "items\\sphere_vampirism_+60.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -4340,7 +4340,7 @@
     {
       "MODIF_ID": "g024um0023",
       "SOURCE": 4,
-      "COMMENTS": "30 Єюўэ",
+      "COMMENTS": "30 точн",
       "SCRIPT": "items\\sphere_accuracy_+30_multiplicative.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -4348,7 +4348,7 @@
     {
       "MODIF_ID": "g024um0024",
       "SOURCE": 4,
-      "COMMENTS": "60 Єюўэ",
+      "COMMENTS": "60 точн",
       "SCRIPT": "items\\sphere_accuracy_+60_multiplicative.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -4356,7 +4356,7 @@
     {
       "MODIF_ID": "g024um0025",
       "SOURCE": 4,
-      "COMMENTS": "30 єЁюэр",
+      "COMMENTS": "30 урона",
       "SCRIPT": "items\\sphere_damage_heal_+30_multiplicative.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -4364,7 +4364,7 @@
     {
       "MODIF_ID": "g024um0026",
       "SOURCE": 4,
-      "COMMENTS": "60 єЁюэр",
+      "COMMENTS": "60 урона",
       "SCRIPT": "items\\sphere_damage_heal_+60_multiplicative.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -4372,7 +4372,7 @@
     {
       "MODIF_ID": "g000um9038",
       "SOURCE": 4,
-      "COMMENTS": "+5% єЁюэр",
+      "COMMENTS": "+5% урона",
       "SCRIPT": "drawing\\dmg1Increase5Percent.lua",
       "DESC_TXT": "x010tg1504",
       "DISPLAY": null
@@ -4380,7 +4380,7 @@
     {
       "MODIF_ID": "g000um9039",
       "SOURCE": 4,
-      "COMMENTS": "-5% єЁюэр",
+      "COMMENTS": "-5% урона",
       "SCRIPT": "drawing\\dmg1Decrease5Percent.lua",
       "DESC_TXT": "x010tg1505",
       "DISPLAY": null
@@ -4388,7 +4388,7 @@
     {
       "MODIF_ID": "g000um9040",
       "SOURCE": 4,
-      "COMMENTS": "+2% єЁюэр",
+      "COMMENTS": "+2% урона",
       "SCRIPT": "drawing\\dmg1Increase2Percent.lua",
       "DESC_TXT": "x010tg1506",
       "DISPLAY": null
@@ -4396,7 +4396,7 @@
     {
       "MODIF_ID": "g000um9041",
       "SOURCE": 4,
-      "COMMENTS": "-1% єЁюэр",
+      "COMMENTS": "-1% урона",
       "SCRIPT": "drawing\\dmg1Decrease1Percent.lua",
       "DESC_TXT": "x010tg1507",
       "DISPLAY": null
@@ -4404,7 +4404,7 @@
     {
       "MODIF_ID": "g000um9042",
       "SOURCE": 4,
-      "COMMENTS": "-1  сЁюэш",
+      "COMMENTS": "-1  брони",
       "SCRIPT": "drawing\\armorDecrease1Flat.lua",
       "DESC_TXT": "x010tg1508",
       "DISPLAY": null
@@ -4412,7 +4412,7 @@
     {
       "MODIF_ID": "g024um0030",
       "SOURCE": 4,
-      "COMMENTS": "+15 їя, ЁхчшёЄ ъ ёьхЁЄш",
+      "COMMENTS": "+15 хп, резист к смерти",
       "SCRIPT": "items\\relic_darkartsring.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -4420,7 +4420,7 @@
     {
       "MODIF_ID": "g024um0031",
       "SOURCE": 4,
-      "COMMENTS": "+10% їя, ЁхчшёЄ юЄ юс√ўэюую єЁюэр",
+      "COMMENTS": "+10% хп, резист от обычного урона",
       "SCRIPT": "items\\art_ringoftheunbendingguardian.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -4428,7 +4428,7 @@
     {
       "MODIF_ID": "g006um0064",
       "SOURCE": 4,
-      "COMMENTS": "+25% їя",
+      "COMMENTS": "+25% хп",
       "SCRIPT": "items\\potion_hit_points_percent_+25.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -4436,7 +4436,7 @@
     {
       "MODIF_ID": "g006um0065",
       "SOURCE": 4,
-      "COMMENTS": "+25% трьяшЁшчь",
+      "COMMENTS": "+25% вампиризм",
       "SCRIPT": "items\\potion_vampirism_+25.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -4444,7 +4444,7 @@
     {
       "MODIF_ID": "g006um0066",
       "SOURCE": 1,
-      "COMMENTS": "ьруш  ёЇхЁ",
+      "COMMENTS": "магия сфер",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null
@@ -4452,7 +4452,7 @@
     {
       "MODIF_ID": "g006um0067",
       "SOURCE": 4,
-      "COMMENTS": "ъэшур  чэрэшх рЁЄхЇръЄют, +1 ъ юсчюЁє",
+      "COMMENTS": "книга  знание артефактов, +1 к обзору",
       "SCRIPT": "items\\relic_bookofdivinegifts.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -4460,7 +4460,7 @@
     {
       "MODIF_ID": "g006um0068",
       "SOURCE": 4,
-      "COMMENTS": "ъэшур яюїюфэюх ёэрЁ цхэшх, +10% ьєтют",
+      "COMMENTS": "книга походное снаряжение, +10% мувов",
       "SCRIPT": "items\\relic_bookwanderer.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -4468,7 +4468,7 @@
     {
       "MODIF_ID": "g006um0069",
       "SOURCE": 4,
-      "COMMENTS": "ъэшур чэрьхэюёхЎ, +1 ъ Ёрфшєёє юсчюЁр",
+      "COMMENTS": "книга знаменосец, +1 к радиусу обзора",
       "SCRIPT": "items\\relic_bookoflegacy.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -4476,7 +4476,7 @@
     {
       "MODIF_ID": "g006um0070",
       "SOURCE": 1,
-      "COMMENTS": "ъэшур ўЄхэш  ётшЄъют",
+      "COMMENTS": "книга чтения свитков",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null
@@ -4484,7 +4484,7 @@
     {
       "MODIF_ID": "g006um0071",
       "SOURCE": 4,
-      "COMMENTS": "+10% їя  25% Ёхухэ",
+      "COMMENTS": "+10% хп  25% реген",
       "SCRIPT": "items\\banner_forestkeep.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -4492,7 +4492,7 @@
     {
       "MODIF_ID": "g006um0072",
       "SOURCE": 4,
-      "COMMENTS": "+10% їя  50% Ёхухэ",
+      "COMMENTS": "+10% хп  50% реген",
       "SCRIPT": "items\\banner_angelsofmercy.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -4500,7 +4500,7 @@
     {
       "MODIF_ID": "g024um0032",
       "SOURCE": 3,
-      "COMMENTS": "+10 шэш",
+      "COMMENTS": "+10 ини",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null
@@ -4508,7 +4508,7 @@
     {
       "MODIF_ID": "g024um0033",
       "SOURCE": 0,
-      "COMMENTS": "ЁхчшёЄ юЄ ёьхЁЄш",
+      "COMMENTS": "резист от смерти",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null
@@ -4516,7 +4516,7 @@
     {
       "MODIF_ID": "g024um0034",
       "SOURCE": 3,
-      "COMMENTS": "+15 шэш",
+      "COMMENTS": "+15 ини",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null
@@ -4524,7 +4524,7 @@
     {
       "MODIF_ID": "g024um0035",
       "SOURCE": 0,
-      "COMMENTS": "ЁхчшёЄ юЄ ёьхЁЄш",
+      "COMMENTS": "резист от смерти",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null
@@ -4532,7 +4532,7 @@
     {
       "MODIF_ID": "g024um0036",
       "SOURCE": 0,
-      "COMMENTS": "ЁхчшёЄ юЄ Ёрчєьр",
+      "COMMENTS": "резист от разума",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null
@@ -4540,7 +4540,7 @@
     {
       "MODIF_ID": "g024um0037",
       "SOURCE": 3,
-      "COMMENTS": "+25% єЁюэр",
+      "COMMENTS": "+25% урона",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null
@@ -4548,7 +4548,7 @@
     {
       "MODIF_ID": "g024um0038",
       "SOURCE": 3,
-      "COMMENTS": "+25% єЁюэр",
+      "COMMENTS": "+25% урона",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null
@@ -4556,7 +4556,7 @@
     {
       "MODIF_ID": "g024um0039",
       "SOURCE": 3,
-      "COMMENTS": "+50% єЁюэр",
+      "COMMENTS": "+50% урона",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null
@@ -4564,7 +4564,7 @@
     {
       "MODIF_ID": "g024um0040",
       "SOURCE": 3,
-      "COMMENTS": "+50% єЁюэр",
+      "COMMENTS": "+50% урона",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null
@@ -4572,7 +4572,7 @@
     {
       "MODIF_ID": "g040um0001",
       "SOURCE": 4,
-      "COMMENTS": "+1% ъ ЄюўэюёЄш тЄюЁшўэющ рЄръш чр -% їя",
+      "COMMENTS": "+1% к точности вторичной атаки за -% хп",
       "SCRIPT": "units\\HolyRageBranch.lua",
       "DESC_TXT": "x010tg1800",
       "DISPLAY": true
@@ -6908,7 +6908,7 @@
     {
       "MODIF_ID": "g040um0048",
       "SOURCE": 4,
-      "COMMENTS": "чхы№х тюхтюф√",
+      "COMMENTS": "зелье воеводы",
       "SCRIPT": "leaderMods\\WeaponMaster.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -7108,7 +7108,7 @@
     {
       "MODIF_ID": "g040um0079",
       "SOURCE": 4,
-      "COMMENTS": "сыру. тюЄрэр",
+      "COMMENTS": "благ. вотана",
       "SCRIPT": "spells\\buff_damage_heal_+33.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -7116,7 +7116,7 @@
     {
       "MODIF_ID": "g040um0080",
       "SOURCE": 4,
-      "COMMENTS": "сыру. шьшЁр",
+      "COMMENTS": "благ. имира",
       "SCRIPT": "spells\\buff_damage_heal_+20.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -7124,7 +7124,7 @@
     {
       "MODIF_ID": "g040um0081",
       "SOURCE": 4,
-      "COMMENTS": "тхы. юётх∙. юЁєцш",
+      "COMMENTS": "вел. освещ. оружи",
       "SCRIPT": "spells\\buff_damage_heal_+20.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -7132,7 +7132,7 @@
     {
       "MODIF_ID": "g040um0082",
       "SOURCE": 4,
-      "COMMENTS": "ьюує∙хёЄтю",
+      "COMMENTS": "могущество",
       "SCRIPT": "spells\\buff_damage_heal_+15.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -7140,7 +7140,7 @@
     {
       "MODIF_ID": "g040um0083",
       "SOURCE": 4,
-      "COMMENTS": "яхёэ№ тюЄрэр",
+      "COMMENTS": "песнь вотана",
       "SCRIPT": "spells\\buff_damage_heal_+50.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -7148,7 +7148,7 @@
     {
       "MODIF_ID": "g040um0084",
       "SOURCE": 4,
-      "COMMENTS": "яЁшч√т ъ юЁєцш■",
+      "COMMENTS": "призыв к оружию",
       "SCRIPT": "spells\\buff_damage_heal_+33.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -7156,7 +7156,7 @@
     {
       "MODIF_ID": "g040um0085",
       "SOURCE": 4,
-      "COMMENTS": "ёшыр",
+      "COMMENTS": "сила",
       "SCRIPT": "spells\\buff_damage_heal_+10.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -7164,7 +7164,7 @@
     {
       "MODIF_ID": "g040um0086",
       "SOURCE": 4,
-      "COMMENTS": "ёшыр тшЄрЁр",
+      "COMMENTS": "сила витара",
       "SCRIPT": "spells\\buff_damage_heal_+10.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -7180,7 +7180,7 @@
     {
       "MODIF_ID": "g040um0088",
       "SOURCE": 4,
-      "COMMENTS": "уэшхэшх",
+      "COMMENTS": "гниение",
       "SCRIPT": "no_effect.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -7188,7 +7188,7 @@
     {
       "MODIF_ID": "g040um0089",
       "SOURCE": 4,
-      "COMMENTS": "яЁюъы. урыыхрэр",
+      "COMMENTS": "прокл. галлеана",
       "SCRIPT": "no_effect.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -7196,7 +7196,7 @@
     {
       "MODIF_ID": "g040um0090",
       "SOURCE": 4,
-      "COMMENTS": "яЁюъы. шьшЁр",
+      "COMMENTS": "прокл. имира",
       "SCRIPT": "no_effect.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -7204,7 +7204,7 @@
     {
       "MODIF_ID": "g040um0091",
       "SOURCE": 4,
-      "COMMENTS": "яЁюъы. эшуЁр¤ы",
+      "COMMENTS": "прокл. ниграэл",
       "SCRIPT": "no_effect.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -7212,7 +7212,7 @@
     {
       "MODIF_ID": "g040um0092",
       "SOURCE": 4,
-      "COMMENTS": "ёЄр",
+      "COMMENTS": "ста",
       "SCRIPT": "no_effect.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -7308,7 +7308,7 @@
     {
       "MODIF_ID": "g200um0016",
       "SOURCE": 4,
-      "COMMENTS": "ъюэЎхэЄЁрЎш",
+      "COMMENTS": "концентраци",
       "SCRIPT": "perks\\concentration.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -7316,7 +7316,7 @@
     {
       "MODIF_ID": "g200um0017",
       "SOURCE": 4,
-      "COMMENTS": "Ёх°шЄхы№эюёЄ№",
+      "COMMENTS": "решительность",
       "SCRIPT": "perks\\determination.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -7324,7 +7324,7 @@
     {
       "MODIF_ID": "g100um9030",
       "SOURCE": 4,
-      "COMMENTS": "тюфЁєчшЄ№ цхчы",
+      "COMMENTS": "водрузить жезл",
       "SCRIPT": "leaderMods\\RodPlace.lua",
       "DESC_TXT": "x200tg6030",
       "DISPLAY": null
@@ -7332,7 +7332,7 @@
     {
       "MODIF_ID": "g006um0034",
       "SOURCE": 4,
-      "COMMENTS": "t15 empire тючфр эшх",
+      "COMMENTS": "t15 empire воздаяние",
       "SCRIPT": "perks\\retribution.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -7340,7 +7340,7 @@
     {
       "MODIF_ID": "g200um0012",
       "SOURCE": 4,
-      "COMMENTS": "t15 clans Ёєэр ьюує∙хёЄтр",
+      "COMMENTS": "t15 clans руна могущества",
       "SCRIPT": "perks\\runeofmight.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -7348,7 +7348,7 @@
     {
       "MODIF_ID": "g200um0007",
       "SOURCE": 4,
-      "COMMENTS": "t15 legions ёыхяр   ЁюёЄ№",
+      "COMMENTS": "t15 legions слепая ярость",
       "SCRIPT": "perks\\blindfury.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -7356,7 +7356,7 @@
     {
       "MODIF_ID": "g000um4104",
       "SOURCE": 4,
-      "COMMENTS": "t15 hordes фрЁ схчь ёющ",
+      "COMMENTS": "t15 hordes дар безмясой",
       "SCRIPT": "perks\\fleshlessgift.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -7364,7 +7364,7 @@
     {
       "MODIF_ID": "g200um0014",
       "SOURCE": 4,
-      "COMMENTS": "t15 elven уЁрЎшючэюёЄ№",
+      "COMMENTS": "t15 elven грациозность",
       "SCRIPT": "perks\\gracia.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -7372,7 +7372,7 @@
     {
       "MODIF_ID": "g200um0006",
       "SOURCE": 4,
-      "COMMENTS": "t15 legions яырьхээр  ъЁют№",
+      "COMMENTS": "t15 legions пламенная кровь",
       "SCRIPT": "perks\\flameblood.lua",
       "DESC_TXT": "x020tg2325",
       "DISPLAY": true
@@ -7412,7 +7412,7 @@
     {
       "MODIF_ID": "g040um0100",
       "SOURCE": 4,
-      "COMMENTS": "+5 сЁюэш",
+      "COMMENTS": "+5 брони",
       "SCRIPT": "items\\aura_hpm00_Armor_Flat.lua",
       "DESC_TXT": "x010tg1716",
       "DISPLAY": true
@@ -7420,7 +7420,7 @@
     {
       "MODIF_ID": "g040um0101",
       "SOURCE": 4,
-      "COMMENTS": "чр∙шЄр юЄ юцюур",
+      "COMMENTS": "защита от ожога",
       "SCRIPT": "items\\aura_hpm00_BlisterResist.lua",
       "DESC_TXT": "x010tg1711",
       "DISPLAY": true
@@ -7428,7 +7428,7 @@
     {
       "MODIF_ID": "g040um0102",
       "SOURCE": 4,
-      "COMMENTS": "чр∙шЄр юЄ ьюЁючр",
+      "COMMENTS": "защита от мороза",
       "SCRIPT": "items\\aura_hpm00_FrostbiteResist.lua",
       "DESC_TXT": "x010tg1712",
       "DISPLAY": true
@@ -7436,7 +7436,7 @@
     {
       "MODIF_ID": "g040um0103",
       "SOURCE": 4,
-      "COMMENTS": "чр∙шЄр юЄ  фр",
+      "COMMENTS": "защита от яда",
       "SCRIPT": "items\\aura_hpm00_PoisonResist.lua",
       "DESC_TXT": "x010tg1713",
       "DISPLAY": true
@@ -7444,7 +7444,7 @@
     {
       "MODIF_ID": "g040um0104",
       "SOURCE": 4,
-      "COMMENTS": "чр∙шЄр юЄ чрьхфыхэш",
+      "COMMENTS": "защита от замедлени",
       "SCRIPT": "items\\aura_hpm00_LowerInitiativeResist.lua",
       "DESC_TXT": "x010tg1714",
       "DISPLAY": true
@@ -7452,7 +7452,7 @@
     {
       "MODIF_ID": "g040um0105",
       "SOURCE": 4,
-      "COMMENTS": "чр∙шЄр юЄ юёырсыхэш",
+      "COMMENTS": "защита от ослаблени",
       "SCRIPT": "items\\aura_hpm00_LowerDamageResist.lua",
       "DESC_TXT": "x010tg1715",
       "DISPLAY": true
@@ -7476,7 +7476,7 @@
     {
       "MODIF_ID": "g040um0108",
       "SOURCE": 4,
-      "COMMENTS": "Ёхухэ +5 їя -5",
+      "COMMENTS": "реген +5 хп -5",
       "SCRIPT": "items\\aura_hpm05_Regen_Flat.lua",
       "DESC_TXT": "x010tg1717",
       "DISPLAY": true
@@ -7484,7 +7484,7 @@
     {
       "MODIF_ID": "g040um0109",
       "SOURCE": 4,
-      "COMMENTS": "Ёхухэ +5",
+      "COMMENTS": "реген +5",
       "SCRIPT": "items\\aura_hpm00_Regen_Flat.lua",
       "DESC_TXT": "x010tg1717",
       "DISPLAY": true
@@ -7492,7 +7492,7 @@
     {
       "MODIF_ID": "g040um0110",
       "SOURCE": 4,
-      "COMMENTS": "Ёхухэ +10",
+      "COMMENTS": "реген +10",
       "SCRIPT": "items\\aura_hpm00_Regen_Flat.lua",
       "DESC_TXT": "x010tg1717",
       "DISPLAY": true
@@ -7500,7 +7500,7 @@
     {
       "MODIF_ID": "g040um0111",
       "SOURCE": 4,
-      "COMMENTS": "єЁюэ +5 їя -15",
+      "COMMENTS": "урон +5 хп -15",
       "SCRIPT": "items\\aura_hpm15_AttackDamageHeal_Percent.lua",
       "DESC_TXT": "x010tg1718",
       "DISPLAY": true
@@ -7508,7 +7508,7 @@
     {
       "MODIF_ID": "g040um0112",
       "SOURCE": 4,
-      "COMMENTS": "єЁюэ +5 їя -10",
+      "COMMENTS": "урон +5 хп -10",
       "SCRIPT": "items\\aura_hpm10_AttackDamageHeal_Percent.lua",
       "DESC_TXT": "x010tg1718",
       "DISPLAY": true
@@ -7516,7 +7516,7 @@
     {
       "MODIF_ID": "g040um0113",
       "SOURCE": 4,
-      "COMMENTS": "єЁюэ +5",
+      "COMMENTS": "урон +5",
       "SCRIPT": "items\\aura_hpm00_AttackDamageHeal_Percent.lua",
       "DESC_TXT": "x010tg1718",
       "DISPLAY": true
@@ -7524,7 +7524,7 @@
     {
       "MODIF_ID": "g040um0114",
       "SOURCE": 4,
-      "COMMENTS": "Єюўэ +5 їя -15",
+      "COMMENTS": "точн +5 хп -15",
       "SCRIPT": "items\\aura_hpm15_AttackPower_Percent.lua",
       "DESC_TXT": "x010tg1719",
       "DISPLAY": true
@@ -7532,7 +7532,7 @@
     {
       "MODIF_ID": "g040um0115",
       "SOURCE": 4,
-      "COMMENTS": "Єюўэ +5 їя -10",
+      "COMMENTS": "точн +5 хп -10",
       "SCRIPT": "items\\aura_hpm10_AttackPower_Percent.lua",
       "DESC_TXT": "x010tg1719",
       "DISPLAY": true
@@ -7540,7 +7540,7 @@
     {
       "MODIF_ID": "g040um0116",
       "SOURCE": 4,
-      "COMMENTS": "Єюўэ +5",
+      "COMMENTS": "точн +5",
       "SCRIPT": "items\\aura_hpm00_AttackPower_Percent.lua",
       "DESC_TXT": "x010tg1719",
       "DISPLAY": true
@@ -7548,7 +7548,7 @@
     {
       "MODIF_ID": "g040um0117",
       "SOURCE": 4,
-      "COMMENTS": "шэш +5 їя -15",
+      "COMMENTS": "ини +5 хп -15",
       "SCRIPT": "items\\aura_hpm15_AttackInitiative_Percent.lua",
       "DESC_TXT": "x010tg1720",
       "DISPLAY": true
@@ -7556,7 +7556,7 @@
     {
       "MODIF_ID": "g040um0118",
       "SOURCE": 4,
-      "COMMENTS": "шэш +5 їя -10",
+      "COMMENTS": "ини +5 хп -10",
       "SCRIPT": "items\\aura_hpm10_AttackInitiative_Percent.lua",
       "DESC_TXT": "x010tg1720",
       "DISPLAY": true
@@ -7564,7 +7564,7 @@
     {
       "MODIF_ID": "g040um0119",
       "SOURCE": 4,
-      "COMMENTS": "шэш +5",
+      "COMMENTS": "ини +5",
       "SCRIPT": "items\\aura_hpm00_AttackInitiative_Percent.lua",
       "DESC_TXT": "x010tg1720",
       "DISPLAY": true
@@ -7572,7 +7572,7 @@
     {
       "MODIF_ID": "g040um0120",
       "SOURCE": 4,
-      "COMMENTS": "сЁюэ  +5 їя -15",
+      "COMMENTS": "броня +5 хп -15",
       "SCRIPT": "items\\aura_hpm15_Armor_Flat.lua",
       "DESC_TXT": "x010tg1716",
       "DISPLAY": true
@@ -7580,7 +7580,7 @@
     {
       "MODIF_ID": "g040um0121",
       "SOURCE": 4,
-      "COMMENTS": "сЁюэ  +5 їя -10",
+      "COMMENTS": "броня +5 хп -10",
       "SCRIPT": "items\\aura_hpm10_Armor_Flat.lua",
       "DESC_TXT": "x010tg1716",
       "DISPLAY": true
@@ -7588,7 +7588,7 @@
     {
       "MODIF_ID": "g040um0122",
       "SOURCE": 4,
-      "COMMENTS": "сЁюэ  +5",
+      "COMMENTS": "броня +5",
       "SCRIPT": "items\\aura_hpm00_Armor_Flat.lua",
       "DESC_TXT": "x010tg1716",
       "DISPLAY": true
@@ -7596,7 +7596,7 @@
     {
       "MODIF_ID": "g040um0123",
       "SOURCE": 4,
-      "COMMENTS": "Ёхч юЁєцшх їя -15",
+      "COMMENTS": "рез оружие хп -15",
       "SCRIPT": "items\\aura_imm_Weapon_Once.lua",
       "DESC_TXT": "x010tg1737",
       "DISPLAY": true
@@ -7604,7 +7604,7 @@
     {
       "MODIF_ID": "g040um0124",
       "SOURCE": 4,
-      "COMMENTS": "Ёхч Ёрчєь їя -15",
+      "COMMENTS": "рез разум хп -15",
       "SCRIPT": "items\\aura_imm_Mind_Once.lua",
       "DESC_TXT": "x010tg1730",
       "DISPLAY": true
@@ -7612,7 +7612,7 @@
     {
       "MODIF_ID": "g040um0125",
       "SOURCE": 4,
-      "COMMENTS": "Ёхч цшчэ№ їя -15",
+      "COMMENTS": "рез жизнь хп -15",
       "SCRIPT": "items\\aura_imm_Life_Once.lua",
       "DESC_TXT": "x010tg1731",
       "DISPLAY": true
@@ -7620,7 +7620,7 @@
     {
       "MODIF_ID": "g040um0126",
       "SOURCE": 4,
-      "COMMENTS": "Ёхч ёьхЁЄ№ їя -15",
+      "COMMENTS": "рез смерть хп -15",
       "SCRIPT": "items\\aura_imm_Death_Once.lua",
       "DESC_TXT": "x010tg1732",
       "DISPLAY": true
@@ -7628,7 +7628,7 @@
     {
       "MODIF_ID": "g040um0127",
       "SOURCE": 4,
-      "COMMENTS": "Ёхч юуюэ№ їя -15",
+      "COMMENTS": "рез огонь хп -15",
       "SCRIPT": "items\\aura_imm_Fire_Once.lua",
       "DESC_TXT": "x010tg1733",
       "DISPLAY": true
@@ -7636,7 +7636,7 @@
     {
       "MODIF_ID": "g040um0128",
       "SOURCE": 4,
-      "COMMENTS": "Ёхч тюфр їя -15",
+      "COMMENTS": "рез вода хп -15",
       "SCRIPT": "items\\aura_imm_Water_Once.lua",
       "DESC_TXT": "x010tg1734",
       "DISPLAY": true
@@ -7644,7 +7644,7 @@
     {
       "MODIF_ID": "g040um0129",
       "SOURCE": 4,
-      "COMMENTS": "Ёхч чхьы  їя -15",
+      "COMMENTS": "рез земля хп -15",
       "SCRIPT": "items\\aura_imm_Earth_Once.lua",
       "DESC_TXT": "x010tg1735",
       "DISPLAY": true
@@ -7652,7 +7652,7 @@
     {
       "MODIF_ID": "g040um0130",
       "SOURCE": 4,
-      "COMMENTS": "Ёхч тючфєї їя -15",
+      "COMMENTS": "рез воздух хп -15",
       "SCRIPT": "items\\aura_imm_Air_Once.lua",
       "DESC_TXT": "x010tg1736",
       "DISPLAY": true
@@ -7660,7 +7660,7 @@
     {
       "MODIF_ID": "g040um0131",
       "SOURCE": 4,
-      "COMMENTS": "шььєэ юЁєцшх їя -15",
+      "COMMENTS": "иммун оружие хп -15",
       "SCRIPT": "items\\aura_imm_Weapon_Always.lua",
       "DESC_TXT": "x010tg1729",
       "DISPLAY": true
@@ -7668,7 +7668,7 @@
     {
       "MODIF_ID": "g040um0132",
       "SOURCE": 4,
-      "COMMENTS": "шььєэ Ёрчєь їя -15",
+      "COMMENTS": "иммун разум хп -15",
       "SCRIPT": "items\\aura_imm_Mind_Always.lua",
       "DESC_TXT": "x010tg1722",
       "DISPLAY": true
@@ -7676,7 +7676,7 @@
     {
       "MODIF_ID": "g040um0133",
       "SOURCE": 4,
-      "COMMENTS": "шььєэ цшчэ№ їя -15",
+      "COMMENTS": "иммун жизнь хп -15",
       "SCRIPT": "items\\aura_imm_Life_Always.lua",
       "DESC_TXT": "x010tg1723",
       "DISPLAY": true
@@ -7684,7 +7684,7 @@
     {
       "MODIF_ID": "g040um0134",
       "SOURCE": 4,
-      "COMMENTS": "шььєэ ёьхЁЄ№ їя -15",
+      "COMMENTS": "иммун смерть хп -15",
       "SCRIPT": "items\\aura_imm_Death_Always.lua",
       "DESC_TXT": "x010tg1724",
       "DISPLAY": true
@@ -7692,7 +7692,7 @@
     {
       "MODIF_ID": "g040um0135",
       "SOURCE": 4,
-      "COMMENTS": "шььєэ юуюэ№ їя -15",
+      "COMMENTS": "иммун огонь хп -15",
       "SCRIPT": "items\\aura_imm_Fire_Always.lua",
       "DESC_TXT": "x010tg1725",
       "DISPLAY": true
@@ -7700,7 +7700,7 @@
     {
       "MODIF_ID": "g040um0136",
       "SOURCE": 4,
-      "COMMENTS": "шььєэ тюфр їя -15",
+      "COMMENTS": "иммун вода хп -15",
       "SCRIPT": "items\\aura_imm_Water_Always.lua",
       "DESC_TXT": "x010tg1726",
       "DISPLAY": true
@@ -7708,7 +7708,7 @@
     {
       "MODIF_ID": "g040um0137",
       "SOURCE": 4,
-      "COMMENTS": "шььєэ чхьы  їя -15",
+      "COMMENTS": "иммун земля хп -15",
       "SCRIPT": "items\\aura_imm_Earth_Always.lua",
       "DESC_TXT": "x010tg1727",
       "DISPLAY": true
@@ -7716,7 +7716,7 @@
     {
       "MODIF_ID": "g040um0138",
       "SOURCE": 4,
-      "COMMENTS": "шььєэ тючфєї їя -15",
+      "COMMENTS": "иммун воздух хп -15",
       "SCRIPT": "items\\aura_imm_Air_Always.lua",
       "DESC_TXT": "x010tg1728",
       "DISPLAY": true
@@ -7724,7 +7724,7 @@
     {
       "MODIF_ID": "g040um0139",
       "SOURCE": 4,
-      "COMMENTS": "трьяшЁшчь 10",
+      "COMMENTS": "вампиризм 10",
       "SCRIPT": "items\\aura_hpm00_AttackDrain_Flat.lua",
       "DESC_TXT": "x010tg1738",
       "DISPLAY": true
@@ -7732,7 +7732,7 @@
     {
       "MODIF_ID": "g040um0140",
       "SOURCE": 4,
-      "COMMENTS": "трьяшЁшчь 20",
+      "COMMENTS": "вампиризм 20",
       "SCRIPT": "items\\aura_hpm00_AttackDrain_Flat.lua",
       "DESC_TXT": "x010tg1739",
       "DISPLAY": true
@@ -7740,7 +7740,7 @@
     {
       "MODIF_ID": "g040um0141",
       "SOURCE": 4,
-      "COMMENTS": "їя +5",
+      "COMMENTS": "хп +5",
       "SCRIPT": "items\\aura_hpm00_HitPoint_Flat.lua",
       "DESC_TXT": "x010tg1740",
       "DISPLAY": true
@@ -7748,7 +7748,7 @@
     {
       "MODIF_ID": "g040um0142",
       "SOURCE": 4,
-      "COMMENTS": "їя +10",
+      "COMMENTS": "хп +10",
       "SCRIPT": "items\\aura_hpm00_HitPoint_Flat.lua",
       "DESC_TXT": "x010tg1741",
       "DISPLAY": true
@@ -7756,7 +7756,7 @@
     {
       "MODIF_ID": "g040um0143",
       "SOURCE": 4,
-      "COMMENTS": "їя +25",
+      "COMMENTS": "хп +25",
       "SCRIPT": "items\\aura_hpm00_HitPoint_Flat.lua",
       "DESC_TXT": "x010tg1742",
       "DISPLAY": true
@@ -7764,7 +7764,7 @@
     {
       "MODIF_ID": "g040um0144",
       "SOURCE": 4,
-      "COMMENTS": "%їя +5 їя -15",
+      "COMMENTS": "%хп +5 хп -15",
       "SCRIPT": "items\\aura_hpm15_HitPoint_Percent.lua",
       "DESC_TXT": "x010tg1721",
       "DISPLAY": true
@@ -7772,7 +7772,7 @@
     {
       "MODIF_ID": "g040um0145",
       "SOURCE": 4,
-      "COMMENTS": "%їя +5 їя -10",
+      "COMMENTS": "%хп +5 хп -10",
       "SCRIPT": "items\\aura_hpm10_HitPoint_Percent.lua",
       "DESC_TXT": "x010tg1721",
       "DISPLAY": true
@@ -7780,7 +7780,7 @@
     {
       "MODIF_ID": "g040um0146",
       "SOURCE": 4,
-      "COMMENTS": "%їя +5",
+      "COMMENTS": "%хп +5",
       "SCRIPT": "items\\aura_hpm00_HitPoint_Percent.lua",
       "DESC_TXT": "x010tg1721",
       "DISPLAY": true
@@ -7788,7 +7788,7 @@
     {
       "MODIF_ID": "g040um0147",
       "SOURCE": 4,
-      "COMMENTS": "яхЁъ +5 Єюўэ",
+      "COMMENTS": "перк +5 точн",
       "SCRIPT": "perks\\aura_attack_power_percent.lua",
       "DESC_TXT": "x010tg1719",
       "DISPLAY": true
@@ -7796,7 +7796,7 @@
     {
       "MODIF_ID": "g040um0148",
       "SOURCE": 4,
-      "COMMENTS": "яхЁъ +5 ёшы√",
+      "COMMENTS": "перк +5 силы",
       "SCRIPT": "perks\\aura_attack_damage_heal_percent.lua",
       "DESC_TXT": "x010tg1718",
       "DISPLAY": true
@@ -7804,7 +7804,7 @@
     {
       "MODIF_ID": "g040um0149",
       "SOURCE": 4,
-      "COMMENTS": "яхЁъ +5 їя",
+      "COMMENTS": "перк +5 хп",
       "SCRIPT": "perks\\aura_hitpoint_percent.lua",
       "DESC_TXT": "x010tg1721",
       "DISPLAY": true
@@ -7812,7 +7812,7 @@
     {
       "MODIF_ID": "g040um0150",
       "SOURCE": 4,
-      "COMMENTS": "яхЁъ +10 Ёхухэ",
+      "COMMENTS": "перк +10 реген",
       "SCRIPT": "perks\\aura_regen_flat.lua",
       "DESC_TXT": "x030tg2010",
       "DISPLAY": true
@@ -7820,7 +7820,7 @@
     {
       "MODIF_ID": "g040um0151",
       "SOURCE": 4,
-      "COMMENTS": "яхЁъ +5 сЁюэ",
+      "COMMENTS": "перк +5 брон",
       "SCRIPT": "perks\\aura_armor_flat.lua",
       "DESC_TXT": "x010tg1716",
       "DISPLAY": true
@@ -7828,7 +7828,7 @@
     {
       "MODIF_ID": "g040um0152",
       "SOURCE": 4,
-      "COMMENTS": "яхЁъ +5 шэш",
+      "COMMENTS": "перк +5 ини",
       "SCRIPT": "perks\\aura_attack_initiative_percent.lua",
       "DESC_TXT": "x010tg1720",
       "DISPLAY": true
@@ -7836,7 +7836,7 @@
     {
       "MODIF_ID": "g040um0153",
       "SOURCE": 4,
-      "COMMENTS": "ярёёштэюх ышфхЁёЄтю",
+      "COMMENTS": "пассивное лидерство",
       "SCRIPT": "perks\\leadership_passive.lua",
       "DESC_TXT": "x010tg1708",
       "DISPLAY": true
@@ -7844,7 +7844,7 @@
     {
       "MODIF_ID": "g040um0154",
       "SOURCE": 4,
-      "COMMENTS": "ръЄштэюх ышфхЁёЄтю",
+      "COMMENTS": "активное лидерство",
       "SCRIPT": "perks\\leadership_active.lua",
       "DESC_TXT": "x010tg1710",
       "DISPLAY": true
@@ -8004,7 +8004,7 @@
     {
       "MODIF_ID": "g040um0175",
       "SOURCE": 4,
-      "COMMENTS": "Ёюу эхяЁхъыюээюёЄш",
+      "COMMENTS": "рог непреклонности",
       "SCRIPT": "items\\art_hornofinflexibility.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": false
@@ -8012,7 +8012,7 @@
     {
       "MODIF_ID": "g040um0176",
       "SOURCE": 4,
-      "COMMENTS": "Ёюу тючьхчфш",
+      "COMMENTS": "рог возмезди",
       "SCRIPT": "items\\art_hornofretribution.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": false
@@ -8020,7 +8020,7 @@
     {
       "MODIF_ID": "g040um0177",
       "SOURCE": 4,
-      "COMMENTS": "Ёєэр Єшє",
+      "COMMENTS": "руна тиу",
       "SCRIPT": "no_effect.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": false
@@ -8076,7 +8076,7 @@
     {
       "MODIF_ID": "g040um0178",
       "SOURCE": 4,
-      "COMMENTS": "срчют√щ °ЄЁрЇ эюёЇхЁрЄє ъ трьяшЁшчьє",
+      "COMMENTS": "базовый штраф носферату к вампиризму",
       "SCRIPT": "no_effect.lua",
       "DESC_TXT": "x010tg2113",
       "DISPLAY": false
@@ -8172,7 +8172,7 @@
     {
       "MODIF_ID": "g040um0188",
       "SOURCE": 4,
-      "COMMENTS": "ъЁшЄ +5 їя -15",
+      "COMMENTS": "крит +5 хп -15",
       "SCRIPT": "items\\aura_hpm15_AttackCrit_Flat.lua",
       "DESC_TXT": "x030tg9005",
       "DISPLAY": true
@@ -8180,7 +8180,7 @@
     {
       "MODIF_ID": "g040um0189",
       "SOURCE": 4,
-      "COMMENTS": "ъЁшЄ +5 їя -10",
+      "COMMENTS": "крит +5 хп -10",
       "SCRIPT": "items\\aura_hpm10_AttackCrit_Flat.lua",
       "DESC_TXT": "x030tg9005",
       "DISPLAY": true
@@ -8188,7 +8188,7 @@
     {
       "MODIF_ID": "g040um0190",
       "SOURCE": 4,
-      "COMMENTS": "ъЁшЄ +5",
+      "COMMENTS": "крит +5",
       "SCRIPT": "items\\aura_hpm00_AttackCrit_Flat.lua",
       "DESC_TXT": "x030tg9005",
       "DISPLAY": true
@@ -8196,7 +8196,7 @@
     {
       "MODIF_ID": "g040um0191",
       "SOURCE": 4,
-      "COMMENTS": "ъЁшЄ +10",
+      "COMMENTS": "крит +10",
       "SCRIPT": "perks\\aura_attack_crit_flat.lua",
       "DESC_TXT": "x030tg9010",
       "DISPLAY": true
@@ -8412,7 +8412,7 @@
     {
       "MODIF_ID": "g040um0207",
       "SOURCE": 4,
-      "COMMENTS": "ЇюъєёшЁє■∙шщ ъЁшёЄрыы",
+      "COMMENTS": "фокусирующий кристалл",
       "SCRIPT": "items\\art_focusingcrystal.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": false
@@ -8420,7 +8420,7 @@
     {
       "MODIF_ID": "g040um0208",
       "SOURCE": 4,
-      "COMMENTS": "ърьхэ№ тЁрЄ",
+      "COMMENTS": "камень врат",
       "SCRIPT": "items\\art_stoneofgates.lua",
       "DESC_TXT": "x030tg1501",
       "DISPLAY": true
@@ -8436,7 +8436,7 @@
     {
       "MODIF_ID": "g040um0210",
       "SOURCE": 4,
-      "COMMENTS": "яхЁъ ёрььюэхЁр +2",
+      "COMMENTS": "перк саммонера +2",
       "SCRIPT": "perks\\aura_summon_transform_flat.lua",
       "DESC_TXT": "x030tg1502",
       "DISPLAY": true
@@ -8444,7 +8444,7 @@
     {
       "MODIF_ID": "g040um0211",
       "SOURCE": 4,
-      "COMMENTS": "яЁхфьхЄ ёрььюэхЁр +2",
+      "COMMENTS": "предмет саммонера +2",
       "SCRIPT": "items\\art_creatorring.lua",
       "DESC_TXT": "x030tg1502",
       "DISPLAY": true
@@ -8452,7 +8452,7 @@
     {
       "MODIF_ID": "g040um0212",
       "SOURCE": 4,
-      "COMMENTS": "яхЁьрсрэър ёрььюэхЁр +1",
+      "COMMENTS": "пермабанка саммонера +1",
       "SCRIPT": "items\\aura_hpm00_SummonTransform_Flat.lua",
       "DESC_TXT": "x030tg1501",
       "DISPLAY": true
@@ -8460,7 +8460,7 @@
     {
       "MODIF_ID": "g040um0213",
       "SOURCE": 4,
-      "COMMENTS": "срэър ёрььюэхЁр +1",
+      "COMMENTS": "банка саммонера +1",
       "SCRIPT": "items\\aura_hpm00_SummonTransform_Flat.lua",
       "DESC_TXT": "x030tg1501",
       "DISPLAY": true
@@ -8468,7 +8468,7 @@
     {
       "MODIF_ID": "g040um0214",
       "SOURCE": 4,
-      "COMMENTS": "яютхышЄхы№ тюыъют",
+      "COMMENTS": "повелитель волков",
       "SCRIPT": "items\\aura_hpm00_SummonTransform_Flat.lua",
       "DESC_TXT": "x030tg1501",
       "DISPLAY": true
@@ -8476,7 +8476,7 @@
     {
       "MODIF_ID": "g040um0215",
       "SOURCE": 4,
-      "COMMENTS": "ъэшур тющэ√",
+      "COMMENTS": "книга войны",
       "SCRIPT": "leaderMods\\WeaponMaster.lua",
       "DESC_TXT": null,
       "DISPLAY": false
@@ -8484,7 +8484,7 @@
     {
       "MODIF_ID": "g040um0216",
       "SOURCE": 4,
-      "COMMENTS": "сюцхёЄтхээр  ьєфЁюёЄ№",
+      "COMMENTS": "божественная мудрость",
       "SCRIPT": "leaderMods\\WeaponMaster.lua",
       "DESC_TXT": null,
       "DISPLAY": false
@@ -8492,7 +8492,7 @@
     {
       "MODIF_ID": "g040um0217",
       "SOURCE": 4,
-      "COMMENTS": "чэрь  ьєфЁюёЄш  +10",
+      "COMMENTS": "знамя мудрости  +10",
       "SCRIPT": "leaderMods\\WeaponMaster.lua",
       "DESC_TXT": null,
       "DISPLAY": false
@@ -8500,7 +8500,7 @@
     {
       "MODIF_ID": "g040um0218",
       "SOURCE": 4,
-      "COMMENTS": "чэрь  ьєфЁюёЄш  +15",
+      "COMMENTS": "знамя мудрости  +15",
       "SCRIPT": "leaderMods\\WeaponMaster.lua",
       "DESC_TXT": null,
       "DISPLAY": false
@@ -8508,7 +8508,7 @@
     {
       "MODIF_ID": "g040um0220",
       "SOURCE": 4,
-      "COMMENTS": "яЁхфрЄхы№ёЄтю",
+      "COMMENTS": "предательство",
       "SCRIPT": "spells\\betrayal.lua",
       "DESC_TXT": "x010tg1897",
       "DISPLAY": false
@@ -8516,7 +8516,7 @@
     {
       "MODIF_ID": "g040um0221",
       "SOURCE": 4,
-      "COMMENTS": "ёЄрЁхщ°шэр",
+      "COMMENTS": "старейшина",
       "SCRIPT": "units\\elder.lua",
       "DESC_TXT": "x010tg1899",
       "DISPLAY": true
@@ -8524,7 +8524,7 @@
     {
       "MODIF_ID": "g040um0222",
       "SOURCE": 4,
-      "COMMENTS": "тхЄър яЁртхфэюую уэхтр 2",
+      "COMMENTS": "ветка праведного гнева 2",
       "SCRIPT": "units\\HolyRageBranchLevelBonus.lua",
       "DESC_TXT": "x010tg1901",
       "DISPLAY": true
@@ -8604,7 +8604,7 @@
     {
       "MODIF_ID": "g040um0230",
       "SOURCE": 4,
-      "COMMENTS": "°рэё юёырсыхэш  эр 50%",
+      "COMMENTS": "шанс ослабления на 50%",
       "SCRIPT": "units\\elder_lower_dmg.lua",
       "DESC_TXT": "x010tg1923",
       "DISPLAY": true
@@ -8612,7 +8612,7 @@
     {
       "MODIF_ID": "g040um0231",
       "SOURCE": 4,
-      "COMMENTS": "ьрёър яЁшЄтюЁэшър",
+      "COMMENTS": "маска притворника",
       "SCRIPT": "items\\relic_pretendermask.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": false
@@ -8620,7 +8620,7 @@
     {
       "MODIF_ID": "g040um0232",
       "SOURCE": 4,
-      "COMMENTS": "срЇюьруэшЄ2000",
+      "COMMENTS": "бафомагнит2000",
       "SCRIPT": "items\\relic_resonancecuirass.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": false
@@ -8628,7 +8628,7 @@
     {
       "MODIF_ID": "g040um0233",
       "SOURCE": 4,
-      "COMMENTS": "срэър Єшя рЄръш єЁюэ",
+      "COMMENTS": "банка тип атаки урон",
       "SCRIPT": "items\\potion_change_attack1_damage.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": false
@@ -8636,7 +8636,7 @@
     {
       "MODIF_ID": "g040um0234",
       "SOURCE": 4,
-      "COMMENTS": "срэър Єшя рЄръш трьяшЁшчь",
+      "COMMENTS": "банка тип атаки вампиризм",
       "SCRIPT": "items\\potion_change_attack1_drain.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": false
@@ -8644,7 +8644,7 @@
     {
       "MODIF_ID": "g040um0235",
       "SOURCE": 4,
-      "COMMENTS": "срэър Єшя рЄръш їшы",
+      "COMMENTS": "банка тип атаки хил",
       "SCRIPT": "items\\potion_change_attack1_heal.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": false
@@ -8652,7 +8652,7 @@
     {
       "MODIF_ID": "g040um0236",
       "SOURCE": 4,
-      "COMMENTS": "тхф№ьшэю юЄЁюф№х",
+      "COMMENTS": "ведьмино отродье",
       "SCRIPT": "units\\witchsoutfit.lua",
       "DESC_TXT": "x010tg1935",
       "DISPLAY": true
@@ -8660,7 +8660,7 @@
     {
       "MODIF_ID": "g040um0237",
       "SOURCE": 4,
-      "COMMENTS": "трьяшЁшчь 35",
+      "COMMENTS": "вампиризм 35",
       "SCRIPT": "items\\aura_hpm00_AttackDrain_Flat.lua",
       "DESC_TXT": "x030tg7035",
       "DISPLAY": true
@@ -8668,7 +8668,7 @@
     {
       "MODIF_ID": "g040um0238",
       "SOURCE": 4,
-      "COMMENTS": "єЁюэ +25",
+      "COMMENTS": "урон +25",
       "SCRIPT": "items\\aura_hpm00_AttackDamageHeal_Percent.lua",
       "DESC_TXT": "x030tg3025",
       "DISPLAY": true
@@ -8676,7 +8676,7 @@
     {
       "MODIF_ID": "g040um0239",
       "SOURCE": 4,
-      "COMMENTS": "єЁюэ +20",
+      "COMMENTS": "урон +20",
       "SCRIPT": "items\\aura_hpm00_AttackDamageHeal_Percent.lua",
       "DESC_TXT": "x030tg3020",
       "DISPLAY": true
@@ -8684,7 +8684,7 @@
     {
       "MODIF_ID": "g040um0240",
       "SOURCE": 4,
-      "COMMENTS": "трьяшЁшчь 10",
+      "COMMENTS": "вампиризм 10",
       "SCRIPT": "items\\aura_hpm00_AttackDrain_Flat.lua",
       "DESC_TXT": "x010tg1738",
       "DISPLAY": true
@@ -8692,7 +8692,7 @@
     {
       "MODIF_ID": "g201um9166",
       "SOURCE": 4,
-      "COMMENTS": "+5 сЁюэш",
+      "COMMENTS": "+5 брони",
       "SCRIPT": "items\\aura_hpm00_Armor_Flat.lua",
       "DESC_TXT": "x010tg1716",
       "DISPLAY": true
@@ -8700,7 +8700,7 @@
     {
       "MODIF_ID": "g201um9167",
       "SOURCE": 4,
-      "COMMENTS": "єЁюэ +5",
+      "COMMENTS": "урон +5",
       "SCRIPT": "items\\aura_hpm00_AttackDamageHeal_Percent.lua",
       "DESC_TXT": "x010tg1718",
       "DISPLAY": true
@@ -8708,7 +8708,7 @@
     {
       "MODIF_ID": "g201um9168",
       "SOURCE": 4,
-      "COMMENTS": "шэш +5",
+      "COMMENTS": "ини +5",
       "SCRIPT": "items\\aura_hpm00_AttackInitiative_Percent.lua",
       "DESC_TXT": "x010tg1720",
       "DISPLAY": true
@@ -8716,7 +8716,7 @@
     {
       "MODIF_ID": "g201um9169",
       "SOURCE": 4,
-      "COMMENTS": "їя +5",
+      "COMMENTS": "хп +5",
       "SCRIPT": "items\\aura_hpm00_HitPoint_Flat.lua",
       "DESC_TXT": "x010tg1740",
       "DISPLAY": true
@@ -8724,7 +8724,7 @@
     {
       "MODIF_ID": "g201um9170",
       "SOURCE": 4,
-      "COMMENTS": "трьяшЁшчь 10",
+      "COMMENTS": "вампиризм 10",
       "SCRIPT": "items\\aura_hpm00_AttackDrain_Flat.lua",
       "DESC_TXT": "x010tg1738",
       "DISPLAY": true
@@ -8732,7 +8732,7 @@
     {
       "MODIF_ID": "g201um9171",
       "SOURCE": 4,
-      "COMMENTS": "Ёхухэ +5",
+      "COMMENTS": "реген +5",
       "SCRIPT": "items\\aura_hpm00_Regen_Flat.lua",
       "DESC_TXT": "x010tg1717",
       "DISPLAY": true
@@ -8740,7 +8740,7 @@
     {
       "MODIF_ID": "g201um9172",
       "SOURCE": 4,
-      "COMMENTS": "ъЁшЄ +5",
+      "COMMENTS": "крит +5",
       "SCRIPT": "items\\aura_hpm00_AttackCrit_Flat.lua",
       "DESC_TXT": "x030tg9005",
       "DISPLAY": true
@@ -8748,7 +8748,7 @@
     {
       "MODIF_ID": "g201um9173",
       "SOURCE": 4,
-      "COMMENTS": "ёрььюэхЁ +1",
+      "COMMENTS": "саммонер +1",
       "SCRIPT": "items\\aura_hpm00_SummonTransform_Flat.lua",
       "DESC_TXT": "x030tg1501",
       "DISPLAY": true
@@ -8764,7 +8764,7 @@
     {
       "MODIF_ID": "g201um9175",
       "SOURCE": 4,
-      "COMMENTS": "%їя +5",
+      "COMMENTS": "%хп +5",
       "SCRIPT": "items\\aura_hpm00_HitPoint_Percent.lua",
       "DESC_TXT": "x010tg1721",
       "DISPLAY": true
@@ -8772,7 +8772,7 @@
     {
       "MODIF_ID": "g201um9176",
       "SOURCE": 4,
-      "COMMENTS": "Єюўэ +5",
+      "COMMENTS": "точн +5",
       "SCRIPT": "items\\aura_hpm00_AttackPower_Percent.lua",
       "DESC_TXT": "x010tg1719",
       "DISPLAY": true
@@ -8780,7 +8780,7 @@
     {
       "MODIF_ID": "g201um9177",
       "SOURCE": 4,
-      "COMMENTS": "чр∙шЄр юЄ юцюур",
+      "COMMENTS": "защита от ожога",
       "SCRIPT": "items\\aura_hpm00_BlisterResist.lua",
       "DESC_TXT": "x010tg1711",
       "DISPLAY": true
@@ -8788,7 +8788,7 @@
     {
       "MODIF_ID": "g201um9178",
       "SOURCE": 4,
-      "COMMENTS": "чр∙шЄр юЄ ьюЁючр",
+      "COMMENTS": "защита от мороза",
       "SCRIPT": "items\\aura_hpm00_FrostbiteResist.lua",
       "DESC_TXT": "x010tg1712",
       "DISPLAY": true
@@ -8796,7 +8796,7 @@
     {
       "MODIF_ID": "g201um9179",
       "SOURCE": 4,
-      "COMMENTS": "чр∙шЄр юЄ  фр",
+      "COMMENTS": "защита от яда",
       "SCRIPT": "items\\aura_hpm00_PoisonResist.lua",
       "DESC_TXT": "x010tg1713",
       "DISPLAY": true
@@ -8804,7 +8804,7 @@
     {
       "MODIF_ID": "g201um9180",
       "SOURCE": 4,
-      "COMMENTS": "чр∙шЄр юЄ юёырсыхэш",
+      "COMMENTS": "защита от ослаблени",
       "SCRIPT": "items\\aura_hpm00_LowerDamageResist.lua",
       "DESC_TXT": "x010tg1715",
       "DISPLAY": true
@@ -8812,7 +8812,7 @@
     {
       "MODIF_ID": "g201um9181",
       "SOURCE": 4,
-      "COMMENTS": "чр∙шЄр юЄ чрьхфыхэш",
+      "COMMENTS": "защита от замедлени",
       "SCRIPT": "items\\aura_hpm00_LowerInitiativeResist.lua",
       "DESC_TXT": "x010tg1714",
       "DISPLAY": true
@@ -8940,7 +8940,7 @@
     {
       "MODIF_ID": "g040um0245",
       "SOURCE": 4,
-      "COMMENTS": "+1% °рэёр эр фюя Ўхы№ чр 1% яюЄхЁш їя",
+      "COMMENTS": "+1% шанса на доп цель за 1% потери хп",
       "SCRIPT": "no_effect.lua",
       "DESC_TXT": "x010tg2003",
       "DISPLAY": true
@@ -8948,7 +8948,7 @@
     {
       "MODIF_ID": "g040um0246",
       "SOURCE": 4,
-      "COMMENTS": "+3% °рэёр эр фюя Ўхы№ чр 1% яюЄхЁш їя",
+      "COMMENTS": "+3% шанса на доп цель за 1% потери хп",
       "SCRIPT": "no_effect.lua",
       "DESC_TXT": "x010tg2004",
       "DISPLAY": true
@@ -8956,7 +8956,7 @@
     {
       "MODIF_ID": "g040um0247",
       "SOURCE": 4,
-      "COMMENTS": "+1 фюя Ўхы№ чр 2 ютхЁыхтхыр (ёяых° 5%)",
+      "COMMENTS": "+1 доп цель за 2 оверлевела (сплеш 5%)",
       "SCRIPT": "no_effect.lua",
       "DESC_TXT": "x010tg2005",
       "DISPLAY": true
@@ -9092,7 +9092,7 @@
     {
       "MODIF_ID": "g201um9209",
       "SOURCE": 4,
-      "COMMENTS": "+25%ЄюЁуютхЎ",
+      "COMMENTS": "+25%торговец",
       "SCRIPT": "drawing\\lower_cost_increase25.lua",
       "DESC_TXT": "x010tg2056",
       "DISPLAY": null
@@ -9132,7 +9132,7 @@
     {
       "MODIF_ID": "g201um9214",
       "SOURCE": 4,
-      "COMMENTS": "+50 їя",
+      "COMMENTS": "+50 хп",
       "SCRIPT": "drawing\\hitpoint_Increase50Flat.lua",
       "DESC_TXT": "x010tg2061",
       "DISPLAY": null
@@ -9140,7 +9140,7 @@
     {
       "MODIF_ID": "g201um9215",
       "SOURCE": 4,
-      "COMMENTS": "-50 їя",
+      "COMMENTS": "-50 хп",
       "SCRIPT": "drawing\\hitpoint_Decrease50Flat.lua",
       "DESC_TXT": "x010tg2062",
       "DISPLAY": null
@@ -9220,7 +9220,7 @@
     {
       "MODIF_ID": "g040um0251",
       "SOURCE": 4,
-      "COMMENTS": "ъЁшЄ +5",
+      "COMMENTS": "крит +5",
       "SCRIPT": "items\\aura_hpm00_AttackCrit_Flat.lua",
       "DESC_TXT": "x030tg9005",
       "DISPLAY": true
@@ -9228,7 +9228,7 @@
     {
       "MODIF_ID": "g024um0252",
       "SOURCE": 4,
-      "COMMENTS": "+15% ъЁшЄр",
+      "COMMENTS": "+15% крита",
       "SCRIPT": "items\\potion_critdmg15.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": false
@@ -9268,7 +9268,7 @@
     {
       "MODIF_ID": "g040um0257",
       "SOURCE": 4,
-      "COMMENTS": "шэш +10",
+      "COMMENTS": "ини +10",
       "SCRIPT": "items\\aura_hpm00_AttackInitiative_Percent.lua",
       "DESC_TXT": "x030tg5010",
       "DISPLAY": true
@@ -9684,7 +9684,7 @@
     {
       "MODIF_ID": "g040um0277",
       "SOURCE": 4,
-      "COMMENTS": "тюфЁєчшЄ№ цхчы",
+      "COMMENTS": "водрузить жезл",
       "SCRIPT": "spells\\placerod.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -9724,7 +9724,7 @@
     {
       "MODIF_ID": "g040um0281",
       "SOURCE": 4,
-      "COMMENTS": "ышё№  їшЄЁюёЄ№",
+      "COMMENTS": "лисья хитрость",
       "SCRIPT": "spells\\merchant15.lua",
       "DESC_TXT": null,
       "DISPLAY": false
@@ -9964,7 +9964,7 @@
     {
       "MODIF_ID": "g201um9278",
       "SOURCE": 4,
-      "COMMENTS": "ярёёштэюх ышфхЁёЄтю",
+      "COMMENTS": "пассивное лидерство",
       "SCRIPT": "perks\\leadership_passive_drawned.lua",
       "DESC_TXT": "x010tg1708",
       "DISPLAY": true
@@ -9972,7 +9972,7 @@
     {
       "MODIF_ID": "g201um9068",
       "SOURCE": 4,
-      "COMMENTS": "шььєэшЄхЄ: шьшЄрЎш",
+      "COMMENTS": "иммунитет: имитаци",
       "SCRIPT": "drawing\\resist_attack_doppelganger_always.lua",
       "DESC_TXT": "x008tg0120",
       "DISPLAY": null
@@ -9980,7 +9980,7 @@
     {
       "MODIF_ID": "g201um9100",
       "SOURCE": 4,
-      "COMMENTS": "чр∙шЄр: шьшЄрЎш",
+      "COMMENTS": "защита: имитаци",
       "SCRIPT": "drawing\\resist_attack_doppelganger_once.lua",
       "DESC_TXT": "x009tg0120",
       "DISPLAY": null
@@ -10284,7 +10284,7 @@
     {
       "MODIF_ID": "g040um0312",
       "SOURCE": 4,
-      "COMMENTS": "Ёхухэ +10 ышў",
+      "COMMENTS": "реген +10 лич",
       "SCRIPT": "items\\aura_hpm00_Regen_Flat.lua",
       "DESC_TXT": "x030tg2010",
       "DISPLAY": true
@@ -10292,7 +10292,7 @@
     {
       "MODIF_ID": "g040um0313",
       "SOURCE": 4,
-      "COMMENTS": "Ёхухэ +15 рЁїшышў",
+      "COMMENTS": "реген +15 архилич",
       "SCRIPT": "items\\aura_hpm00_Regen_Flat.lua",
       "DESC_TXT": "x030tg2015",
       "DISPLAY": true
@@ -10412,7 +10412,7 @@
     {
       "MODIF_ID": "g040um0317",
       "SOURCE": 4,
-      "COMMENTS": "+25% ъ ьръё єЁюэє ъЁшЄр",
+      "COMMENTS": "+25% к макс урону крита",
       "SCRIPT": "drawing\\MaxAttackCritDamage.lua",
       "DESC_TXT": "x020tg2325",
       "DISPLAY": true
@@ -10420,7 +10420,7 @@
     {
       "MODIF_ID": "g201um9301",
       "SOURCE": 4,
-      "COMMENTS": "+5% ъ ьръё єЁюэє ъЁшЄр",
+      "COMMENTS": "+5% к макс урону крита",
       "SCRIPT": "drawing\\MaxAttackCritDamage.lua",
       "DESC_TXT": "x020tg2305",
       "DISPLAY": true
@@ -10428,7 +10428,7 @@
     {
       "MODIF_ID": "g040um0318",
       "SOURCE": 4,
-      "COMMENTS": "+50% ъ ьръё єЁюэє ъЁшЄр",
+      "COMMENTS": "+50% к макс урону крита",
       "SCRIPT": "drawing\\MaxAttackCritDamage.lua",
       "DESC_TXT": "x020tg2350",
       "DISPLAY": true
@@ -10836,7 +10836,7 @@
     {
       "MODIF_ID": "g040um0319",
       "SOURCE": 4,
-      "COMMENTS": "чэрь  яЁшъЁ√Єш",
+      "COMMENTS": "знамя прикрыти",
       "SCRIPT": "items\\banner_belay.lua",
       "DESC_TXT": "x010tg4350",
       "DISPLAY": true
@@ -10844,7 +10844,7 @@
     {
       "MODIF_ID": "g040um0320",
       "SOURCE": 4,
-      "COMMENTS": "чэрь  ъЁшЄр",
+      "COMMENTS": "знамя крита",
       "SCRIPT": "items\\banner_retribution.lua",
       "DESC_TXT": "x012tg1047",
       "DISPLAY": true
@@ -10852,7 +10852,7 @@
     {
       "MODIF_ID": "g024um0051",
       "SOURCE": 0,
-      "COMMENTS": "ЁхчшёЄ юЄ ёьхЁЄш",
+      "COMMENTS": "резист от смерти",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null
@@ -10860,7 +10860,7 @@
     {
       "MODIF_ID": "g040um0321",
       "SOURCE": 4,
-      "COMMENTS": "ЄюяюЁ ярырўр",
+      "COMMENTS": "топор палача",
       "SCRIPT": "items\\art_executionersax.lua",
       "DESC_TXT": "x020tg2375",
       "DISPLAY": true
@@ -10932,7 +10932,7 @@
     {
       "MODIF_ID": "g040um0326",
       "SOURCE": 4,
-      "COMMENTS": "ъшЁрёр єяюЁёЄтр",
+      "COMMENTS": "кираса упорства",
       "SCRIPT": "items\\relic_perseverancebreastplate.lua",
       "DESC_TXT": "x010tg3830",
       "DISPLAY": true
@@ -11028,7 +11028,7 @@
     {
       "MODIF_ID": "g201um9356",
       "SOURCE": 4,
-      "COMMENTS": "фы  ёруш \"ёыєур сюуют\"",
+      "COMMENTS": "для саги \"слуга богов\"",
       "SCRIPT": "drawing\\saga_servant_of_gods.lua",
       "DESC_TXT": "x012tg1264",
       "DISPLAY": false
@@ -11036,7 +11036,7 @@
     {
       "MODIF_ID": "g040um0337",
       "SOURCE": 4,
-      "COMMENTS": "сшў хЁхёш",
+      "COMMENTS": "бич ереси",
       "SCRIPT": "no_effect.lua",
       "DESC_TXT": "x012tg1269",
       "DISPLAY": true
@@ -11044,7 +11044,7 @@
     {
       "MODIF_ID": "g040um0338",
       "SOURCE": 4,
-      "COMMENTS": "ЇрэрЄшъ",
+      "COMMENTS": "фанатик",
       "SCRIPT": "no_effect.lua",
       "DESC_TXT": "x012tg1270",
       "DISPLAY": true
@@ -11052,7 +11052,7 @@
     {
       "MODIF_ID": "g040um0339",
       "SOURCE": 4,
-      "COMMENTS": "срЁЁрэЄюЁ 1",
+      "COMMENTS": "баррантор 1",
       "SCRIPT": "units\\barrantor_rnd_target_1.lua",
       "DESC_TXT": "x010tg2003",
       "DISPLAY": true
@@ -11060,7 +11060,7 @@
     {
       "MODIF_ID": "g040um0340",
       "SOURCE": 4,
-      "COMMENTS": "срЁЁрэЄюЁ 2",
+      "COMMENTS": "баррантор 2",
       "SCRIPT": "units\\barrantor_rnd_target_2.lua",
       "DESC_TXT": "x012tg1271",
       "DISPLAY": true
@@ -11068,7 +11068,7 @@
     {
       "MODIF_ID": "g040um0341",
       "SOURCE": 4,
-      "COMMENTS": "срЁЁрэЄюЁ 2",
+      "COMMENTS": "баррантор 2",
       "SCRIPT": "units\\barrantor_rnd_target_2.lua",
       "DESC_TXT": "x012tg1274",
       "DISPLAY": true
@@ -11236,7 +11236,7 @@
     {
       "MODIF_ID": "g040um0362",
       "SOURCE": 4,
-      "COMMENTS": "чръы їюцфхэшх яю ыхёє",
+      "COMMENTS": "закл хождение по лесу",
       "SCRIPT": "no_effect.lua",
       "DESC_TXT": null,
       "DISPLAY": false
@@ -11244,7 +11244,7 @@
     {
       "MODIF_ID": "g040um0363",
       "SOURCE": 4,
-      "COMMENTS": "чръы ьюЁхяыртрэшх",
+      "COMMENTS": "закл мореплавание",
       "SCRIPT": "no_effect.lua",
       "DESC_TXT": null,
       "DISPLAY": false
@@ -11252,7 +11252,7 @@
     {
       "MODIF_ID": "g040um0364",
       "SOURCE": 4,
-      "COMMENTS": "чръы эхяюфъєяэюёЄ№",
+      "COMMENTS": "закл неподкупность",
       "SCRIPT": "no_effect.lua",
       "DESC_TXT": null,
       "DISPLAY": false
@@ -11260,7 +11260,7 @@
     {
       "MODIF_ID": "g040um0365",
       "SOURCE": 4,
-      "COMMENTS": "чръы тюфЁєчшЄ№ цхчы",
+      "COMMENTS": "закл водрузить жезл",
       "SCRIPT": "no_effect.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -11268,7 +11268,7 @@
     {
       "MODIF_ID": "g040um0366",
       "SOURCE": 4,
-      "COMMENTS": "чръы тюфЁєчшЄ№ цхчы",
+      "COMMENTS": "закл водрузить жезл",
       "SCRIPT": "no_effect.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -11276,7 +11276,7 @@
     {
       "MODIF_ID": "g040um0367",
       "SOURCE": 4,
-      "COMMENTS": "чръы чэрэшх ётшЄъют",
+      "COMMENTS": "закл знание свитков",
       "SCRIPT": "no_effect.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -11284,7 +11284,7 @@
     {
       "MODIF_ID": "g040um0368",
       "SOURCE": 4,
-      "COMMENTS": "чръы чэрэшх ёЇхЁ",
+      "COMMENTS": "закл знание сфер",
       "SCRIPT": "no_effect.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -11292,7 +11292,7 @@
     {
       "MODIF_ID": "g040um0369",
       "SOURCE": 4,
-      "COMMENTS": "чръы с√ёЄЁюх юЄёЄєяыхэшх",
+      "COMMENTS": "закл быстрое отступление",
       "SCRIPT": "no_effect.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -11300,7 +11300,7 @@
     {
       "MODIF_ID": "g040um0370",
       "SOURCE": 4,
-      "COMMENTS": "чръы чэрэшх ёЇхЁ",
+      "COMMENTS": "закл знание сфер",
       "SCRIPT": "no_effect.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -11316,7 +11316,7 @@
     {
       "MODIF_ID": "g201um9359",
       "SOURCE": 4,
-      "COMMENTS": "+10% ¤ЇЇхъЄр чръышэрэшщ-срЇЇют",
+      "COMMENTS": "+10% эффекта заклинаний-баффов",
       "SCRIPT": "items\\SpellBuffLowerEffect.lua",
       "DESC_TXT": "x012tg1285",
       "DISPLAY": true
@@ -11324,7 +11324,7 @@
     {
       "MODIF_ID": "g201um9360",
       "SOURCE": 4,
-      "COMMENTS": "-10% ¤ЇЇхъЄр чръышэрэшщ-срЇЇют",
+      "COMMENTS": "-10% эффекта заклинаний-баффов",
       "SCRIPT": "items\\SpellBuffLowerEffect.lua",
       "DESC_TXT": "x012tg1301",
       "DISPLAY": true
@@ -11332,7 +11332,7 @@
     {
       "MODIF_ID": "g201um9361",
       "SOURCE": 4,
-      "COMMENTS": "+1% ¤ЇЇхъЄр чръышэрэшщ-срЇЇют",
+      "COMMENTS": "+1% эффекта заклинаний-баффов",
       "SCRIPT": "items\\SpellBuffLowerEffect.lua",
       "DESC_TXT": "x012tg1302",
       "DISPLAY": true
@@ -11340,7 +11340,7 @@
     {
       "MODIF_ID": "g201um9362",
       "SOURCE": 4,
-      "COMMENTS": "-1% ¤ЇЇхъЄр чръышэрэшщ-срЇЇют",
+      "COMMENTS": "-1% эффекта заклинаний-баффов",
       "SCRIPT": "items\\SpellBuffLowerEffect.lua",
       "DESC_TXT": "x012tg1303",
       "DISPLAY": true
@@ -11348,7 +11348,7 @@
     {
       "MODIF_ID": "g040um0373",
       "SOURCE": 4,
-      "COMMENTS": "чръы -40% ¤ЇЇхъЄр чръышэрэшщ-срЇЇют",
+      "COMMENTS": "закл -40% эффекта заклинаний-баффов",
       "SCRIPT": "items\\SpellBuffLowerEffect.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": true
@@ -11356,7 +11356,7 @@
     {
       "MODIF_ID": "g040um0374",
       "SOURCE": 4,
-      "COMMENTS": "чръы -60% ¤ЇЇхъЄр чръышэрэшщ-срЇЇют",
+      "COMMENTS": "закл -60% эффекта заклинаний-баффов",
       "SCRIPT": "items\\SpellBuffLowerEffect.lua",
       "DESC_TXT": "x012tg1291",
       "DISPLAY": true
@@ -11364,7 +11364,7 @@
     {
       "MODIF_ID": "g040um0375",
       "SOURCE": 4,
-      "COMMENTS": "+3 юсчюЁр",
+      "COMMENTS": "+3 обзора",
       "SCRIPT": "spells\\buff_scout+3.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -11372,7 +11372,7 @@
     {
       "MODIF_ID": "g040um0376",
       "SOURCE": 4,
-      "COMMENTS": "ёыєў. т√сюЁ Ўхыш яхЁт√щ ш тЄюЁющ Ёрєэф",
+      "COMMENTS": "случ. выбор цели первый и второй раунд",
       "SCRIPT": "no_effect.lua",
       "DESC_TXT": "x012tg1392",
       "DISPLAY": true
@@ -11380,7 +11380,7 @@
     {
       "MODIF_ID": "g040um0377",
       "SOURCE": 4,
-      "COMMENTS": "ёьхэр рЄръш-сыруюёыютхэш  эр яЁюъы Єшх",
+      "COMMENTS": "смена атаки-благословения на проклятие",
       "SCRIPT": "no_effect.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null
@@ -11388,7 +11388,7 @@
     {
       "MODIF_ID": "g201um9363",
       "SOURCE": 4,
-      "COMMENTS": "─ы  ёруш \"╤ърчър юс ▌ээюЁх\"",
+      "COMMENTS": "Для саги \"Сказка об Энноре\"",
       "SCRIPT": "drawing\\saga_tale_of_ennore.lua",
       "DESC_TXT": "x012tg1343",
       "DISPLAY": false
@@ -11420,7 +11420,7 @@
     {
       "MODIF_ID": "g040um0380",
       "SOURCE": 4,
-      "COMMENTS": "чэрь  эхяЁюуы фэющ  Є№ь√",
+      "COMMENTS": "знамя непроглядной  тьмы",
       "SCRIPT": "items\\banner_impenetrable_darkness.lua",
       "DESC_TXT": "x012tg1391",
       "DISPLAY": true
@@ -11436,7 +11436,7 @@
     {
       "MODIF_ID": "g040um0381",
       "SOURCE": 4,
-      "COMMENTS": "эют√щ рьєыхЄ ъЁръхэр",
+      "COMMENTS": "новый амулет кракена",
       "SCRIPT": "no_effect.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": false
@@ -11444,7 +11444,7 @@
     {
       "MODIF_ID": "g040um0382",
       "SOURCE": 4,
-      "COMMENTS": "ёрььюэ",
+      "COMMENTS": "саммон",
       "SCRIPT": "units\\global_magic_summon.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": false
@@ -11452,7 +11452,7 @@
     {
       "MODIF_ID": "g201um9367",
       "SOURCE": 4,
-      "COMMENTS": "єёшышЄхы№ ёрььюэют I ъЁшЄ ЄюўэюёЄ№",
+      "COMMENTS": "усилитель саммонов I крит точность",
       "SCRIPT": "items\\GlobalMagicSummonCritAndAccuracy.lua",
       "DESC_TXT": "x020tg5610",
       "DISPLAY": true
@@ -11460,7 +11460,7 @@
     {
       "MODIF_ID": "g040um0383",
       "SOURCE": 4,
-      "COMMENTS": "єёшышЄхы№ ёрььюэют II ъЁшЄ ЄюўэюёЄ№",
+      "COMMENTS": "усилитель саммонов II крит точность",
       "SCRIPT": "items\\GlobalMagicSummonCritAndAccuracy.lua",
       "DESC_TXT": "x020tg5620",
       "DISPLAY": true
@@ -11468,7 +11468,7 @@
     {
       "MODIF_ID": "g201um9368",
       "SOURCE": 4,
-      "COMMENTS": "чр∙шЄр юЄ тюЁют ёюёхфэшь юЄЁ фрь",
+      "COMMENTS": "защита от воров соседним отрядам",
       "SCRIPT": "items\\GlobalNegotiate.lua",
       "DESC_TXT": "x020tg5705",
       "DISPLAY": true
@@ -11476,7 +11476,7 @@
     {
       "MODIF_ID": "g040um0384",
       "SOURCE": 4,
-      "COMMENTS": "∙шЄ эхєыютшь√ї юЄЁрцхэшщ",
+      "COMMENTS": "щит неуловимых отражений",
       "SCRIPT": "items\\art_shield_of_elusive_reflections.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": false
@@ -11492,7 +11492,7 @@
     {
       "MODIF_ID": "g040um0386",
       "SOURCE": 4,
-      "COMMENTS": "яхЁъ цхчыютшър шьяхЁш",
+      "COMMENTS": "перк жезловика импери",
       "SCRIPT": "perks\\rod_uniq_perk_archangel.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": false
@@ -11500,7 +11500,7 @@
     {
       "MODIF_ID": "g040um0387",
       "SOURCE": 4,
-      "COMMENTS": "яхЁъ цхчыютшър ъырэ√",
+      "COMMENTS": "перк жезловика кланы",
       "SCRIPT": "perks\\rod_uniq_perk_noeffect_1.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": false
@@ -11508,7 +11508,7 @@
     {
       "MODIF_ID": "g040um0388",
       "SOURCE": 4,
-      "COMMENTS": "яхЁъ цхчыютшър ыхушюэ√",
+      "COMMENTS": "перк жезловика легионы",
       "SCRIPT": "perks\\rod_uniq_perk_noeffect_2.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": false
@@ -11516,7 +11516,7 @@
     {
       "MODIF_ID": "g040um0389",
       "SOURCE": 4,
-      "COMMENTS": "яхЁъ цхчыютшър эхцшЄ№",
+      "COMMENTS": "перк жезловика нежить",
       "SCRIPT": "perks\\rod_uniq_perk_noeffect_3.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": false
@@ -11524,7 +11524,7 @@
     {
       "MODIF_ID": "g040um0390",
       "SOURCE": 4,
-      "COMMENTS": "яхЁъ цхчыютшър ¤ы№Ї√",
+      "COMMENTS": "перк жезловика эльфы",
       "SCRIPT": "perks\\rod_uniq_perk_noeffect_4.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": false
@@ -11532,7 +11532,7 @@
     {
       "MODIF_ID": "g040um0391",
       "SOURCE": 4,
-      "COMMENTS": "яхЁъ цхчыютшър юс∙шщ 1",
+      "COMMENTS": "перк жезловика общий 1",
       "SCRIPT": "perks\\rod_uniq_perk_common_1.lua",
       "DESC_TXT": "x020tg5870",
       "DISPLAY": true
@@ -11540,7 +11540,7 @@
     {
       "MODIF_ID": "g040um0392",
       "SOURCE": 4,
-      "COMMENTS": "ьюф ¤эЄр ьрыюую фы  яхЁър цхчыютшър",
+      "COMMENTS": "мод энта малого для перка жезловика",
       "SCRIPT": "units\\smallEnth_ElvenRodPerkBonus.lua",
       "DESC_TXT": "x012tg1397",
       "DISPLAY": false
@@ -11572,7 +11572,7 @@
     {
       "MODIF_ID": "g201um9371",
       "SOURCE": 4,
-      "COMMENTS": "+10 ъ єЁюэє ёрььюэют т Ёрфшєёх 1",
+      "COMMENTS": "+10 к урону саммонов в радиусе 1",
       "SCRIPT": "items\\GlobalMagicSummonDamageIncrease.lua",
       "DESC_TXT": "x020tg5910",
       "DISPLAY": true
@@ -11580,7 +11580,7 @@
     {
       "MODIF_ID": "g201um9372",
       "SOURCE": 4,
-      "COMMENTS": "-10 ъ єЁюэє ёрььюэют т Ёрфшєёх 1",
+      "COMMENTS": "-10 к урону саммонов в радиусе 1",
       "SCRIPT": "items\\GlobalMagicSummonDamageDecrease.lua",
       "DESC_TXT": "x020tg5890",
       "DISPLAY": true
@@ -11588,7 +11588,7 @@
     {
       "MODIF_ID": "g040um0393",
       "SOURCE": 4,
-      "COMMENTS": "яхЁъ цхчыютшър юс∙шщ 2",
+      "COMMENTS": "перк жезловика общий 2",
       "SCRIPT": "perks\\rod_uniq_perk_common_2.lua",
       "DESC_TXT": "x020tg5950",
       "DISPLAY": true
@@ -11596,7 +11596,7 @@
     {
       "MODIF_ID": "g040um0394",
       "SOURCE": 4,
-      "COMMENTS": "ёЄшїш  рЄръш цшчэ№",
+      "COMMENTS": "стихия атаки жизнь",
       "SCRIPT": "items\\potion_sourceLife.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": false
@@ -11604,7 +11604,7 @@
     {
       "MODIF_ID": "g040um0395",
       "SOURCE": 4,
-      "COMMENTS": "юс√ўэ√щ єЁюэ",
+      "COMMENTS": "обычный урон",
       "SCRIPT": "items\\potion_change_attack1_damage.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": false
@@ -11612,7 +11612,7 @@
     {
       "MODIF_ID": "g040um0396",
       "SOURCE": 4,
-      "COMMENTS": "трьяшЁшчь",
+      "COMMENTS": "вампиризм",
       "SCRIPT": "items\\potion_change_attack1_drain.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": false
@@ -11620,7 +11620,7 @@
     {
       "MODIF_ID": "g040um0397",
       "SOURCE": 4,
-      "COMMENTS": "ЄрєьрЄєЁуш",
+      "COMMENTS": "тауматурги",
       "SCRIPT": "items\\potion_change_attack1_drainoverflow.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": false
@@ -11628,7 +11628,7 @@
     {
       "MODIF_ID": "g040um0398",
       "SOURCE": 4,
-      "COMMENTS": "ыхўхэшх",
+      "COMMENTS": "лечение",
       "SCRIPT": "items\\potion_change_attack1_heal.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": false
@@ -11636,7 +11636,7 @@
     {
       "MODIF_ID": "g040um0399",
       "SOURCE": 4,
-      "COMMENTS": "фры№э   рЄрър",
+      "COMMENTS": "дальняя атака",
       "SCRIPT": "items\\potion_reach_rangedAttack.lua",
       "DESC_TXT": "x005ta1201",
       "DISPLAY": false
@@ -11740,7 +11740,7 @@
     {
       "MODIF_ID": "g040um0402",
       "SOURCE": 4,
-      "COMMENTS": "ъюы№Ўю ъЁхяюёЄш фєїр",
+      "COMMENTS": "кольцо крепости духа",
       "SCRIPT": "items\\art_ringoffortitude.lua",
       "DESC_TXT": "x010tg4985",
       "DISPLAY": true
@@ -11748,7 +11748,7 @@
     {
       "MODIF_ID": "g040um0403",
       "SOURCE": 4,
-      "COMMENTS": "ёЄшїшщэ√щ срёЄшюэ",
+      "COMMENTS": "стихийный бастион",
       "SCRIPT": "perks\\elemental_bastion.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": false
@@ -11828,7 +11828,7 @@
     {
       "MODIF_ID": "g000um4110",
       "SOURCE": 4,
-      "COMMENTS": "яхЁъ эр єёЄрэютъє цхчыют",
+      "COMMENTS": "перк на установку жезлов",
       "SCRIPT": "leaderMods\\restricted_RodPlace.lua",
       "DESC_TXT": null,
       "DISPLAY": null
@@ -11852,7 +11852,7 @@
     {
       "MODIF_ID": "g201um9390",
       "SOURCE": 4,
-      "COMMENTS": "фы  ёруш \"ёЄхЁЄр  уЁрэ№\"",
+      "COMMENTS": "для саги \"стертая грань\"",
       "SCRIPT": "drawing\\saga_erased_edge.lua",
       "DESC_TXT": "x012tg1533",
       "DISPLAY": false
@@ -11876,7 +11876,7 @@
     {
       "MODIF_ID": "g040um0407",
       "SOURCE": 4,
-      "COMMENTS": "╩юы№Ўю эхсхёэюую ёЄЁрээшър",
+      "COMMENTS": "Кольцо небесного странника",
       "SCRIPT": "items\\art_skywandererring.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": false
@@ -11884,7 +11884,7 @@
     {
       "MODIF_ID": "g040um0408",
       "SOURCE": 4,
-      "COMMENTS": "╩юы№Ўю Єых■∙шї яюфчхьхышщ",
+      "COMMENTS": "Кольцо тлеющих подземелий",
       "SCRIPT": "items\\art_ringofsmolderingdungeons.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": false
@@ -11892,7 +11892,7 @@
     {
       "MODIF_ID": "g040um0409",
       "SOURCE": 4,
-      "COMMENTS": "╩эшур ёърчрэшщ",
+      "COMMENTS": "Книга сказаний",
       "SCRIPT": "items\\relic_bookoftales.lua",
       "DESC_TXT": "x010tg4970",
       "DISPLAY": true
@@ -11900,7 +11900,7 @@
     {
       "MODIF_ID": "g040um0410",
       "SOURCE": 4,
-      "COMMENTS": "╠юыюЄ єъЁю∙хэш",
+      "COMMENTS": "Молот укрощени",
       "SCRIPT": "items\\art_hammeroftaming.lua",
       "DESC_TXT": "x012tg1562",
       "DISPLAY": true
@@ -11908,7 +11908,7 @@
     {
       "MODIF_ID": "g040um0411",
       "SOURCE": 4,
-      "COMMENTS": "╩юьярё тхЁэюую яєЄш",
+      "COMMENTS": "Компас верного пути",
       "SCRIPT": "items\\art_compassoftherightpath.lua",
       "DESC_TXT": null,
       "DISPLAY": false
@@ -11916,7 +11916,7 @@
     {
       "MODIF_ID": "g040um0412",
       "SOURCE": 4,
-      "COMMENTS": "╩Ё■ъ-ъю°ър",
+      "COMMENTS": "Крюк-кошка",
       "SCRIPT": "items\\art_grapplinghook.lua",
       "DESC_TXT": "x030tg5005",
       "DISPLAY": true
@@ -11948,7 +11948,7 @@
     {
       "MODIF_ID": "g040um0417",
       "SOURCE": 4,
-      "COMMENTS": "°рэё юёырсыхэш  эр 50%",
+      "COMMENTS": "шанс ослабления на 50%",
       "SCRIPT": "units\\elder_lower_dmg.lua",
       "DESC_TXT": "x012tg1578",
       "DISPLAY": true
@@ -11956,7 +11956,7 @@
     {
       "MODIF_ID": "g040um0418",
       "SOURCE": 4,
-      "COMMENTS": "°рэё юёырсыхэш  эр 50%",
+      "COMMENTS": "шанс ослабления на 50%",
       "SCRIPT": "units\\elder_lower_dmg.lua",
       "DESC_TXT": "x012tg1579",
       "DISPLAY": true
@@ -11964,7 +11964,7 @@
     {
       "MODIF_ID": "g040um0419",
       "SOURCE": 4,
-      "COMMENTS": "сшў хЁхёш",
+      "COMMENTS": "бич ереси",
       "SCRIPT": "no_effect.lua",
       "DESC_TXT": "x012tg1580",
       "DISPLAY": true
@@ -11972,7 +11972,7 @@
     {
       "MODIF_ID": "g040um0420",
       "SOURCE": 4,
-      "COMMENTS": "ЇрэрЄшъ",
+      "COMMENTS": "фанатик",
       "SCRIPT": "no_effect.lua",
       "DESC_TXT": "x012tg1581",
       "DISPLAY": true
@@ -12036,7 +12036,7 @@
     {
       "MODIF_ID": "g040um0426",
       "SOURCE": 4,
-      "COMMENTS": "срэър фтющэющ їюф",
+      "COMMENTS": "банка двойной ход",
       "SCRIPT": "no_effect.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": false
@@ -12044,7 +12044,7 @@
     {
       "MODIF_ID": "g040um0427",
       "SOURCE": 4,
-      "COMMENTS": "яхЁьрсрэър фтющэющ їюф",
+      "COMMENTS": "пермабанка двойной ход",
       "SCRIPT": "no_effect.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": false
@@ -12156,7 +12156,7 @@
     {
       "MODIF_ID": "g040um0428",
       "SOURCE": 4,
-      "COMMENTS": "ўшёЄюх чэрэшх",
+      "COMMENTS": "чистое знание",
       "SCRIPT": "perks\\pure_knowledge.lua",
       "DESC_TXT": "x030tg3015",
       "DISPLAY": true

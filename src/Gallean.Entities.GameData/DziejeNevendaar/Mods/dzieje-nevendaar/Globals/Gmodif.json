@@ -2083,7 +2083,7 @@
     {
       "MODIF_ID": "g000um7602",
       "SOURCE": 0,
-      "COMMENTS": "B│og.Wszechojca(HP+10%,regen+5%,panc+10%",
+      "COMMENTS": "Błog.Wszechojca(HP+10%,regen+5%,panc+10%",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null,
@@ -2173,7 +2173,7 @@
     {
       "MODIF_ID": "g000um7612",
       "SOURCE": 4,
-      "COMMENTS": "Dar Natury(P│omyk)(dmg+10%,sz.traf+10%)",
+      "COMMENTS": "Dar Natury(Płomyk)(dmg+10%,sz.traf+10%)",
       "SCRIPT": "ZMUDNPlomyk.lua",
       "DESC_TXT": "x160tgd227",
       "DISPLAY": null,
@@ -2191,7 +2191,7 @@
     {
       "MODIF_ID": "g000um7614",
       "SOURCE": 4,
-      "COMMENTS": "Dar Natury(Korzeё)(regen+20%,ochr.┐ycie)",
+      "COMMENTS": "Dar Natury(Korzeń)(regen+20%,ochr.życie)",
       "SCRIPT": "ZMUDNKorzen.lua",
       "DESC_TXT": "x160tgd231",
       "DISPLAY": null,
@@ -2416,7 +2416,7 @@
     {
       "MODIF_ID": "g000um7639",
       "SOURCE": 4,
-      "COMMENTS": "Dar Galleana\"Ska│a\"(panc+30%,oc.ziem)",
+      "COMMENTS": "Dar Galleana\"Skała\"(panc+30%,oc.ziem)",
       "SCRIPT": "ZMCzaraSkal.lua",
       "DESC_TXT": "x000tg6849",
       "DISPLAY": true,
@@ -2452,7 +2452,7 @@
     {
       "MODIF_ID": "g000um7643",
       "SOURCE": 4,
-      "COMMENTS": "Dar G \"Drzewo zycia\"(reg+35%,HP+50,oc.┐y",
+      "COMMENTS": "Dar G \"Drzewo zycia\"(reg+35%,HP+50,oc.ży",
       "SCRIPT": "ZMCzaraZycia.lua",
       "DESC_TXT": "x000tg6853",
       "DISPLAY": true,
@@ -2470,7 +2470,7 @@
     {
       "MODIF_ID": "g000um7645",
       "SOURCE": 4,
-      "COMMENTS": "Sg\"aur.b│y\"(HP+15%,-15panc,odp.pow)",
+      "COMMENTS": "Sg\"aur.bły\"(HP+15%,-15panc,odp.pow)",
       "SCRIPT": "ZMCzaraSplugAury.lua",
       "DESC_TXT": "x000tg6855",
       "DISPLAY": true,
@@ -2479,7 +2479,7 @@
     {
       "MODIF_ID": "g000um7646",
       "SOURCE": 4,
-      "COMMENTS": "SG\"cz.s│once\"(Reg+30%,-15%HP.odp.ogien)",
+      "COMMENTS": "SG\"cz.słonce\"(Reg+30%,-15%HP.odp.ogien)",
       "SCRIPT": "ZMCzaraCzarnegoSlonca.lua",
       "DESC_TXT": "x000tg6856",
       "DISPLAY": true,
@@ -3100,7 +3100,7 @@
     {
       "MODIF_ID": "g000um7703",
       "SOURCE": 0,
-      "COMMENTS": "Ochrona na Ьmierц",
+      "COMMENTS": "Ochrona na śmierć",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null,
@@ -3307,7 +3307,7 @@
     {
       "MODIF_ID": "g000um7726",
       "SOURCE": 0,
-      "COMMENTS": "│uska(+8%panca)",
+      "COMMENTS": "łuska(+8%panca)",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null,
@@ -3478,7 +3478,7 @@
     {
       "MODIF_ID": "g000um7745",
       "SOURCE": 0,
-      "COMMENTS": "Ochrona na lвd",
+      "COMMENTS": "Ochrona na lód",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null,
@@ -3487,7 +3487,7 @@
     {
       "MODIF_ID": "g000um7746",
       "SOURCE": 0,
-      "COMMENTS": "Ochrona na WyИad. Elektryczne",
+      "COMMENTS": "Ochrona na Wyład. Elektryczne",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null,
@@ -3496,7 +3496,7 @@
     {
       "MODIF_ID": "g000um7747",
       "SOURCE": 0,
-      "COMMENTS": "Ochrona na Naturй",
+      "COMMENTS": "Ochrona na Naturę",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null,
@@ -3586,7 +3586,7 @@
     {
       "MODIF_ID": "g000um7757",
       "SOURCE": 0,
-      "COMMENTS": "Ochrona na lвd (eliksir)",
+      "COMMENTS": "Ochrona na lód (eliksir)",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null,
@@ -3604,7 +3604,7 @@
     {
       "MODIF_ID": "g000um7759",
       "SOURCE": 0,
-      "COMMENTS": "Ochrona na Naturй  (eliksir)",
+      "COMMENTS": "Ochrona na Naturę  (eliksir)",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null,
@@ -3631,7 +3631,7 @@
     {
       "MODIF_ID": "g000um7762",
       "SOURCE": 0,
-      "COMMENTS": "Ochrona na WyИad. Elektryczne (eliksir)",
+      "COMMENTS": "Ochrona na Wyład. Elektryczne (eliksir)",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null,
@@ -3667,7 +3667,7 @@
     {
       "MODIF_ID": "g000um7766",
       "SOURCE": 0,
-      "COMMENTS": "Ochrona obni┐ dmg",
+      "COMMENTS": "Ochrona obniż dmg",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null,
@@ -3676,7 +3676,7 @@
     {
       "MODIF_ID": "g000um7767",
       "SOURCE": 0,
-      "COMMENTS": "Ochrona obni┐ ini",
+      "COMMENTS": "Ochrona obniż ini",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null,
@@ -3793,7 +3793,7 @@
     {
       "MODIF_ID": "g000um7780",
       "SOURCE": 0,
-      "COMMENTS": "Ochrona obni┐ dmg (eliksir)",
+      "COMMENTS": "Ochrona obniż dmg (eliksir)",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null,
@@ -3802,7 +3802,7 @@
     {
       "MODIF_ID": "g000um7781",
       "SOURCE": 0,
-      "COMMENTS": "Ochrona obni┐ ini (eliksir)",
+      "COMMENTS": "Ochrona obniż ini (eliksir)",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null,
@@ -3892,7 +3892,7 @@
     {
       "MODIF_ID": "g000um7791",
       "SOURCE": 0,
-      "COMMENTS": "OdpornoЬц Okaleczenie(eliksir)",
+      "COMMENTS": "Odporność Okaleczenie(eliksir)",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null,
@@ -3901,7 +3901,7 @@
     {
       "MODIF_ID": "g000um7792",
       "SOURCE": 4,
-      "COMMENTS": "Kostur W│adElf (+30%dmg+20%ini+10sztraf)",
+      "COMMENTS": "Kostur WładElf (+30%dmg+20%ini+10sztraf)",
       "SCRIPT": "RelikwiaKosturWladElf.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null,
@@ -3910,7 +3910,7 @@
     {
       "MODIF_ID": "g000um7793",
       "SOURCE": 4,
-      "COMMENTS": "zrєd│o orъ┐ (perm)",
+      "COMMENTS": "zródło oręż (perm)",
       "SCRIPT": "ZMSourceChWeapon.lua",
       "DESC_TXT": "x160tge204",
       "DISPLAY": null,
@@ -3919,7 +3919,7 @@
     {
       "MODIF_ID": "g000um7794",
       "SOURCE": 4,
-      "COMMENTS": "Яrєd│o umys│ (perm)",
+      "COMMENTS": "źródło umysł (perm)",
       "SCRIPT": "ZMSourceChMind.lua",
       "DESC_TXT": "x160tge206",
       "DISPLAY": null,
@@ -3928,7 +3928,7 @@
     {
       "MODIF_ID": "g000um7795",
       "SOURCE": 4,
-      "COMMENTS": "┐rєd│o ┐ycie (perm)",
+      "COMMENTS": "żródło życie (perm)",
       "SCRIPT": "ZMSourceChLife.lua",
       "DESC_TXT": "x160tge208",
       "DISPLAY": null,
@@ -3937,7 +3937,7 @@
     {
       "MODIF_ID": "g000um7796",
       "SOURCE": 4,
-      "COMMENTS": "┐rєd│o Ьmierц (perm)",
+      "COMMENTS": "żródło śmierć (perm)",
       "SCRIPT": "ZMSourceChDeath.lua",
       "DESC_TXT": "x160tge210",
       "DISPLAY": null,
@@ -3946,7 +3946,7 @@
     {
       "MODIF_ID": "g000um7797",
       "SOURCE": 4,
-      "COMMENTS": "Яrєd│o ogieё (perm)",
+      "COMMENTS": "źródło ogień (perm)",
       "SCRIPT": "ZMSourceChFire.lua",
       "DESC_TXT": "x160tge212",
       "DISPLAY": null,
@@ -3955,7 +3955,7 @@
     {
       "MODIF_ID": "g000um7798",
       "SOURCE": 4,
-      "COMMENTS": "Яrєd│o woda )perm)",
+      "COMMENTS": "źródło woda )perm)",
       "SCRIPT": "ZMSourceChWater.lua",
       "DESC_TXT": "x160tge214",
       "DISPLAY": null,
@@ -3964,7 +3964,7 @@
     {
       "MODIF_ID": "g000um7799",
       "SOURCE": 4,
-      "COMMENTS": "Яrєd│o ziemia (perm)",
+      "COMMENTS": "źródło ziemia (perm)",
       "SCRIPT": "ZMSourceChEarth.lua",
       "DESC_TXT": "x160tge216",
       "DISPLAY": null,
@@ -3973,7 +3973,7 @@
     {
       "MODIF_ID": "g000um7800",
       "SOURCE": 4,
-      "COMMENTS": "Яrєd│o powietrze (perm)",
+      "COMMENTS": "źródło powietrze (perm)",
       "SCRIPT": "ZMSourceChAir.lua",
       "DESC_TXT": "x160tge218",
       "DISPLAY": null,
@@ -3982,7 +3982,7 @@
     {
       "MODIF_ID": "g000um7801",
       "SOURCE": 4,
-      "COMMENTS": "Яrєd│o magia (perm)",
+      "COMMENTS": "źródło magia (perm)",
       "SCRIPT": "ZMSourceChMagia.lua",
       "DESC_TXT": "x160tge220",
       "DISPLAY": null,
@@ -3991,7 +3991,7 @@
     {
       "MODIF_ID": "g000um7802",
       "SOURCE": 4,
-      "COMMENTS": "Яrєd│o mrok (perm)",
+      "COMMENTS": "źródło mrok (perm)",
       "SCRIPT": "ZMSourceChMrok.lua",
       "DESC_TXT": "x160tge222",
       "DISPLAY": null,
@@ -4000,7 +4000,7 @@
     {
       "MODIF_ID": "g000um7803",
       "SOURCE": 4,
-      "COMMENTS": "Яrєd│o Ьwuat│o (perm)",
+      "COMMENTS": "źródło śwuatło (perm)",
       "SCRIPT": "ZMSourceChLight.lua",
       "DESC_TXT": "x160tge224",
       "DISPLAY": null,
@@ -4009,7 +4009,7 @@
     {
       "MODIF_ID": "g000um7804",
       "SOURCE": 4,
-      "COMMENTS": "Яrєd│o natura (perm)",
+      "COMMENTS": "źródło natura (perm)",
       "SCRIPT": "ZMSourceChNatura.lua",
       "DESC_TXT": "x160tge226",
       "DISPLAY": null,
@@ -4018,7 +4018,7 @@
     {
       "MODIF_ID": "g000um7805",
       "SOURCE": 4,
-      "COMMENTS": "┐r moc pierw (perm)",
+      "COMMENTS": "żr moc pierw (perm)",
       "SCRIPT": "ZMSourceChMocPierwotna.lua",
       "DESC_TXT": "x160tge228",
       "DISPLAY": null,
@@ -4027,7 +4027,7 @@
     {
       "MODIF_ID": "g000um7806",
       "SOURCE": 4,
-      "COMMENTS": "┐r smocza ener (perm)",
+      "COMMENTS": "żr smocza ener (perm)",
       "SCRIPT": "ZMSourceChSmoczaEnergia.lua",
       "DESC_TXT": "x160tge230",
       "DISPLAY": null,
@@ -4036,7 +4036,7 @@
     {
       "MODIF_ID": "g000um7807",
       "SOURCE": 4,
-      "COMMENTS": "┐r boska moc (perm)",
+      "COMMENTS": "żr boska moc (perm)",
       "SCRIPT": "ZMSourceChBoskaMoc.lua",
       "DESC_TXT": "x160tge232",
       "DISPLAY": null,
@@ -4045,7 +4045,7 @@
     {
       "MODIF_ID": "g000um7808",
       "SOURCE": 4,
-      "COMMENTS": "┐rєd│o trucizna (perm)",
+      "COMMENTS": "żródło trucizna (perm)",
       "SCRIPT": "ZMSourceChTrucizna.lua",
       "DESC_TXT": "x160tge234",
       "DISPLAY": null,
@@ -4054,7 +4054,7 @@
     {
       "MODIF_ID": "g000um7809",
       "SOURCE": 4,
-      "COMMENTS": "Яrєd│o lєd (perm)",
+      "COMMENTS": "źródło lód (perm)",
       "SCRIPT": "ZMSourceChIce.lua",
       "DESC_TXT": "x160tge236",
       "DISPLAY": null,
@@ -4063,7 +4063,7 @@
     {
       "MODIF_ID": "g000um7810",
       "SOURCE": 4,
-      "COMMENTS": "Яrєd│o elektryki (perm)",
+      "COMMENTS": "źródło elektryki (perm)",
       "SCRIPT": "ZMSourceChElektryki.lua",
       "DESC_TXT": "x160tge238",
       "DISPLAY": null,
@@ -4072,7 +4072,7 @@
     {
       "MODIF_ID": "g000um7811",
       "SOURCE": 4,
-      "COMMENTS": "┐rєd│o eter (perm)",
+      "COMMENTS": "żródło eter (perm)",
       "SCRIPT": "ZMSourceChBronEteryczna.lua",
       "DESC_TXT": "x160tge240",
       "DISPLAY": null,
@@ -4081,7 +4081,7 @@
     {
       "MODIF_ID": "g000um7812",
       "SOURCE": 4,
-      "COMMENTS": "Яrєd│o sreb broё (perm)",
+      "COMMENTS": "źródło sreb broń (perm)",
       "SCRIPT": "ZMSourceChSilverWeapon.lua",
       "DESC_TXT": "x160tge242",
       "DISPLAY": false,
@@ -4090,7 +4090,7 @@
     {
       "MODIF_ID": "g000um7813",
       "SOURCE": 4,
-      "COMMENTS": "zrєd│o orъ┐",
+      "COMMENTS": "zródło oręż",
       "SCRIPT": "ZMSourceChWeapon.lua",
       "DESC_TXT": "x160tge244",
       "DISPLAY": null,
@@ -4099,7 +4099,7 @@
     {
       "MODIF_ID": "g000um7814",
       "SOURCE": 4,
-      "COMMENTS": "Яrєd│o umys│",
+      "COMMENTS": "źródło umysł",
       "SCRIPT": "ZMSourceChMind.lua",
       "DESC_TXT": "x160tge246",
       "DISPLAY": null,
@@ -4108,7 +4108,7 @@
     {
       "MODIF_ID": "g000um7815",
       "SOURCE": 4,
-      "COMMENTS": "┐rєd│o ┐ycie",
+      "COMMENTS": "żródło życie",
       "SCRIPT": "ZMSourceChLife.lua",
       "DESC_TXT": "x160tge248",
       "DISPLAY": null,
@@ -4117,7 +4117,7 @@
     {
       "MODIF_ID": "g000um7816",
       "SOURCE": 4,
-      "COMMENTS": "┐rєd│o Ьmierц",
+      "COMMENTS": "żródło śmierć",
       "SCRIPT": "ZMSourceChDeath.lua",
       "DESC_TXT": "x160tge250",
       "DISPLAY": null,
@@ -4126,7 +4126,7 @@
     {
       "MODIF_ID": "g000um7817",
       "SOURCE": 4,
-      "COMMENTS": "Яrєd│o ogieё",
+      "COMMENTS": "źródło ogień",
       "SCRIPT": "ZMSourceChFire.lua",
       "DESC_TXT": "x160tge252",
       "DISPLAY": null,
@@ -4135,7 +4135,7 @@
     {
       "MODIF_ID": "g000um7818",
       "SOURCE": 4,
-      "COMMENTS": "Яrєd│o woda",
+      "COMMENTS": "źródło woda",
       "SCRIPT": "ZMSourceChWater.lua",
       "DESC_TXT": "x160tge254",
       "DISPLAY": null,
@@ -4144,7 +4144,7 @@
     {
       "MODIF_ID": "g000um7819",
       "SOURCE": 4,
-      "COMMENTS": "Яrєd│o ziemia",
+      "COMMENTS": "źródło ziemia",
       "SCRIPT": "ZMSourceChEarth.lua",
       "DESC_TXT": "x160tge256",
       "DISPLAY": null,
@@ -4153,7 +4153,7 @@
     {
       "MODIF_ID": "g000um7820",
       "SOURCE": 4,
-      "COMMENTS": "Яrєd│o powietrze",
+      "COMMENTS": "źródło powietrze",
       "SCRIPT": "ZMSourceChAir.lua",
       "DESC_TXT": "x160tge258",
       "DISPLAY": null,
@@ -4162,7 +4162,7 @@
     {
       "MODIF_ID": "g000um7821",
       "SOURCE": 4,
-      "COMMENTS": "Яrєd│o magia",
+      "COMMENTS": "źródło magia",
       "SCRIPT": "ZMSourceChMagia.lua",
       "DESC_TXT": "x160tge260",
       "DISPLAY": null,
@@ -4171,7 +4171,7 @@
     {
       "MODIF_ID": "g000um7822",
       "SOURCE": 4,
-      "COMMENTS": "Яrєd│o mrok",
+      "COMMENTS": "źródło mrok",
       "SCRIPT": "ZMSourceChMrok.lua",
       "DESC_TXT": "x160tge262",
       "DISPLAY": null,
@@ -4180,7 +4180,7 @@
     {
       "MODIF_ID": "g000um7823",
       "SOURCE": 4,
-      "COMMENTS": "Яrєd│o Ьwuat│o",
+      "COMMENTS": "źródło śwuatło",
       "SCRIPT": "ZMSourceChLight.lua",
       "DESC_TXT": "x160tge264",
       "DISPLAY": null,
@@ -4189,7 +4189,7 @@
     {
       "MODIF_ID": "g000um7824",
       "SOURCE": 4,
-      "COMMENTS": "Яrєd│o natura",
+      "COMMENTS": "źródło natura",
       "SCRIPT": "ZMSourceChNatura.lua",
       "DESC_TXT": "x160tge268",
       "DISPLAY": null,
@@ -4198,7 +4198,7 @@
     {
       "MODIF_ID": "g000um7825",
       "SOURCE": 4,
-      "COMMENTS": "┐r moc pierw",
+      "COMMENTS": "żr moc pierw",
       "SCRIPT": "ZMSourceChMocPierwotna.lua",
       "DESC_TXT": "x160tge268",
       "DISPLAY": null,
@@ -4207,7 +4207,7 @@
     {
       "MODIF_ID": "g000um7826",
       "SOURCE": 4,
-      "COMMENTS": "┐r smocza ener",
+      "COMMENTS": "żr smocza ener",
       "SCRIPT": "ZMSourceChSmoczaEnergia.lua",
       "DESC_TXT": "x160tge270",
       "DISPLAY": null,
@@ -4216,7 +4216,7 @@
     {
       "MODIF_ID": "g000um7827",
       "SOURCE": 4,
-      "COMMENTS": "┐r boska moc",
+      "COMMENTS": "żr boska moc",
       "SCRIPT": "ZMSourceChBoskaMoc.lua",
       "DESC_TXT": "x160tge272",
       "DISPLAY": null,
@@ -4225,7 +4225,7 @@
     {
       "MODIF_ID": "g000um7828",
       "SOURCE": 4,
-      "COMMENTS": "┐rєd│o trucizna",
+      "COMMENTS": "żródło trucizna",
       "SCRIPT": "ZMSourceChTrucizna.lua",
       "DESC_TXT": "x160tge274",
       "DISPLAY": null,
@@ -4234,7 +4234,7 @@
     {
       "MODIF_ID": "g000um7829",
       "SOURCE": 4,
-      "COMMENTS": "Яrєd│o lєd",
+      "COMMENTS": "źródło lód",
       "SCRIPT": "ZMSourceChIce.lua",
       "DESC_TXT": "x160tge276",
       "DISPLAY": null,
@@ -4243,7 +4243,7 @@
     {
       "MODIF_ID": "g000um7830",
       "SOURCE": 4,
-      "COMMENTS": "Яrєd│o elektryki",
+      "COMMENTS": "źródło elektryki",
       "SCRIPT": "ZMSourceChElektryki.lua",
       "DESC_TXT": "x160tge278",
       "DISPLAY": null,
@@ -4252,7 +4252,7 @@
     {
       "MODIF_ID": "g000um7831",
       "SOURCE": 4,
-      "COMMENTS": "┐rєd│o eter",
+      "COMMENTS": "żródło eter",
       "SCRIPT": "ZMSourceChBronEteryczna.lua",
       "DESC_TXT": "x160tge280",
       "DISPLAY": null,
@@ -4261,7 +4261,7 @@
     {
       "MODIF_ID": "g000um7832",
       "SOURCE": 4,
-      "COMMENTS": "Яrєd│o sreb broё",
+      "COMMENTS": "źródło sreb broń",
       "SCRIPT": "ZMSourceChSilverWeapon.lua",
       "DESC_TXT": "x160tge282",
       "DISPLAY": null,
@@ -4270,7 +4270,7 @@
     {
       "MODIF_ID": "g000um7833",
       "SOURCE": 4,
-      "COMMENTS": "Stara Maska(+30dmg,-10ini,+Яrєd│o.truc)",
+      "COMMENTS": "Stara Maska(+30dmg,-10ini,+źródło.truc)",
       "SCRIPT": "ZMInsygniaStaraMaska.lua",
       "DESC_TXT": "x160tge284",
       "DISPLAY": null,
@@ -4279,7 +4279,7 @@
     {
       "MODIF_ID": "g000um7834",
       "SOURCE": 4,
-      "COMMENTS": "ber│oNat(+20ini,+15szansTraf, +Яrєd.Nat)",
+      "COMMENTS": "berłoNat(+20ini,+15szansTraf, +źród.Nat)",
       "SCRIPT": "ZMInsygniaBerloNatury.lua",
       "DESC_TXT": "x160tge286",
       "DISPLAY": null,
@@ -4315,7 +4315,7 @@
     {
       "MODIF_ID": "g000um9050",
       "SOURCE": 0,
-      "COMMENTS": "Ochrona lєd",
+      "COMMENTS": "Ochrona lód",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null,
@@ -4324,7 +4324,7 @@
     {
       "MODIF_ID": "g000um9051",
       "SOURCE": 0,
-      "COMMENTS": "OdporoЬц lєd",
+      "COMMENTS": "Odporość lód",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null,
@@ -4333,7 +4333,7 @@
     {
       "MODIF_ID": "g000um9052",
       "SOURCE": 0,
-      "COMMENTS": "Ochrona elektrycznoЬц",
+      "COMMENTS": "Ochrona elektryczność",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null,
@@ -4342,7 +4342,7 @@
     {
       "MODIF_ID": "g000um9053",
       "SOURCE": 0,
-      "COMMENTS": "OdpornoЬц elektrycznoЬц",
+      "COMMENTS": "Odporność elektryczność",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null,
@@ -4360,7 +4360,7 @@
     {
       "MODIF_ID": "g000um9055",
       "SOURCE": 0,
-      "COMMENTS": "OdpornoЬц mrok",
+      "COMMENTS": "Odporność mrok",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null,
@@ -4369,7 +4369,7 @@
     {
       "MODIF_ID": "g000um9056",
       "SOURCE": 0,
-      "COMMENTS": "Ochrona Ьwiat│o",
+      "COMMENTS": "Ochrona światło",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null,
@@ -4378,7 +4378,7 @@
     {
       "MODIF_ID": "g000um9057",
       "SOURCE": 0,
-      "COMMENTS": "OdpornoЬц Ьwiat│o",
+      "COMMENTS": "Odporność światło",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null,
@@ -4396,7 +4396,7 @@
     {
       "MODIF_ID": "g000um9059",
       "SOURCE": 0,
-      "COMMENTS": "OdpornoЬc natura",
+      "COMMENTS": "Odpornośc natura",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null,
@@ -4405,7 +4405,7 @@
     {
       "MODIF_ID": "g000um9060",
       "SOURCE": 0,
-      "COMMENTS": "Ochrona orъ┐",
+      "COMMENTS": "Ochrona oręż",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null,
@@ -4414,7 +4414,7 @@
     {
       "MODIF_ID": "g000um9061",
       "SOURCE": 0,
-      "COMMENTS": "OdpornoЬц orъ┐",
+      "COMMENTS": "Odporność oręż",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null,
@@ -4423,7 +4423,7 @@
     {
       "MODIF_ID": "g000um9062",
       "SOURCE": 0,
-      "COMMENTS": "Ochrona ┐ycie",
+      "COMMENTS": "Ochrona życie",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null,
@@ -4432,7 +4432,7 @@
     {
       "MODIF_ID": "g000um9063",
       "SOURCE": 0,
-      "COMMENTS": "OdpornoЬц ┐ycie",
+      "COMMENTS": "Odporność życie",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null,
@@ -4450,7 +4450,7 @@
     {
       "MODIF_ID": "g000um9065",
       "SOURCE": 0,
-      "COMMENTS": "OdpornoЬц fizyki",
+      "COMMENTS": "Odporność fizyki",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null,
@@ -4477,7 +4477,7 @@
     {
       "MODIF_ID": "g000um7840",
       "SOURCE": 4,
-      "COMMENTS": "SztandarZabєjca(+10dmg,+10ini)",
+      "COMMENTS": "SztandarZabójca(+10dmg,+10ini)",
       "SCRIPT": "ItmSztZabojcy.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null,
@@ -4504,7 +4504,7 @@
     {
       "MODIF_ID": "g000um9067",
       "SOURCE": 0,
-      "COMMENTS": "OdpornoЬц olaleczenie",
+      "COMMENTS": "Odporność olaleczenie",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null,
@@ -4513,7 +4513,7 @@
     {
       "MODIF_ID": "g000um9068",
       "SOURCE": 4,
-      "COMMENTS": "ochrona magia arkanєw",
+      "COMMENTS": "ochrona magia arkanów",
       "SCRIPT": "OchronaMagiaArkanow.lua",
       "DESC_TXT": "x160tge342",
       "DISPLAY": null,
@@ -4522,7 +4522,7 @@
     {
       "MODIF_ID": "g000um9069",
       "SOURCE": 4,
-      "COMMENTS": "odpornoЬц magia arkanєw",
+      "COMMENTS": "odporność magia arkanów",
       "SCRIPT": "OdpornoscMagiaArkanow.lua",
       "DESC_TXT": "x160tge343",
       "DISPLAY": null,
@@ -4540,7 +4540,7 @@
     {
       "MODIF_ID": "g000um9071",
       "SOURCE": 4,
-      "COMMENTS": "odpornoЬц moc pierwotna",
+      "COMMENTS": "odporność moc pierwotna",
       "SCRIPT": "OdpornoscMocPierwotna.lua",
       "DESC_TXT": "x160tge345",
       "DISPLAY": null,
@@ -4558,7 +4558,7 @@
     {
       "MODIF_ID": "g000um9073",
       "SOURCE": 4,
-      "COMMENTS": "odpornoЬц smocza energia",
+      "COMMENTS": "odporność smocza energia",
       "SCRIPT": "OdpornoscSmoczaEnergia.lua",
       "DESC_TXT": "x160tge347",
       "DISPLAY": null,
@@ -4576,7 +4576,7 @@
     {
       "MODIF_ID": "g000um9075",
       "SOURCE": 4,
-      "COMMENTS": "odpornoЬц boska moc",
+      "COMMENTS": "odporność boska moc",
       "SCRIPT": "OdpornoscBoskaMoc.lua",
       "DESC_TXT": "x160tge349",
       "DISPLAY": null,
@@ -4594,7 +4594,7 @@
     {
       "MODIF_ID": "g000um9077",
       "SOURCE": 0,
-      "COMMENTS": "odpornoЬц trucizna",
+      "COMMENTS": "odporność trucizna",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null,
@@ -4612,7 +4612,7 @@
     {
       "MODIF_ID": "g000um9079",
       "SOURCE": 0,
-      "COMMENTS": "odpornoЬц eter",
+      "COMMENTS": "odporność eter",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null,
@@ -4621,7 +4621,7 @@
     {
       "MODIF_ID": "g000um9080",
       "SOURCE": 0,
-      "COMMENTS": "ochrona srebrna broё",
+      "COMMENTS": "ochrona srebrna broń",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null,
@@ -4630,7 +4630,7 @@
     {
       "MODIF_ID": "g000um9081",
       "SOURCE": 0,
-      "COMMENTS": "odpornoЬц srebrna broё",
+      "COMMENTS": "odporność srebrna broń",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null,
@@ -4684,7 +4684,7 @@
     {
       "MODIF_ID": "g000um7847",
       "SOURCE": 0,
-      "COMMENTS": "Ochrona Ьwiat│o",
+      "COMMENTS": "Ochrona światło",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null,
@@ -4720,7 +4720,7 @@
     {
       "MODIF_ID": "g000um7851",
       "SOURCE": 4,
-      "COMMENTS": "InsygWody +10ini, zmn.Яrєd.atak na Woda",
+      "COMMENTS": "InsygWody +10ini, zmn.źród.atak na Woda",
       "SCRIPT": "ZMInsygniaWody.lua",
       "DESC_TXT": "x160tge421",
       "DISPLAY": null,
@@ -4747,7 +4747,7 @@
     {
       "MODIF_ID": "g000um7854",
       "SOURCE": 0,
-      "COMMENTS": "KryszSukuby +10Hp,ochrUmys│",
+      "COMMENTS": "KryszSukuby +10Hp,ochrUmysł",
       "SCRIPT": null,
       "DESC_TXT": null,
       "DISPLAY": null,
@@ -4792,7 +4792,7 @@
     {
       "MODIF_ID": "g000um7859",
       "SOURCE": 4,
-      "COMMENTS": "PapirTeffe(+5%ini,+┐rєd│oWoda)",
+      "COMMENTS": "PapirTeffe(+5%ini,+żródłoWoda)",
       "SCRIPT": "ZMPapirusTeffe.lua",
       "DESC_TXT": "x000tg6243",
       "DISPLAY": true,
@@ -4801,7 +4801,7 @@
     {
       "MODIF_ID": "g000um7860",
       "SOURCE": 4,
-      "COMMENTS": "PapiPyros(+5%dmg+Яrєd│oOgieё)",
+      "COMMENTS": "PapiPyros(+5%dmg+źródłoOgień)",
       "SCRIPT": "ZMPapirusPyrosa.lua",
       "DESC_TXT": "x000tg6244",
       "DISPLAY": true,
@@ -4810,7 +4810,7 @@
     {
       "MODIF_ID": "g000um7861",
       "SOURCE": 4,
-      "COMMENTS": "Papi Hetemere(+5%sznstraf+Яrєd│oPowiet)",
+      "COMMENTS": "Papi Hetemere(+5%sznstraf+źródłoPowiet)",
       "SCRIPT": "ZMPapirusHetemere.lua",
       "DESC_TXT": "x000tg6231",
       "DISPLAY": true,
@@ -4882,7 +4882,7 @@
     {
       "MODIF_ID": "g000um7869",
       "SOURCE": 4,
-      "COMMENTS": "KostCzaro(+30%dmg+10%szanstraf+ЯrWy│dEl)",
+      "COMMENTS": "KostCzaro(+30%dmg+10%szanstraf+źrWyłdEl)",
       "SCRIPT": "ZMInsygniaKosturCzarodzieja.lua",
       "DESC_TXT": "x160tge612",
       "DISPLAY": null,
@@ -4891,7 +4891,7 @@
     {
       "MODIF_ID": "g000um7870",
       "SOURCE": 4,
-      "COMMENTS": "AmuMat(+15dmg+25szTraf-10ini+┐rUmys│)",
+      "COMMENTS": "AmuMat(+15dmg+25szTraf-10ini+żrUmysł)",
       "SCRIPT": "ZMInsygniaAmuletMat.lua",
       "DESC_TXT": "x160tge614",
       "DISPLAY": null,
@@ -4909,7 +4909,7 @@
     {
       "MODIF_ID": "g000um7872",
       "SOURCE": 4,
-      "COMMENTS": "ZwAnio│(+zm ┐rєd│a ┐ycie)",
+      "COMMENTS": "ZwAnioł(+zm żródła życie)",
       "SCRIPT": "ZMSourceChLife.lua",
       "DESC_TXT": "x160tge618",
       "DISPLAY": null,
@@ -4918,7 +4918,7 @@
     {
       "MODIF_ID": "g000um7873",
       "SOURCE": 4,
-      "COMMENTS": "ZwWlArkant(+15%dmg+┐rAtakuMagarkan)",
+      "COMMENTS": "ZwWlArkant(+15%dmg+żrAtakuMagarkan)",
       "SCRIPT": "ZMZwierciadloWladArkanow.lua",
       "DESC_TXT": "x160tge620",
       "DISPLAY": null,
@@ -4945,7 +4945,7 @@
     {
       "MODIF_ID": "g000um7876",
       "SOURCE": 4,
-      "COMMENTS": "PierЬSmOko(+20%dmg+10%ini┐rSmokEnerg)",
+      "COMMENTS": "PierśSmOko(+20%dmg+10%iniżrSmokEnerg)",
       "SCRIPT": "ZMInsygniaPierscienSmoka.lua",
       "DESC_TXT": "x160tge640",
       "DISPLAY": null,
@@ -5287,7 +5287,7 @@
     {
       "MODIF_ID": "g000um7891",
       "SOURCE": 4,
-      "COMMENTS": "ZwKrєlKras+6%panc+ochrWoda",
+      "COMMENTS": "ZwKrólKras+6%panc+ochrWoda",
       "SCRIPT": "ZMZwierciadloKrolKrasnolud.lua",
       "DESC_TXT": null,
       "DISPLAY": null,
@@ -7538,7 +7538,7 @@
       "MODIF_ID": "g000um8139",
       "SOURCE": 4,
       "COMMENTS": null,
-      "SCRIPT": "HordyZa│obnica.lua",
+      "SCRIPT": "HordyZałobnica.lua",
       "DESC_TXT": "x000tg6381",
       "DISPLAY": true,
       "NAME_TXT": "X000TN6381"
@@ -10408,7 +10408,7 @@
     {
       "MODIF_ID": "g000um8458",
       "SOURCE": 4,
-      "COMMENTS": "ochrona zywio│y i +15 max hp",
+      "COMMENTS": "ochrona zywioły i +15 max hp",
       "SCRIPT": "ElfSkrzWsparWywarTrup.lua",
       "DESC_TXT": null,
       "DISPLAY": null,
@@ -10877,7 +10877,7 @@
       "MODIF_ID": "g000um8510",
       "SOURCE": 4,
       "COMMENTS": null,
-      "SCRIPT": "SmokStra┐nikKultu.lua",
+      "SCRIPT": "SmokStrażnikKultu.lua",
       "DESC_TXT": "x000tg6758",
       "DISPLAY": true,
       "NAME_TXT": "X000TN6758"
@@ -11281,7 +11281,7 @@
     {
       "MODIF_ID": "g000um8555",
       "SOURCE": 4,
-      "COMMENTS": "Insyg W│ocz Alkmaar trojcy",
+      "COMMENTS": "Insyg Włocz Alkmaar trojcy",
       "SCRIPT": "ItemInsygWloczAlkmarTrojcy.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null,
@@ -11848,7 +11848,7 @@
     {
       "MODIF_ID": "g000um8619",
       "SOURCE": 4,
-      "COMMENTS": "Pawe┐ stra┐nika +10panc i och rozstrzask",
+      "COMMENTS": "Paweż strażnika +10panc i och rozstrzask",
       "SCRIPT": "ItemPawezStraznika.lua",
       "DESC_TXT": null,
       "DISPLAY": false,
@@ -12127,7 +12127,7 @@
     {
       "MODIF_ID": "g000um8649",
       "SOURCE": 4,
-      "COMMENTS": "+5% obra┐en",
+      "COMMENTS": "+5% obrażen",
       "SCRIPT": "ItmSztSily.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null,
@@ -12136,7 +12136,7 @@
     {
       "MODIF_ID": "g000um8650",
       "SOURCE": 4,
-      "COMMENTS": "+10% obra┐en",
+      "COMMENTS": "+10% obrażen",
       "SCRIPT": "ItmSztMocy.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null,
@@ -12208,7 +12208,7 @@
     {
       "MODIF_ID": "g000um8658",
       "SOURCE": 4,
-      "COMMENTS": "+15% obra┐en",
+      "COMMENTS": "+15% obrażen",
       "SCRIPT": "ItmArtPierscSily.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null,
@@ -12217,7 +12217,7 @@
     {
       "MODIF_ID": "g000um8659",
       "SOURCE": 4,
-      "COMMENTS": "+20% obra┐en",
+      "COMMENTS": "+20% obrażen",
       "SCRIPT": "ItmArtRuniczneOstrze.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null,
@@ -12226,7 +12226,7 @@
     {
       "MODIF_ID": "g000um8660",
       "SOURCE": 4,
-      "COMMENTS": "+30% obra┐eё",
+      "COMMENTS": "+30% obrażeń",
       "SCRIPT": "ItmArtKoronaMjolnira.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null,
@@ -12271,7 +12271,7 @@
     {
       "MODIF_ID": "g000um8665",
       "SOURCE": 4,
-      "COMMENTS": "+15% obra┐",
+      "COMMENTS": "+15% obraż",
       "SCRIPT": "ItmSztWojenny.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null,
@@ -12289,7 +12289,7 @@
     {
       "MODIF_ID": "g000um8667",
       "SOURCE": 4,
-      "COMMENTS": "+15% obra┐",
+      "COMMENTS": "+15% obraż",
       "SCRIPT": "ItmButObuwieBitewne.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null,
@@ -13450,7 +13450,7 @@
     {
       "MODIF_ID": "g000um8797",
       "SOURCE": 4,
-      "COMMENTS": "buty z skєry krakena",
+      "COMMENTS": "buty z skóry krakena",
       "SCRIPT": "ItmButButyZSkorKrakena.lua",
       "DESC_TXT": null,
       "DISPLAY": null,
@@ -13504,7 +13504,7 @@
     {
       "MODIF_ID": "g000um8803",
       "SOURCE": 4,
-      "COMMENTS": "kr dusz ┐є│ty smok",
+      "COMMENTS": "kr dusz żółty smok",
       "SCRIPT": "ItmKrysztDuszySmokZolty.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null,
@@ -13513,7 +13513,7 @@
     {
       "MODIF_ID": "g000um8804",
       "SOURCE": 4,
-      "COMMENTS": "kr duszy b│ekitny smok",
+      "COMMENTS": "kr duszy błekitny smok",
       "SCRIPT": "ItmKrysztDuszySmokBlekit.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null,
@@ -13585,7 +13585,7 @@
     {
       "MODIF_ID": "g000um8812",
       "SOURCE": 4,
-      "COMMENTS": "splug korona krєl klan",
+      "COMMENTS": "splug korona król klan",
       "SCRIPT": "ItmReliktSplugKoronaKrolKlan.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null,
@@ -13648,7 +13648,7 @@
     {
       "MODIF_ID": "g000um8819",
       "SOURCE": 4,
-      "COMMENTS": "rubinowy pierscieё",
+      "COMMENTS": "rubinowy pierscień",
       "SCRIPT": "ItmArtRubionowyPierscien.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null,
@@ -13666,7 +13666,7 @@
     {
       "MODIF_ID": "g000um8821",
       "SOURCE": 4,
-      "COMMENTS": "kamienny he│m",
+      "COMMENTS": "kamienny hełm",
       "SCRIPT": "ItmHelmKamiennyHelm.lua",
       "DESC_TXT": null,
       "DISPLAY": null,
@@ -13675,7 +13675,7 @@
     {
       "MODIF_ID": "g000um8822",
       "SOURCE": 4,
-      "COMMENTS": "czarne piєro relikt",
+      "COMMENTS": "czarne pióro relikt",
       "SCRIPT": "ItmReliktCzarnePioro.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null,
@@ -13684,7 +13684,7 @@
     {
       "MODIF_ID": "g000um8823",
       "SOURCE": 4,
-      "COMMENTS": "krzy┐ czarn KoЬcio│a",
+      "COMMENTS": "krzyż czarn Kościoła",
       "SCRIPT": "ItmReliktKrzyzCzarnegKosciol.lua",
       "DESC_TXT": null,
       "DISPLAY": null,
@@ -13747,8 +13747,8 @@
     {
       "MODIF_ID": "g000um8858",
       "SOURCE": 4,
-      "COMMENTS": "Papi nieЬm Ozybisa",
-      "SCRIPT": "ZMPapirusOzybisaNieЬmier.lua",
+      "COMMENTS": "Papi nieśm Ozybisa",
+      "SCRIPT": "ZMPapirusOzybisaNieśmier.lua",
       "DESC_TXT": "x000tg7816",
       "DISPLAY": true,
       "NAME_TXT": "X000TN7816"
@@ -13774,7 +13774,7 @@
     {
       "MODIF_ID": "g000um8861",
       "SOURCE": 4,
-      "COMMENTS": "Grim W piek│o wst╣p",
+      "COMMENTS": "Grim W piekło wstąp",
       "SCRIPT": "ItemGrimWPiekloWstap.lua",
       "DESC_TXT": "x000tg7819",
       "DISPLAY": true,
@@ -13819,7 +13819,7 @@
     {
       "MODIF_ID": "g000um8866",
       "SOURCE": 4,
-      "COMMENTS": "grim  podstawy │owєw",
+      "COMMENTS": "grim  podstawy łowów",
       "SCRIPT": "ItemGrimSkupienie.lua",
       "DESC_TXT": "x000tg7377",
       "DISPLAY": true,
@@ -13828,7 +13828,7 @@
     {
       "MODIF_ID": "g000um8867",
       "SOURCE": 4,
-      "COMMENTS": "grim  mroczne zaklъcia",
+      "COMMENTS": "grim  mroczne zaklęcia",
       "SCRIPT": "ItemGrimCzarnaMagia.lua",
       "DESC_TXT": "x000tg7378",
       "DISPLAY": true,
@@ -14296,7 +14296,7 @@
     {
       "MODIF_ID": "g000um8917",
       "SOURCE": 4,
-      "COMMENTS": "Helm zaцmienia",
+      "COMMENTS": "Helm zaćmienia",
       "SCRIPT": "ItemHHelmZacmienia.lua",
       "DESC_TXT": null,
       "DISPLAY": null,
@@ -14305,7 +14305,7 @@
     {
       "MODIF_ID": "g000um8918",
       "SOURCE": 4,
-      "COMMENTS": "obuwie Anio│a",
+      "COMMENTS": "obuwie Anioła",
       "SCRIPT": "ItemButyObuwieAniola.lua",
       "DESC_TXT": null,
       "DISPLAY": null,
@@ -14332,7 +14332,7 @@
     {
       "MODIF_ID": "g000um8921",
       "SOURCE": 4,
-      "COMMENTS": "zm ┐rєd│a dЯwiъk",
+      "COMMENTS": "zm żródła dźwięk",
       "SCRIPT": "ZMSourceChDzwiek.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null,
@@ -14341,7 +14341,7 @@
     {
       "MODIF_ID": "g000um8922",
       "SOURCE": 4,
-      "COMMENTS": "zm Яrєd│a mag przeklъtych",
+      "COMMENTS": "zm źródła mag przeklętych",
       "SCRIPT": "ZMSourceChMagPrzekletych.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null,
@@ -14350,7 +14350,7 @@
     {
       "MODIF_ID": "g000um8923",
       "SOURCE": 4,
-      "COMMENTS": "zm ┐rєd│a mag rytualna",
+      "COMMENTS": "zm żródła mag rytualna",
       "SCRIPT": "ZMSourceChMagRytualna.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null,
@@ -14359,7 +14359,7 @@
     {
       "MODIF_ID": "g000um8924",
       "SOURCE": 4,
-      "COMMENTS": "zm ┐rєd│a moc duchowa",
+      "COMMENTS": "zm żródła moc duchowa",
       "SCRIPT": "ZMSourceChDuchowaMag.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null,
@@ -14368,7 +14368,7 @@
     {
       "MODIF_ID": "g000um8925",
       "SOURCE": 4,
-      "COMMENTS": "ochrona d┐wiъk",
+      "COMMENTS": "ochrona dżwięk",
       "SCRIPT": "OchronaDzwiek.lua",
       "DESC_TXT": null,
       "DISPLAY": null,
@@ -14404,7 +14404,7 @@
     {
       "MODIF_ID": "g000um8929",
       "SOURCE": 4,
-      "COMMENTS": "Insyg pierЬ st│umienia",
+      "COMMENTS": "Insyg pierś stłumienia",
       "SCRIPT": "ZMInsygniaPierscienStlumienia.lua",
       "DESC_TXT": null,
       "DISPLAY": null,
@@ -14863,7 +14863,7 @@
     {
       "MODIF_ID": "g000um8980",
       "SOURCE": 4,
-      "COMMENTS": "poziomuj╣cy miecz",
+      "COMMENTS": "poziomujący miecz",
       "SCRIPT": "ItmArtMieczPoziomu.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null,
@@ -14899,7 +14899,7 @@
     {
       "MODIF_ID": "g000um8985",
       "SOURCE": 4,
-      "COMMENTS": "ber│o 12 run",
+      "COMMENTS": "berło 12 run",
       "SCRIPT": "ItmArtBerlodwunastuRun.lua",
       "DESC_TXT": null,
       "DISPLAY": null,
@@ -14917,7 +14917,7 @@
     {
       "MODIF_ID": "g000um8987",
       "SOURCE": 4,
-      "COMMENTS": "sztand krєla orkєw",
+      "COMMENTS": "sztand króla orków",
       "SCRIPT": "ItmSztKrolaOrkow.lua",
       "DESC_TXT": "x000tg6000",
       "DISPLAY": null,
