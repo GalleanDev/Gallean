@@ -42,7 +42,8 @@ public sealed class RaceSelectScreenViewModelTests
             []);
         (_, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null).LoadCampaigns(Language.English);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        RaceSelectScreenViewModel viewModel = new(gameViewModel, NullAssetPreloader.Instance, texts, definitions, stats, scenario);
+        ScenarioModViewModel mod = new(Mod: null, texts, definitions, stats);
+        RaceSelectScreenViewModel viewModel = new(gameViewModel, NullAssetPreloader.Instance, mod, [mod], scenario);
 
         Assert.That(FormatRaces(viewModel.Races), Is.EqualTo([
             "Elf Elven Alliance Human",
@@ -82,7 +83,8 @@ public sealed class RaceSelectScreenViewModelTests
             []);
         (_, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null).LoadCampaigns(Language.English);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        RaceSelectScreenViewModel viewModel = new(gameViewModel, NullAssetPreloader.Instance, texts, definitions, stats, scenario);
+        ScenarioModViewModel mod = new(Mod: null, texts, definitions, stats);
+        RaceSelectScreenViewModel viewModel = new(gameViewModel, NullAssetPreloader.Instance, mod, [mod], scenario);
 
         viewModel.Races[1].PlayerType = PlayerType.Human;
 
@@ -133,7 +135,7 @@ public sealed class RaceSelectScreenViewModelTests
         Assert.That(scenarioConfiguration.IsLastPlayer, Is.True);
         Assert.That(
             scenarioConfiguration.GameConfiguration,
-            Is.EqualTo(new GameConfiguration("S200SC0000", new ScenarioConfiguration([new ScenarioPlayerConfiguration(WorldRace.Elf, LordCategory.Warrior, new WorldObjectVariant(0), new UnitDefinitionId("G000UU8009"), LeaderName: "")], WorldDifficulty.Average, Leader: null), CustomScenarioId: null, ModId: null)));
+            Is.EqualTo(new GameConfiguration("S200SC0000", new ScenarioConfiguration([new ScenarioPlayerConfiguration(WorldRace.Elf, LordCategory.Warrior, new WorldObjectVariant(0), new UnitDefinitionId("G000UU8009"), LeaderName: "")], WorldDifficulty.Average, Leader: null, ModId: null), CustomScenarioId: null, ModId: null)));
         Assert.That(scenarioConfiguration.PortraitKey, Is.EqualTo(new AssetSpriteKey.LordFace(WorldRace.Elf, 0, IsLarge: true) { ModId = null }));
     }
 
@@ -184,7 +186,8 @@ public sealed class RaceSelectScreenViewModelTests
                         new ScenarioPlayerConfiguration(WorldRace.Elf, LordCategory.Guildmaster, new WorldObjectVariant(0), new UnitDefinitionId("G000UU8009"), LeaderName: "")
                     ],
                     WorldDifficulty.Hard,
-                    Leader: null), CustomScenarioId: null, ModId: null)));
+                    Leader: null,
+                    ModId: null), CustomScenarioId: null, ModId: null)));
 
         gameViewModel.EscapeCommand.Execute(null);
 

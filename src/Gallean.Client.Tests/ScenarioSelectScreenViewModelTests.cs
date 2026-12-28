@@ -76,6 +76,18 @@ public sealed class ScenarioSelectScreenViewModelTests
         return rows;
     }
 
+    private static IReadOnlyList<string> FormatMods(IReadOnlyList<ScenarioModViewModel> mods)
+    {
+        List<string> rows = [];
+
+        foreach (ScenarioModViewModel mod in mods)
+        {
+            rows.Add(mod.Name);
+        }
+
+        return rows;
+    }
+
     private static IReadOnlyList<string> FormatModTags(IReadOnlyList<ScenarioSelectItemViewModel> scenarios)
     {
         List<string> rows = [];
@@ -527,6 +539,9 @@ public sealed class ScenarioSelectScreenViewModelTests
         Assert.That(scenarioSelect.SelectedScenarioRaces, Is.EqualTo("Empire, Mountain Clans, Legions of the Damned, Elven Alliance"));
         Assert.That(scenarioConfiguration.GameConfiguration.ScenarioId, Is.EqualTo("S201SC0000"));
         Assert.That(scenarioConfiguration.GameConfiguration.ModId, Is.EqualTo(new ModId("renegades")));
+        Assert.That(FormatMods(scenarioConfiguration.Mods), Is.EqualTo(["Renegades"]));
+        Assert.That(scenarioConfiguration.CanSelectMod, Is.False);
+        Assert.That(scenarioConfiguration.SelectedModNote, Is.Null);
     }
 
     [Test]
@@ -718,7 +733,7 @@ public sealed class ScenarioSelectScreenViewModelTests
         Assert.That(scenarioConfiguration.CanImportLeader, Is.True);
         Assert.That(
             scenarioConfiguration.GameConfiguration,
-            Is.EqualTo(new GameConfiguration("S217SC0000", new ScenarioConfiguration([new ScenarioPlayerConfiguration(WorldRace.Elf, LordCategory.Warrior, new WorldObjectVariant(0), new UnitDefinitionId("G000UU8009"), LeaderName: "")], WorldDifficulty.Average, Leader: null), CustomScenarioId: null, ModId: null)));
+            Is.EqualTo(new GameConfiguration("S217SC0000", new ScenarioConfiguration([new ScenarioPlayerConfiguration(WorldRace.Elf, LordCategory.Warrior, new WorldObjectVariant(0), new UnitDefinitionId("G000UU8009"), LeaderName: "")], WorldDifficulty.Average, Leader: null, ModId: null), CustomScenarioId: null, ModId: null)));
 
         gameViewModel.EscapeCommand.Execute(null);
 
@@ -910,5 +925,189 @@ public sealed class ScenarioSelectScreenViewModelTests
 
         Assert.That(FormatScenarios(viewModel.Scenarios), Is.EqualTo(["S200SC0000"]));
         Assert.That(sb.GetTree(), Is.EqualTo(["scenarios/"]));
+    }
+
+    [Test]
+    public async Task StartGameOriginalScenarioModTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        ZipFile.ExtractToDirectory(GameDataCommon.Path, sb.GetPath("Data"));
+        sb.CreateDirectory("Data/Mods/renegades/Scens");
+        sb.WriteTextFile("Data/Mods/renegades/Scens/Sinfo.json", """{"formatVersion":1,"rows":[{"NO_SCEN":"S201SC0000","INFO_ID":"S201IF0000","CUR_TURN":0,"MAP_SEED":20655586,"MAP_SIZE":120,"QTY_CITIES":21,"CREATOR":"Emanuel Wall","SOURCE_M":false,"DIFFGAME":1,"DIFFSCEN":3,"CAMPAIGN":"C000CC0001","MAX_UNIT":5,"MAX_LEADER":40,"MAX_CITY":5,"MAX_SPELL":5,"PLAYER_1":4,"PLAYER_2":0,"PLAYER_3":3,"PLAYER_4":2,"PLAYER_5":5,"PLAYER_6":99,"PLAYER_7":99,"PLAYER_8":99,"PLAYER_9":99,"PLAYER_10":99,"PLAYER_11":99,"PLAYER_12":99,"PLAYER_13":99,"NAME":"A Pact With The Devil ","DESC":null,"BRIEFING":"Defeat every rival.","BRIEFLONG1":null,"BRIEFLONG2":null,"BRIEFLONG3":null,"BRIEFLONG4":null,"BRIEFLONG5":null,"DEBUNKW":"You have won.","DEBUNKW2":null,"DEBUNKW3":null,"DEBUNKW4":null,"DEBUNKW5":null,"DEBUNKL":"You have been defeated.","SUGG_LVL":10,"O":false}]}""");
+        ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
+
+        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null);
+        GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), modDataPaths: [], new ModInfo(new ModId("renegades"), "Renegades", "1.2", "Ethan Petty", ImmutableSortedDictionary<Language, string>.Empty, [Language.Polish]));
+        using TestAssetProvider assets = new TestAssetProviderBuilder()
+            .ResolveSprite(_ => null, long.MaxValue)
+            .ResolveAnimation(_ => null, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
+            .WithMod(new ModId("renegades"))
+            .Build();
+        using GameViewModel gameViewModel = new TestGameViewModelBuilder()
+            .WithAssets(assets)
+            .WithGameLoaders([gameLoader, modGameLoader])
+            .WithCustomScenarioStore(new CustomScenarioStore(sb.GetPath("scenarios")))
+            .Build();
+
+        await gameViewModel.ShowScenarioSelectCommand.ExecuteAsync(null);
+
+        ScenarioSelectScreenViewModel scenarioSelect = Assert.IsOfType<ScenarioSelectScreenViewModel>(gameViewModel.RootScreen);
+
+        scenarioSelect.SelectedScenario = scenarioSelect.Scenarios[0];
+        scenarioSelect.StartCommand.Execute(null);
+
+        RaceSelectScreenViewModel raceSelect = Assert.IsOfType<RaceSelectScreenViewModel>(gameViewModel.TopScreen);
+
+        raceSelect.NextCommand.Execute(null);
+
+        ScenarioConfigurationScreenViewModel scenarioConfiguration = Assert.IsOfType<ScenarioConfigurationScreenViewModel>(gameViewModel.TopScreen);
+
+        Assert.That(FormatMods(scenarioConfiguration.Mods), Is.EqualTo(["Original game", "Renegades"]));
+        Assert.That(scenarioConfiguration.CanSelectMod, Is.True);
+        Assert.That(scenarioConfiguration.SelectedMod, Is.SameAs(scenarioConfiguration.Mods[0]));
+        Assert.That(scenarioConfiguration.SelectedModNote, Is.Null);
+        Assert.That(scenarioConfiguration.GameConfiguration, Is.EqualTo(new GameConfiguration("S200SC0000", new ScenarioConfiguration([new ScenarioPlayerConfiguration(WorldRace.Undead, LordCategory.Warrior, new WorldObjectVariant(0), new UnitDefinitionId("G000UU0096"), LeaderName: "")], WorldDifficulty.Average, Leader: null, ModId: null), CustomScenarioId: null, ModId: null)));
+
+        scenarioConfiguration.SelectedMod = scenarioConfiguration.Mods[1];
+
+        Assert.That(scenarioConfiguration.SelectedModNote, Is.EqualTo("This quest was made for the original game and is not adapted to this mod."));
+        Assert.That(scenarioConfiguration.PlayerCaption, Is.EqualTo("Undead Hordes"));
+        Assert.That(scenarioConfiguration.GameConfiguration, Is.EqualTo(new GameConfiguration("S200SC0000", new ScenarioConfiguration([new ScenarioPlayerConfiguration(WorldRace.Undead, LordCategory.Warrior, new WorldObjectVariant(0), new UnitDefinitionId("G000UU0096"), LeaderName: "")], WorldDifficulty.Average, Leader: null, new ModId("renegades")), CustomScenarioId: null, ModId: null)));
+
+        await gameViewModel.StartGameCommand.ExecuteAsync(scenarioConfiguration.GameConfiguration);
+
+        BriefingScreenViewModel briefing = Assert.IsOfType<BriefingScreenViewModel>(gameViewModel.TopScreen);
+
+        await briefing.ContinueCommand.ExecuteAsync(null);
+
+        WorldScreenViewModel world = Assert.IsOfType<WorldScreenViewModel>(gameViewModel.RootScreen);
+
+        Assert.That(world.GameModel.ScenarioId, Is.EqualTo("S200SC0000"));
+        Assert.That(world.GameModel.ModId, Is.EqualTo(new ModId("renegades")));
+        Assert.That(world.GameModel.ScenarioModId, Is.Null);
+        Assert.That(world.GameModel.ScenarioName, Is.EqualTo("5th Column"));
+        Assert.That(FormatPlayers(world.GameModel.Snapshot.WorldState), Is.EqualTo([
+            "1 Neutral G000LR0013 ai",
+            "2 Undead g000LR0010 human",
+            "3 Elf G000LR0016 ai"
+        ]));
+    }
+
+    [Test]
+    public async Task StartGameCustomScenarioModTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        ZipFile.ExtractToDirectory(GameDataCommon.Path, sb.GetPath("Data"));
+        sb.CreateDirectory("Data/Mods/renegades/Scens");
+        sb.WriteTextFile("Data/Mods/renegades/Scens/Sinfo.json", """{"formatVersion":1,"rows":[{"NO_SCEN":"S201SC0000","INFO_ID":"S201IF0000","CUR_TURN":0,"MAP_SEED":20655586,"MAP_SIZE":120,"QTY_CITIES":21,"CREATOR":"Emanuel Wall","SOURCE_M":false,"DIFFGAME":1,"DIFFSCEN":3,"CAMPAIGN":"C000CC0001","MAX_UNIT":5,"MAX_LEADER":40,"MAX_CITY":5,"MAX_SPELL":5,"PLAYER_1":4,"PLAYER_2":0,"PLAYER_3":3,"PLAYER_4":2,"PLAYER_5":5,"PLAYER_6":99,"PLAYER_7":99,"PLAYER_8":99,"PLAYER_9":99,"PLAYER_10":99,"PLAYER_11":99,"PLAYER_12":99,"PLAYER_13":99,"NAME":"A Pact With The Devil ","DESC":null,"BRIEFING":"Defeat every rival.","BRIEFLONG1":null,"BRIEFLONG2":null,"BRIEFLONG3":null,"BRIEFLONG4":null,"BRIEFLONG5":null,"DEBUNKW":"You have won.","DEBUNKW2":null,"DEBUNKW3":null,"DEBUNKW4":null,"DEBUNKW5":null,"DEBUNKL":"You have been defeated.","SUGG_LVL":10,"O":false}]}""");
+        ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
+
+        CustomScenarioStore customScenarioStore = new(sb.GetPath("scenarios"));
+
+        await customScenarioStore.SaveAsync(CustomScenarioFile.Create(
+            modId: null, CustomScenarioType.Scenario,
+            File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "TestScenarios", "GreywaterCrossing.sg"))));
+
+        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null);
+        GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), modDataPaths: [], new ModInfo(new ModId("renegades"), "Renegades", "1.2", "Ethan Petty", ImmutableSortedDictionary<Language, string>.Empty, [Language.Polish]));
+        using TestAssetProvider assets = new TestAssetProviderBuilder()
+            .ResolveSprite(_ => null, long.MaxValue)
+            .ResolveAnimation(_ => null, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
+            .WithMod(new ModId("renegades"))
+            .Build();
+        using GameViewModel gameViewModel = new TestGameViewModelBuilder()
+            .WithAssets(assets)
+            .WithGameLoaders([gameLoader, modGameLoader])
+            .WithCustomScenarioStore(customScenarioStore)
+            .Build();
+
+        await gameViewModel.ShowScenarioSelectCommand.ExecuteAsync(null);
+
+        ScenarioSelectScreenViewModel scenarioSelect = Assert.IsOfType<ScenarioSelectScreenViewModel>(gameViewModel.RootScreen);
+
+        scenarioSelect.SelectedScenario = scenarioSelect.Scenarios.First(scenario => scenario.Scenario.CustomScenarioId is not null);
+        scenarioSelect.StartCommand.Execute(null);
+
+        RaceSelectScreenViewModel raceSelect = Assert.IsOfType<RaceSelectScreenViewModel>(gameViewModel.TopScreen);
+
+        raceSelect.NextCommand.Execute(null);
+
+        ScenarioConfigurationScreenViewModel scenarioConfiguration = Assert.IsOfType<ScenarioConfigurationScreenViewModel>(gameViewModel.TopScreen);
+
+        scenarioConfiguration.SelectedMod = scenarioConfiguration.Mods[1];
+
+        Assert.That(scenarioConfiguration.SelectedModNote, Is.EqualTo("This quest was made for the original game and is not adapted to this mod."));
+
+        await gameViewModel.StartGameCommand.ExecuteAsync(scenarioConfiguration.GameConfiguration);
+
+        BriefingScreenViewModel briefing = Assert.IsOfType<BriefingScreenViewModel>(gameViewModel.TopScreen);
+
+        await briefing.ContinueCommand.ExecuteAsync(null);
+
+        WorldScreenViewModel world = Assert.IsOfType<WorldScreenViewModel>(gameViewModel.RootScreen);
+
+        Assert.That(world.GameModel.ScenarioId, Is.EqualTo("S900SC0000"));
+        Assert.That(world.GameModel.ModId, Is.EqualTo(new ModId("renegades")));
+        Assert.That(world.GameModel.ScenarioModId, Is.Null);
+        Assert.That(world.GameModel.CustomScenarioId, Is.EqualTo(CustomScenarioId.TryParse("88b11601e7d7d3088a528cc3127feb1485f0646b879d44d87ff628ebbd0d6809")));
+        Assert.That(FormatPlayers(world.GameModel.Snapshot.WorldState), Is.EqualTo([
+            "1 Neutral G000LR0013 ai",
+            "2 Dwarf g000LR0004 human",
+            "3 Undead G000LR0012 ai"
+        ]));
+    }
+
+    [Test]
+    public async Task StartGameModMissingAssetsTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        ZipFile.ExtractToDirectory(GameDataCommon.Path, sb.GetPath("Data"));
+        sb.CreateDirectory("Data/Mods/renegades/Scens");
+        sb.WriteTextFile("Data/Mods/renegades/Scens/Sinfo.json", """{"formatVersion":1,"rows":[{"NO_SCEN":"S201SC0000","INFO_ID":"S201IF0000","CUR_TURN":0,"MAP_SEED":20655586,"MAP_SIZE":120,"QTY_CITIES":21,"CREATOR":"Emanuel Wall","SOURCE_M":false,"DIFFGAME":1,"DIFFSCEN":3,"CAMPAIGN":"C000CC0001","MAX_UNIT":5,"MAX_LEADER":40,"MAX_CITY":5,"MAX_SPELL":5,"PLAYER_1":4,"PLAYER_2":0,"PLAYER_3":3,"PLAYER_4":2,"PLAYER_5":5,"PLAYER_6":99,"PLAYER_7":99,"PLAYER_8":99,"PLAYER_9":99,"PLAYER_10":99,"PLAYER_11":99,"PLAYER_12":99,"PLAYER_13":99,"NAME":"A Pact With The Devil ","DESC":null,"BRIEFING":"Defeat every rival.","BRIEFLONG1":null,"BRIEFLONG2":null,"BRIEFLONG3":null,"BRIEFLONG4":null,"BRIEFLONG5":null,"DEBUNKW":"You have won.","DEBUNKW2":null,"DEBUNKW3":null,"DEBUNKW4":null,"DEBUNKW5":null,"DEBUNKL":"You have been defeated.","SUGG_LVL":10,"O":false}]}""");
+        ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
+
+        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null);
+        GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), modDataPaths: [], new ModInfo(new ModId("renegades"), "Renegades", "1.2", "Ethan Petty", ImmutableSortedDictionary<Language, string>.Empty, [Language.Polish]));
+        using TestAssetProvider assets = new TestAssetProviderBuilder()
+            .ResolveSprite(_ => null, long.MaxValue)
+            .ResolveAnimation(_ => null, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
+            .Build();
+        using GameViewModel gameViewModel = new TestGameViewModelBuilder()
+            .WithAssets(assets)
+            .WithGameLoaders([gameLoader, modGameLoader])
+            .WithCustomScenarioStore(new CustomScenarioStore(sb.GetPath("scenarios")))
+            .Build();
+
+        await gameViewModel.ShowScenarioSelectCommand.ExecuteAsync(null);
+
+        ScenarioSelectScreenViewModel scenarioSelect = Assert.IsOfType<ScenarioSelectScreenViewModel>(gameViewModel.RootScreen);
+
+        scenarioSelect.SelectedScenario = scenarioSelect.Scenarios[0];
+        scenarioSelect.StartCommand.Execute(null);
+
+        RaceSelectScreenViewModel raceSelect = Assert.IsOfType<RaceSelectScreenViewModel>(gameViewModel.TopScreen);
+
+        raceSelect.NextCommand.Execute(null);
+
+        ScenarioConfigurationScreenViewModel scenarioConfiguration = Assert.IsOfType<ScenarioConfigurationScreenViewModel>(gameViewModel.TopScreen);
+
+        scenarioConfiguration.SelectedMod = scenarioConfiguration.Mods[1];
+
+        await gameViewModel.StartGameCommand.ExecuteAsync(scenarioConfiguration.GameConfiguration);
+
+        ModAssetsPromptViewModel assetsPrompt = Assert.IsOfType<ModAssetsPromptViewModel>(gameViewModel.TopScreen);
+
+        Assert.That(assetsPrompt.Message, Is.EqualTo("Your current asset pack does not include the assets of the mod Renegades."));
+        Assert.That(gameViewModel.Screens, Is.EqualTo(new AbstractScreenViewModel[] { scenarioSelect, raceSelect, scenarioConfiguration, assetsPrompt }));
+
+        assetsPrompt.CloseCommand.Execute(null);
+
+        Assert.That(gameViewModel.Screens, Is.EqualTo(new AbstractScreenViewModel[] { scenarioSelect, raceSelect, scenarioConfiguration }));
     }
 }

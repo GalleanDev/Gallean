@@ -132,7 +132,7 @@ public sealed class GameLoaderTests
             modId: null, CustomScenarioType.Scenario,
             File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "TestScenarios", "GreywaterCrossing.sg")));
 
-        (GameSession session, IGameTextProvider texts) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null).LoadScenario("S900SC0000", customScenario, worldState: null, Language.English);
+        (GameSession session, IGameTextProvider texts) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null).LoadScenario(scenarioModId: null, "S900SC0000", customScenario, worldState: null, Language.English);
         ScenarioDefinition definition = session.EngineContext.Scenario.Definition;
 
         Assert.That(definition.Id, Is.EqualTo(new ScenarioId("S900SC0000")));
@@ -158,7 +158,7 @@ public sealed class GameLoaderTests
         GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null);
 
         GameCampaign campaign = gameLoader.LoadCustomCampaign(customScenario, Language.English);
-        (GameSession session, _) = gameLoader.LoadScenario("S900SC0000", customScenario, worldState: null, Language.English);
+        (GameSession session, _) = gameLoader.LoadScenario(scenarioModId: null, "S900SC0000", customScenario, worldState: null, Language.English);
 
         Assert.That(
             $"{campaign.CustomScenarioId} | {campaign.Id} | {campaign.Name} | {campaign.PlayRace.Race} | {campaign.IsSkirmish}",
@@ -189,8 +189,8 @@ public sealed class GameLoaderTests
 
         (IReadOnlyList<GameCampaign> campaigns, _, _, _) = gameLoader.LoadCampaigns(Language.English);
         (IReadOnlyList<GameCampaign> modCampaigns, _, _, _) = modGameLoader.LoadCampaigns(Language.English);
-        (GameSession session, _) = gameLoader.LoadScenario("S095SC0000", customScenario: null, worldState: null, Language.English);
-        (GameSession modSession, _) = modGameLoader.LoadScenario("S095SC0000", customScenario: null, worldState: null, Language.English);
+        (GameSession session, _) = gameLoader.LoadScenario(scenarioModId: null, "S095SC0000", customScenario: null, worldState: null, Language.English);
+        (GameSession modSession, _) = modGameLoader.LoadScenario(new ModId("renegades"), "S095SC0000", customScenario: null, worldState: null, Language.English);
 
         Assert.That(gameLoader.Mod, Is.Null);
         Assert.That(modGameLoader.Mod, Is.EqualTo(new ModInfo(new ModId("renegades"), "Renegades", "1.2", "Ethan Petty", ImmutableSortedDictionary<Language, string>.Empty, [Language.Polish])));
@@ -230,8 +230,8 @@ public sealed class GameLoaderTests
         GameLoader gameLoader = gameLoaders[0];
         GameLoader modGameLoader = gameLoaders[2];
         (IReadOnlyList<GameCampaign> modCampaigns, _, _, _) = modGameLoader.LoadCampaigns(Language.English);
-        (GameSession session, _) = gameLoader.LoadScenario("S201SC0000", customScenario: null, worldState: null, Language.English);
-        (GameSession modSession, _) = modGameLoader.LoadScenario("S201SC0000", customScenario: null, worldState: null, Language.English);
+        (GameSession session, _) = gameLoader.LoadScenario(scenarioModId: null, "S201SC0000", customScenario: null, worldState: null, Language.English);
+        (GameSession modSession, _) = modGameLoader.LoadScenario(new ModId("renegades"), "S201SC0000", customScenario: null, worldState: null, Language.English);
 
         Assert.That(FormatMods(gameLoaders), Is.EqualTo(["Original game", "alliance | Alliance | 0.9", "renegades | Renegades | 1.2"]));
         Assert.That(FormatCampaigns(modCampaigns), Is.EqualTo(["C000CC0001 | Skirmish | S201SC0000"]));

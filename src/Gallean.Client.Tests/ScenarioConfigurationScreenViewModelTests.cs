@@ -101,11 +101,11 @@ public sealed class ScenarioConfigurationScreenViewModelTests
             []);
         (_, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null).LoadCampaigns(Language.English);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
+        ScenarioModViewModel mod = new(Mod: null, texts, definitions, stats);
         ScenarioConfigurationScreenViewModel viewModel = new(
             gameViewModel,
-            texts,
-            definitions,
-            stats,
+            mod,
+            [mod],
             scenario,
             [new ScenarioRace(WorldRace.Human, new GlobalTextId("X000TG0000"))]);
 
@@ -138,7 +138,7 @@ public sealed class ScenarioConfigurationScreenViewModelTests
         Assert.That(viewModel.Background?.SpriteKey, Is.EqualTo(new AssetSpriteKey.RaceSelectionBackground(WorldRace.Human) { ModId = null }));
         Assert.That(
             viewModel.GameConfiguration,
-            Is.EqualTo(new GameConfiguration("S107SC0000", new ScenarioConfiguration([new ScenarioPlayerConfiguration(WorldRace.Human, LordCategory.Warrior, new WorldObjectVariant(0), new UnitDefinitionId("G000UU0019"), LeaderName: "")], WorldDifficulty.Average, Leader: null), CustomScenarioId: null, ModId: null)));
+            Is.EqualTo(new GameConfiguration("S107SC0000", new ScenarioConfiguration([new ScenarioPlayerConfiguration(WorldRace.Human, LordCategory.Warrior, new WorldObjectVariant(0), new UnitDefinitionId("G000UU0019"), LeaderName: "")], WorldDifficulty.Average, Leader: null, ModId: null), CustomScenarioId: null, ModId: null)));
 
         viewModel.SelectedLordCategory = LordCategory.Mage;
         viewModel.SelectedLeader = viewModel.Leaders[2];
@@ -151,7 +151,7 @@ public sealed class ScenarioConfigurationScreenViewModelTests
         Assert.That(viewModel.PortraitKey, Is.EqualTo(new AssetSpriteKey.LordFace(WorldRace.Human, 3, IsLarge: true) { ModId = null }));
         Assert.That(
             viewModel.GameConfiguration,
-            Is.EqualTo(new GameConfiguration("S107SC0000", new ScenarioConfiguration([new ScenarioPlayerConfiguration(WorldRace.Human, LordCategory.Mage, new WorldObjectVariant(3), new UnitDefinitionId("G000UU0021"), LeaderName: "")], WorldDifficulty.Hard, Leader: null), CustomScenarioId: null, ModId: null)));
+            Is.EqualTo(new GameConfiguration("S107SC0000", new ScenarioConfiguration([new ScenarioPlayerConfiguration(WorldRace.Human, LordCategory.Mage, new WorldObjectVariant(3), new UnitDefinitionId("G000UU0021"), LeaderName: "")], WorldDifficulty.Hard, Leader: null, ModId: null), CustomScenarioId: null, ModId: null)));
 
         viewModel.SelectedLordCategory = LordCategory.Guildmaster;
         viewModel.SelectedLeader = viewModel.Leaders[1];
@@ -178,7 +178,7 @@ public sealed class ScenarioConfigurationScreenViewModelTests
         Assert.That(viewModel.PortraitKey, Is.EqualTo(new AssetSpriteKey.LordFace(WorldRace.Human, 1, IsLarge: true) { ModId = null }));
         Assert.That(
             viewModel.GameConfiguration,
-            Is.EqualTo(new GameConfiguration("S107SC0000", new ScenarioConfiguration([new ScenarioPlayerConfiguration(WorldRace.Human, LordCategory.Guildmaster, new WorldObjectVariant(1), new UnitDefinitionId("G000UU0020"), "  Aldric ")], WorldDifficulty.Hard, Leader: null), CustomScenarioId: null, ModId: null)));
+            Is.EqualTo(new GameConfiguration("S107SC0000", new ScenarioConfiguration([new ScenarioPlayerConfiguration(WorldRace.Human, LordCategory.Guildmaster, new WorldObjectVariant(1), new UnitDefinitionId("G000UU0020"), "  Aldric ")], WorldDifficulty.Hard, Leader: null, ModId: null), CustomScenarioId: null, ModId: null)));
     }
 
     [Test]
@@ -199,7 +199,7 @@ public sealed class ScenarioConfigurationScreenViewModelTests
         Assert.That(gameViewModel.RootScreen, Is.SameAs(campaignSelect));
         Assert.That(
             scenarioConfiguration.GameConfiguration,
-            Is.EqualTo(new GameConfiguration("S107SC0000", new ScenarioConfiguration([new ScenarioPlayerConfiguration(WorldRace.Human, LordCategory.Warrior, new WorldObjectVariant(0), new UnitDefinitionId("G000UU0019"), LeaderName: "")], WorldDifficulty.Average, Leader: null), CustomScenarioId: null, ModId: null)));
+            Is.EqualTo(new GameConfiguration("S107SC0000", new ScenarioConfiguration([new ScenarioPlayerConfiguration(WorldRace.Human, LordCategory.Warrior, new WorldObjectVariant(0), new UnitDefinitionId("G000UU0019"), LeaderName: "")], WorldDifficulty.Average, Leader: null, ModId: null), CustomScenarioId: null, ModId: null)));
 
         scenarioConfiguration.SelectedLordCategory = LordCategory.Mage;
         scenarioConfiguration.SelectedLeader = scenarioConfiguration.Leaders[1];
@@ -296,11 +296,11 @@ public sealed class ScenarioConfigurationScreenViewModelTests
         GameScenario scenario = new(ModId: null, CustomScenarioId: null, "S202SC0000", "Quest", null, null, 1, 48, 5, null, IsSkirmish: true, CanImportLeader: true, [], []);
         (_, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null).LoadCampaigns(Language.English);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().WithLeaderStore(store).Build();
+        ScenarioModViewModel mod = new(Mod: null, texts, definitions, stats);
         ScenarioConfigurationScreenViewModel viewModel = new(
             gameViewModel,
-            texts,
-            definitions,
-            stats,
+            mod,
+            [mod],
             scenario,
             [new ScenarioRace(WorldRace.Human, new GlobalTextId("X000TG0000"))]);
 
@@ -340,7 +340,8 @@ public sealed class ScenarioConfigurationScreenViewModelTests
         Assert.That(viewModel.GameConfiguration, Is.EqualTo(new GameConfiguration("S202SC0000", new ScenarioConfiguration(
             [new ScenarioPlayerConfiguration(WorldRace.Human, LordCategory.Warrior, new WorldObjectVariant(0), null, LeaderName: "")],
             WorldDifficulty.Average,
-            Uther), CustomScenarioId: null, ModId: null)));
+            Uther,
+            ModId: null), CustomScenarioId: null, ModId: null)));
 
         await viewModel.ImportLeaderCommand.ExecuteAsync(null);
 
@@ -370,7 +371,8 @@ public sealed class ScenarioConfigurationScreenViewModelTests
         Assert.That(viewModel.GameConfiguration, Is.EqualTo(new GameConfiguration("S202SC0000", new ScenarioConfiguration(
             [new ScenarioPlayerConfiguration(WorldRace.Human, LordCategory.Warrior, new WorldObjectVariant(0), new UnitDefinitionId("g000uu0020"), LeaderName: "")],
             WorldDifficulty.Average,
-            Leader: null), CustomScenarioId: null, ModId: null)));
+            Leader: null,
+            ModId: null), CustomScenarioId: null, ModId: null)));
     }
 
     [Test]
@@ -387,11 +389,11 @@ public sealed class ScenarioConfigurationScreenViewModelTests
         GameScenario scenario = new(ModId: null, CustomScenarioId: null, "S202SC0000", "Quest", null, null, 1, 48, 5, null, IsSkirmish: true, CanImportLeader: true, [], []);
         (_, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null).LoadCampaigns(Language.English);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().WithLeaderStore(store).Build();
+        ScenarioModViewModel mod = new(Mod: null, texts, definitions, stats);
         ScenarioConfigurationScreenViewModel viewModel = new(
             gameViewModel,
-            texts,
-            definitions,
-            stats,
+            mod,
+            [mod],
             scenario,
             [new ScenarioRace(WorldRace.Human, new GlobalTextId("X000TG0000"))]);
 
@@ -414,11 +416,11 @@ public sealed class ScenarioConfigurationScreenViewModelTests
         GameScenario scenario = new(ModId: null, CustomScenarioId: null, "S202SC0000", "Quest", null, null, 1, 48, 5, null, IsSkirmish: true, CanImportLeader: true, [], []);
         (_, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null).LoadCampaigns(Language.English);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
+        ScenarioModViewModel mod = new(Mod: null, texts, definitions, stats);
         ScenarioConfigurationScreenViewModel viewModel = new(
             gameViewModel,
-            texts,
-            definitions,
-            stats,
+            mod,
+            [mod],
             scenario,
             [
                 new ScenarioRace(WorldRace.Human, new GlobalTextId("X000TG0000")),
@@ -435,11 +437,11 @@ public sealed class ScenarioConfigurationScreenViewModelTests
         GameScenario scenario = new(ModId: null, CustomScenarioId: null, "S107SC0000", "Saga", null, null, 1, 48, 5, null, IsSkirmish: false, CanImportLeader: false, [], []);
         (_, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null).LoadCampaigns(Language.English);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
+        ScenarioModViewModel mod = new(Mod: null, texts, definitions, stats);
         ScenarioConfigurationScreenViewModel viewModel = new(
             gameViewModel,
-            texts,
-            definitions,
-            stats,
+            mod,
+            [mod],
             scenario,
             [new ScenarioRace(WorldRace.Human, new GlobalTextId("X000TG0000"))]);
 
@@ -453,11 +455,11 @@ public sealed class ScenarioConfigurationScreenViewModelTests
         GameScenario scenario = new(ModId: null, CustomScenarioId: null, "S123SC0000", "A Light in the Forest", null, null, 12, 72, 10, null, IsSkirmish: false, CanImportLeader: true, [], []);
         (_, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null).LoadCampaigns(Language.English);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
+        ScenarioModViewModel mod = new(Mod: null, texts, definitions, stats);
         ScenarioConfigurationScreenViewModel viewModel = new(
             gameViewModel,
-            texts,
-            definitions,
-            stats,
+            mod,
+            [mod],
             scenario,
             [new ScenarioRace(WorldRace.Human, new GlobalTextId("X000TG0000"))]);
 
@@ -477,11 +479,11 @@ public sealed class ScenarioConfigurationScreenViewModelTests
         GameScenario scenario = new(ModId: null, CustomScenarioId: null, "S202SC0000", "Quest", null, null, 1, 48, 5, null, IsSkirmish: true, CanImportLeader: true, [], []);
         (_, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null).LoadCampaigns(Language.English);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().WithLeaderStore(store).Build();
+        ScenarioModViewModel mod = new(Mod: null, texts, definitions, stats);
         ScenarioConfigurationScreenViewModel viewModel = new(
             gameViewModel,
-            texts,
-            definitions,
-            stats,
+            mod,
+            [mod],
             scenario,
             [new ScenarioRace(WorldRace.Human, new GlobalTextId("X000TG0000"))]);
 
@@ -541,11 +543,11 @@ public sealed class ScenarioConfigurationScreenViewModelTests
         GameScenario scenario = new(ModId: null, CustomScenarioId: null, "S202SC0000", "Quest", null, null, 1, 48, 5, null, IsSkirmish: true, CanImportLeader: true, [], []);
         (_, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null).LoadCampaigns(Language.English);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().WithLeaderStore(store).Build();
+        ScenarioModViewModel mod = new(Mod: null, texts, definitions, stats);
         ScenarioConfigurationScreenViewModel viewModel = new(
             gameViewModel,
-            texts,
-            definitions,
-            stats,
+            mod,
+            [mod],
             scenario,
             [new ScenarioRace(WorldRace.Human, new GlobalTextId("X000TG0000"))]);
 
@@ -580,11 +582,11 @@ public sealed class ScenarioConfigurationScreenViewModelTests
             [WorldRace.Human]);
         (_, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null).LoadCampaigns(Language.English);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
+        ScenarioModViewModel mod = new(Mod: null, texts, definitions, stats);
         ScenarioConfigurationScreenViewModel viewModel = new(
             gameViewModel,
-            texts,
-            definitions,
-            stats,
+            mod,
+            [mod],
             scenario,
             [new ScenarioRace(WorldRace.Human, new GlobalTextId("X000TG0000"))]);
 
@@ -592,6 +594,6 @@ public sealed class ScenarioConfigurationScreenViewModelTests
         Assert.That(viewModel.SelectedLeader, Is.Null);
         Assert.That(
             viewModel.GameConfiguration,
-            Is.EqualTo(new GameConfiguration("S107SC0000", new ScenarioConfiguration([new ScenarioPlayerConfiguration(WorldRace.Human, LordCategory.Warrior, new WorldObjectVariant(0), null, LeaderName: "")], WorldDifficulty.Average, Leader: null), CustomScenarioId: null, ModId: null)));
+            Is.EqualTo(new GameConfiguration("S107SC0000", new ScenarioConfiguration([new ScenarioPlayerConfiguration(WorldRace.Human, LordCategory.Warrior, new WorldObjectVariant(0), null, LeaderName: "")], WorldDifficulty.Average, Leader: null, ModId: null), CustomScenarioId: null, ModId: null)));
     }
 }

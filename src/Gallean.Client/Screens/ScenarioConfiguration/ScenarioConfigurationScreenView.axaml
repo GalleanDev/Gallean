@@ -151,6 +151,23 @@
               </DataTemplate>
             </ComboBox.ItemTemplate>
           </ComboBox>
+
+          <StackPanel IsVisible="{Binding CanSelectMod}">
+            <local:OutlinedTextBlock Text="{local:Text 'Mod'}" Classes="label" Margin="16,20,0,6" />
+            <ComboBox ItemsSource="{Binding Mods}" SelectedItem="{Binding SelectedMod}" HorizontalAlignment="Stretch">
+              <ComboBox.ItemTemplate>
+                <DataTemplate x:DataType="local:ScenarioModViewModel">
+                  <TextBlock Text="{Binding Name}" Classes="body" />
+                </DataTemplate>
+              </ComboBox.ItemTemplate>
+            </ComboBox>
+            <TextBlock Text="{Binding SelectedModNote}"
+                       Classes="caption"
+                       Foreground="{StaticResource SecondaryTextBrush}"
+                       TextWrapping="Wrap"
+                       local:TextLines.MinLines="2"
+                       Margin="16,6,8,0" />
+          </StackPanel>
         </StackPanel>
       </Grid>
 

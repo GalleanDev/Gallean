@@ -101,7 +101,7 @@ public sealed class VisualTests
     private GameModel LoadScenario(WorldState? worldState)
     {
         GameLoader loader = new(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null);
-        (GameSession session, IGameTextProvider texts) = loader.LoadScenario("S107SC0000", customScenario: null, worldState, Language.English);
+        (GameSession session, IGameTextProvider texts) = loader.LoadScenario(scenarioModId: null, "S107SC0000", customScenario: null, worldState, Language.English);
 
         return cleanupList.Add(new GameModel(session, texts, NullLog.Instance, SynchronousTaskScheduler.Instance));
     }
@@ -963,7 +963,8 @@ public sealed class VisualTests
 
         (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
 
-        gameViewModel.ShowScreen(new RaceSelectScreenViewModel(gameViewModel, NullAssetPreloader.Instance, texts, definitions, stats, scenario));
+        ScenarioModViewModel mod = new(Mod: null, texts, definitions, stats);
+        gameViewModel.ShowScreen(new RaceSelectScreenViewModel(gameViewModel, NullAssetPreloader.Instance, mod, [mod], scenario));
 
         await CaptureAsync(window);
     }
@@ -978,9 +979,33 @@ public sealed class VisualTests
 
         (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
 
-        gameViewModel.ShowScreen(new ScenarioConfigurationScreenViewModel(gameViewModel, texts, definitions, stats, campaign.Scenarios[0], [campaign.PlayRace]));
+        ScenarioModViewModel mod = new(Mod: null, texts, definitions, stats);
+        gameViewModel.ShowScreen(new ScenarioConfigurationScreenViewModel(gameViewModel, mod, [mod], campaign.Scenarios[0], [campaign.PlayRace]));
 
         await CaptureAsync(window);
+    }
+
+    [AvaloniaTest]
+    public async Task ScenarioConfigurationModTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null).LoadCampaigns(Language.English);
+        GameCampaign campaign = campaigns[2];
+
+        (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
+
+        ScenarioModViewModel mod = new(Mod: null, texts, definitions, stats);
+        ScenarioModViewModel renegades = new(new ModInfo(new ModId("renegades"), "Renegades", "1.2", "Ethan Petty", ImmutableSortedDictionary<Language, string>.Empty, [Language.Polish]), texts, definitions, stats);
+        ScenarioConfigurationScreenViewModel screen = new(gameViewModel, mod, [mod, renegades], campaign.Scenarios[0], [campaign.PlayRace]);
+
+        gameViewModel.ShowScreen(screen);
+
+        await CaptureAsync(window, "original");
+
+        screen.SelectedMod = renegades;
+
+        await CaptureAsync(window, "mod");
     }
 
     [AvaloniaTest]
@@ -993,7 +1018,8 @@ public sealed class VisualTests
 
         (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
 
-        ScenarioConfigurationScreenViewModel screen = new(gameViewModel, texts, definitions, stats, campaign.Scenarios[0], [campaign.PlayRace]);
+        ScenarioModViewModel mod = new(Mod: null, texts, definitions, stats);
+        ScenarioConfigurationScreenViewModel screen = new(gameViewModel, mod, [mod], campaign.Scenarios[0], [campaign.PlayRace]);
 
         gameViewModel.ShowScreen(screen);
         screen.EditLeaderNameCommand.Execute(null);
@@ -1024,7 +1050,8 @@ public sealed class VisualTests
 
         (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
 
-        ScenarioConfigurationScreenViewModel screen = new(gameViewModel, texts, definitions, stats, scenario, [race]);
+        ScenarioModViewModel mod = new(Mod: null, texts, definitions, stats);
+        ScenarioConfigurationScreenViewModel screen = new(gameViewModel, mod, [mod], scenario, [race]);
         screen.ImportLeader(new LeaderEntry(new LeaderId(1), leader));
         gameViewModel.ShowScreen(screen);
 
@@ -1061,7 +1088,8 @@ public sealed class VisualTests
 
         (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
 
-        ScenarioConfigurationScreenViewModel screen = new(gameViewModel, texts, definitions, stats, scenario, [race]);
+        ScenarioModViewModel mod = new(Mod: null, texts, definitions, stats);
+        ScenarioConfigurationScreenViewModel screen = new(gameViewModel, mod, [mod], scenario, [race]);
         gameViewModel.ShowScreen(screen);
 
         await screen.ImportLeaderCommand.ExecuteAsync(null);
@@ -1080,7 +1108,8 @@ public sealed class VisualTests
 
         (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
 
-        ScenarioConfigurationScreenViewModel screen = new(gameViewModel, texts, definitions, stats, scenario, [race]);
+        ScenarioModViewModel mod = new(Mod: null, texts, definitions, stats);
+        ScenarioConfigurationScreenViewModel screen = new(gameViewModel, mod, [mod], scenario, [race]);
         gameViewModel.ShowScreen(screen);
 
         await screen.ImportLeaderCommand.ExecuteAsync(null);
@@ -1483,7 +1512,7 @@ public sealed class VisualTests
     {
         using Sandbox sb = Sandbox.Create();
 
-        (GameSession session, IGameTextProvider texts) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null).LoadScenario(GameLoader.TutorialScenarioId, customScenario: null, null, Language.English);
+        (GameSession session, IGameTextProvider texts) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null).LoadScenario(scenarioModId: null, GameLoader.TutorialScenarioId, customScenario: null, null, Language.English);
         GameModel gameModel = new(session, texts, NullLog.Instance, SynchronousTaskScheduler.Instance);
 
         (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
@@ -6127,7 +6156,7 @@ public sealed class VisualTests
     public async Task DetailsStatReductionRussianTest()
     {
         GameLoader loader = new(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null);
-        (GameSession session, IGameTextProvider texts) = loader.LoadScenario("S107SC0000", customScenario: null, worldState: null, Language.Russian);
+        (GameSession session, IGameTextProvider texts) = loader.LoadScenario(scenarioModId: null, "S107SC0000", customScenario: null, worldState: null, Language.Russian);
         GameModel gameModel = cleanupList.Add(new GameModel(session, texts, NullLog.Instance, SynchronousTaskScheduler.Instance));
 
         TextCatalogLoader.Load(Language.Russian).MakeCurrent();

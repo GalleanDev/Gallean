@@ -10,32 +10,29 @@ internal sealed partial class RaceSelectScreenViewModel : AbstractScreenViewMode
 {
     private readonly GameViewModel gameViewModel;
     private readonly IAssetPreloader assetPreloader;
-    private readonly IGameTextProvider texts;
-    private readonly IGameDefinitionProvider definitions;
-    private readonly IUnitStatsProvider stats;
+    private readonly ScenarioModViewModel mod;
+    private readonly IReadOnlyList<ScenarioModViewModel> mods;
     private readonly GameScenario scenario;
     private readonly CleanupList assetLeases = new();
 
     public RaceSelectScreenViewModel(
         GameViewModel gameViewModel,
         IAssetPreloader assetPreloader,
-        IGameTextProvider texts,
-        IGameDefinitionProvider definitions,
-        IUnitStatsProvider stats,
+        ScenarioModViewModel mod,
+        IReadOnlyList<ScenarioModViewModel> mods,
         GameScenario scenario)
     {
         this.gameViewModel = gameViewModel;
         this.assetPreloader = assetPreloader;
-        this.texts = texts;
-        this.definitions = definitions;
-        this.stats = stats;
+        this.mod = mod;
+        this.mods = mods;
         this.scenario = scenario;
 
         List<RaceSelectItemViewModel> races = [];
 
         foreach (ScenarioRace race in scenario.PlayableRaces)
         {
-            GlobalText name = texts.GetGlobalText(race.NameTextId);
+            GlobalText name = mod.Texts.GetGlobalText(race.NameTextId);
             PlayerType playerType = races.Count > 0 ? PlayerType.Computer : PlayerType.Human;
 
             races.Add(new RaceSelectItemViewModel(this, race, name.Text, playerType));
@@ -74,7 +71,7 @@ internal sealed partial class RaceSelectScreenViewModel : AbstractScreenViewMode
 
         foreach (RaceSelectItemViewModel race in Races)
         {
-            MenuBackgroundViewModel? viewModel = MenuBackgroundViewModel.TryCreateRaceSelection(race.Race, definitions.ModId);
+            MenuBackgroundViewModel? viewModel = MenuBackgroundViewModel.TryCreateRaceSelection(race.Race, mod.Definitions.ModId);
 
             if (viewModel is not null)
             {
@@ -93,7 +90,7 @@ internal sealed partial class RaceSelectScreenViewModel : AbstractScreenViewMode
         }
         else
         {
-            MenuBackgroundViewModel? viewModel = MenuBackgroundViewModel.TryCreateRaceSelection(value.Race, definitions.ModId);
+            MenuBackgroundViewModel? viewModel = MenuBackgroundViewModel.TryCreateRaceSelection(value.Race, mod.Definitions.ModId);
 
             if (Background?.SpriteKey != viewModel?.SpriteKey)
             {
@@ -115,7 +112,7 @@ internal sealed partial class RaceSelectScreenViewModel : AbstractScreenViewMode
             }
         }
 
-        ScenarioConfigurationScreenViewModel configurationScreen = new(gameViewModel, texts, definitions, stats, scenario, humanRaces.ToImmutable());
+        ScenarioConfigurationScreenViewModel configurationScreen = new(gameViewModel, mod, mods, scenario, humanRaces.ToImmutable());
         gameViewModel.OpenScreen(configurationScreen);
     }
 

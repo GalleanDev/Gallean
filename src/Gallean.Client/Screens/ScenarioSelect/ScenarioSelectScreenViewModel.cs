@@ -235,13 +235,32 @@ internal sealed partial class ScenarioSelectScreenViewModel : AbstractScreenView
             return;
         }
 
+        IReadOnlyList<ScenarioModViewModel> mods = [.. EnumerateMods(source)];
+        ScenarioModViewModel mod = mods[0];
+
         if (scenario.PlayableRaces.Count == 1)
         {
-            Game.OpenScreen(new ScenarioConfigurationScreenViewModel(Game, source.Texts, source.Definitions, source.Stats, scenario, [scenario.PlayableRaces[0]]));
+            Game.OpenScreen(new ScenarioConfigurationScreenViewModel(Game, mod, mods, scenario, [scenario.PlayableRaces[0]]));
         }
         else
         {
-            Game.OpenScreen(new RaceSelectScreenViewModel(Game, assetPreloader, source.Texts, source.Definitions, source.Stats, scenario));
+            Game.OpenScreen(new RaceSelectScreenViewModel(Game, assetPreloader, mod, mods, scenario));
+        }
+    }
+
+    private IEnumerable<ScenarioModViewModel> EnumerateMods(ScenarioSelectSource source)
+    {
+        yield return new ScenarioModViewModel(source.Mod, source.Texts, source.Definitions, source.Stats);
+
+        if (source.Mod is null)
+        {
+            foreach (ScenarioSelectSource other in sources)
+            {
+                if (other.Mod is not null)
+                {
+                    yield return new ScenarioModViewModel(other.Mod, other.Texts, other.Definitions, other.Stats);
+                }
+            }
         }
     }
 

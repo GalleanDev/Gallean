@@ -302,7 +302,7 @@ public sealed class ScenarioFileDatabaseLoaderTests
             WorldInventory.Empty,
             PendingLeaderUpgrades: 0,
             BattlesWon: 0);
-        ScenarioConfiguration configuration = new([new ScenarioPlayerConfiguration(WorldRace.Undead, LordCategory.Warrior, new WorldObjectVariant(1), null, LeaderName: "")], WorldDifficulty.Hard, leader);
+        ScenarioConfiguration configuration = new([new ScenarioPlayerConfiguration(WorldRace.Undead, LordCategory.Warrior, new WorldObjectVariant(1), null, LeaderName: "")], WorldDifficulty.Hard, leader, ModId: null);
 
         GlobalDatabase globalDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
         CampaignDatabase campaignDb = CampaignDatabaseLoader.Load(GameDataCommon.Path);
@@ -338,7 +338,7 @@ public sealed class ScenarioFileDatabaseLoaderTests
             WorldInventory.Empty,
             PendingLeaderUpgrades: 0,
             BattlesWon: 0);
-        ScenarioConfiguration configuration = new([new ScenarioPlayerConfiguration(WorldRace.Undead, LordCategory.Warrior, new WorldObjectVariant(1), null, LeaderName: "")], WorldDifficulty.Hard, leader);
+        ScenarioConfiguration configuration = new([new ScenarioPlayerConfiguration(WorldRace.Undead, LordCategory.Warrior, new WorldObjectVariant(1), null, LeaderName: "")], WorldDifficulty.Hard, leader, ModId: null);
 
         GlobalDatabase globalDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
         CampaignDatabase campaignDb = CampaignDatabaseLoader.Load(GameDataCommon.Path);
@@ -665,7 +665,7 @@ public sealed class ScenarioFileDatabaseLoaderTests
             ]
         };
 
-        ScenarioConfiguration configuration = new([new ScenarioPlayerConfiguration(WorldRace.Undead, LordCategory.Warrior, new WorldObjectVariant(1), new UnitDefinitionId("G000UU0096"), LeaderName: "Hero")], WorldDifficulty.Hard, Leader: null);
+        ScenarioConfiguration configuration = new([new ScenarioPlayerConfiguration(WorldRace.Undead, LordCategory.Warrior, new WorldObjectVariant(1), new UnitDefinitionId("G000UU0096"), LeaderName: "Hero")], WorldDifficulty.Hard, Leader: null, ModId: null);
 
         GlobalDatabase globalDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
         CampaignDatabase campaignDb = CampaignDatabaseLoader.Load(GameDataCommon.Path);
@@ -700,7 +700,7 @@ public sealed class ScenarioFileDatabaseLoaderTests
             WorldInventory.Empty,
             PendingLeaderUpgrades: 0,
             BattlesWon: 0);
-        ScenarioConfiguration configuration = new([new ScenarioPlayerConfiguration(WorldRace.Undead, LordCategory.Warrior, new WorldObjectVariant(1), null, LeaderName: "")], WorldDifficulty.Hard, leader);
+        ScenarioConfiguration configuration = new([new ScenarioPlayerConfiguration(WorldRace.Undead, LordCategory.Warrior, new WorldObjectVariant(1), null, LeaderName: "")], WorldDifficulty.Hard, leader, ModId: null);
 
         GlobalDatabase globalDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
         CampaignDatabase campaignDb = CampaignDatabaseLoader.Load(GameDataCommon.Path);

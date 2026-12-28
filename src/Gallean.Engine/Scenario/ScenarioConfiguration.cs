@@ -6,7 +6,8 @@ namespace Gallean.Engine;
 public sealed record ScenarioConfiguration(
     ImmutableArray<ScenarioPlayerConfiguration> HumanPlayers,
     WorldDifficulty Difficulty,
-    ScenarioLeader? Leader)
+    ScenarioLeader? Leader,
+    ModId? ModId)
 {
     public bool Equals(ScenarioConfiguration? other)
     {
@@ -22,7 +23,8 @@ public sealed record ScenarioConfiguration(
 
         return HumanPlayers.SequenceEqual(other.HumanPlayers) &&
                Difficulty == other.Difficulty &&
-               Equals(Leader, other.Leader);
+               Equals(Leader, other.Leader) &&
+               ModId == other.ModId;
     }
 
     public override int GetHashCode()
@@ -32,6 +34,7 @@ public sealed record ScenarioConfiguration(
         hash.AddSequence(HumanPlayers);
         hash.Add(Difficulty);
         hash.Add(Leader);
+        hash.Add(ModId);
 
         return hash.ToHashCode();
     }

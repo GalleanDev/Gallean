@@ -48,6 +48,7 @@ internal sealed partial class GameModel : ObservableObject, IDisposable
     public partial IGameTextProvider Texts { get; set; }
 
     public CustomScenarioId? CustomScenarioId { get; init; }
+    public ModId? ScenarioModId { get; init; }
     public ModId? ModId => Definitions.ModId;
     public string ScenarioId => Scenario.Definition.Id.Value;
     public string ScenarioName => Texts.GetScenarioText(Scenario.Definition.InfoTexts.Name);

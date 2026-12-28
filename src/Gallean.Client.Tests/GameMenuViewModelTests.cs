@@ -12,8 +12,8 @@ public sealed class GameMenuViewModelTests
 
     private static GameModel LoadSeasonedHero(GameLoader gameLoader)
     {
-        ScenarioConfiguration configuration = new([new ScenarioPlayerConfiguration(WorldRace.Human, LordCategory.Warrior, new WorldObjectVariant(1), null, LeaderName: "")], WorldDifficulty.Hard, Leader: null);
-        (GameSession session, IGameTextProvider texts) = gameLoader.CreateScenario("S202SC0000", customScenario: null, configuration, Language.English);
+        ScenarioConfiguration configuration = new([new ScenarioPlayerConfiguration(WorldRace.Human, LordCategory.Warrior, new WorldObjectVariant(1), null, LeaderName: "")], WorldDifficulty.Hard, Leader: null, ModId: null);
+        (GameSession session, IGameTextProvider texts) = gameLoader.CreateScenario(scenarioModId: null, "S202SC0000", customScenario: null, configuration, Language.English);
         GameModel start = new(session, texts, NullLog.Instance, SynchronousTaskScheduler.Instance);
         WorldState state = start.Snapshot.WorldState;
         WorldStack stack = state.Stacks[new WorldStackId("S202KC0000")];
@@ -25,6 +25,7 @@ public sealed class GameMenuViewModelTests
             BattlesWon = 34
         };
         (GameSession seasonedSession, IGameTextProvider seasonedTexts) = gameLoader.LoadScenario(
+            scenarioModId: null,
             "S202SC0000",
             customScenario: null,
             state with { Stacks = state.Stacks.SetItem(stack.Id, seasoned) },
@@ -35,11 +36,12 @@ public sealed class GameMenuViewModelTests
 
     private static GameModel LoadWithoutLeaders(GameLoader gameLoader)
     {
-        ScenarioConfiguration configuration = new([new ScenarioPlayerConfiguration(WorldRace.Human, LordCategory.Warrior, new WorldObjectVariant(1), null, LeaderName: "")], WorldDifficulty.Hard, Leader: null);
-        (GameSession session, IGameTextProvider texts) = gameLoader.CreateScenario("S202SC0000", customScenario: null, configuration, Language.English);
+        ScenarioConfiguration configuration = new([new ScenarioPlayerConfiguration(WorldRace.Human, LordCategory.Warrior, new WorldObjectVariant(1), null, LeaderName: "")], WorldDifficulty.Hard, Leader: null, ModId: null);
+        (GameSession session, IGameTextProvider texts) = gameLoader.CreateScenario(scenarioModId: null, "S202SC0000", customScenario: null, configuration, Language.English);
         GameModel start = new(session, texts, NullLog.Instance, SynchronousTaskScheduler.Instance);
         WorldState state = start.Snapshot.WorldState;
         (GameSession leaderlessSession, IGameTextProvider leaderlessTexts) = gameLoader.LoadScenario(
+            scenarioModId: null,
             "S202SC0000",
             customScenario: null,
             state with { Stacks = state.Stacks.Remove(new WorldStackId("S202KC0000")) },
@@ -166,7 +168,8 @@ public sealed class GameMenuViewModelTests
         (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider menuTexts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = gameLoader.LoadCampaigns(Language.English);
         GameScenario quest = campaigns[0].Scenarios[2];
         ScenarioRace human = quest.PlayableRaces[0];
-        ScenarioConfigurationScreenViewModel lordScreen = new(gameViewModel, menuTexts, definitions, stats, quest, [human]);
+        ScenarioModViewModel mod = new(Mod: null, menuTexts, definitions, stats);
+        ScenarioConfigurationScreenViewModel lordScreen = new(gameViewModel, mod, [mod], quest, [human]);
         gameViewModel.ShowScreen(lordScreen);
 
         Assert.That(quest.IsSkirmish, Is.True);
@@ -178,7 +181,7 @@ public sealed class GameMenuViewModelTests
 
         GameConfiguration gameConfiguration = lordScreen.GameConfiguration;
         ScenarioConfiguration scenarioConfiguration = Assert.NotNull(gameConfiguration.Configuration);
-        (GameSession session, IGameTextProvider texts) = gameLoader.CreateScenario(gameConfiguration.ScenarioId, customScenario: null, scenarioConfiguration, Language.English);
+        (GameSession session, IGameTextProvider texts) = gameLoader.CreateScenario(scenarioModId: null, gameConfiguration.ScenarioId, customScenario: null, scenarioConfiguration, Language.English);
         GameModel questModel = new(session, texts, NullLog.Instance, SynchronousTaskScheduler.Instance);
         WorldStack stack = questModel.Snapshot.WorldState.Stacks[new WorldStackId("S202KC0000")];
         (WorldUnit leader, _, _) = stack.GetLeader(questModel.Definitions);

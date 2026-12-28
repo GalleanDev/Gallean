@@ -207,6 +207,7 @@ internal sealed class GameLoader(
     }
 
     public (GameSession Session, IGameTextProvider Texts) LoadScenario(
+        ModId? scenarioModId,
         string scenarioId,
         CustomScenarioFile? customScenario,
         WorldState? worldState,
@@ -214,10 +215,11 @@ internal sealed class GameLoader(
     {
         ScenarioLibraryFile? file = OpenFile(customScenario);
 
-        return library.LoadScenario(new ScenarioId(scenarioId), file, worldState, language);
+        return library.LoadScenario(scenarioModId, new ScenarioId(scenarioId), file, worldState, language);
     }
 
     public (GameSession Session, IGameTextProvider Texts) CreateScenario(
+        ModId? scenarioModId,
         string scenarioId,
         CustomScenarioFile? customScenario,
         ScenarioConfiguration configuration,
@@ -225,14 +227,18 @@ internal sealed class GameLoader(
     {
         ScenarioLibraryFile? file = OpenFile(customScenario);
 
-        return library.CreateScenario(new ScenarioId(scenarioId), file, configuration, language);
+        return library.CreateScenario(scenarioModId, new ScenarioId(scenarioId), file, configuration, language);
     }
 
-    public IGameTextProvider LoadTexts(string scenarioId, CustomScenarioFile? customScenario, Language language)
+    public IGameTextProvider LoadTexts(
+        ModId? scenarioModId,
+        string scenarioId,
+        CustomScenarioFile? customScenario,
+        Language language)
     {
         ScenarioLibraryFile? file = OpenFile(customScenario);
 
-        return library.LoadTexts(new ScenarioId(scenarioId), file, language);
+        return library.LoadTexts(scenarioModId, new ScenarioId(scenarioId), file, language);
     }
 
     private ScenarioLibraryFile? OpenFile(CustomScenarioFile? customScenario)

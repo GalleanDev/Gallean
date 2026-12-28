@@ -277,7 +277,9 @@ internal sealed partial class CampaignSelectScreenViewModel : AbstractScreenView
             return;
         }
 
-        Game.OpenScreen(new ScenarioConfigurationScreenViewModel(Game, texts, definitions, stats, FirstScenario, [SelectedCampaign.Campaign.PlayRace]));
+        ScenarioModViewModel mod = new(Mod, texts, definitions, stats);
+
+        Game.OpenScreen(new ScenarioConfigurationScreenViewModel(Game, mod, [mod], FirstScenario, [SelectedCampaign.Campaign.PlayRace]));
     }
 
     private bool CanStart()

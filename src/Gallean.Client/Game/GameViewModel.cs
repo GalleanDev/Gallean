@@ -383,6 +383,13 @@ internal sealed partial class GameViewModel : ObservableObject, IDisposable
             return;
         }
 
+        ModId? modId = GetModId(configuration);
+
+        if (!CheckModAssets(modId))
+        {
+            return;
+        }
+
         OpenScreen(new LoadingScreenViewModel(Tr("Loading quest…")));
 
         GameModel gameModel;
@@ -392,7 +399,11 @@ internal sealed partial class GameViewModel : ObservableObject, IDisposable
             CustomScenarioFile? customScenario = await LoadCustomScenarioFileAsync(configuration.ModId, configuration.CustomScenarioId);
             (GameSession session, IGameTextProvider texts) = await RunAsync(() => StartScenario(configuration, customScenario));
 
-            gameModel = new GameModel(session, texts, log, scheduler) { CustomScenarioId = configuration.CustomScenarioId };
+            gameModel = new GameModel(session, texts, log, scheduler)
+            {
+                CustomScenarioId = configuration.CustomScenarioId,
+                ScenarioModId = configuration.ModId
+            };
         }
         catch (CustomScenarioNotFoundException ex)
         {
@@ -442,6 +453,30 @@ internal sealed partial class GameViewModel : ObservableObject, IDisposable
     }
 
     private static ModId? GetModId(GameSaveMetadata metadata)
+    {
+        if (metadata.ConfigurationModId is not null)
+        {
+            return new ModId(metadata.ConfigurationModId);
+        }
+        else
+        {
+            return GetScenarioModId(metadata);
+        }
+    }
+
+    private static ModId? GetModId(GameConfiguration configuration)
+    {
+        if (configuration.Configuration is not null)
+        {
+            return configuration.Configuration.ModId;
+        }
+        else
+        {
+            return configuration.ModId;
+        }
+    }
+
+    private static ModId? GetScenarioModId(GameSaveMetadata metadata)
     {
         if (metadata.ModId is not null)
         {
@@ -498,15 +533,25 @@ internal sealed partial class GameViewModel : ObservableObject, IDisposable
 
     private (GameSession Session, IGameTextProvider Texts) StartScenario(GameConfiguration configuration, CustomScenarioFile? customScenario)
     {
-        GameLoader gameLoader = GetGameLoader(configuration.ModId);
+        GameLoader gameLoader = GetGameLoader(GetModId(configuration));
 
         if (configuration.Configuration is not null)
         {
-            return gameLoader.CreateScenario(configuration.ScenarioId, customScenario, configuration.Configuration, Settings.EffectiveInterfaceLanguage);
+            return gameLoader.CreateScenario(
+                configuration.ModId,
+                configuration.ScenarioId,
+                customScenario,
+                configuration.Configuration,
+                Settings.EffectiveInterfaceLanguage);
         }
         else
         {
-            return gameLoader.LoadScenario(configuration.ScenarioId, customScenario, worldState: null, Settings.EffectiveInterfaceLanguage);
+            return gameLoader.LoadScenario(
+                configuration.ModId,
+                configuration.ScenarioId,
+                customScenario,
+                worldState: null,
+                Settings.EffectiveInterfaceLanguage);
         }
     }
 
@@ -569,7 +614,7 @@ internal sealed partial class GameViewModel : ObservableObject, IDisposable
                 try
                 {
                     GameScenario scenario = await RunAsync(() => gameLoader.LoadCustomScenario(customScenario, language));
-                    await RunAsync(() => gameLoader.LoadScenario(scenario.Id, customScenario, worldState: null, language));
+                    await RunAsync(() => gameLoader.LoadScenario(scenario.ModId, scenario.Id, customScenario, worldState: null, language));
                     result = scenario;
                 }
                 catch (GameDefinitionNotFoundException ex)
@@ -603,7 +648,7 @@ internal sealed partial class GameViewModel : ObservableObject, IDisposable
 
                 foreach (GameScenario scenario in campaign.Scenarios)
                 {
-                    await RunAsync(() => gameLoader.LoadScenario(scenario.Id, customScenario, worldState: null, language));
+                    await RunAsync(() => gameLoader.LoadScenario(scenario.ModId, scenario.Id, customScenario, worldState: null, language));
                 }
 
                 await customScenarioStore.SaveAsync(customScenario);
@@ -814,9 +859,10 @@ internal sealed partial class GameViewModel : ObservableObject, IDisposable
         ScenarioConfiguration configuration = new(
             [new ScenarioPlayerConfiguration(player.Race, lord.Category, player.FaceVariant, null, LeaderName: "")],
             snapshot.WorldState.Difficulty,
-            scenarioLeader);
+            scenarioLeader,
+            gameModel.ModId);
 
-        await StartGameCommand.ExecuteAsync(new GameConfiguration(scenarioId.Value, configuration, gameModel.CustomScenarioId, gameModel.ModId));
+        await StartGameCommand.ExecuteAsync(new GameConfiguration(scenarioId.Value, configuration, gameModel.CustomScenarioId, gameModel.ScenarioModId));
     }
 
     public void OpenBriefingScreen(GameModel gameModel)
@@ -1087,11 +1133,21 @@ internal sealed partial class GameViewModel : ObservableObject, IDisposable
                 return;
             }
 
+            ModId? scenarioModId = GetScenarioModId(save.Metadata);
             CustomScenarioId? customScenarioId = GetCustomScenarioId(save.Metadata);
-            CustomScenarioFile? customScenario = await LoadCustomScenarioFileAsync(modId, customScenarioId);
-            (GameSession session, IGameTextProvider texts) = await RunAsync(() => gameLoader.LoadScenario(save.Metadata.ScenarioId, customScenario, save.WorldState, Settings.EffectiveInterfaceLanguage));
+            CustomScenarioFile? customScenario = await LoadCustomScenarioFileAsync(scenarioModId, customScenarioId);
+            (GameSession session, IGameTextProvider texts) = await RunAsync(() => gameLoader.LoadScenario(
+                scenarioModId,
+                save.Metadata.ScenarioId,
+                customScenario,
+                save.WorldState,
+                Settings.EffectiveInterfaceLanguage));
 
-            gameModel = new GameModel(session, texts, log, scheduler) { CustomScenarioId = customScenarioId };
+            gameModel = new GameModel(session, texts, log, scheduler)
+            {
+                CustomScenarioId = customScenarioId,
+                ScenarioModId = scenarioModId
+            };
         }
         catch (CustomScenarioNotFoundException ex)
         {
@@ -1179,8 +1235,9 @@ internal sealed partial class GameViewModel : ObservableObject, IDisposable
             DateTimeOffset.Now,
             clientVersion.Serialize(),
             gameModel.CustomScenarioId?.Value,
-            mod?.Id.Value,
-            mod?.Version);
+            gameModel.ScenarioModId?.Value,
+            mod?.Version,
+            mod?.Id.Value);
 
         try
         {
@@ -1263,8 +1320,9 @@ internal sealed partial class GameViewModel : ObservableObject, IDisposable
             DateTimeOffset.Now,
             clientVersion.Serialize(),
             gameModel.CustomScenarioId?.Value,
-            mod?.Id.Value,
-            mod?.Version);
+            gameModel.ScenarioModId?.Value,
+            mod?.Version,
+            mod?.Id.Value);
 
         try
         {
@@ -1456,8 +1514,8 @@ internal sealed partial class GameViewModel : ObservableObject, IDisposable
         try
         {
             GameLoader gameLoader = GetGameLoader(gameModel.ModId);
-            CustomScenarioFile? customScenario = await LoadCustomScenarioFileAsync(gameModel.ModId, gameModel.CustomScenarioId);
-            IGameTextProvider texts = await RunAsync(() => gameLoader.LoadTexts(gameModel.ScenarioId, customScenario, language));
+            CustomScenarioFile? customScenario = await LoadCustomScenarioFileAsync(gameModel.ScenarioModId, gameModel.CustomScenarioId);
+            IGameTextProvider texts = await RunAsync(() => gameLoader.LoadTexts(gameModel.ScenarioModId, gameModel.ScenarioId, customScenario, language));
 
             if (activeGame == gameModel)
             {

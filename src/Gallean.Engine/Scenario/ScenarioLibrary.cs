@@ -90,12 +90,13 @@ public sealed class ScenarioLibrary(
     }
 
     public (GameSession Session, IGameTextProvider Texts) LoadScenario(
+        ModId? scenarioModId,
         ScenarioId scenarioId,
         ScenarioLibraryFile? file,
         WorldState? worldState,
         Language language)
     {
-        (ScenarioDatabase scenarioDatabase, CampaignDatabase scenarioCampaignDatabase) = LoadDatabases(scenarioId, file);
+        (ScenarioDatabase scenarioDatabase, CampaignDatabase scenarioCampaignDatabase) = LoadDatabases(scenarioModId, scenarioId, file);
         IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDatabase.Value, modId);
         GlobalVariables globals = globalVariables.Value;
         Scenario scenario = ScenarioLoader.Load(
@@ -106,18 +107,19 @@ public sealed class ScenarioLibrary(
             definitions,
             globals);
         GameSession session = CreateSession(scenario, worldState ?? scenario.State, definitions, globals);
-        IGameTextProvider texts = CreateScenarioTextProvider(scenarioDatabase, scenarioId, language);
+        IGameTextProvider texts = CreateScenarioTextProvider(scenarioDatabase, scenarioModId, scenarioId, language);
 
         return (session, texts);
     }
 
     public (GameSession Session, IGameTextProvider Texts) CreateScenario(
+        ModId? scenarioModId,
         ScenarioId scenarioId,
         ScenarioLibraryFile? file,
         ScenarioConfiguration scenarioConfiguration,
         Language language)
     {
-        (ScenarioDatabase scenarioDatabase, CampaignDatabase scenarioCampaignDatabase) = LoadDatabases(scenarioId, file);
+        (ScenarioDatabase scenarioDatabase, CampaignDatabase scenarioCampaignDatabase) = LoadDatabases(scenarioModId, scenarioId, file);
         IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDatabase.Value, modId);
         GlobalVariables globals = globalVariables.Value;
         Scenario scenario = ScenarioLoader.Create(
@@ -129,16 +131,20 @@ public sealed class ScenarioLibrary(
             globals,
             scenarioConfiguration);
         GameSession session = CreateSession(scenario, scenario.State, definitions, globals);
-        IGameTextProvider texts = CreateScenarioTextProvider(scenarioDatabase, scenarioId, language);
+        IGameTextProvider texts = CreateScenarioTextProvider(scenarioDatabase, scenarioModId, scenarioId, language);
 
         return (session, texts);
     }
 
-    public IGameTextProvider LoadTexts(ScenarioId scenarioId, ScenarioLibraryFile? file, Language language)
+    public IGameTextProvider LoadTexts(
+        ModId? scenarioModId,
+        ScenarioId scenarioId,
+        ScenarioLibraryFile? file,
+        Language language)
     {
-        (ScenarioDatabase scenarioDatabase, _) = LoadDatabases(scenarioId, file);
+        (ScenarioDatabase scenarioDatabase, _) = LoadDatabases(scenarioModId, scenarioId, file);
 
-        return CreateScenarioTextProvider(scenarioDatabase, scenarioId, language);
+        return CreateScenarioTextProvider(scenarioDatabase, scenarioModId, scenarioId, language);
     }
 
     private static GlobalVariables LoadGlobalVariables(string gameDataPath, IReadOnlyList<string> modDataPaths, ModId? modId)
@@ -183,6 +189,7 @@ public sealed class ScenarioLibrary(
     }
 
     private (ScenarioDatabase ScenarioDatabase, CampaignDatabase CampaignDatabase) LoadDatabases(
+        ModId? scenarioModId,
         ScenarioId scenarioId,
         ScenarioLibraryFile? file)
     {
@@ -192,9 +199,10 @@ public sealed class ScenarioLibrary(
         }
         else
         {
-            ScenarioDatabase scenarioDatabase = ScenarioDatabaseLoader.Load(gameDataPath, modDataPaths, ConvertModId(modId), scenarioId.Value);
+            ScenarioDatabase scenarioDatabase = ScenarioDatabaseLoader.Load(gameDataPath, modDataPaths, ConvertModId(scenarioModId), scenarioId.Value);
+            CampaignDatabase scenarioCampaignDatabase = CampaignDatabaseLoader.Load(gameDataPath, modDataPaths, ConvertModId(scenarioModId));
 
-            return (scenarioDatabase, campaignDatabase.Value);
+            return (scenarioDatabase, scenarioCampaignDatabase);
         }
     }
 
@@ -205,9 +213,19 @@ public sealed class ScenarioLibrary(
         return GameTextProvider.CreateCatalog(globalDatabaseIndex.Value, scenarioDatabase, languageDatabase);
     }
 
-    private IGameTextProvider CreateScenarioTextProvider(ScenarioDatabase scenarioDatabase, ScenarioId scenarioId, Language language)
+    private IGameTextProvider CreateScenarioTextProvider(
+        ScenarioDatabase scenarioDatabase,
+        ModId? scenarioModId,
+        ScenarioId scenarioId,
+        Language language)
     {
-        LanguageDatabase languageDatabase = LanguageDatabaseLoader.Load(gameDataPath, modDataPaths, ConvertModId(modId), language.Code, scenarioId.Value);
+        LanguageDatabase languageDatabase = LanguageDatabaseLoader.Load(
+            gameDataPath,
+            modDataPaths,
+            ConvertModId(modId),
+            ConvertModId(scenarioModId),
+            language.Code,
+            scenarioId.Value);
         IReadOnlyList<Db.TextScenario> leaderNameTexts = TranslateLeaderNames(scenarioDatabase, languageDatabase);
         LanguageDatabase scenarioLanguageDatabase = languageDatabase with { TextScenarios = [.. leaderNameTexts, .. languageDatabase.TextScenarios] };
 

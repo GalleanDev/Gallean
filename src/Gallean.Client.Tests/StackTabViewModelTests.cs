@@ -7101,9 +7101,9 @@ public sealed class StackTabViewModelTests
         GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null);
         GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), modDataPaths: [], new ModInfo(new ModId("renegades"), "Renegades", "1.2", "Ethan Petty", ImmutableSortedDictionary<Language, string>.Empty, [Language.English, Language.Russian]));
 
-        (GameSession session, IGameTextProvider originalTexts) = gameLoader.LoadScenario(GameLoader.TutorialScenarioId, customScenario: null, worldState: null, Language.English);
-        IGameTextProvider englishTexts = modGameLoader.LoadTexts(GameLoader.TutorialScenarioId, customScenario: null, Language.English);
-        IGameTextProvider russianTexts = modGameLoader.LoadTexts(GameLoader.TutorialScenarioId, customScenario: null, Language.Russian);
+        (GameSession session, IGameTextProvider originalTexts) = gameLoader.LoadScenario(scenarioModId: null, GameLoader.TutorialScenarioId, customScenario: null, worldState: null, Language.English);
+        IGameTextProvider englishTexts = modGameLoader.LoadTexts(new ModId("renegades"), GameLoader.TutorialScenarioId, customScenario: null, Language.English);
+        IGameTextProvider russianTexts = modGameLoader.LoadTexts(new ModId("renegades"), GameLoader.TutorialScenarioId, customScenario: null, Language.Russian);
 
         session.World.DispatchCommand(new WorldStartGameCommand());
 

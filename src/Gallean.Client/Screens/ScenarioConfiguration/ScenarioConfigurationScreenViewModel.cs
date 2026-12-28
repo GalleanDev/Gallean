@@ -11,9 +11,6 @@ internal sealed partial class ScenarioConfigurationScreenViewModel : AbstractScr
 {
     private const int MaxLeaderNameLength = 20;
 
-    private readonly IGameTextProvider texts;
-    private readonly IGameDefinitionProvider definitions;
-    private readonly IUnitStatsProvider stats;
     private readonly GameScenario scenario;
     private readonly ImmutableArray<ScenarioRace> humanRaces;
     private readonly ScenarioConfiguration configuration;
@@ -22,59 +19,54 @@ internal sealed partial class ScenarioConfigurationScreenViewModel : AbstractScr
 
     public ScenarioConfigurationScreenViewModel(
         GameViewModel gameViewModel,
-        IGameTextProvider texts,
-        IGameDefinitionProvider definitions,
-        IUnitStatsProvider stats,
+        ScenarioModViewModel mod,
+        IReadOnlyList<ScenarioModViewModel> mods,
         GameScenario scenario,
         ImmutableArray<ScenarioRace> humanRaces)
-        : this(gameViewModel, texts, definitions, stats, scenario, humanRaces, CreateConfiguration(humanRaces), 0)
+        : this(gameViewModel, mod, mods, scenario, humanRaces, CreateConfiguration(humanRaces, mod), 0)
     {
     }
 
     private ScenarioConfigurationScreenViewModel(
         GameViewModel gameViewModel,
-        IGameTextProvider texts,
-        IGameDefinitionProvider definitions,
-        IUnitStatsProvider stats,
+        ScenarioModViewModel mod,
+        IReadOnlyList<ScenarioModViewModel> mods,
         GameScenario scenario,
         ImmutableArray<ScenarioRace> humanRaces,
         ScenarioConfiguration configuration,
         int playerIndex)
     {
-        this.texts = texts;
-        this.definitions = definitions;
-        this.stats = stats;
         this.scenario = scenario;
         this.humanRaces = humanRaces;
         this.configuration = configuration;
         this.playerIndex = playerIndex;
 
         ScenarioPlayerConfiguration player = configuration.HumanPlayers[playerIndex];
-        GlobalText raceName = texts.GetGlobalText(humanRaces[playerIndex].NameTextId);
 
         race = player.Race;
         Game = gameViewModel;
+        Mods = mods;
         LordCategories = Enum.GetValues<LordCategory>();
         Difficulties = Enum.GetValues<WorldDifficulty>();
-        Background = MenuBackgroundViewModel.TryCreateRaceSelection(race, definitions.ModId);
-        PlayerCaption = FormatPlayerCaption(raceName.Text, playerIndex, humanRaces.Length);
         IsLastPlayer = playerIndex == humanRaces.Length - 1;
         CanImportLeader = scenario.CanImportLeader && humanRaces.Length == 1;
+        CanSelectMod = mods.Count > 1 && playerIndex == 0;
 
-        if (scenario.EmptyCapitalRaces.Contains(race))
-        {
-            Leaders = [];
-        }
-        else
-        {
-            Leaders = BuildLeaders(texts, definitions, race, scenario.SuggestedLevel);
-        }
-
+        SelectedMod = mod;
         SelectedLordCategory = player.LordCategory;
-        SelectedLeader = Leaders.Count > 0 ? Leaders[0] : null;
         SelectedDifficulty = configuration.Difficulty;
         LordFaceVariant = player.LordFaceVariant.Value;
     }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(PlayerCaption))]
+    [NotifyPropertyChangedFor(nameof(PortraitKey))]
+    [NotifyPropertyChangedFor(nameof(SelectedModNote))]
+    [NotifyPropertyChangedFor(nameof(GameConfiguration))]
+    public partial ScenarioModViewModel SelectedMod { get; set; }
+
+    [ObservableProperty]
+    public partial MenuBackgroundViewModel? Background { get; private set; }
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(SelectedLordDescription))]
@@ -102,15 +94,40 @@ internal sealed partial class ScenarioConfigurationScreenViewModel : AbstractScr
     public partial int LordFaceVariant { get; private set; }
 
     public GameViewModel Game { get; }
+    public IReadOnlyList<ScenarioModViewModel> Mods { get; }
     public IReadOnlyList<LordCategory> LordCategories { get; }
     public IReadOnlyList<WorldDifficulty> Difficulties { get; }
-    public MenuBackgroundViewModel? Background { get; }
-    public string PlayerCaption { get; }
     public bool IsLastPlayer { get; }
     public bool CanImportLeader { get; }
+    public bool CanSelectMod { get; }
+
+    public string PlayerCaption
+    {
+        get
+        {
+            GlobalText raceName = SelectedMod.Texts.GetGlobalText(humanRaces[playerIndex].NameTextId);
+
+            return FormatPlayerCaption(raceName.Text, playerIndex, humanRaces.Length);
+        }
+    }
+
+    public string? SelectedModNote
+    {
+        get
+        {
+            if (scenario.ModId is null && SelectedMod.Mod is not null)
+            {
+                return Tr("This quest was made for the original game and is not adapted to this mod.");
+            }
+            else
+            {
+                return null;
+            }
+        }
+    }
 
     public string SelectedLordDescription => LordCategoryFormatter.FormatDescription(SelectedLordCategory);
-    public AssetSpriteKey.LordFace PortraitKey => new(race, LordFaceVariant, IsLarge: true) { ModId = definitions.ModId };
+    public AssetSpriteKey.LordFace PortraitKey => new(race, LordFaceVariant, IsLarge: true) { ModId = SelectedMod.Definitions.ModId };
 
     public GameConfiguration GameConfiguration => new(scenario.Id, BuildConfiguration(), scenario.CustomScenarioId, scenario.ModId);
 
@@ -131,7 +148,7 @@ internal sealed partial class ScenarioConfigurationScreenViewModel : AbstractScr
 
         if (imported is null)
         {
-            imported = CreateImportedLeader(entry, texts, definitions);
+            imported = CreateImportedLeader(entry, SelectedMod.Texts, SelectedMod.Definitions);
             leaders.Add(imported);
         }
 
@@ -139,7 +156,7 @@ internal sealed partial class ScenarioConfigurationScreenViewModel : AbstractScr
         SelectedLeader = imported;
     }
 
-    private static ScenarioConfiguration CreateConfiguration(ImmutableArray<ScenarioRace> humanRaces)
+    private static ScenarioConfiguration CreateConfiguration(ImmutableArray<ScenarioRace> humanRaces, ScenarioModViewModel mod)
     {
         ImmutableArray<ScenarioPlayerConfiguration>.Builder humanPlayers = ImmutableArray.CreateBuilder<ScenarioPlayerConfiguration>();
 
@@ -150,7 +167,7 @@ internal sealed partial class ScenarioConfigurationScreenViewModel : AbstractScr
             humanPlayers.Add(playerConfiguration);
         }
 
-        return new ScenarioConfiguration(humanPlayers.ToImmutable(), WorldDifficulty.Average, Leader: null);
+        return new ScenarioConfiguration(humanPlayers.ToImmutable(), WorldDifficulty.Average, Leader: null, mod.Definitions.ModId);
     }
 
     private static IReadOnlyList<StartingLeaderViewModel> BuildLeaders(IGameTextProvider texts, IGameDefinitionProvider definitions, WorldRace race, int level)
@@ -189,6 +206,19 @@ internal sealed partial class ScenarioConfigurationScreenViewModel : AbstractScr
             entry);
     }
 
+    private static StartingLeaderViewModel? FindLeader(IReadOnlyList<StartingLeaderViewModel> leaders, UnitDefinitionId? leaderId)
+    {
+        foreach (StartingLeaderViewModel leader in leaders)
+        {
+            if (leader.LeaderId == leaderId)
+            {
+                return leader;
+            }
+        }
+
+        return leaders.Count > 0 ? leaders[0] : null;
+    }
+
     private static string FormatLeaderName(string name, int level)
     {
         if (level > 1)
@@ -213,6 +243,28 @@ internal sealed partial class ScenarioConfigurationScreenViewModel : AbstractScr
         }
     }
 
+    partial void OnSelectedModChanged(ScenarioModViewModel value)
+    {
+        MenuBackgroundViewModel? background = MenuBackgroundViewModel.TryCreateRaceSelection(race, value.Definitions.ModId);
+        UnitDefinitionId? leaderId = SelectedLeader?.LeaderId;
+
+        if (Background?.SpriteKey != background?.SpriteKey)
+        {
+            Background = background;
+        }
+
+        if (scenario.EmptyCapitalRaces.Contains(race))
+        {
+            Leaders = [];
+        }
+        else
+        {
+            Leaders = BuildLeaders(value.Texts, value.Definitions, race, scenario.SuggestedLevel);
+        }
+
+        SelectedLeader = FindLeader(Leaders, leaderId);
+    }
+
     private ScenarioConfiguration BuildConfiguration()
     {
         UnitDefinitionId? startingLeaderId;
@@ -235,7 +287,8 @@ internal sealed partial class ScenarioConfigurationScreenViewModel : AbstractScr
         {
             HumanPlayers = configuration.HumanPlayers.SetItem(playerIndex, player),
             Difficulty = SelectedDifficulty,
-            Leader = importedLeader
+            Leader = importedLeader,
+            ModId = SelectedMod.Definitions.ModId
         };
     }
 
@@ -255,28 +308,29 @@ internal sealed partial class ScenarioConfigurationScreenViewModel : AbstractScr
     private void PreviousLordFace()
     {
         LordFaceVariant = (LordFaceVariant - 1).Mod(AssetSpriteKey.LordFace.GetVariantCount(race));
-        Game.PlaySound(new AssetSoundKey.BookOpen { ModId = definitions.ModId });
+        Game.PlaySound(new AssetSoundKey.BookOpen { ModId = SelectedMod.Definitions.ModId });
     }
 
     [RelayCommand]
     private void NextLordFace()
     {
         LordFaceVariant = (LordFaceVariant + 1).Mod(AssetSpriteKey.LordFace.GetVariantCount(race));
-        Game.PlaySound(new AssetSoundKey.BookOpen { ModId = definitions.ModId });
+        Game.PlaySound(new AssetSoundKey.BookOpen { ModId = SelectedMod.Definitions.ModId });
     }
 
     [RelayCommand]
     private void Next()
     {
-        Game.OpenScreen(new ScenarioConfigurationScreenViewModel(Game, texts, definitions, stats, scenario, humanRaces, BuildConfiguration(), playerIndex + 1));
+        Game.OpenScreen(new ScenarioConfigurationScreenViewModel(Game, SelectedMod, Mods, scenario, humanRaces, BuildConfiguration(), playerIndex + 1));
     }
 
     [RelayCommand(CanExecute = nameof(CanImportLeader))]
     private async Task ImportLeaderAsync()
     {
-        IReadOnlyList<LeaderEntry> entries = await Game.EnumerateLeadersAsync(definitions.ModId);
+        ScenarioModViewModel mod = SelectedMod;
+        IReadOnlyList<LeaderEntry> entries = await Game.EnumerateLeadersAsync(mod.Definitions.ModId);
 
-        Game.OpenScreen(new LeaderImportScreenViewModel(Game, this, texts, definitions, stats, race, entries));
+        Game.OpenScreen(new LeaderImportScreenViewModel(Game, this, mod.Texts, mod.Definitions, mod.Stats, race, entries));
     }
 
     protected override bool TryClose()

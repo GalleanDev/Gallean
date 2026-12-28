@@ -15,7 +15,7 @@ public sealed class AssetProviderTests
         provider = TestAssets.LoadOrIgnore();
 
         GameLoader loader = new(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null);
-        (GameSession session, IGameTextProvider texts) = loader.LoadScenario("S107SC0000", customScenario: null, worldState: null, Language.English);
+        (GameSession session, IGameTextProvider texts) = loader.LoadScenario(scenarioModId: null, "S107SC0000", customScenario: null, worldState: null, Language.English);
         using GameModel gameModel = new(session, texts, NullLog.Instance, SynchronousTaskScheduler.Instance);
         definitions = gameModel.Definitions;
     }
@@ -472,7 +472,7 @@ public sealed class AssetProviderTests
     public void BuildingIconTest()
     {
         GameLoader loader = new(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null);
-        (GameSession session, IGameTextProvider texts) = loader.LoadScenario("S107SC0000", customScenario: null, worldState: null, Language.English);
+        (GameSession session, IGameTextProvider texts) = loader.LoadScenario(scenarioModId: null, "S107SC0000", customScenario: null, worldState: null, Language.English);
         using GameModel gameModel = new(session, texts, NullLog.Instance, SynchronousTaskScheduler.Instance);
 
         IEnumerable<WorldPlayerBuildingDefinitionId> buildingIds = gameModel.Snapshot.WorldState.Players.Values

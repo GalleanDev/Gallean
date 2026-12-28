@@ -19,8 +19,8 @@ public sealed class LanguageDatabaseLoaderTests
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
         LanguageDatabase index = LanguageDatabaseLoader.LoadIndex(sb.GetPath("Data.galleandata"), modArchivePaths: [], modId: null, "ru");
-        LanguageDatabase tutorial = LanguageDatabaseLoader.Load(sb.GetPath("Data.galleandata"), modArchivePaths: [], modId: null, "ru", new Db.ScenarioId("S253SC0000"));
-        LanguageDatabase other = LanguageDatabaseLoader.Load(sb.GetPath("Data.galleandata"), modArchivePaths: [], modId: null, "ru", new Db.ScenarioId("S095SC0000"));
+        LanguageDatabase tutorial = LanguageDatabaseLoader.Load(sb.GetPath("Data.galleandata"), modArchivePaths: [], modId: null, scenarioModId: null, "ru", new Db.ScenarioId("S253SC0000"));
+        LanguageDatabase other = LanguageDatabaseLoader.Load(sb.GetPath("Data.galleandata"), modArchivePaths: [], modId: null, scenarioModId: null, "ru", new Db.ScenarioId("S095SC0000"));
 
         Assert.That(index.TextGlobals, Is.EqualTo([new Db.TextGlobal(new Db.Id("x000tg0000"), "Империя", false, "Race name")]));
         Assert.That(index.TextLeaders, Is.EqualTo([new Db.TextLeader(new Db.Id("g000rr0000"), true, "Конрад", false, null)]));
@@ -131,8 +131,9 @@ public sealed class LanguageDatabaseLoaderTests
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
         LanguageDatabase index = LanguageDatabaseLoader.LoadIndex(sb.GetPath("Data.galleandata"), modArchivePaths: [], new Db.ModId("renegades"), "ru");
-        LanguageDatabase tutorial = LanguageDatabaseLoader.Load(sb.GetPath("Data.galleandata"), modArchivePaths: [], new Db.ModId("renegades"), "ru", new Db.ScenarioId("S253SC0000"));
-        LanguageDatabase other = LanguageDatabaseLoader.Load(sb.GetPath("Data.galleandata"), modArchivePaths: [], new Db.ModId("renegades"), "ru", new Db.ScenarioId("S095SC0000"));
+        LanguageDatabase tutorial = LanguageDatabaseLoader.Load(sb.GetPath("Data.galleandata"), modArchivePaths: [], new Db.ModId("renegades"), new Db.ModId("renegades"), "ru", new Db.ScenarioId("S253SC0000"));
+        LanguageDatabase other = LanguageDatabaseLoader.Load(sb.GetPath("Data.galleandata"), modArchivePaths: [], new Db.ModId("renegades"), new Db.ModId("renegades"), "ru", new Db.ScenarioId("S095SC0000"));
+        LanguageDatabase originalTutorial = LanguageDatabaseLoader.Load(sb.GetPath("Data.galleandata"), modArchivePaths: [], new Db.ModId("renegades"), scenarioModId: null, "ru", new Db.ScenarioId("S253SC0000"));
 
         Assert.That(index.TextGlobals, Is.EqualTo([new Db.TextGlobal(new Db.Id("x000tg0000"), "Доминион", false, "Race name")]));
         Assert.That(index.TextLeaders, Is.EqualTo([new Db.TextLeader(new Db.Id("g000rr0000"), true, "Конрад", false, null)]));
@@ -146,6 +147,10 @@ public sealed class LanguageDatabaseLoaderTests
         Assert.That(other.TextLeaders, Is.EqualTo([new Db.TextLeader(new Db.Id("g000rr0000"), true, "Конрад", false, null)]));
         Assert.That(other.ScenarioInfos, Is.Empty);
         Assert.That(other.TextScenarios, Is.EqualTo([new Db.TextScenario("S095SC0000", new Db.Id("S095FT0001"), "NAME_TXT", "Финдар", 0)]));
+        Assert.That(originalTutorial.TextGlobals, Is.EqualTo([new Db.TextGlobal(new Db.Id("x000tg0000"), "Доминион", false, "Race name")]));
+        Assert.That(originalTutorial.TextLeaders, Is.EqualTo([new Db.TextLeader(new Db.Id("g000rr0000"), true, "Конрад", false, null)]));
+        Assert.That(originalTutorial.ScenarioInfos, Is.Empty);
+        Assert.That(originalTutorial.TextScenarios, Is.EqualTo([new Db.TextScenario("S253SC0000", new Db.Id("S253FT0003"), "NAME_TXT", "Неферис", 0)]));
     }
 
     [Test]
@@ -174,8 +179,8 @@ public sealed class LanguageDatabaseLoaderTests
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
         ZipFile.CreateFromDirectory(sb.GetPath("Renegades"), sb.GetPath("Renegades.galleandata"));
 
-        LanguageDatabase tutorial = LanguageDatabaseLoader.Load(sb.GetPath("Data.galleandata"), [sb.GetPath("Renegades.galleandata")], new Db.ModId("renegades"), "ru", new Db.ScenarioId("S253SC0000"));
-        LanguageDatabase other = LanguageDatabaseLoader.Load(sb.GetPath("Data.galleandata"), [sb.GetPath("Renegades.galleandata")], new Db.ModId("renegades"), "ru", new Db.ScenarioId("S095SC0000"));
+        LanguageDatabase tutorial = LanguageDatabaseLoader.Load(sb.GetPath("Data.galleandata"), [sb.GetPath("Renegades.galleandata")], new Db.ModId("renegades"), new Db.ModId("renegades"), "ru", new Db.ScenarioId("S253SC0000"));
+        LanguageDatabase other = LanguageDatabaseLoader.Load(sb.GetPath("Data.galleandata"), [sb.GetPath("Renegades.galleandata")], new Db.ModId("renegades"), new Db.ModId("renegades"), "ru", new Db.ScenarioId("S095SC0000"));
         IReadOnlyList<IReadOnlyList<Db.TextLeader>> leaders = LanguageDatabaseLoader.LoadTextLeaders(sb.GetPath("Data.galleandata"), [sb.GetPath("Renegades.galleandata")], new Db.ModId("renegades"), ["ru"]);
 
         Assert.That(tutorial.TextGlobals, Is.EqualTo([new Db.TextGlobal(new Db.Id("x000tg0000"), "Доминион", false, "Race name")]));

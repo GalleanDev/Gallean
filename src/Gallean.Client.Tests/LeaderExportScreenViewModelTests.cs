@@ -47,8 +47,8 @@ public sealed class LeaderExportScreenViewModelTests
     public async Task ExportTest()
     {
         GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null);
-        ScenarioConfiguration configuration = new([new ScenarioPlayerConfiguration(WorldRace.Human, LordCategory.Warrior, new WorldObjectVariant(1), null, LeaderName: "")], WorldDifficulty.Hard, Leader: null);
-        (GameSession session, IGameTextProvider texts) = gameLoader.CreateScenario("S107SC0000", customScenario: null, configuration, Language.English);
+        ScenarioConfiguration configuration = new([new ScenarioPlayerConfiguration(WorldRace.Human, LordCategory.Warrior, new WorldObjectVariant(1), null, LeaderName: "")], WorldDifficulty.Hard, Leader: null, ModId: null);
+        (GameSession session, IGameTextProvider texts) = gameLoader.CreateScenario(scenarioModId: null, "S107SC0000", customScenario: null, configuration, Language.English);
         GameModel gameModel = new(session, texts, NullLog.Instance, SynchronousTaskScheduler.Instance);
         using GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
 
@@ -134,7 +134,7 @@ public sealed class LeaderExportScreenViewModelTests
     public void BackTest()
     {
         GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null);
-        (GameSession session, IGameTextProvider texts) = gameLoader.LoadScenario("S107SC0000", customScenario: null, worldState: null, Language.English);
+        (GameSession session, IGameTextProvider texts) = gameLoader.LoadScenario(scenarioModId: null, "S107SC0000", customScenario: null, worldState: null, Language.English);
         GameModel gameModel = new(session, texts, NullLog.Instance, SynchronousTaskScheduler.Instance);
         using GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
 
@@ -150,8 +150,8 @@ public sealed class LeaderExportScreenViewModelTests
     public async Task ExportAllItemsTest()
     {
         GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null);
-        ScenarioConfiguration configuration = new([new ScenarioPlayerConfiguration(WorldRace.Human, LordCategory.Warrior, new WorldObjectVariant(1), null, LeaderName: "")], WorldDifficulty.Hard, Leader: null);
-        (GameSession session, IGameTextProvider texts) = gameLoader.CreateScenario("S107SC0000", customScenario: null, configuration, Language.English);
+        ScenarioConfiguration configuration = new([new ScenarioPlayerConfiguration(WorldRace.Human, LordCategory.Warrior, new WorldObjectVariant(1), null, LeaderName: "")], WorldDifficulty.Hard, Leader: null, ModId: null);
+        (GameSession session, IGameTextProvider texts) = gameLoader.CreateScenario(scenarioModId: null, "S107SC0000", customScenario: null, configuration, Language.English);
         GameModel gameModel = new(session, texts, NullLog.Instance, SynchronousTaskScheduler.Instance);
         using GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
 

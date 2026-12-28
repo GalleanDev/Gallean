@@ -24,19 +24,24 @@ public static class LanguageDatabaseLoader
         string archivePath,
         IReadOnlyList<string> modArchivePaths,
         Db.ModId? modId,
+        Db.ModId? scenarioModId,
         string languageCode,
         Db.ScenarioId scenarioId)
     {
         using DbArchive archive = DbArchive.Open(archivePath, modArchivePaths);
 
         IReadOnlyList<DbArchive.Directory> dataDirectories = archive.GetDataDirectories(modId);
-        DbArchive.Directory scenarioDataDirectory = GetScenarioDataDirectory(dataDirectories, scenarioId);
+        IReadOnlyList<DbArchive.Directory> scenarioDataDirectories = archive.GetDataDirectories(scenarioModId);
+        DbArchive.Directory scenarioDataDirectory = GetScenarioDataDirectory(scenarioDataDirectories, scenarioId);
         DbArchive.Directory languageDirectory = GetLanguageDirectory(scenarioDataDirectory, languageCode);
         DbArchive.Directory scenariosDirectory = languageDirectory.GetDirectory(ScenarioDatabaseLoader.DirectoryName);
         DbArchive.Directory scenarioDirectory = scenariosDirectory.GetDirectory(scenarioId.Value);
-        LanguageDatabase index = LoadIndex(dataDirectories, languageCode);
 
-        return index with { TextScenarios = ReadOptional(scenarioDirectory.GetFile("Tscen.json"), Context.TextScenarioListInfo) };
+        return new LanguageDatabase(
+            ReadOptional(GetFile(dataDirectories, languageCode, GlobalDatabaseLoader.DirectoryName, "Tglobal.json"), Context.TextGlobalListInfo),
+            ReadOptional(GetFile(dataDirectories, languageCode, GlobalDatabaseLoader.DirectoryName, "Tleader.json"), Context.TextLeaderListInfo),
+            ReadOptional(GetFile(scenarioDataDirectories, languageCode, ScenarioDatabaseLoader.DirectoryName, "Sinfo.json"), Context.ScenarioInfoListInfo),
+            ReadOptional(scenarioDirectory.GetFile("Tscen.json"), Context.TextScenarioListInfo));
     }
 
     public static IReadOnlyList<IReadOnlyList<Db.TextLeader>> LoadTextLeaders(
