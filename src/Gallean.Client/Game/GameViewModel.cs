@@ -486,7 +486,7 @@ internal sealed partial class GameViewModel : ObservableObject, IDisposable
         if (mod is not null && !assets.ModIds.Contains(mod.Id))
         {
             log.Write($"The assets of the mod '{mod.Id}' are not installed.");
-            OpenScreen(new ErrorScreenViewModel(Tr("The assets of the mod {0} are not installed.", mod.Name), Tr("Close")));
+            OpenScreen(new ModAssetsPromptViewModel(mod));
 
             return false;
         }

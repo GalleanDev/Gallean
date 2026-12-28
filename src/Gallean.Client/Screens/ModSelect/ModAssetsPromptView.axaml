@@ -1,0 +1,44 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:Gallean.Client"
+             x:Class="Gallean.Client.ModAssetsPromptView"
+             x:DataType="local:ModAssetsPromptViewModel">
+
+  <Border Background="{StaticResource ModalBackdropBrush}">
+    <local:ModalPanel MinWidth="440" MaxWidth="620" Padding="28,24" Title="{local:Text 'Outdated asset pack'}" InitialFocus="{Binding #FindPackButton}">
+
+      <local:ModalPanel.Footer>
+        <Grid Classes="pill-group" ColumnDefinitions="*,Auto,Auto,*">
+          <local:LinkButton x:Name="FindPackButton"
+                            Grid.Column="1"
+                            Content="{local:Text 'Find pack'}"
+                            Classes="pill success default"
+                            local:PlateChrome.TextureSeed="1"
+                            NavigateUri="{Binding GetPackUri}"
+                            MinWidth="150" />
+          <Button Grid.Column="2"
+                  Content="{local:Text 'Close'}"
+                  Classes="pill"
+                  local:PlateChrome.TextureSeed="2"
+                  Command="{Binding CloseCommand}"
+                  MinWidth="150" />
+        </Grid>
+      </local:ModalPanel.Footer>
+
+      <StackPanel Spacing="16">
+        <TextBlock Text="{Binding Message}"
+                   Classes="body"
+                   Foreground="{StaticResource ParchmentInkBrush}"
+                   TextWrapping="Wrap"
+                   TextAlignment="Center" />
+        <TextBlock Text="{local:Text 'Please get the updated asset pack to play with this mod.'}"
+                   Classes="caption"
+                   Foreground="{StaticResource ParchmentMutedInkBrush}"
+                   TextWrapping="Wrap"
+                   TextAlignment="Center" />
+      </StackPanel>
+
+    </local:ModalPanel>
+  </Border>
+
+</UserControl>

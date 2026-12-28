@@ -44,6 +44,7 @@ internal sealed class ViewDataTemplate : IDataTemplate
             LootScreenViewModel => new LootScreenView(),
             MageTabViewModel => new MageTabView(),
             MainMenuScreenViewModel => new MainMenuScreenView(),
+            ModAssetsPromptViewModel => new ModAssetsPromptView(),
             ModSelectPromptViewModel => new ModSelectPromptView(),
             ManagementScreenViewModel => new ManagementScreenView(),
             MercenaryTabViewModel => new MercenaryTabView(),

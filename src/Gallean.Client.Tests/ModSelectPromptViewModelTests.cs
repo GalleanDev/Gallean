@@ -235,12 +235,12 @@ public sealed class ModSelectPromptViewModelTests
         prompt.SelectedItem = prompt.Items[2];
         await prompt.SelectCommand.ExecuteAsync(null);
 
-        ErrorScreenViewModel error = Assert.IsOfType<ErrorScreenViewModel>(gameViewModel.TopScreen);
+        ModAssetsPromptViewModel assetsPrompt = Assert.IsOfType<ModAssetsPromptViewModel>(gameViewModel.TopScreen);
 
-        Assert.That(error.Message, Is.EqualTo("The assets of the mod Renegades are not installed."));
-        Assert.That(gameViewModel.Screens, Is.EqualTo(new AbstractScreenViewModel[] { screen, error }));
+        Assert.That(assetsPrompt.Message, Is.EqualTo("Your current asset pack does not include the assets of the mod Renegades."));
+        Assert.That(gameViewModel.Screens, Is.EqualTo(new AbstractScreenViewModel[] { screen, assetsPrompt }));
 
-        await error.ExecuteActionCommand.ExecuteAsync(null);
+        assetsPrompt.CloseCommand.Execute(null);
 
         Assert.That(gameViewModel.Screens, Is.EqualTo([screen]));
         Assert.That(screen.Mod, Is.EqualTo(new ModInfo(new ModId("alliance"), "Alliance", "0.9", "Emanuel Wall", ImmutableSortedDictionary<Language, string>.Empty, [Language.English, Language.Polish])));

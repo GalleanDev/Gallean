@@ -3058,11 +3058,11 @@ public sealed class GameViewModelTests
 
         await gameViewModel.LoadGameCommand.ExecuteAsync(new GameSaveEntry(new GameSaveId(2), Result<GameSaveMetadata>.FromValue(modMetadata)));
 
-        ErrorScreenViewModel error = Assert.IsOfType<ErrorScreenViewModel>(gameViewModel.TopScreen);
+        ModAssetsPromptViewModel assetsPrompt = Assert.IsOfType<ModAssetsPromptViewModel>(gameViewModel.TopScreen);
 
-        Assert.That(error.Message, Is.EqualTo("The assets of the mod Renegades are not installed."));
+        Assert.That(assetsPrompt.Message, Is.EqualTo("Your current asset pack does not include the assets of the mod Renegades."));
 
-        await error.ExecuteActionCommand.ExecuteAsync(null);
+        assetsPrompt.CloseCommand.Execute(null);
 
         Assert.That(gameViewModel.Screens, Is.EqualTo(screens));
         Assert.That(world.IsOpen, Is.True);

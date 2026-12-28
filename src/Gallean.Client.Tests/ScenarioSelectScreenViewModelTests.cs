@@ -755,12 +755,12 @@ public sealed class ScenarioSelectScreenViewModelTests
         scenarioSelect.SelectedScenario = scenarioSelect.Scenarios.First(scenario => scenario.Source.Mod is not null);
         scenarioSelect.StartCommand.Execute(null);
 
-        ErrorScreenViewModel error = Assert.IsOfType<ErrorScreenViewModel>(gameViewModel.TopScreen);
+        ModAssetsPromptViewModel assetsPrompt = Assert.IsOfType<ModAssetsPromptViewModel>(gameViewModel.TopScreen);
 
-        Assert.That(error.Message, Is.EqualTo("The assets of the mod Renegades are not installed."));
-        Assert.That(gameViewModel.Screens, Is.EqualTo(new AbstractScreenViewModel[] { scenarioSelect, error }));
+        Assert.That(assetsPrompt.Message, Is.EqualTo("Your current asset pack does not include the assets of the mod Renegades."));
+        Assert.That(gameViewModel.Screens, Is.EqualTo(new AbstractScreenViewModel[] { scenarioSelect, assetsPrompt }));
 
-        await error.ExecuteActionCommand.ExecuteAsync(null);
+        assetsPrompt.CloseCommand.Execute(null);
 
         Assert.That(gameViewModel.Screens, Is.EqualTo([scenarioSelect]));
     }
