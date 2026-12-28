@@ -110917,6 +110917,52 @@
       ]
     },
     {
+      "BELONGS_TO": "g451um0404",
+      "CONDITIONS": [
+        {
+          "TYPE": "HasModifier",
+          "MODIF_ID": "g452um0404"
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": -15
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0404",
+      "CONDITIONS": [
+        {
+          "TYPE": "HasModifier",
+          "MODIF_ID": "g452um0404"
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": -15
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g452um0404",
+      "CONDITIONS": [
+        {
+          "TYPE": "HasModifier",
+          "MODIF_ID": "g451um0404"
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Initiative",
+          "PERCENT": -10
+        }
+      ]
+    },
+    {
       "BELONGS_TO": "g453um0404",
       "CONDITIONS": [],
       "EFFECTS": [
