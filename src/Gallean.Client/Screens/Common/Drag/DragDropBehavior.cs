@@ -4,6 +4,7 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media.Imaging;
+using Avalonia.Skia.Helpers;
 using Avalonia.VisualTree;
 using SkiaSharp;
 
@@ -105,7 +106,8 @@ internal sealed class DragDropBehavior(Control view)
 
         AdornerLayer.SetAdorner(host, null);
 
-        SKImageInfo info = new(pixelSize.Width, pixelSize.Height, SKColorType.Bgra8888, SKAlphaType.Premul);
+        SKColorType colorType = PixelFormatHelper.ResolveColorType(target.Format);
+        SKImageInfo info = new(pixelSize.Width, pixelSize.Height, colorType, SKAlphaType.Premul);
 
         using SKBitmap pixels = new(info);
         target.CopyPixels(new PixelRect(pixelSize), pixels.GetPixels(), pixels.ByteCount, pixels.RowBytes);
