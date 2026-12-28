@@ -1167,6 +1167,7 @@ public sealed class DatabaseTests
                 { "BELONGS_TO": "g000um0002", "TYPE": "NearbyFortification", "RADIUS": 2, "MODIF_ID": "g000um0001" },
                 { "BELONGS_TO": "g000um0002", "TYPE": "NearbyResourceNode", "RADIUS": 3, "MODIF_ID": "g000um0003" },
                 { "BELONGS_TO": "g000um0002", "TYPE": "EquipmentItem", "SLOTS": ["Artifact2", "Artifact1"], "ITEM_ID": "g000ig2001", "MODIF_ID": "g000um0001" },
+                { "BELONGS_TO": "g000um0002", "TYPE": "EquipmentValue", "SLOTS": ["Banner", "Boots"], "GOLD": 3000, "MODIF_ID": "g000um0001" },
                 {
                   "BELONGS_TO": "g000um0002",
                   "TYPE": "ScenarioVariable",
@@ -1203,6 +1204,12 @@ public sealed class DatabaseTests
                 new Db.Id("g000um0001"),
                 Slots: [Db.LeaderEquipmentSlotType.Artifact2, Db.LeaderEquipmentSlotType.Artifact1],
                 ItemId: new Db.Id("g000ig2001")),
+            new Db.UnitWorldModifier(
+                new Db.Id("g000um0002"),
+                Db.UnitWorldModifierConditionType.EquipmentValue,
+                new Db.Id("g000um0001"),
+                Slots: [Db.LeaderEquipmentSlotType.Banner, Db.LeaderEquipmentSlotType.Boots],
+                Gold: 3000),
             new Db.UnitWorldModifier(
                 new Db.Id("g000um0002"),
                 Db.UnitWorldModifierConditionType.ScenarioVariable,

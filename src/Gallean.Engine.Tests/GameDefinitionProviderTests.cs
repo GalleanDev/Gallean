@@ -4255,6 +4255,12 @@ public sealed class GameDefinitionProviderTests
             new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.EquipmentOccupied, new Db.Id("g000um0005"), Slots: [Db.LeaderEquipmentSlotType.Banner]),
             new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.EquipmentItem, new Db.Id("g000um0005"), Slots: [Db.LeaderEquipmentSlotType.Artifact2, Db.LeaderEquipmentSlotType.Artifact1], ItemId: new Db.Id("g000ig2001")),
             new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.EquipmentEmpty, new Db.Id("g000um0005"), Slots: [Db.LeaderEquipmentSlotType.Boots]),
+            new Db.UnitWorldModifier(
+                new Db.Id("g000um0001"),
+                Db.UnitWorldModifierConditionType.EquipmentValue,
+                new Db.Id("g000um0002"),
+                Slots: [Db.LeaderEquipmentSlotType.Artifact1, Db.LeaderEquipmentSlotType.Tome],
+                Gold: 3000),
             new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.Pick, new Db.Id("g000um0005")),
             new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.OwnTerrain, new Db.Id("g000um0002")),
             new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.Ruin, new Db.Id("g000um0003")),
@@ -4293,6 +4299,9 @@ public sealed class GameDefinitionProviderTests
             new UnitWorldModifier(new UnitWorldModifierCondition.EquipmentOccupied([LeaderEquipmentSlot.Banner]), new UnitModifierDefinitionId("g000um0005")),
             new UnitWorldModifier(new UnitWorldModifierCondition.EquipmentItem([LeaderEquipmentSlot.Artifact2, LeaderEquipmentSlot.Artifact1], new ItemDefinitionId("g000ig2001")), new UnitModifierDefinitionId("g000um0005")),
             new UnitWorldModifier(new UnitWorldModifierCondition.EquipmentEmpty([LeaderEquipmentSlot.Boots]), new UnitModifierDefinitionId("g000um0005")),
+            new UnitWorldModifier(
+                new UnitWorldModifierCondition.EquipmentValue([LeaderEquipmentSlot.Artifact1, LeaderEquipmentSlot.Tome], 3000),
+                new UnitModifierDefinitionId("g000um0002")),
             new UnitWorldModifier(new UnitWorldModifierCondition.Pick(1, 2), new UnitModifierDefinitionId("g000um0005")),
             new UnitWorldModifier(new UnitWorldModifierCondition.OwnTerrain(), new UnitModifierDefinitionId("g000um0002")),
             new UnitWorldModifier(new UnitWorldModifierCondition.Ruin(), new UnitModifierDefinitionId("g000um0003")),
@@ -4908,6 +4917,48 @@ public sealed class GameDefinitionProviderTests
         List<Db.UnitWorldModifier> worldModifiers =
         [
             new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.EquipmentEmpty, new Db.Id("g000um0005"))
+        ];
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            UnitWorldModifiers = worldModifiers,
+            UnitWorldModifiersByBelongsToId = worldModifiers.ToLookup(entry => entry.BelongsToId)
+        };
+
+        Assert.That(
+            () => new GameDefinitionProvider(globalDb, modId: null),
+            Throws.TypeOf<InvalidDataException>().With.Message.EqualTo("Required game data field is missing."));
+    }
+
+    [Test]
+    public void EquipmentValueWithoutSlotsTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        List<Db.UnitWorldModifier> worldModifiers =
+        [
+            new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.EquipmentValue, new Db.Id("g000um0002"), Gold: 3000)
+        ];
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            UnitWorldModifiers = worldModifiers,
+            UnitWorldModifiersByBelongsToId = worldModifiers.ToLookup(entry => entry.BelongsToId)
+        };
+
+        Assert.That(
+            () => new GameDefinitionProvider(globalDb, modId: null),
+            Throws.TypeOf<InvalidDataException>().With.Message.EqualTo("Required game data field is missing."));
+    }
+
+    [Test]
+    public void EquipmentValueWithoutGoldTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        List<Db.UnitWorldModifier> worldModifiers =
+        [
+            new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.EquipmentValue, new Db.Id("g000um0002"), Slots: [Db.LeaderEquipmentSlotType.Banner])
         ];
 
         GlobalDatabase globalDb = commonDb with

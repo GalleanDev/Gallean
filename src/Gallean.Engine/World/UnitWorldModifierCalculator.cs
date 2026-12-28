@@ -126,6 +126,7 @@ internal static class UnitWorldModifierCalculator
             UnitWorldModifierCondition.EquipmentItem data => CountEquipmentItems(data, equipment),
             UnitWorldModifierCondition.EquipmentOccupied data => CountOccupiedEquipment(data, equipment),
             UnitWorldModifierCondition.EquipmentEmpty data => CountEmptyEquipment(data, equipment, units, definitions),
+            UnitWorldModifierCondition.EquipmentValue data => Count(LeaderEquipmentCalculator.GetGoldValue(equipment, data.Slots, definitions) >= data.Gold),
             UnitWorldModifierCondition.Pick data => Count(GetIdNumber(unit.Id) % data.Count == data.Index),
             UnitWorldModifierCondition.ScenarioVariable data => Count(GetBonus(data, ownerId, state, scenario) != 0 && !IsIgnored(data, unit, ownerId, state, scenario, globals))
         };

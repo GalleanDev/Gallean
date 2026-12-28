@@ -87,6 +87,28 @@ internal static class LeaderEquipmentCalculator
         };
     }
 
+    public static int GetGoldValue(
+        LeaderEquipment equipment,
+        ImmutableArray<LeaderEquipmentSlot> slots,
+        IGameDefinitionProvider definitions)
+    {
+        int gold = 0;
+
+        foreach (LeaderEquipmentSlot slot in slots)
+        {
+            WorldItem? item = equipment[slot];
+
+            if (item is not null)
+            {
+                ItemDefinition definition = definitions.GetItem(item.DefinitionId);
+
+                gold += definition.Value.Gold;
+            }
+        }
+
+        return gold;
+    }
+
     public static bool CanPlace(ItemCategory category, LeaderEquipmentSlot slot)
     {
         return category switch

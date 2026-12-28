@@ -110,6 +110,35 @@ public closed record UnitWorldModifierCondition
         }
     }
 
+    public sealed record EquipmentValue(ImmutableArray<LeaderEquipmentSlot> Slots, int Gold) : UnitWorldModifierCondition
+    {
+        public bool Equals(EquipmentValue? other)
+        {
+            if (other is null)
+            {
+                return false;
+            }
+
+            if (ReferenceEquals(this, other))
+            {
+                return true;
+            }
+
+            return Slots.SequenceEqual(other.Slots) &&
+                   Gold == other.Gold;
+        }
+
+        public override int GetHashCode()
+        {
+            HashCode hash = new();
+
+            hash.AddSequence(Slots);
+            hash.Add(Gold);
+
+            return hash.ToHashCode();
+        }
+    }
+
     public sealed record Pick(int Index, int Count) : UnitWorldModifierCondition;
 
     public sealed record ScenarioVariable(string Name, ImmutableArray<UnitModifierDefinitionId> IgnoredByModifierIds) : UnitWorldModifierCondition

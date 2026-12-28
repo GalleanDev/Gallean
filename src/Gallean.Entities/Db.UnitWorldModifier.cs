@@ -20,6 +20,7 @@ public static partial class Db
         [property: JsonPropertyName("HOSTILE")] bool? IsHostile = null,
         [property: JsonPropertyName("SLOTS")] IReadOnlyList<LeaderEquipmentSlotType>? Slots = null,
         [property: JsonPropertyName("ITEM_ID")] Id? ItemId = null,
+        [property: JsonPropertyName("GOLD")] int? Gold = null,
         [property: JsonPropertyName("VARIABLE")] string? VariableName = null,
         [property: JsonPropertyName("IGNORED_BY")] IReadOnlyList<Id>? IgnoredByModifierIds = null
     );
