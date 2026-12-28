@@ -477,6 +477,7 @@ public sealed class GameDefinitionProviderTests
             DescriptionTextId: new GlobalTextId("x000tg6036"),
             new UnitModifierEffects(
                 MoveAbility: UnitMoveAbility.Forest,
+                RemovedMoveAbility: UnitMoveAbility.None,
                 MaxMovement: default,
                 Leadership: default,
                 VisionRadius: default,
@@ -544,6 +545,7 @@ public sealed class GameDefinitionProviderTests
             DescriptionTextId: new GlobalTextId("x000tg6037"),
             new UnitModifierEffects(
                 MoveAbility: UnitMoveAbility.Water,
+                RemovedMoveAbility: UnitMoveAbility.None,
                 MaxMovement: default,
                 Leadership: default,
                 VisionRadius: default,
@@ -611,6 +613,7 @@ public sealed class GameDefinitionProviderTests
             DescriptionTextId: new GlobalTextId("x000tg6032"),
             new UnitModifierEffects(
                 MoveAbility: UnitMoveAbility.None,
+                RemovedMoveAbility: UnitMoveAbility.None,
                 MaxMovement: default,
                 Leadership: new UnitStatModifier(-1, 0, 0),
                 VisionRadius: default,
@@ -684,6 +687,7 @@ public sealed class GameDefinitionProviderTests
             DescriptionTextId: new GlobalTextId("x000tgc012"),
             new UnitModifierEffects(
                 MoveAbility: UnitMoveAbility.None,
+                RemovedMoveAbility: UnitMoveAbility.None,
                 MaxMovement: default,
                 Leadership: default,
                 VisionRadius: default,
@@ -751,6 +755,7 @@ public sealed class GameDefinitionProviderTests
             DescriptionTextId: new GlobalTextId("x000tg6000"),
             new UnitModifierEffects(
                 MoveAbility: UnitMoveAbility.None,
+                RemovedMoveAbility: UnitMoveAbility.None,
                 MaxMovement: default,
                 Leadership: default,
                 VisionRadius: default,
@@ -818,6 +823,7 @@ public sealed class GameDefinitionProviderTests
             DescriptionTextId: new GlobalTextId("x000tgc003"),
             new UnitModifierEffects(
                 MoveAbility: UnitMoveAbility.None,
+                RemovedMoveAbility: UnitMoveAbility.None,
                 MaxMovement: default,
                 Leadership: default,
                 VisionRadius: default,
@@ -885,6 +891,7 @@ public sealed class GameDefinitionProviderTests
             DescriptionTextId: new GlobalTextId("x000tgc002"),
             new UnitModifierEffects(
                 MoveAbility: UnitMoveAbility.None,
+                RemovedMoveAbility: UnitMoveAbility.None,
                 MaxMovement: default,
                 Leadership: default,
                 VisionRadius: default,
@@ -952,6 +959,7 @@ public sealed class GameDefinitionProviderTests
             DescriptionTextId: new GlobalTextId("x000tgc036"),
             new UnitModifierEffects(
                 MoveAbility: UnitMoveAbility.None,
+                RemovedMoveAbility: UnitMoveAbility.None,
                 MaxMovement: default,
                 Leadership: default,
                 VisionRadius: default,
@@ -1019,6 +1027,7 @@ public sealed class GameDefinitionProviderTests
             DescriptionTextId: new GlobalTextId("x000tg6000"),
             new UnitModifierEffects(
                 MoveAbility: UnitMoveAbility.None,
+                RemovedMoveAbility: UnitMoveAbility.None,
                 MaxMovement: new UnitStatModifier(0, 20, 0),
                 Leadership: default,
                 VisionRadius: default,
@@ -1086,6 +1095,7 @@ public sealed class GameDefinitionProviderTests
             DescriptionTextId: new GlobalTextId("x160tgc474"),
             new UnitModifierEffects(
                 MoveAbility: UnitMoveAbility.None,
+                RemovedMoveAbility: UnitMoveAbility.None,
                 MaxMovement: default,
                 Leadership: default,
                 VisionRadius: default,
@@ -1153,6 +1163,7 @@ public sealed class GameDefinitionProviderTests
             DescriptionTextId: new GlobalTextId("x160tgc488"),
             new UnitModifierEffects(
                 MoveAbility: UnitMoveAbility.None,
+                RemovedMoveAbility: UnitMoveAbility.None,
                 MaxMovement: default,
                 Leadership: default,
                 VisionRadius: default,
@@ -1220,6 +1231,7 @@ public sealed class GameDefinitionProviderTests
             DescriptionTextId: new GlobalTextId("x000tg6031"),
             new UnitModifierEffects(
                 MoveAbility: UnitMoveAbility.None,
+                RemovedMoveAbility: UnitMoveAbility.None,
                 MaxMovement: default,
                 Leadership: new UnitStatModifier(1, 0, 0),
                 VisionRadius: default,
@@ -1287,6 +1299,7 @@ public sealed class GameDefinitionProviderTests
             DescriptionTextId: new GlobalTextId("x000tg6000"),
             new UnitModifierEffects(
                 MoveAbility: UnitMoveAbility.None,
+                RemovedMoveAbility: UnitMoveAbility.None,
                 MaxMovement: default,
                 Leadership: default,
                 VisionRadius: new UnitStatModifier(3, 0, 0),
@@ -1354,6 +1367,7 @@ public sealed class GameDefinitionProviderTests
             DescriptionTextId: new GlobalTextId("x000tg6035"),
             new UnitModifierEffects(
                 MoveAbility: UnitMoveAbility.None,
+                RemovedMoveAbility: UnitMoveAbility.None,
                 MaxMovement: default,
                 Leadership: default,
                 VisionRadius: default,
@@ -1427,6 +1441,7 @@ public sealed class GameDefinitionProviderTests
             DescriptionTextId: new GlobalTextId("x000tg8817"),
             new UnitModifierEffects(
                 MoveAbility: UnitMoveAbility.None,
+                RemovedMoveAbility: UnitMoveAbility.None,
                 MaxMovement: default,
                 Leadership: default,
                 VisionRadius: default,
@@ -1500,6 +1515,7 @@ public sealed class GameDefinitionProviderTests
             DescriptionTextId: new GlobalTextId("x000tg6000"),
             new UnitModifierEffects(
                 MoveAbility: UnitMoveAbility.None,
+                RemovedMoveAbility: UnitMoveAbility.None,
                 MaxMovement: default,
                 Leadership: default,
                 VisionRadius: default,
@@ -1573,6 +1589,7 @@ public sealed class GameDefinitionProviderTests
             DescriptionTextId: new GlobalTextId("x000tg6001"),
             new UnitModifierEffects(
                 MoveAbility: UnitMoveAbility.None,
+                RemovedMoveAbility: UnitMoveAbility.None,
                 MaxMovement: default,
                 Leadership: default,
                 VisionRadius: default,
@@ -1640,6 +1657,7 @@ public sealed class GameDefinitionProviderTests
             DescriptionTextId: new GlobalTextId("x000tg6002"),
             new UnitModifierEffects(
                 MoveAbility: UnitMoveAbility.None,
+                RemovedMoveAbility: UnitMoveAbility.None,
                 MaxMovement: default,
                 Leadership: default,
                 VisionRadius: default,
@@ -1707,6 +1725,7 @@ public sealed class GameDefinitionProviderTests
             DescriptionTextId: new GlobalTextId("x160tgc216"),
             new UnitModifierEffects(
                 MoveAbility: UnitMoveAbility.None,
+                RemovedMoveAbility: UnitMoveAbility.None,
                 MaxMovement: default,
                 Leadership: default,
                 VisionRadius: default,
@@ -2488,6 +2507,7 @@ public sealed class GameDefinitionProviderTests
             DescriptionTextId: new GlobalTextId("x000tg6000"),
             new UnitModifierEffects(
                 MoveAbility: UnitMoveAbility.None,
+                RemovedMoveAbility: UnitMoveAbility.None,
                 MaxMovement: default,
                 Leadership: default,
                 VisionRadius: default,
@@ -3383,6 +3403,7 @@ public sealed class GameDefinitionProviderTests
         {
             new(
                 MoveAbility: UnitMoveAbility.None,
+                RemovedMoveAbility: UnitMoveAbility.None,
                 MaxMovement: default,
                 Leadership: default,
                 VisionRadius: default,
@@ -3442,6 +3463,7 @@ public sealed class GameDefinitionProviderTests
                 Wards: []),
             new(
                 MoveAbility: UnitMoveAbility.None,
+                RemovedMoveAbility: UnitMoveAbility.None,
                 MaxMovement: default,
                 Leadership: default,
                 VisionRadius: default,
@@ -3506,6 +3528,7 @@ public sealed class GameDefinitionProviderTests
             DescriptionTextId: new GlobalTextId("x000tg6036"),
             new UnitModifierEffects(
                 MoveAbility: UnitMoveAbility.Forest,
+                RemovedMoveAbility: UnitMoveAbility.None,
                 MaxMovement: default,
                 Leadership: default,
                 VisionRadius: default,
@@ -4355,6 +4378,7 @@ public sealed class GameDefinitionProviderTests
             DescriptionTextId: new GlobalTextId("x000tg6000"),
             new UnitModifierEffects(
                 MoveAbility: UnitMoveAbility.None,
+                RemovedMoveAbility: UnitMoveAbility.None,
                 MaxMovement: default,
                 Leadership: default,
                 VisionRadius: default,
@@ -4654,6 +4678,7 @@ public sealed class GameDefinitionProviderTests
             DescriptionTextId: new GlobalTextId("x000tg6000"),
             new UnitModifierEffects(
                 MoveAbility: UnitMoveAbility.None,
+                RemovedMoveAbility: UnitMoveAbility.None,
                 MaxMovement: default,
                 Leadership: default,
                 VisionRadius: default,
@@ -5715,6 +5740,7 @@ public sealed class GameDefinitionProviderTests
             DescriptionTextId: new GlobalTextId("x000tg6036"),
             new UnitModifierEffects(
                 MoveAbility: default,
+                RemovedMoveAbility: default,
                 MaxMovement: default,
                 Leadership: default,
                 VisionRadius: default,
@@ -5800,6 +5826,7 @@ public sealed class GameDefinitionProviderTests
             DescriptionTextId: new GlobalTextId("x000tg6036"),
             new UnitModifierEffects(
                 MoveAbility: default,
+                RemovedMoveAbility: default,
                 MaxMovement: default,
                 Leadership: default,
                 VisionRadius: default,
@@ -5933,6 +5960,7 @@ public sealed class GameDefinitionProviderTests
             DescriptionTextId: new GlobalTextId("x000tg6000"),
             new UnitModifierEffects(
                 MoveAbility: UnitMoveAbility.None,
+                RemovedMoveAbility: UnitMoveAbility.None,
                 MaxMovement: default,
                 Leadership: default,
                 VisionRadius: default,
@@ -6056,5 +6084,53 @@ public sealed class GameDefinitionProviderTests
         Assert.That(
             () => new GameDefinitionProvider(globalDb, modId: null),
             Throws.InstanceOf<InvalidDataException>().With.Message.EqualTo("Unit modifier immunity downgrade source is missing."));
+    }
+
+    [Test]
+    public void UnitModifierMoveAbilityRemovalTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        List<Db.UnitModifierItem> items =
+        [
+            .. commonDb.UnitModifierItems,
+            new(new Db.Id("g000um2015"), "x000tg6000", Db.UnitModifierItemType.MoveAbility, Percent: null, Number: null, Ability: null, Immunity: null, ImmunityType: null, Move: Db.GroundType.Water),
+            new(new Db.Id("g000um2015"), "x000tg6000", Db.UnitModifierItemType.MoveAbilityRemoval, Percent: null, Number: null, Ability: null, Immunity: null, ImmunityType: null, Move: Db.GroundType.Plain),
+            new(new Db.Id("g000um2015"), "x000tg6000", Db.UnitModifierItemType.MoveAbilityRemoval, Percent: null, Number: null, Ability: null, Immunity: null, ImmunityType: null, Move: Db.GroundType.Forest)
+        ];
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            UnitModifierItems = items,
+            UnitModifierItemsByBelongsToId = items.ToLookup(item => item.BelongsToId)
+        };
+
+        GameDefinitionProvider provider = new(globalDb, modId: null);
+        UnitModifierDefinition modifier = provider.GetUnitModifier(new UnitModifierDefinitionId("g000um2015"));
+
+        Assert.That(modifier.Effects.MoveAbility, Is.EqualTo(UnitMoveAbility.Water));
+        Assert.That(modifier.Effects.RemovedMoveAbility, Is.EqualTo(UnitMoveAbility.Plain | UnitMoveAbility.Forest));
+    }
+
+    [Test]
+    public void IncompleteUnitModifierMoveAbilityRemovalTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        List<Db.UnitModifierItem> items =
+        [
+            .. commonDb.UnitModifierItems,
+            new(new Db.Id("g000um2015"), "x000tg6000", Db.UnitModifierItemType.MoveAbilityRemoval, Percent: null, Number: null, Ability: null, Immunity: null, ImmunityType: null, Move: null)
+        ];
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            UnitModifierItems = items,
+            UnitModifierItemsByBelongsToId = items.ToLookup(item => item.BelongsToId)
+        };
+
+        Assert.That(
+            () => new GameDefinitionProvider(globalDb, modId: null),
+            Throws.InstanceOf<InvalidDataException>().With.Message.EqualTo("Required game data field is missing."));
     }
 }

@@ -1239,6 +1239,7 @@ public sealed class StackTabViewModelTests
             DescriptionTextId: new GlobalTextId("description"),
             new UnitModifierEffects(
                 MoveAbility: UnitMoveAbility.None,
+                RemovedMoveAbility: UnitMoveAbility.None,
                 MaxMovement: default,
                 Leadership: default,
                 VisionRadius: default,
@@ -1306,6 +1307,7 @@ public sealed class StackTabViewModelTests
             DescriptionTextId: new GlobalTextId("description"),
             new UnitModifierEffects(
                 MoveAbility: UnitMoveAbility.None,
+                RemovedMoveAbility: UnitMoveAbility.None,
                 MaxMovement: default,
                 Leadership: default,
                 VisionRadius: default,

@@ -259,6 +259,7 @@ public sealed class ItemDefinitionTests
             DescriptionTextId: new GlobalTextId("x000tg6000"),
             new UnitModifierEffects(
                 MoveAbility: UnitMoveAbility.None,
+                RemovedMoveAbility: UnitMoveAbility.None,
                 MaxMovement: default,
                 Leadership: default,
                 VisionRadius: default,
@@ -339,6 +340,7 @@ public sealed class ItemDefinitionTests
             DescriptionTextId: new GlobalTextId("x000tg6000"),
             new UnitModifierEffects(
                 MoveAbility: UnitMoveAbility.None,
+                RemovedMoveAbility: UnitMoveAbility.None,
                 MaxMovement: default,
                 Leadership: default,
                 VisionRadius: default,
@@ -420,6 +422,7 @@ public sealed class ItemDefinitionTests
             DescriptionTextId: new GlobalTextId("x000tg6000"),
             new UnitModifierEffects(
                 MoveAbility: UnitMoveAbility.None,
+                RemovedMoveAbility: UnitMoveAbility.None,
                 MaxMovement: default,
                 Leadership: default,
                 VisionRadius: default,

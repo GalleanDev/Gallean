@@ -608,4 +608,44 @@ public sealed class WorldMovementCalculatorTests
             IsIllusion: false,
             IsRodPlanter: false)));
     }
+
+    [Test]
+    public void RemovedMoveAbilityTest()
+    {
+        UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(
+                TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+                movementPoints: 6, leadership: 6) with
+            {
+                MoveAbility = UnitMoveAbility.Flying
+            };
+        UnitModifierDefinition forestModifier = TestHelpers.SimpleModifier("forest") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { MoveAbility = UnitMoveAbility.Forest }
+        };
+        UnitModifierDefinition roadModifier = TestHelpers.SimpleModifier("road") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { RemovedMoveAbility = UnitMoveAbility.Plain | UnitMoveAbility.Forest }
+        };
+
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
+            .AddUnit(leaderDefinition)
+            .AddUnitModifier(forestModifier)
+            .AddUnitModifier(roadModifier)
+            .Build();
+
+        WorldStack stack = BuildStack(TestHelpers.SimpleUnit(new WorldUnitId("leader"), leaderDefinition) with
+        {
+            Modifiers = [UnitModifier.Permanent(roadModifier.Id), UnitModifier.Permanent(forestModifier.Id)]
+        });
+
+        WorldMovementCalculator.MovementProfile profile = WorldMovementCalculator.GetMovementProfile(stack, definitions);
+
+        Assert.That(profile, Is.EqualTo(new WorldMovementCalculator.MovementProfile(
+            MoveAbility: UnitMoveAbility.Water,
+            IsWaterOnly: false,
+            IsLeaderDead: false,
+            IsThief: false,
+            IsIllusion: false,
+            IsRodPlanter: false)));
+    }
 }

@@ -63,6 +63,7 @@ public static partial class Db
         AttackDamageRatioRepeat = 57,
         ExperienceGained = 58,
         BoostSpellStrength = 59,
-        ImmunityDowngrade = 60
+        ImmunityDowngrade = 60,
+        MoveAbilityRemoval = 61
     }
 }

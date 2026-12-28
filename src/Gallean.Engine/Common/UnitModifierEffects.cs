@@ -4,6 +4,7 @@ namespace Gallean.Engine;
 
 public sealed record UnitModifierEffects(
     UnitMoveAbility MoveAbility,
+    UnitMoveAbility RemovedMoveAbility,
     UnitStatModifier MaxMovement,
     UnitStatModifier Leadership,
     UnitStatModifier VisionRadius,

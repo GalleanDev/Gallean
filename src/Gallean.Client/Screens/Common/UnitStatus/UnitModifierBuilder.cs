@@ -23,6 +23,7 @@ internal sealed class UnitModifierBuilder
                 Effects = effects with
                 {
                     MoveAbility = effects.MoveAbility | other.MoveAbility,
+                    RemovedMoveAbility = effects.RemovedMoveAbility | other.RemovedMoveAbility,
                     MaxMovement = Add(effects.MaxMovement, other.MaxMovement),
                     Leadership = Add(effects.Leadership, other.Leadership),
                     VisionRadius = Add(effects.VisionRadius, other.VisionRadius),

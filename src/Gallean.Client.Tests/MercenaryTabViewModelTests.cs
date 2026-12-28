@@ -444,6 +444,7 @@ public sealed class MercenaryTabViewModelTests
             DescriptionTextId: new GlobalTextId("description"),
             new UnitModifierEffects(
                 MoveAbility: UnitMoveAbility.None,
+                RemovedMoveAbility: UnitMoveAbility.None,
                 MaxMovement: default,
                 Leadership: default,
                 VisionRadius: default,

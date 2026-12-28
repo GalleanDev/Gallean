@@ -1155,4 +1155,65 @@ public sealed class WorldEngineLeaderUpgradeTests
             new WorldGetLeaderUpgradeInfoCommand.Upgrade(Upgrade(player.LordId, "water", minLevel: 1, priority: 90), IsPreferred: true, Error: null)
         ])));
     }
+
+    [Test]
+    public void RemovedMoveAbilityTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(3, 1);
+
+        UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(
+                TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+                movementPoints: 4, leadership: 4) with
+            {
+                MoveAbility = UnitMoveAbility.Forest | UnitMoveAbility.Water
+            };
+        UnitModifierDefinition lostForest = TestHelpers.SimpleModifier("lostForest") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { RemovedMoveAbility = UnitMoveAbility.Forest }
+        };
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+
+        UnitGrid<WorldUnit> units = new UnitGrid<WorldUnit>.Builder()
+            .Place(
+                TestHelpers.SimpleUnit(new WorldUnitId("leader"), leaderDefinition) with
+                {
+                    Modifiers =
+                    [
+                        UnitModifier.Permanent(lostForest.Id)
+                    ]
+                },
+                GridPosition.FrontBottom,
+                false)
+            .Build();
+
+        WorldStack stack = TestHelpers.SimpleStack(
+                new WorldStackId("Stack1"),
+                player.Id,
+                new WorldPosition(0, 0),
+                units,
+                movementPoints: 4) with
+            {
+                PendingLeaderUpgrades = 1
+            };
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leaderDefinition)
+            .WithDefinition(lostForest)
+            .WithDefinition(MoveAbilityModifier("forest", UnitMoveAbility.Forest))
+            .WithDefinition(MoveAbilityModifier("water", UnitMoveAbility.Water))
+            .WithLeaderUpgrade(Upgrade(player.LordId, "forest", minLevel: 1, priority: 80))
+            .WithLeaderUpgrade(Upgrade(player.LordId, "water", minLevel: 1, priority: 90))
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithStack(stack)
+            .Build();
+
+        WorldGetLeaderUpgradeInfoCommand.Result result = engine.CheckCommand(new WorldGetLeaderUpgradeInfoCommand(stack.Id), []);
+
+        Assert.That(result, Is.EqualTo(new WorldGetLeaderUpgradeInfoCommand.Result(
+        [
+            new WorldGetLeaderUpgradeInfoCommand.Upgrade(Upgrade(player.LordId, "forest", minLevel: 1, priority: 80), IsPreferred: true, Error: null)
+        ])));
+    }
 }

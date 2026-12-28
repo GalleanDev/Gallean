@@ -4771,4 +4771,57 @@ public sealed class WorldEngineMovementTests
             ]),
             null)));
     }
+
+    [Test]
+    public void MoveStackRemovedMoveAbilityTest()
+    {
+        WorldMap map = TestHelpers.BuildMap([
+            "==="
+        ]);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+        UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
+                TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+                movementPoints: 6, leadership: 6) with
+            {
+                MoveAbility = UnitMoveAbility.Flying
+            };
+        UnitModifierDefinition roadModifier = TestHelpers.SimpleModifier("road") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { RemovedMoveAbility = UnitMoveAbility.Plain }
+        };
+
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("Stack1"),
+            new WorldPlayerId(1),
+            new WorldPosition(0, 0),
+            new UnitGrid<WorldUnit>.Builder()
+                .Place(
+                    TestHelpers.SimpleUnit(new WorldUnitId("leader"), leader) with { Modifiers = [UnitModifier.Permanent(roadModifier.Id)] },
+                    GridPosition.FrontBottom,
+                    isLarge: false)
+                .Build(),
+            movementPoints: 6);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leader)
+            .WithDefinition(roadModifier)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithStack(stack)
+            .Build();
+
+        _ = engine.DispatchCommand(new WorldStartGameCommand());
+
+        engine.CheckCommand(
+            new WorldMoveStackCommand(new WorldStackId("Stack1"), new WorldPosition(2, 0), AvoidBattles: false),
+            [
+                new WorldStackMovingEvent(new WorldStackId("Stack1"), new WorldPosition(0, 0), new WorldPosition(1, 0), WorldStackDirection.SouthEast, 5, [new WorldPosition(2, 0)], null),
+                new WorldStackMovedEvent(new WorldStackId("Stack1"), new WorldPosition(0, 0), new WorldPosition(1, 0), WorldStackDirection.SouthEast, 5, [new WorldPosition(2, 0)], null),
+                new WorldStackMovingEvent(new WorldStackId("Stack1"), new WorldPosition(1, 0), new WorldPosition(2, 0), WorldStackDirection.SouthEast, 4, [], null),
+                new WorldStackMovedEvent(new WorldStackId("Stack1"), new WorldPosition(1, 0), new WorldPosition(2, 0), WorldStackDirection.SouthEast, 4, [], null)
+            ]
+        );
+    }
 }

@@ -69,6 +69,7 @@ internal static class TestHelpers
     {
         return new UnitModifierEffects(
             MoveAbility: UnitMoveAbility.None,
+            RemovedMoveAbility: UnitMoveAbility.None,
             MaxMovement: default,
             Leadership: default,
             VisionRadius: default,

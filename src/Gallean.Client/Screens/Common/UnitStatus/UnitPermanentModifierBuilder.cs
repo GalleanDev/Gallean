@@ -346,6 +346,7 @@ internal static class UnitPermanentModifierBuilder
             Effects = withoutStats.Effects with
             {
                 MoveAbility = UnitMoveAbility.None,
+                RemovedMoveAbility = UnitMoveAbility.None,
                 RegenerationPercent = 0,
                 ExperienceGainedPercent = 0,
                 DrainPercent = 0,

@@ -845,6 +845,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             Db.UnitModifierItemType.Regeneration => true,
             Db.UnitModifierItemType.AttackDrain => true,
             Db.UnitModifierItemType.MoveAbility => false,
+            Db.UnitModifierItemType.MoveAbilityRemoval => false,
             Db.UnitModifierItemType.QuantityTarget => false,
             Db.UnitModifierItemType.VisionRadius => false,
             Db.UnitModifierItemType.Leadership => true,
@@ -912,6 +913,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             Db.UnitModifierItemType.Regeneration => false,
             Db.UnitModifierItemType.AttackDrain => true,
             Db.UnitModifierItemType.MoveAbility => false,
+            Db.UnitModifierItemType.MoveAbilityRemoval => false,
             Db.UnitModifierItemType.QuantityTarget => false,
             Db.UnitModifierItemType.VisionRadius => false,
             Db.UnitModifierItemType.Leadership => false,
@@ -979,6 +981,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             Db.UnitModifierItemType.Regeneration => true,
             Db.UnitModifierItemType.AttackDrain => true,
             Db.UnitModifierItemType.MoveAbility => false,
+            Db.UnitModifierItemType.MoveAbilityRemoval => false,
             Db.UnitModifierItemType.QuantityTarget => false,
             Db.UnitModifierItemType.VisionRadius => false,
             Db.UnitModifierItemType.Leadership => false,
@@ -1106,6 +1109,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
     {
         UnitModifierEffects effects = new(
             MoveAbility: UnitMoveAbility.None,
+            RemovedMoveAbility: UnitMoveAbility.None,
             MaxMovement: default,
             Leadership: default,
             VisionRadius: default,
@@ -1169,6 +1173,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             effects = item.Type switch
             {
                 Db.UnitModifierItemType.MoveAbility => ApplyMovement(effects, item.Move),
+                Db.UnitModifierItemType.MoveAbilityRemoval => RemoveMovement(effects, item.Move),
                 Db.UnitModifierItemType.Hitpoints => effects with { Hitpoints = AddHitpoints(effects.Hitpoints, item) },
                 Db.UnitModifierItemType.Armor => effects with { Armor = AddStat(effects.Armor, item) },
                 Db.UnitModifierItemType.Initiative => effects with { Initiative = AddStat(effects.Initiative, item) },
@@ -1246,6 +1251,14 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             {
                 return effects;
             }
+        }
+
+        static UnitModifierEffects RemoveMovement(UnitModifierEffects effects, Db.GroundType? move)
+        {
+            return effects with
+            {
+                RemovedMoveAbility = effects.RemovedMoveAbility | ConvertMoveAbility(RequiredField(move))
+            };
         }
 
         static int GetWholePercent(Db.UnitModifierItem item)

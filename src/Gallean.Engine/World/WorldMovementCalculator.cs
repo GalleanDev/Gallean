@@ -16,15 +16,7 @@ internal static class WorldMovementCalculator
     {
         (WorldUnit leader, GridPosition _, UnitDefinition leaderDefinition) = stack.GetLeader(definitions);
         LeaderAbility leaderAbilities = UnitStatsCalculator.GetLeaderAbilities(leaderDefinition, leader.Level, leader.Modifiers, definitions);
-        ImmutableArray<UnitModifierEffects> effects = UnitModifierCalculator.GetEffectsAtAnyHitpoints(leader.Modifiers, leaderDefinition, leader.Level, definitions);
-
-        UnitMoveAbility moveAbility = leaderDefinition.MoveAbility;
-
-        foreach (UnitModifierEffects modifierEffects in effects)
-        {
-            moveAbility |= modifierEffects.MoveAbility;
-        }
-
+        UnitMoveAbility moveAbility = UnitStatsCalculator.GetMoveAbility(leaderDefinition, leader.Level, leader.Modifiers, definitions);
         bool isWaterOnly = leaderDefinition.IsWaterOnly;
         bool leaderDead = !leader.IsAlive;
         bool isThief = leaderDefinition.LeaderCategory == UnitLeaderCategory.Thief;

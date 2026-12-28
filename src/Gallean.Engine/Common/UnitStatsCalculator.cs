@@ -234,6 +234,25 @@ internal static class UnitStatsCalculator
         return abilities;
     }
 
+    public static UnitMoveAbility GetMoveAbility(
+        UnitDefinition definition,
+        int level,
+        ImmutableArray<UnitModifier> modifiers,
+        IGameDefinitionProvider definitions)
+    {
+        ImmutableArray<UnitModifierEffects> effects = UnitModifierCalculator.GetEffectsAtAnyHitpoints(modifiers, definition, level, definitions);
+        UnitMoveAbility moveAbility = definition.MoveAbility;
+        UnitMoveAbility removedMoveAbility = UnitMoveAbility.None;
+
+        foreach (UnitModifierEffects modifierEffects in effects)
+        {
+            moveAbility |= modifierEffects.MoveAbility;
+            removedMoveAbility |= modifierEffects.RemovedMoveAbility;
+        }
+
+        return moveAbility & ~removedMoveAbility;
+    }
+
     public static int GetVisionRadius(
         UnitDefinition definition,
         int level,

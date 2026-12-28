@@ -40,7 +40,7 @@ internal static class LeaderUpgradeCalculator
         UnitDefinition leaderDefinition = definitions.GetUnit(leader.DefinitionId);
         ImmutableArray<UnitModifier> permanentModifiers = [.. leader.Modifiers.Where(IsPermanent)];
         LeaderAbility abilities = UnitStatsCalculator.GetLeaderAbilities(leaderDefinition, leader.Level, permanentModifiers, definitions);
-        UnitMoveAbility moveAbilities = GetMoveAbilities(leaderDefinition, permanentModifiers, definitions);
+        UnitMoveAbility moveAbilities = UnitStatsCalculator.GetMoveAbility(leaderDefinition, leader.Level, permanentModifiers, definitions);
         int leadership = stats.GetWorldUnitLeadership(leader);
         ImmutableArray<LeaderUpgradeDefinition> upgrades = definitions.GetLeaderUpgrades(player.LordId);
 
@@ -132,23 +132,6 @@ internal static class LeaderUpgradeCalculator
             UnitModifierSource.Chance => false,
             UnitModifierSource.Pick => false
         };
-    }
-
-    private static UnitMoveAbility GetMoveAbilities(
-        UnitDefinition leaderDefinition,
-        ImmutableArray<UnitModifier> modifiers,
-        IGameDefinitionProvider definitions)
-    {
-        UnitMoveAbility moveAbilities = leaderDefinition.MoveAbility;
-
-        foreach (UnitModifier modifier in modifiers)
-        {
-            UnitModifierDefinition modifierDefinition = definitions.GetUnitModifier(modifier.DefinitionId);
-
-            moveAbilities |= modifierDefinition.Effects.MoveAbility;
-        }
-
-        return moveAbilities;
     }
 
     private static bool IsWithinLimit(WorldUnit leader, LeaderUpgradeLimit limit)
