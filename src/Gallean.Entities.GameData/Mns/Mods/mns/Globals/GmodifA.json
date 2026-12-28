@@ -90416,6 +90416,17 @@
       ]
     },
     {
+      "BELONGS_TO": "g040um0256",
+      "CONDITIONS": [],
+      "EFFECTS": [
+        {
+          "TYPE": "Hitpoints",
+          "PERCENT": 25,
+          "NUMBER": 0
+        }
+      ]
+    },
+    {
       "BELONGS_TO": "g024um0252",
       "CONDITIONS": [],
       "EFFECTS": [
