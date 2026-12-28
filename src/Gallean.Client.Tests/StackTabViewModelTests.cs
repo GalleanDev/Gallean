@@ -6355,6 +6355,89 @@ public sealed class StackTabViewModelTests
     }
 
     [Test]
+    public async Task BagEquippedItemTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(8, 8);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
+
+        UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(
+                TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+                movementPoints: 20, leadership: 3) with
+            {
+                LeaderAbilities = LeaderAbility.WeaponArmorUse
+            };
+
+        UnitModifierDefinition weaponModifier = WeaponModifier();
+        ItemDefinition weapon = Weapon(weaponModifier.Id);
+        ItemDefinition potion = Item("Potion", ItemCategory.PotionHeal);
+
+        WorldItem weaponItem = new(new WorldItemId("Weapon"), weapon.Id, Charges: null);
+        WorldItem potionItem = new(new WorldItemId("Potion"), potion.Id, Charges: null);
+
+        WorldUnit leader = new(new WorldUnitId("leader"), leaderDefinition.Id, 100, 0, leaderDefinition.Level, [], null, false);
+
+        WorldStack stack = TestHelpers.SimpleStack(
+                new WorldStackId("Virgile"),
+                player.Id,
+                new WorldPosition(4, 4),
+                new UnitGrid<WorldUnit>.Builder()
+                    .Place(leader, GridPosition.FrontBottom, false)
+                    .Build(),
+                movementPoints: 20) with
+            {
+                Inventory = new WorldInventory([potionItem]),
+                Equipment = LeaderEquipment.Empty.With(LeaderEquipmentSlot.Artifact2, weaponItem)
+            };
+
+        (GameSession session, _) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithDefinition(leaderDefinition)
+            .WithDefinition(weaponModifier)
+            .WithDefinition(weapon)
+            .WithDefinition(potion)
+            .WithStack(stack)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .BuildSession();
+
+        session.World.DispatchCommand(new WorldStartGameCommand());
+
+        GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
+        GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
+        WorldScreenViewModel world = new(gameModel, gameViewModel, new RandomProvider(0));
+        gameViewModel.ShowScreen(world);
+        world.CompleteGameStart();
+        gameViewModel.DevTools.IsFogEnabled = false;
+
+        world.SelectStackItemCommand.Execute(stack.Id);
+        world.OpenStackCommand.Execute(null);
+
+        ManagementScreenViewModel management = Assert.IsOfType<ManagementScreenViewModel>(gameViewModel.TopScreen);
+        StackTabViewModel tab = Assert.IsOfType<StackTabViewModel>(management.Tab);
+
+        tab.DragDrop.BeginDrag(tab.InventoryTransfer.Inventory.Items[0].Reference);
+        await tab.DragDrop.DropAsync(tab.GroundDropZone.DropReference);
+
+        Assert.That(tab.IsBagVisible, Is.True);
+        Assert.That(FormatInventory(tab.InventoryTransfer.OtherInventory), Is.EqualTo(["Potion x1"]));
+
+        tab.DragDrop.BeginDrag(FindEquipmentSlot(tab, LeaderEquipmentSlot.Artifact2).Reference);
+        await tab.DragDrop.DropAsync(tab.InventoryTransfer.OtherInventory.DropReference);
+
+        Assert.That(session.World.State.Stacks[stack.Id].Equipment, Is.EqualTo(LeaderEquipment.Empty));
+        Assert.That(FormatInventory(tab.InventoryTransfer.Inventory), Is.Empty);
+        Assert.That(tab.InventoryTransfer.OtherInventory.Items.Sum(item => item.Count), Is.EqualTo(2));
+
+        tab.DropBagCommand.Execute(null);
+        await world.HandleMapClickAsync(new WorldPosition(5, 4), null, 1);
+
+        Assert.That(session.World.State.Stacks[stack.Id].Inventory, Is.EqualTo(WorldInventory.Empty));
+        Assert.That(session.World.State.Bags.Values.Single().Inventory.Items, Is.EquivalentTo([potionItem, weaponItem]));
+    }
+
+    [Test]
     public async Task BagPileTest()
     {
         WorldMap map = TestHelpers.SimpleMap(8, 8);
