@@ -7,7 +7,7 @@ internal sealed record SummonViewModel(
     AssetSpriteKey.UnitPortrait PortraitKey,
     string Name,
     int Level,
-    ItemAttackViewModel Attack,
+    UnitAttackViewModel Attack,
     IReadOnlyList<StatRowViewModel> Stats)
 {
     public string LevelText => Tr("Level {0}", Level);
@@ -42,7 +42,7 @@ internal sealed record SummonViewModel(
             new AssetSpriteKey.UnitPortrait(definition.Id) { ModId = definitions.ModId },
             name.Text,
             definition.Level,
-            ItemAttackViewModel.Create(attack, definition.AttacksTwice, definitions, texts),
+            UnitAttackViewModel.Create(attack, definition.AttacksTwice, definitions, texts),
             [
                 new StatRowViewModel(IconMoniker.Hitpoint, null, Tr("Hit points"), CreateValue(definition.MaxHitpoints.ToString()), null, null, null),
                 new StatRowViewModel(IconMoniker.Armor, null, Tr("Armor"), CreateValue(definition.Armor.ToString()), null, null, null),

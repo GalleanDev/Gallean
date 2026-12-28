@@ -35,6 +35,18 @@
         </ItemsControl>
       </StackPanel>
     </DataTemplate>
+    <DataTemplate x:Key="UnitAttackAmountTemplate" x:DataType="local:UnitAttackAmountViewModel">
+      <StackPanel Classes="attack-amount" ToolTip.Tip="{Binding DamageOverTime.Text}">
+        <local:OutlinedTextBlock Text="{Binding Value.Text.Text}"
+                                 Foreground="{Binding DamageOverTime.Status.Color, Converter={x:Static local:ColorToParchmentInkBrushConverter.Instance}, FallbackValue={StaticResource ParchmentPrimaryStatBrush}}" />
+        <local:OutlinedTextBlock Classes="h4 primary-stat-change"
+                                 Classes.decrease="{Binding Value.Change, Converter={x:Static local:LessThanConverter.Instance}, ConverterParameter=0}"
+                                 Text="{Binding Value.ChangeText}" />
+        <local:OutlinedTextBlock Classes="caption max-damage"
+                                 Text="{local:Text '(Max)'}"
+                                 IsVisible="{Binding IsMax}" />
+      </StackPanel>
+    </DataTemplate>
   </UserControl.Resources>
 
   <UserControl.Styles>
@@ -153,17 +165,21 @@
       <Setter Property="Height" Value="11" />
       <Setter Property="Margin" Value="3,0,2,-1" />
     </Style>
-    <Style Selector="StackPanel.secondary-damage">
+    <Style Selector="StackPanel.attack-amount">
+      <Setter Property="Orientation" Value="Horizontal" />
+      <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="StackPanel.attack-amount > local|OutlinedTextBlock">
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="StackPanel.secondary-amount">
       <Setter Property="Margin" Value="6,6,0,0" />
       <Setter Property="Orientation" Value="Horizontal" />
       <Setter Property="Spacing" Value="5" />
       <Setter Property="VerticalAlignment" Value="Center" />
-      <Setter Property="Background" Value="Transparent" />
     </Style>
-    <Style Selector="StackPanel.secondary-damage > local|OutlinedTextBlock">
+    <Style Selector="StackPanel.secondary-amount > local|OutlinedTextBlock.separator">
       <Setter Property="VerticalAlignment" Value="Center" />
-    </Style>
-    <Style Selector="StackPanel.secondary-damage > local|OutlinedTextBlock.separator">
       <Setter Property="Foreground" Value="{StaticResource ParchmentMutedInkBrush}" />
     </Style>
 
@@ -260,44 +276,39 @@
 
           <Rectangle Classes="details-rule" />
 
-          <Grid ColumnDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,*">
+          <Grid ColumnDefinitions="Auto,Auto,Auto,Auto,*">
             <local:OutlinedTextBlock Grid.Column="0"
                                      Classes="h1 primary-stat"
-                                     Text="{Binding Damage.Text.Text}"
-                                     VerticalAlignment="Center" />
-            <local:OutlinedTextBlock Grid.Column="1"
-                                     Classes="h4 primary-stat-change"
-                                     Classes.decrease="{Binding Damage.Change, Converter={x:Static local:LessThanConverter.Instance}, ConverterParameter=0}"
-                                     Text="{Binding Damage.ChangeText}"
-                                     VerticalAlignment="Center" />
-            <local:OutlinedTextBlock Grid.Column="2"
-                                     Classes="caption max-damage"
-                                     Text="{local:Text '(Max)'}"
+                                     Text="—"
                                      VerticalAlignment="Center"
-                                     IsVisible="{Binding IsMaxDamage}" />
-            <local:OutlinedTextBlock Grid.Column="3"
+                                     IsVisible="{Binding Attack.Amount, Converter={x:Static ObjectConverters.IsNull}}" />
+            <ContentControl Grid.Column="0"
+                            Classes="h1"
+                            Content="{Binding Attack.Amount}"
+                            ContentTemplate="{StaticResource UnitAttackAmountTemplate}"
+                            VerticalAlignment="Center" />
+            <local:OutlinedTextBlock Grid.Column="1"
                                      Classes="h4 attack-count"
                                      Text="×2"
                                      VerticalAlignment="Center"
                                      IsVisible="{Binding Attack.AttacksTwice}" />
-            <StackPanel Grid.Column="4"
-                        Classes="secondary-damage"
-                        ToolTip.Tip="{Binding DamageOverTime.Text}"
-                        IsVisible="{Binding DamageOverTime, Converter={x:Static ObjectConverters.IsNotNull}}">
+            <StackPanel Grid.Column="2"
+                        Classes="secondary-amount"
+                        IsVisible="{Binding SecondaryAttack.Amount, Converter={x:Static ObjectConverters.IsNotNull}, FallbackValue=False}">
               <local:OutlinedTextBlock Classes="h3 separator" Text="/" />
-              <local:OutlinedTextBlock Classes="h3"
-                                       Text="{Binding DamageOverTime.Damage}"
-                                       Foreground="{Binding DamageOverTime.Status.Color, Converter={x:Static local:ColorToParchmentInkBrushConverter.Instance}}" />
+              <ContentControl Classes="h3"
+                              Content="{Binding SecondaryAttack.Amount}"
+                              ContentTemplate="{StaticResource UnitAttackAmountTemplate}" />
             </StackPanel>
-            <StackPanel Grid.Column="5"
-                        Classes="secondary-damage"
-                        IsVisible="{Binding SecondaryDamage, Converter={x:Static ObjectConverters.IsNotNull}}">
+            <StackPanel Grid.Column="3"
+                        Classes="secondary-amount"
+                        IsVisible="{Binding AlternativeAttack.Amount, Converter={x:Static ObjectConverters.IsNotNull}, FallbackValue=False}">
               <local:OutlinedTextBlock Classes="h3 separator" Text="/" />
-              <local:OutlinedTextBlock Classes="h3"
-                                       Text="{Binding SecondaryDamage}"
-                                       Foreground="{Binding SecondaryAttack.Source.Color, Converter={x:Static local:ColorToParchmentInkBrushConverter.Instance}}" />
+              <ContentControl Classes="h3"
+                              Content="{Binding AlternativeAttack.Amount}"
+                              ContentTemplate="{StaticResource UnitAttackAmountTemplate}" />
             </StackPanel>
-            <StackPanel Grid.Column="6" Margin="14,0,0,0" VerticalAlignment="Center" Spacing="2">
+            <StackPanel Grid.Column="4" Margin="14,0,0,0" VerticalAlignment="Center" Spacing="2">
               <local:UnitAttackLabel Classes="body"
                                      Attack="{Binding Attack}"
                                      SourceBrush="{Binding Attack.Source.Color, Converter={x:Static local:ColorToParchmentInkBrushConverter.Instance}}" />

@@ -72,22 +72,22 @@
                       Margin="0,0,10,0"
                       VerticalAlignment="Center"
                       IsVisible="{Binding Attack.Amount, Converter={x:Static ObjectConverters.IsNotNull}}">
-            <local:OutlinedTextBlock Classes="h2 primary-stat" Text="{Binding Attack.Amount}" />
+            <local:OutlinedTextBlock Classes="h2 primary-stat" Text="{Binding Attack.Amount.Value.Text.Text}" />
             <local:OutlinedTextBlock Classes="h4 attack-count"
                                      VerticalAlignment="Center"
                                      Text="×2"
-                                     IsVisible="{Binding Attack.Attack.AttacksTwice}" />
+                                     IsVisible="{Binding Attack.AttacksTwice}" />
           </StackPanel>
           <StackPanel Grid.Column="1" Classes="attack-line" VerticalAlignment="Center">
-            <TextBlock Text="{Binding Attack.Attack.Text}" Classes="body attack-type" Foreground="{StaticResource ParchmentInkBrush}" />
+            <TextBlock Text="{Binding Attack.Text}" Classes="body attack-type" Foreground="{StaticResource ParchmentInkBrush}" />
             <TextBlock Text="(" Classes="caption attack-source open" />
             <local:IconVisual Classes="attack-source"
-                              Moniker="{Binding Attack.Attack.Source.Icon}"
-                              IconKey="{Binding Attack.Attack.Source.IconKey}"
-                              Foreground="{Binding Attack.Attack.Source.Color, Converter={x:Static local:ColorToParchmentInkBrushConverter.Instance}}" />
-            <TextBlock Text="{Binding Attack.Attack.Source.Text}"
+                              Moniker="{Binding Attack.Source.Icon}"
+                              IconKey="{Binding Attack.Source.IconKey}"
+                              Foreground="{Binding Attack.Source.Color, Converter={x:Static local:ColorToParchmentInkBrushConverter.Instance}}" />
+            <TextBlock Text="{Binding Attack.Source.Text}"
                        Classes="caption attack-source"
-                       Foreground="{Binding Attack.Attack.Source.Color, Converter={x:Static local:ColorToParchmentInkBrushConverter.Instance}}" />
+                       Foreground="{Binding Attack.Source.Color, Converter={x:Static local:ColorToParchmentInkBrushConverter.Instance}}" />
             <TextBlock Text=")" Classes="caption attack-source close" />
           </StackPanel>
         </Grid>

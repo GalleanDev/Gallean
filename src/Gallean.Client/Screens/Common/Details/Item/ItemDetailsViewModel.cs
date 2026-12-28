@@ -10,7 +10,7 @@ internal sealed record ItemDetailsViewModel(
     string CategoryText,
     TextSpans Description,
     IReadOnlyList<TextSpans> Effects,
-    ItemAttackViewModel? Attack,
+    UnitAttackViewModel? Attack,
     IReadOnlyList<SummonViewModel> Summons,
     IReadOnlyList<StatRowViewModel> Stats,
     string? SpellEffect,
@@ -181,11 +181,11 @@ internal sealed record ItemDetailsViewModel(
         }
     }
 
-    private static ItemAttackViewModel? CreateAttack(UnitAttackDefinition? attack, IGameDefinitionProvider definitions, IGameTextProvider texts)
+    private static UnitAttackViewModel? CreateAttack(UnitAttackDefinition? attack, IGameDefinitionProvider definitions, IGameTextProvider texts)
     {
         if (attack is not null && attack.SummonUnitIds.IsEmpty)
         {
-            return ItemAttackViewModel.Create(attack, attacksTwice: false, definitions, texts);
+            return UnitAttackViewModel.Create(attack, attacksTwice: false, definitions, texts);
         }
         else
         {

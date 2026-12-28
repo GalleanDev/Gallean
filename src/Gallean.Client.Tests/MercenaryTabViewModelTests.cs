@@ -691,11 +691,7 @@ public sealed class MercenaryTabViewModelTests
             false,
             false,
             false,
-            new UnitAttackViewModel("attack", new UnitAttackSourceViewModel(IconMoniker.AttackSourceWeapon, new AssetIconKey.AttackSource(UnitAttackSource.Weapon) { ModId = null }, "Weapon", Theme.AttackSource.WeaponColor), false, null, null),
-            new StatValueViewModel(TextSpans.FromText("21"), 0),
-            false,
-            null,
-            null,
+            new UnitAttackViewModel("attack", new UnitAttackSourceViewModel(IconMoniker.AttackSourceWeapon, new AssetIconKey.AttackSource(UnitAttackSource.Weapon) { ModId = null }, "Weapon", Theme.AttackSource.WeaponColor), new UnitAttackAmountViewModel(new StatValueViewModel(TextSpans.FromText("21"), 0), false, null), false, null, null),
             null,
             null,
             [
