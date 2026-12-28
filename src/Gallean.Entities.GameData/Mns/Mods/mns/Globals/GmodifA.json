@@ -89783,6 +89783,1076 @@
       ]
     },
     {
+      "BELONGS_TO": "g040um0229",
+      "CONDITIONS": [],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHit",
+          "CRIT_DAM": 0
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0229",
+      "CONDITIONS": [],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHit",
+          "CRIT_DAM": 0
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0229",
+      "CONDITIONS": [],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 10
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0229",
+      "CONDITIONS": [],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 10
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0229",
+      "CONDITIONS": [],
+      "EFFECTS": [
+        {
+          "TYPE": "QuantityDamage",
+          "PERCENT": 10
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0229",
+      "CONDITIONS": [
+        {
+          "TYPE": "SecondaryAttackClass",
+          "CLASS": 1
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "QuantityDamage",
+          "PERCENT": 10
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0229",
+      "CONDITIONS": [
+        {
+          "TYPE": "SecondaryAttackClass",
+          "CLASS": 2
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "QuantityDamage",
+          "PERCENT": 10
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0229",
+      "CONDITIONS": [
+        {
+          "TYPE": "SecondaryAttackClass",
+          "CLASS": 15
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "QuantityDamage",
+          "PERCENT": 10
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0229",
+      "CONDITIONS": [
+        {
+          "TYPE": "SecondaryAttackClass",
+          "CLASS": 12
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "QuantityDamage",
+          "PERCENT": 10
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0229",
+      "CONDITIONS": [
+        {
+          "TYPE": "SecondaryAttackClass",
+          "CLASS": 13
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "QuantityDamage",
+          "PERCENT": 10
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0229",
+      "CONDITIONS": [
+        {
+          "TYPE": "SecondaryAttackClass",
+          "CLASS": 23
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "QuantityDamage",
+          "PERCENT": 10
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0229",
+      "CONDITIONS": [
+        {
+          "TYPE": "Level",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 2
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 2
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0229",
+      "CONDITIONS": [
+        {
+          "TYPE": "Level",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 2
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 2
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0229",
+      "CONDITIONS": [
+        {
+          "TYPE": "Level",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 2
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "QuantityDamage",
+          "PERCENT": 2
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0229",
+      "CONDITIONS": [
+        {
+          "TYPE": "Level",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 2
+        },
+        {
+          "TYPE": "SecondaryAttackClass",
+          "CLASS": 1
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "QuantityDamage",
+          "PERCENT": 2
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0229",
+      "CONDITIONS": [
+        {
+          "TYPE": "Level",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 2
+        },
+        {
+          "TYPE": "SecondaryAttackClass",
+          "CLASS": 2
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "QuantityDamage",
+          "PERCENT": 2
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0229",
+      "CONDITIONS": [
+        {
+          "TYPE": "Level",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 2
+        },
+        {
+          "TYPE": "SecondaryAttackClass",
+          "CLASS": 15
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "QuantityDamage",
+          "PERCENT": 2
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0229",
+      "CONDITIONS": [
+        {
+          "TYPE": "Level",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 2
+        },
+        {
+          "TYPE": "SecondaryAttackClass",
+          "CLASS": 12
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "QuantityDamage",
+          "PERCENT": 2
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0229",
+      "CONDITIONS": [
+        {
+          "TYPE": "Level",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 2
+        },
+        {
+          "TYPE": "SecondaryAttackClass",
+          "CLASS": 13
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "QuantityDamage",
+          "PERCENT": 2
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0229",
+      "CONDITIONS": [
+        {
+          "TYPE": "Level",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 2
+        },
+        {
+          "TYPE": "SecondaryAttackClass",
+          "CLASS": 23
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "QuantityDamage",
+          "PERCENT": 2
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0229",
+      "CONDITIONS": [
+        {
+          "TYPE": "Level",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 3
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 2
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0229",
+      "CONDITIONS": [
+        {
+          "TYPE": "Level",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 3
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 2
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0229",
+      "CONDITIONS": [
+        {
+          "TYPE": "Level",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 3
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "QuantityDamage",
+          "PERCENT": 2
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0229",
+      "CONDITIONS": [
+        {
+          "TYPE": "Level",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 3
+        },
+        {
+          "TYPE": "SecondaryAttackClass",
+          "CLASS": 1
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "QuantityDamage",
+          "PERCENT": 2
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0229",
+      "CONDITIONS": [
+        {
+          "TYPE": "Level",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 3
+        },
+        {
+          "TYPE": "SecondaryAttackClass",
+          "CLASS": 2
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "QuantityDamage",
+          "PERCENT": 2
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0229",
+      "CONDITIONS": [
+        {
+          "TYPE": "Level",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 3
+        },
+        {
+          "TYPE": "SecondaryAttackClass",
+          "CLASS": 15
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "QuantityDamage",
+          "PERCENT": 2
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0229",
+      "CONDITIONS": [
+        {
+          "TYPE": "Level",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 3
+        },
+        {
+          "TYPE": "SecondaryAttackClass",
+          "CLASS": 12
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "QuantityDamage",
+          "PERCENT": 2
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0229",
+      "CONDITIONS": [
+        {
+          "TYPE": "Level",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 3
+        },
+        {
+          "TYPE": "SecondaryAttackClass",
+          "CLASS": 13
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "QuantityDamage",
+          "PERCENT": 2
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0229",
+      "CONDITIONS": [
+        {
+          "TYPE": "Level",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 3
+        },
+        {
+          "TYPE": "SecondaryAttackClass",
+          "CLASS": 23
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "QuantityDamage",
+          "PERCENT": 2
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0229",
+      "CONDITIONS": [
+        {
+          "TYPE": "Level",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 4
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 2
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0229",
+      "CONDITIONS": [
+        {
+          "TYPE": "Level",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 4
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 2
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0229",
+      "CONDITIONS": [
+        {
+          "TYPE": "Level",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 4
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "QuantityDamage",
+          "PERCENT": 2
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0229",
+      "CONDITIONS": [
+        {
+          "TYPE": "Level",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 4
+        },
+        {
+          "TYPE": "SecondaryAttackClass",
+          "CLASS": 1
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "QuantityDamage",
+          "PERCENT": 2
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0229",
+      "CONDITIONS": [
+        {
+          "TYPE": "Level",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 4
+        },
+        {
+          "TYPE": "SecondaryAttackClass",
+          "CLASS": 2
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "QuantityDamage",
+          "PERCENT": 2
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0229",
+      "CONDITIONS": [
+        {
+          "TYPE": "Level",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 4
+        },
+        {
+          "TYPE": "SecondaryAttackClass",
+          "CLASS": 15
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "QuantityDamage",
+          "PERCENT": 2
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0229",
+      "CONDITIONS": [
+        {
+          "TYPE": "Level",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 4
+        },
+        {
+          "TYPE": "SecondaryAttackClass",
+          "CLASS": 12
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "QuantityDamage",
+          "PERCENT": 2
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0229",
+      "CONDITIONS": [
+        {
+          "TYPE": "Level",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 4
+        },
+        {
+          "TYPE": "SecondaryAttackClass",
+          "CLASS": 13
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "QuantityDamage",
+          "PERCENT": 2
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0229",
+      "CONDITIONS": [
+        {
+          "TYPE": "Level",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 4
+        },
+        {
+          "TYPE": "SecondaryAttackClass",
+          "CLASS": 23
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "QuantityDamage",
+          "PERCENT": 2
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0229",
+      "CONDITIONS": [
+        {
+          "TYPE": "Level",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 5
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 2
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0229",
+      "CONDITIONS": [
+        {
+          "TYPE": "Level",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 5
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 2
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0229",
+      "CONDITIONS": [
+        {
+          "TYPE": "Level",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 5
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "QuantityDamage",
+          "PERCENT": 2
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0229",
+      "CONDITIONS": [
+        {
+          "TYPE": "Level",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 5
+        },
+        {
+          "TYPE": "SecondaryAttackClass",
+          "CLASS": 1
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "QuantityDamage",
+          "PERCENT": 2
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0229",
+      "CONDITIONS": [
+        {
+          "TYPE": "Level",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 5
+        },
+        {
+          "TYPE": "SecondaryAttackClass",
+          "CLASS": 2
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "QuantityDamage",
+          "PERCENT": 2
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0229",
+      "CONDITIONS": [
+        {
+          "TYPE": "Level",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 5
+        },
+        {
+          "TYPE": "SecondaryAttackClass",
+          "CLASS": 15
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "QuantityDamage",
+          "PERCENT": 2
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0229",
+      "CONDITIONS": [
+        {
+          "TYPE": "Level",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 5
+        },
+        {
+          "TYPE": "SecondaryAttackClass",
+          "CLASS": 12
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "QuantityDamage",
+          "PERCENT": 2
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0229",
+      "CONDITIONS": [
+        {
+          "TYPE": "Level",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 5
+        },
+        {
+          "TYPE": "SecondaryAttackClass",
+          "CLASS": 13
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "QuantityDamage",
+          "PERCENT": 2
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0229",
+      "CONDITIONS": [
+        {
+          "TYPE": "Level",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 5
+        },
+        {
+          "TYPE": "SecondaryAttackClass",
+          "CLASS": 23
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "QuantityDamage",
+          "PERCENT": 2
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0229",
+      "CONDITIONS": [
+        {
+          "TYPE": "Level",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 6
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 2
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0229",
+      "CONDITIONS": [
+        {
+          "TYPE": "Level",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 6
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 2
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0229",
+      "CONDITIONS": [
+        {
+          "TYPE": "Level",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 6
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "QuantityDamage",
+          "PERCENT": 2
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0229",
+      "CONDITIONS": [
+        {
+          "TYPE": "Level",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 6
+        },
+        {
+          "TYPE": "SecondaryAttackClass",
+          "CLASS": 1
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "QuantityDamage",
+          "PERCENT": 2
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0229",
+      "CONDITIONS": [
+        {
+          "TYPE": "Level",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 6
+        },
+        {
+          "TYPE": "SecondaryAttackClass",
+          "CLASS": 2
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "QuantityDamage",
+          "PERCENT": 2
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0229",
+      "CONDITIONS": [
+        {
+          "TYPE": "Level",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 6
+        },
+        {
+          "TYPE": "SecondaryAttackClass",
+          "CLASS": 15
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "QuantityDamage",
+          "PERCENT": 2
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0229",
+      "CONDITIONS": [
+        {
+          "TYPE": "Level",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 6
+        },
+        {
+          "TYPE": "SecondaryAttackClass",
+          "CLASS": 12
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "QuantityDamage",
+          "PERCENT": 2
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0229",
+      "CONDITIONS": [
+        {
+          "TYPE": "Level",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 6
+        },
+        {
+          "TYPE": "SecondaryAttackClass",
+          "CLASS": 13
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "QuantityDamage",
+          "PERCENT": 2
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0229",
+      "CONDITIONS": [
+        {
+          "TYPE": "Level",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 6
+        },
+        {
+          "TYPE": "SecondaryAttackClass",
+          "CLASS": 23
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "QuantityDamage",
+          "PERCENT": 2
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0229",
+      "CONDITIONS": [
+        {
+          "TYPE": "HasModifier",
+          "MODIF_ID": "g002um0032"
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "ImmunityClass",
+          "IMMUNITYC": 10,
+          "IMMUNECATC": "Always"
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0229",
+      "CONDITIONS": [
+        {
+          "TYPE": "HasModifier",
+          "MODIF_ID": "g002um0033"
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Power",
+          "PERCENT": 5
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0229",
+      "CONDITIONS": [
+        {
+          "TYPE": "HasModifier",
+          "MODIF_ID": "g002um0033"
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Power",
+          "PERCENT": 5
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
       "BELONGS_TO": "g040um0232",
       "CONDITIONS": [],
       "EFFECTS": [
