@@ -43488,6 +43488,594 @@
       "TEXT": "Saga of the Sacred Lands",
       "VERIFIED": false,
       "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9136",
+      "TEXT": "Peasants defend the little turf that they can call home.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9137",
+      "TEXT": "Mercenaries who make their mighty services available to all, for a price.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9138",
+      "TEXT": "Thugs assemble in bands to steal from unwary travelers and feeble peasants.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9140",
+      "TEXT": "Assassins assemble in bands to steal from unwary travelers and feeble peasants.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9141",
+      "TEXT": "The Spearman will fight ferociously for whomever offers the most coin.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9142",
+      "TEXT": "Master thugs lead wandering bands of thieves, they can craft poison elixirs.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9143",
+      "TEXT": "The Believer has sworn no monastic vows, yet his prayers and healing skills are prized among the smaller mercenary bands.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9144",
+      "TEXT": "In defense of his faith, the Pastor can rouse his flock to heroic deeds.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9145",
+      "TEXT": "Peasants who live by the hunt can boast of skill with a bow to match that of archers trained in the army.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9146",
+      "TEXT": "With his recurve bow, the Black Marksman keeps the rear ranks of his adversaries under ceaseless fire.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9148",
+      "TEXT": "Lost heir of the Empire, Uther has returned to defend the Empire against his father's adversaries.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9149",
+      "TEXT": "Uther is the lost heir of the Empire. Bethrezen returns to Nevendaar in the form of this young boy.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9150",
+      "TEXT": "Master of death ceremonies, Erhog feeds only upon human flesh hoping to gain immortality.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9151",
+      "TEXT": "Master of death ceremonies, Erhog feeds only upon human flesh hoping to gain immortality.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9152",
+      "TEXT": "Novice of an obscure death cult, the Occultist can call upon the dead to serve his dark masters.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9153",
+      "TEXT": "Master of the death cult of Nygraal, he calls and commands death spirits at will.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9154",
+      "TEXT": "Peasants defend the little turf that they can call home.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9155",
+      "TEXT": "In the first throes of the sickness, stricken peasants begin to slip into madness, attacking anyone who has escaped the contagion.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9156",
+      "TEXT": "In time the pestilence turns the afflicted into bloodthirsty walking dead, whose toxic slime poisons everything they touch.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9157",
+      "TEXT": "Often seen on mountain trails, these wolves were tamed by the Clans. They are used mostly to track game in harsh conditions.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9158",
+      "TEXT": "A wolfhound from the lands of eternal frost. Its icy breath brings painful frostbite, and even death.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9164",
+      "TEXT": "With healing herbs, the Farmwife tends the minor wounds of her allies.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9165",
+      "TEXT": "Tainted by the magic of death, these village women spread their pestilence to others.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9166",
+      "TEXT": "Pestilence Bearers carry the miasma of plague into the lands of men, turning those who breathe it into undead beasts.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9167",
+      "TEXT": "Peasants defend the little turf that they can call home.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9168",
+      "TEXT": "The cult twists the minds of simple peasants, turning them into puppets who will give their lives for their new masters.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9169",
+      "TEXT": "The soldiers of the cult, known as Thralls, stand in the front lines and run their enemies through with flaming glaives.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9170",
+      "TEXT": "Through the cult's rituals, the bodies of its followers undergo a monstrous metamorphosis that shapes them in the likeness of their god.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9171",
+      "TEXT": "Sworn to the infernal cult, the Cult Follower strengthens the unholy forces in battle.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9172",
+      "TEXT": "An infernal sentinel who uses his power to fill the bloodthirsty beasts under his command with vigor.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9173",
+      "TEXT": "In divine rapture, the Bishop heals and strengthens his comrades in the battle against evil.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9174",
+      "TEXT": "A specially trained Elf who patrols the deep woods and protects the weak from intruders.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9175",
+      "TEXT": "An Elven scout who guards the forests against every threat. His Elven agility gives him the advantage over his foes.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9177",
+      "TEXT": "With healing herbs, the Farmwife tends the minor wounds of her allies.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9178",
+      "TEXT": "With her prayers, the Abbess easily restores lost morale and spurs her allies to fight on.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9179",
+      "TEXT": "Sorceresses are mistresses of the weather, able to call down life-giving rain and devastating lightning alike.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9180",
+      "TEXT": "Female counterparts of the Archmages, they use the might of the elements to destroy all evildoers.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9181",
+      "TEXT": "The terrible pain of losing a loved one has turned these women, against their will, into singers of death.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9182",
+      "TEXT": "Female counterpart of the accursed Vampire, the Vampiress feeds on human blood. With her foul power she drinks the life essence of her victims.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9187",
+      "TEXT": "The most able mercenaries are recruited into the brigades of Imperial Spearmen, who take up a special formation in battle.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9191",
+      "TEXT": "Female counterpart of the accursed Vampire, the Vampiress feeds on human blood. With her foul power she drinks the life essence of her victims.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9192",
+      "TEXT": "A horrifying, misshapen thing, sewn together and raised by Necromancers. Each blow of the Stitched taints its victim with corpse venom.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9193",
+      "TEXT": "A repulsive monstrosity that carries a strong poison. It feeds on the bodies of the wretches who cross its path.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9194",
+      "TEXT": "A revered member of the cult. With a single gesture he drives his allies into a murderous frenzy and forces them to fight to the death.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9195",
+      "TEXT": "With healing herbs, the Farmwife tends the minor wounds of her allies.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9196",
+      "TEXT": "Possessed maidens tempted by the promises of incubi. They joined the cult of Bethrezen by scrupulously carrying out the commands of their tempters.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9197",
+      "TEXT": "Deviants who show the greatest fanaticism and devotion among the cultists earn the rank of Hetaira.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9198",
+      "TEXT": "Heretic women who have fled the Inquisition are always welcome in the ranks of the cult of the god of hell.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9199",
+      "TEXT": "Priestesses offer asylum to friends of the cult and recruit new women to its ranks. With intricate spells they destroy their enemies.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9200",
+      "TEXT": "The best of the best, members of the Emperor's guard. Veterans of many battles, they answer for the safety of the most important people in the realm.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9201",
+      "TEXT": "Infected apprentices buried alive by the Inquisition. The pestilence awakened them as undead.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9202",
+      "TEXT": "An exiled cabalist who forged new spells from a union of lightning and death magic. With these arts he can wreak havoc on a massive scale.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9203",
+      "TEXT": "Those who had the greatest success in defiling the magic of the Empire received the blessing of Mortis, and so became her chosen.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9204",
+      "TEXT": "An archer in life, raised by necromancy as a skeleton. He wields his bow with even greater precision than he did before death.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9205",
+      "TEXT": "A huntsman awakened from eternal rest to hunt in the name of Lady Death. Frail though he looks, his arrows still kill.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9206",
+      "TEXT": "Under cover of darkness, the Tomb Keepers hunt those who dared to defile the resting places of their undead brethren.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9207",
+      "TEXT": "Novices of the cult are often recruited among prideful students of magic, who seek power by some means other than the tedious study of books.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9208",
+      "TEXT": "The most gifted mages among the cultists are branded with an infernal seal on Devil's Night.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9209",
+      "TEXT": "It is rumored that these elite cultists can wipe entire armies from the face of the earth with ease.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9210",
+      "TEXT": "As the number of Inquisitors in the Empire kept growing, the cult was forced to recruit deranged archers to hunt them down one by one.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9211",
+      "TEXT": "Mercenary marksmen hired by the cult. In time, it was no longer money alone that bound them to it.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9212",
+      "TEXT": "Common laborers who toil in mines and on building sites. When threatened, they can defend themselves against weaker foes.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9213",
+      "TEXT": "The most hardworking Miners are in time made Foremen, who see to the safety of the workers and the smooth progress of the digging.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9214",
+      "TEXT": "Ironclads ceaselessly patrol the mines and all places in danger of attack, protecting the workers from brigands when need be.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9215",
+      "TEXT": "The heavily armored Huscarl commands the Ironclads and sends his warriors into battle time and again. So great is his strength that he can crush his enemies with his own hands.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9216",
+      "TEXT": "A student of the runes whose research has taught him to harness their basic powers and turn them against the enemies of the clan.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9217",
+      "TEXT": "An expert on runes who uses his knowledge to ease the many labors of his brethren. He can also call upon the runes to crush the armor of his foes.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9218",
+      "TEXT": "A specially trained Dwarf who has mastered the steam rifle. The pressure within hurls its bullets at breakneck speed.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9219",
+      "TEXT": "The latest invention from the Dwarven academies is a portable steam mortar. The Artilleryman can also use this deadly weapon as a shield.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9220",
+      "TEXT": "Polar Bears reside in the snow-laden mountaintops of the realm; they defend against those who invade their territory.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9221",
+      "TEXT": "A bear trained for battle by the Giants themselves and clad in specially forged armor. It spreads terror on the battlefield, tearing its foes to shreds.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9228",
+      "TEXT": "Wolves wander the land, waiting to attack those who stray too far from civilization.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9229",
+      "TEXT": "A mysterious breed of wolf from the northern Elven forests. Dire Wolves are often trained by the wild Elves, who use them to hunt both beasts and men.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9230",
+      "TEXT": "Brown Bears defend their wild woodland lairs against any invader.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": false,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9231",
+      "TEXT": "A great predatory beast of the Elven forests. These bears can turn their brute strength against the enemies of the Elves.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9232",
+      "TEXT": "Sylvan Rangers attack with extraordinary speed, brutally maiming their adversaries.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9297",
+      "TEXT": "Mortis eagerly awaits each coming battle, that she may take the noblest sons of the Empire and turn them into servants with no will of their own.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU3005",
+      "TEXT": "Mortis eagerly awaits each coming battle, that she may take the noblest sons of the Empire and turn them into servants with no will of their own.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9298",
+      "TEXT": "Heedless of his own passing, the Paladin remains at his post. Yet in this life he is devoted to Death herself, and it is to her that he has sworn his sword.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9354",
+      "TEXT": "Distrustful by nature, gnomes spend most of their time planning what mischief to make, and for whom.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9355",
+      "TEXT": "These depraved gnomes committed a crime so vile that their penance was a choice: death, or suicide missions behind enemy lines.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9356",
+      "TEXT": "These dim-witted beings set fire to containers soaked in an explosive substance and mindlessly hurl them at the enemy.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9357",
+      "TEXT": "The lucky ones who survive the first month of their lives are very quick to learn control over the elements.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9358",
+      "TEXT": "At times gnomes so vex those around them that some dig caves of their own, just to get away from the pranksters.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9359",
+      "TEXT": "This one fed on nothing but mushrooms for so long that it became immune to them.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9360",
+      "TEXT": "A gnome who survives the second month of its life loses control of its own magic, especially when short on sleep.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9465",
+      "TEXT": "Bubble, gurgle, goes the brew - someone's cooking corpse-meat stew.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9495",
+      "TEXT": "Once a demon has wholly mastered the soul of an Inquisitor, the threat he poses only grows.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9496",
+      "TEXT": "The Devil Guard, elite soldier of the Heretics, is a terror upon the battlefield.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9499",
+      "TEXT": "A holy handmaiden blessed with divine grace, which she bestows upon her allies in battle.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9502",
+      "TEXT": "The angelic cavalry sweeps away the enemies of the Empire with its lances of light.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9299",
+      "TEXT": "Clad in armor defiled by Ashgan himself, the Defenders of Mortis will stop at nothing to fulfill the wishes of their goddess.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9300",
+      "TEXT": "Their fanaticism in life became steadfastness in death. The risen corpses of these terrible warriors spread fear on the fields of battle.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9362",
+      "TEXT": "Humans who offer body and mind to Bethrezen become, through blasphemous rituals, vessels for bloodthirsty demons.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9376",
+      "TEXT": "The Plague Queen makes up for her frail form with unmatched cunning. Rarely indeed does one meet so menacing a reflection of Mortis herself.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9498",
+      "TEXT": "Angels who meddle in the affairs of mortals become corrupted, as the Highfather once gave in to wrath upon seeing Bethrezen's creation. With no home to return to, they wander Nevendaar, hating all that lives.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9504",
+      "TEXT": "Steward of hell, the Cult Leader decides who shall be granted demonic grace, and who shall be denied it.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
+    },
+    {
+      "TXT_ID": "X000TU9506",
+      "TEXT": "Through rituals of unspeakable cruelty, a Branded One becomes a Confessor of the Damned.\\n\\n∗ Neutral unit (cannot be hired in cities)",
+      "VERIFIED": null,
+      "CONTEXT": null
     }
   ]
 }
