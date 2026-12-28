@@ -2901,6 +2901,7 @@ public sealed class GameViewModelTests
 
         GameEndedScreenViewModel gameEnded = Assert.IsOfType<GameEndedScreenViewModel>(gameViewModel.TopScreen);
         Assert.That(gameEnded.IsVictory, Is.True);
+        Assert.That(gameEnded.Voice, Is.Null);
         Assert.That(victoryVideo.IsOpen, Is.False);
         Assert.That(gameViewModel.Screens, Is.EqualTo(new AbstractScreenViewModel[] { world, gameEnded }));
         Assert.That(
@@ -2972,6 +2973,60 @@ public sealed class GameViewModelTests
                 "Music:ambient-music/3,world-music/7,ambient-music/5,world-music/9,ambient-music/7,world-music/8,ambient-music/6,world-music/0,ambient-music/10,world-music/5,ambient-music/1,world-music/2,ambient-music/4,world-music/10,ambient-music/0,world-music/4,ambient-music/2,world-music/6,ambient-music/9,world-music/1,ambient-music/8,world-music/3 from track 0",
                 "Stop:ambient-music/3,world-music/7,ambient-music/5,world-music/9,ambient-music/7,world-music/8,ambient-music/6,world-music/0,ambient-music/10,world-music/5,ambient-music/1,world-music/2,ambient-music/4,world-music/10,ambient-music/0,world-music/4,ambient-music/2,world-music/6,ambient-music/9,world-music/1,ambient-music/8,world-music/3",
                 "Music:victory-music/test-scenario from track 0"
+            ]));
+    }
+
+    [Test]
+    public async Task VictoryVoiceTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(5, 5);
+
+        WorldPlayer human = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
+        WorldPlayer ai = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Heretic, map) with { IsAi = true };
+
+        (GameSession session, _) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(TestHelpers.SimpleLord(human.LordId, human.Race, LordCategory.Warrior))
+            .WithPlayer(human)
+            .WithDefinition(TestHelpers.SimpleLord(ai.LordId, ai.Race, LordCategory.Warrior))
+            .WithPlayer(ai)
+            .WithScenarioState(WorldScenarioState.Empty with { IsEnded = true, Winner = human.Id })
+            .BuildSession();
+
+        TestAssetProviderBuilder assetsBuilder = new();
+        using TestAssetProvider assets = assetsBuilder
+            .ResolveSprite(_ => null, long.MaxValue)
+            .ResolveAnimation(_ => null, long.MaxValue)
+            .ResolveSound(key => key.CanonicalId == "victory-voice/test-scenario" ? assetsBuilder.CreateSound(1, 2, 3) : null, long.MaxValue)
+            .Build();
+        TestAudioPlayer audioPlayer = new();
+        GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
+        GameViewModel gameViewModel = new TestGameViewModelBuilder()
+            .WithAssets(assets)
+            .WithAudioPlayer(audioPlayer)
+            .Build();
+        WorldScreenViewModel world = new(gameModel, gameViewModel, new RandomProvider(0));
+        gameViewModel.ShowScreen(world);
+        world.CompleteGameStart();
+
+        await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
+
+        GameEndedScreenViewModel gameEnded = Assert.IsOfType<GameEndedScreenViewModel>(gameViewModel.TopScreen);
+        Assert.That(gameEnded.Voice, Is.EqualTo(new AssetSoundKey.VictoryVoice(new ScenarioId("test-scenario")) { ModId = null }));
+
+        await gameViewModel.ShowMainMenuCommand.ExecuteAsync(null);
+
+        Assert.That(
+            audioPlayer.Actions,
+            Is.EqualTo(
+            [
+                "Music:ambient-music/3,world-music/7,ambient-music/5,world-music/9,ambient-music/7,world-music/8,ambient-music/6,world-music/0,ambient-music/10,world-music/5,ambient-music/1,world-music/2,ambient-music/4,world-music/10,ambient-music/0,world-music/4,ambient-music/2,world-music/6,ambient-music/9,world-music/1,ambient-music/8,world-music/3 from track 0",
+                "Voice:victory-voice/test-scenario",
+                "Stop:ambient-music/3,world-music/7,ambient-music/5,world-music/9,ambient-music/7,world-music/8,ambient-music/6,world-music/0,ambient-music/10,world-music/5,ambient-music/1,world-music/2,ambient-music/4,world-music/10,ambient-music/0,world-music/4,ambient-music/2,world-music/6,ambient-music/9,world-music/1,ambient-music/8,world-music/3",
+                "Music:victory-music/test-scenario from track 0",
+                "Stop:victory-voice/test-scenario",
+                "Stop:victory-music/test-scenario",
+                "Music:menu-music from track 0"
             ]));
     }
 

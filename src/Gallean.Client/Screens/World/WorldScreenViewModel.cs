@@ -1572,7 +1572,7 @@ internal sealed partial class WorldScreenViewModel :
         {
             if (IsActive && Snapshot.IsGameEnded)
             {
-                ShowGameEndedScreen();
+                Game.OpenGameEndedScreen(GameModel);
             }
 
             NotifySnapshotGatedCommandsChanged();
@@ -1642,40 +1642,6 @@ internal sealed partial class WorldScreenViewModel :
         }
 
         return await Game.ShowBattleAsync(this, battleMusicQueue);
-    }
-
-    private void ShowGameEndedScreen()
-    {
-        WorldPlayerId? winnerId = WorldState.ScenarioState.Winner;
-        ScenarioInfoTexts infoTexts = GameModel.Scenario.Definition.InfoTexts;
-        WorldRace race = WorldState.Players[ViewPlayerId].Race;
-        bool isVictory = winnerId is not null && winnerId.Value == ViewPlayerId;
-
-        ScenarioTextId debriefingTextId;
-        AssetSoundKey music;
-
-        if (isVictory)
-        {
-            debriefingTextId = infoTexts.WinDebriefing;
-            music = new AssetSoundKey.VictoryMusic(new ScenarioId(GameModel.ScenarioId)) { ModId = GameModel.ModId };
-        }
-        else
-        {
-            debriefingTextId = infoTexts.LoseDebriefing;
-            music = new AssetSoundKey.BriefingMusic { ModId = GameModel.ModId };
-        }
-
-        GameEndedScreenViewModel gameEnded = new(
-            isVictory,
-            GameModel.Texts.GetScenarioText(infoTexts.Name),
-            GameModel.Texts.GetScenarioText(debriefingTextId),
-            new ScenarioTextFormatter(GameModel.Texts.Names),
-            MenuBackgroundViewModel.TryCreateRaceSelection(race, GameModel.ModId),
-            ScreenMusic.Tracks(MusicQueue.Create([music], isLooping: false)),
-            Game,
-            canContinueCampaign: isVictory && GameModel.Scenario.Definition.NextScenarioId is not null);
-
-        Game.OpenGameEndedScreen(gameEnded, new ScenarioId(GameModel.ScenarioId), GameModel.ModId);
     }
 
     private bool CanDispatchCommand()

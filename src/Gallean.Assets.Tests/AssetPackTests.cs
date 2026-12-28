@@ -1001,6 +1001,36 @@ public sealed class AssetPackTests
     }
 
     [Test]
+    public void LocalizedModSoundTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        AssetSoundKey campaignVoice = new AssetSoundKey.VictoryVoice(new ScenarioId("S107SC0000")) { ModId = null };
+        AssetSoundKey sharedVoice = new AssetSoundKey.VictoryVoice(new ScenarioId("S107SC0000")) { ModId = new ModId("mns") };
+        AssetSoundKey modVoice = new AssetSoundKey.VictoryVoice(new ScenarioId("S263SC0000")) { ModId = new ModId("dzieje-nevendaar") };
+
+        using (AssetPack.Writer writer = AssetPack.Writer.Create(sb.GetPath("test.galleanpack"), sparse: false, new DateTimeOffset(2026, 1, 2, 3, 4, 5, TimeSpan.Zero), "0.1.0+2d40300"))
+        {
+            writer.AddSound("victory-voice/s107sc0000@ru", MakeSound([1, 1]));
+            writer.AddSound("victory-voice/s107sc0000@en", MakeSound([2, 2]));
+            writer.AddSound("victory-voice/s263sc0000#dzieje-nevendaar@ru", MakeSound([3, 3]));
+            writer.AddSound("victory-voice/s263sc0000#dzieje-nevendaar@pl", MakeSound([4, 4]));
+
+            writer.Complete();
+        }
+
+        using AssetPackSource<ReadOnlyMemory<byte>> source = new([AssetPack.Read(sb.GetPath("test.galleanpack"))], NullDecoder.Instance);
+
+        Assert.That(ReadAll(Assert.NotNull(source.TryGetStream(campaignVoice with { Language = Language.Russian }))), Is.EqualTo(new byte[] { 1, 1 }));
+        Assert.That(ReadAll(Assert.NotNull(source.TryGetStream(sharedVoice with { Language = Language.Russian }))), Is.EqualTo(new byte[] { 1, 1 }));
+        Assert.That(ReadAll(Assert.NotNull(source.TryGetStream(sharedVoice with { Language = Language.English }))), Is.EqualTo(new byte[] { 2, 2 }));
+        Assert.That(source.TryGetStream(sharedVoice with { Language = Language.German }), Is.Null);
+        Assert.That(ReadAll(Assert.NotNull(source.TryGetStream(modVoice with { Language = Language.Russian }))), Is.EqualTo(new byte[] { 3, 3 }));
+        Assert.That(ReadAll(Assert.NotNull(source.TryGetStream(modVoice with { Language = Language.Polish }))), Is.EqualTo(new byte[] { 4, 4 }));
+        Assert.That(source.TryGetStream(modVoice with { Language = Language.English }), Is.Null);
+    }
+
+    [Test]
     public void DerivedRoundTripTest()
     {
         using Sandbox sb = Sandbox.Create();

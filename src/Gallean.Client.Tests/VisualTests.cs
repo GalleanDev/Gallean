@@ -1172,6 +1172,7 @@ public sealed class VisualTests
             ]),
             MenuBackgroundViewModel.TryCreateRaceSelection(WorldRace.Human, modId: null),
             ScreenMusic.None,
+            voice: null,
             gameViewModel,
             canContinueCampaign: false));
 
@@ -1197,6 +1198,7 @@ public sealed class VisualTests
             new ScenarioTextFormatter([]),
             MenuBackgroundViewModel.TryCreateRaceSelection(WorldRace.Human, modId: null),
             ScreenMusic.None,
+            voice: null,
             gameViewModel,
             canContinueCampaign: false));
 
@@ -1232,6 +1234,7 @@ public sealed class VisualTests
             ]),
             MenuBackgroundViewModel.TryCreateRaceSelection(WorldRace.Human, modId: null),
             ScreenMusic.None,
+            voice: null,
             gameViewModel,
             canContinueCampaign: true));
 

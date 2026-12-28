@@ -11,6 +11,7 @@ internal sealed partial class GameEndedScreenViewModel(
     ScenarioTextFormatter formatter,
     MenuBackgroundViewModel? background,
     ScreenMusic music,
+    AssetSoundKey? voice,
     GameViewModel game,
     bool canContinueCampaign) : AbstractScreenViewModel
 {
@@ -27,6 +28,7 @@ internal sealed partial class GameEndedScreenViewModel(
     public partial MenuBackgroundViewModel? Background { get; private set; }
 
     public override ScreenMusic Music { get; } = music;
+    public override AssetSoundKey? Voice { get; } = voice;
 
     public override void Dispose()
     {

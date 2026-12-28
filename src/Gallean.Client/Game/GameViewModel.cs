@@ -875,25 +875,89 @@ internal sealed partial class GameViewModel : ObservableObject, IDisposable
         }
     }
 
-    public void OpenGameEndedScreen(GameEndedScreenViewModel gameEnded, ScenarioId scenarioId, ModId? modId)
+    public void OpenGameEndedScreen(GameModel gameModel)
     {
-        AssetAnimationKey video = new AssetAnimationKey.VictoryVideo(scenarioId) { ModId = modId };
+        GameSnapshot snapshot = gameModel.Snapshot;
+        WorldPlayerId? winnerId = snapshot.WorldState.ScenarioState.Winner;
 
-        if (gameEnded.IsVictory && assets.GetOptionalAnimationMetadata(video) is not null)
+        if (winnerId is not null && winnerId.Value == snapshot.ViewPlayerId)
         {
-            AssetSoundKey? voice = TryGetVictoryVoice(scenarioId, modId);
-
-            OpenScreen(new VictoryVideoScreenViewModel(video, voice, audioPlayer, gameEnded));
+            OpenVictoryScreen(gameModel);
         }
         else
         {
-            OpenScreen(gameEnded);
+            OpenScreen(CreateDefeatScreen(gameModel));
         }
     }
 
-    private AssetSoundKey? TryGetVictoryVoice(ScenarioId scenarioId, ModId? modId)
+    private void OpenVictoryScreen(GameModel gameModel)
     {
-        AssetSoundKey key = new AssetSoundKey.VictoryVoice(scenarioId) { ModId = modId };
+        AssetAnimationKey? video = TryGetVictoryVideo(gameModel);
+        AssetSoundKey? voice = TryGetVictoryVoice(gameModel);
+
+        if (video is not null)
+        {
+            GameEndedScreenViewModel victory = CreateVictoryScreen(gameModel, voice: null);
+
+            OpenScreen(new VictoryVideoScreenViewModel(video, voice, audioPlayer, victory));
+        }
+        else
+        {
+            OpenScreen(CreateVictoryScreen(gameModel, voice));
+        }
+    }
+
+    private GameEndedScreenViewModel CreateVictoryScreen(GameModel gameModel, AssetSoundKey? voice)
+    {
+        ScenarioDefinition scenario = gameModel.Scenario.Definition;
+        AssetSoundKey music = new AssetSoundKey.VictoryMusic(new ScenarioId(gameModel.ScenarioId)) { ModId = gameModel.ModId };
+
+        return new GameEndedScreenViewModel(
+            isVictory: true,
+            gameModel.Texts.GetScenarioText(scenario.InfoTexts.Name),
+            gameModel.Texts.GetScenarioText(scenario.InfoTexts.WinDebriefing),
+            new ScenarioTextFormatter(gameModel.Texts.Names),
+            MenuBackgroundViewModel.TryCreateRaceSelection(GetViewPlayerRace(gameModel), gameModel.ModId),
+            ScreenMusic.Tracks(MusicQueue.Create([music], isLooping: false)),
+            voice,
+            this,
+            canContinueCampaign: scenario.NextScenarioId is not null);
+    }
+
+    private GameEndedScreenViewModel CreateDefeatScreen(GameModel gameModel)
+    {
+        ScenarioDefinition scenario = gameModel.Scenario.Definition;
+        AssetSoundKey music = new AssetSoundKey.BriefingMusic { ModId = gameModel.ModId };
+
+        return new GameEndedScreenViewModel(
+            isVictory: false,
+            gameModel.Texts.GetScenarioText(scenario.InfoTexts.Name),
+            gameModel.Texts.GetScenarioText(scenario.InfoTexts.LoseDebriefing),
+            new ScenarioTextFormatter(gameModel.Texts.Names),
+            MenuBackgroundViewModel.TryCreateRaceSelection(GetViewPlayerRace(gameModel), gameModel.ModId),
+            ScreenMusic.Tracks(MusicQueue.Create([music], isLooping: false)),
+            voice: null,
+            this,
+            canContinueCampaign: false);
+    }
+
+    private AssetAnimationKey? TryGetVictoryVideo(GameModel gameModel)
+    {
+        AssetAnimationKey key = new AssetAnimationKey.VictoryVideo(new ScenarioId(gameModel.ScenarioId)) { ModId = gameModel.ModId };
+
+        if (assets.GetOptionalAnimationMetadata(key) is not null)
+        {
+            return key;
+        }
+        else
+        {
+            return null;
+        }
+    }
+
+    private AssetSoundKey? TryGetVictoryVoice(GameModel gameModel)
+    {
+        AssetSoundKey key = new AssetSoundKey.VictoryVoice(new ScenarioId(gameModel.ScenarioId)) { ModId = gameModel.ModId };
 
         if (assets.GetOptionalStream(key) is not null)
         {
