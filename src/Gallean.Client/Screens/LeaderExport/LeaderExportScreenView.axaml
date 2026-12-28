@@ -8,6 +8,7 @@
     <Style Selector="Border.item-row">
       <Setter Property="Margin" Value="0,1" />
       <Setter Property="Padding" Value="10,8" />
+      <Setter Property="Background" Value="Transparent" />
     </Style>
   </UserControl.Styles>
 
