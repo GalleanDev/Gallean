@@ -183,6 +183,14 @@ internal sealed partial class StackTabViewModel
                 await TryDispatchWorldActionAsync(new WorldUnequipItemCommand(stack.Id, sourceSlot.Slot));
                 break;
 
+            case (LeaderEquipmentSlotReference sourceSlot, InventoryReference targetInventory) when targetInventory.Inventory == InventoryTransfer.OtherInventory:
+                await UnequipItemToBagAsync(stack, sourceSlot, item);
+                break;
+
+            case (LeaderEquipmentSlotReference sourceSlot, InventorySlotReference targetSlot) when targetSlot.Inventory == InventoryTransfer.OtherInventory:
+                await UnequipItemToBagAsync(stack, sourceSlot, item);
+                break;
+
             case (InventorySlotReference sourceSlot, InventoryReference targetInventory):
                 await InventoryTransfer.DropItemAsync(sourceSlot, targetInventory);
                 break;
@@ -201,6 +209,14 @@ internal sealed partial class StackTabViewModel
         }
 
         RefreshView();
+    }
+
+    private async Task UnequipItemToBagAsync(WorldStack stack, LeaderEquipmentSlotReference source, WorldItem item)
+    {
+        if (await TryDispatchWorldActionAsync(new WorldUnequipItemCommand(stack.Id, source.Slot)))
+        {
+            bagItemIds = bagItemIds.Add(item.Id);
+        }
     }
 
     public async Task EquipItemAsync(InventorySlotReference source)
