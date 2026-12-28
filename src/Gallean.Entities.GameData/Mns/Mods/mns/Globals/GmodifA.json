@@ -128765,6 +128765,16 @@
       ]
     },
     {
+      "BELONGS_TO": "g452um0276",
+      "CONDITIONS": [],
+      "EFFECTS": [
+        {
+          "TYPE": "ExperienceGained",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
       "BELONGS_TO": "g451um0217",
       "CONDITIONS": [],
       "EFFECTS": [
