@@ -96431,6 +96431,99 @@
       ]
     },
     {
+      "BELONGS_TO": "g040um0389",
+      "CONDITIONS": [
+        {
+          "TYPE": "AttackClass",
+          "CLASS": 12
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackClass",
+          "CLASS": 23
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0389",
+      "CONDITIONS": [
+        {
+          "TYPE": "AttackClass",
+          "CLASS": 12
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackSource",
+          "SOURCE": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0389",
+      "CONDITIONS": [
+        {
+          "TYPE": "AttackClass",
+          "CLASS": 12
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackInfinite",
+          "INFINITE": true
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0389",
+      "CONDITIONS": [
+        {
+          "TYPE": "SecondaryAttackClass",
+          "CLASS": 12
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackClass",
+          "CLASS": 23
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0389",
+      "CONDITIONS": [
+        {
+          "TYPE": "SecondaryAttackClass",
+          "CLASS": 12
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackSource",
+          "SOURCE": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0389",
+      "CONDITIONS": [
+        {
+          "TYPE": "SecondaryAttackClass",
+          "CLASS": 12
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackInfinite",
+          "INFINITE": true
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
       "BELONGS_TO": "g040um0386",
       "CONDITIONS": [
         {
