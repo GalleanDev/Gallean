@@ -476,6 +476,18 @@
       "MODIF_ID": "g451um0438"
     },
     {
+      "TYPE": "EquipmentEmpty",
+      "SLOT": "Artifact1",
+      "BELONGS_TO": "g040um0439",
+      "MODIF_ID": "g451um0439"
+    },
+    {
+      "TYPE": "EquipmentEmpty",
+      "SLOT": "Artifact2",
+      "BELONGS_TO": "g040um0439",
+      "MODIF_ID": "g451um0439"
+    },
+    {
       "TYPE": "EquipmentItem",
       "SLOT": "Artifact1",
       "ITEM_ID": "G001IG0603",

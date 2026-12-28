@@ -102375,6 +102375,7969 @@
       "ATTACK2": true
     },
     {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": 30
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 31
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHit",
+          "CRIT_DAM": 0
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 31
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHit",
+          "CRIT_DAM": 0
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 31
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": -1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 31
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 31
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 31
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 31
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 31
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Hitpoints",
+          "PERCENT": 1,
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 31
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 31
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 32
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": -1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 32
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 32
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 32
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 32
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 32
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Hitpoints",
+          "PERCENT": 1,
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 32
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 32
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 33
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": -1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 33
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 33
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 33
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 33
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 33
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Hitpoints",
+          "PERCENT": 1,
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 33
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 33
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 34
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": -1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 34
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 34
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 34
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 34
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 34
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Hitpoints",
+          "PERCENT": 1,
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 34
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 34
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 35
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": -1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 35
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 35
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 35
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 35
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 35
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Hitpoints",
+          "PERCENT": 1,
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 35
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 35
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 36
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": -1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 36
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 36
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 36
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 36
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 36
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Hitpoints",
+          "PERCENT": 1,
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 36
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 36
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 37
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": -1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 37
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 37
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 37
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 37
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 37
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Hitpoints",
+          "PERCENT": 1,
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 37
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 37
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 38
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": -1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 38
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 38
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 38
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 38
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 38
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Hitpoints",
+          "PERCENT": 1,
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 38
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 38
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 39
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": -1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 39
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 39
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 39
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 39
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 39
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Hitpoints",
+          "PERCENT": 1,
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 39
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 39
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 40
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": -1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 40
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 40
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 40
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 40
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 40
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Hitpoints",
+          "PERCENT": 1,
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 40
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 40
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 41
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": -1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 41
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 41
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 41
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 41
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 41
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Hitpoints",
+          "PERCENT": 1,
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 41
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 41
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 42
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": -1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 42
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 42
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 42
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 42
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 42
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Hitpoints",
+          "PERCENT": 1,
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 42
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 42
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 43
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": -1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 43
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 43
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 43
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 43
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 43
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Hitpoints",
+          "PERCENT": 1,
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 43
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 43
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 44
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": -1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 44
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 44
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 44
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 44
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 44
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Hitpoints",
+          "PERCENT": 1,
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 44
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 44
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 45
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": -1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 45
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 45
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 45
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 45
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 45
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Hitpoints",
+          "PERCENT": 1,
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 45
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 45
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 46
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": -1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 46
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 46
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 46
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 46
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 46
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Hitpoints",
+          "PERCENT": 1,
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 46
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 46
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 47
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": -1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 47
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 47
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 47
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 47
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 47
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Hitpoints",
+          "PERCENT": 1,
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 47
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 47
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 48
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": -1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 48
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 48
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 48
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 48
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 48
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Hitpoints",
+          "PERCENT": 1,
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 48
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 48
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 49
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": -1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 49
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 49
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 49
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 49
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 49
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Hitpoints",
+          "PERCENT": 1,
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 49
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 49
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 50
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": -1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 50
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 50
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 50
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 50
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 50
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Hitpoints",
+          "PERCENT": 1,
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 50
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 50
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 51
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": -1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 51
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 51
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 51
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 51
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 51
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Hitpoints",
+          "PERCENT": 1,
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 51
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 51
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 52
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": -1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 52
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 52
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 52
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 52
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 52
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Hitpoints",
+          "PERCENT": 1,
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 52
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 52
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 53
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": -1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 53
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 53
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 53
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 53
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 53
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Hitpoints",
+          "PERCENT": 1,
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 53
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 53
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 54
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": -1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 54
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 54
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 54
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 54
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 54
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Hitpoints",
+          "PERCENT": 1,
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 54
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 54
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 55
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": -1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 55
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 55
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 55
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 55
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 55
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Hitpoints",
+          "PERCENT": 1,
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 55
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 55
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 56
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": -1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 56
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 56
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 56
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 56
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 56
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Hitpoints",
+          "PERCENT": 1,
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 56
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 56
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 57
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": -1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 57
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 57
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 57
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 57
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 57
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Hitpoints",
+          "PERCENT": 1,
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 57
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 57
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 58
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": -1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 58
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 58
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 58
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 58
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 58
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Hitpoints",
+          "PERCENT": 1,
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 58
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 58
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 59
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": -1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 59
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 59
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 59
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 59
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 59
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Hitpoints",
+          "PERCENT": 1,
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 59
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 59
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 60
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": -1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 60
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 60
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 60
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 60
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 60
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Hitpoints",
+          "PERCENT": 1,
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 60
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 60
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 61
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": -1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 61
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 61
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 61
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 61
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 61
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Hitpoints",
+          "PERCENT": 1,
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 61
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 61
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 62
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": -1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 62
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 62
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 62
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 62
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 62
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Hitpoints",
+          "PERCENT": 1,
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 62
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 62
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 63
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": -1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 63
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 63
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 63
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 63
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 63
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Hitpoints",
+          "PERCENT": 1,
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 63
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 63
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 64
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": -1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 64
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 64
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 64
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 64
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 64
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Hitpoints",
+          "PERCENT": 1,
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 64
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 64
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 65
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": -1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 65
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 65
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 65
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 65
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 65
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Hitpoints",
+          "PERCENT": 1,
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 65
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 65
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 66
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": -1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 66
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 66
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 66
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 66
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 66
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Hitpoints",
+          "PERCENT": 1,
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 66
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 66
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 67
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": -1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 67
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 67
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 67
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 67
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 67
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Hitpoints",
+          "PERCENT": 1,
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 67
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 67
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 68
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": -1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 68
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 68
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 68
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 68
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 68
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Hitpoints",
+          "PERCENT": 1,
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 68
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 68
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 69
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": -1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 69
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 69
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 69
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 69
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 69
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Hitpoints",
+          "PERCENT": 1,
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 69
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 69
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 70
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": -1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 70
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 70
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 70
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 70
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 70
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Hitpoints",
+          "PERCENT": 1,
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 70
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 70
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 71
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": -1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 71
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 71
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 71
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 71
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 71
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Hitpoints",
+          "PERCENT": 1,
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 71
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 71
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 72
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": -1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 72
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 72
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 72
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 72
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 72
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Hitpoints",
+          "PERCENT": 1,
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 72
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 72
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 73
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": -1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 73
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 73
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 73
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 73
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 73
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Hitpoints",
+          "PERCENT": 1,
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 73
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 73
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 74
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": -1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 74
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 74
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 74
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 74
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 74
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Hitpoints",
+          "PERCENT": 1,
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 74
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 74
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 75
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": -1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 75
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 75
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 75
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 75
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 75
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Hitpoints",
+          "PERCENT": 1,
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 75
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 75
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 76
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": -1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 76
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 76
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 76
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 76
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 76
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Hitpoints",
+          "PERCENT": 1,
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 76
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 76
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 77
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": -1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 77
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 77
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 77
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 77
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 77
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Hitpoints",
+          "PERCENT": 1,
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 77
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 77
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 78
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": -1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 78
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 78
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 78
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 78
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 78
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Hitpoints",
+          "PERCENT": 1,
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 78
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 78
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 79
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": -1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 79
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 79
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 79
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 79
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 79
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Hitpoints",
+          "PERCENT": 1,
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 79
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 79
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 80
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": -1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 80
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 80
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 80
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 80
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 80
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Hitpoints",
+          "PERCENT": 1,
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 80
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 80
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 81
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": -1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 81
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 81
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 81
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 81
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 81
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Hitpoints",
+          "PERCENT": 1,
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 81
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 81
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 82
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": -1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 82
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 82
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 82
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 82
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 82
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Hitpoints",
+          "PERCENT": 1,
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 82
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 82
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 83
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": -1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 83
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 83
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 83
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 83
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 83
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Hitpoints",
+          "PERCENT": 1,
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 83
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 83
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 84
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": -1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 84
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 84
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 84
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 84
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 84
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Hitpoints",
+          "PERCENT": 1,
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 84
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 84
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 85
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": -1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 85
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 85
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 85
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 85
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 85
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Hitpoints",
+          "PERCENT": 1,
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 85
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 85
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 86
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": -1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 86
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 86
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 86
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 86
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 86
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Hitpoints",
+          "PERCENT": 1,
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 86
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 86
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 87
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": -1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 87
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 87
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 87
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 87
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 87
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Hitpoints",
+          "PERCENT": 1,
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 87
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 87
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 88
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": -1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 88
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 88
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 88
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 88
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 88
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Hitpoints",
+          "PERCENT": 1,
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 88
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 88
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 89
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": -1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 89
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 89
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 89
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 89
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 89
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Hitpoints",
+          "PERCENT": 1,
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 89
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 89
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 90
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Armor",
+          "NUMBER": -1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 90
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 90
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 90
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 90
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitPower",
+          "NUMBER": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 90
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "Hitpoints",
+          "PERCENT": 1,
+          "NUMBER": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 90
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g451um0439",
+      "CONDITIONS": [
+        {
+          "TYPE": "Armor",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 90
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "AttackDrain",
+          "PERCENT": 1
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
       "BELONGS_TO": "g040um0447",
       "CONDITIONS": [],
       "EFFECTS": [
