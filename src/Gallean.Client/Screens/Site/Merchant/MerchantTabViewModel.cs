@@ -484,6 +484,7 @@ internal sealed partial class MerchantTabViewModel : ManagementTabViewModel, IDr
                 AssetSpriteKey.ItemIcon icon = ItemIconResolver.Resolve(GameModel.Definitions, worldItem.DefinitionId);
                 ItemDefinition definition = GameModel.Definitions.GetItem(worldItem.DefinitionId);
                 InventoryItemType itemType = InventoryItemTypeResolver.Resolve(definition.Category);
+                InventoryFilterType filterType = InventoryFilterTypeResolver.Resolve(definition.Category);
 
                 ItemDetailsViewModel details = ItemDetailsViewModel.Create(
                     worldItem.DefinitionId,
@@ -498,6 +499,7 @@ internal sealed partial class MerchantTabViewModel : ManagementTabViewModel, IDr
                     reference.Charges,
                     group.Items.Length,
                     itemType,
+                    InventoryFilterIconResolver.Resolve(filterType),
                     icon,
                     name,
                     description,

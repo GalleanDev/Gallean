@@ -16,6 +16,7 @@
               </StackPanel>
             </ToolTip.Tip>
           </local:SpriteVisual>
+          <local:IconBadge Classes="item-badge" Icon="{Binding Badge}" />
           <Panel Classes="item-count" RenderOptions.BitmapInterpolationMode="HighQuality"
                  IsVisible="{Binding Count, Converter={x:Static local:GreaterThanConverter.Instance}, ConverterParameter=1}">
             <Ellipse />
@@ -41,6 +42,7 @@
             </StackPanel>
           </ToolTip.Tip>
         </local:SpriteVisual>
+        <local:IconBadge Classes="item-badge" Icon="{Binding Badge}" />
         <Panel Classes="item-count" RenderOptions.BitmapInterpolationMode="HighQuality"
                IsVisible="{Binding Count, Converter={x:Static local:GreaterThanConverter.Instance}, ConverterParameter=1}">
           <Ellipse />
@@ -145,6 +147,12 @@
   </Style>
   <Style Selector="Button.inventory-slot local|SpriteVisual, Panel.inventory-slot local|SpriteVisual">
     <Setter Property="Margin" Value="-3" />
+  </Style>
+  <Style Selector="local|IconBadge.item-badge">
+    <Setter Property="Margin" Value="-2,-2,0,0" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="VerticalAlignment" Value="Top" />
+    <Setter Property="IsHitTestVisible" Value="False" />
   </Style>
   <Style Selector="Panel.item-count">
     <Setter Property="Width" Value="28" />

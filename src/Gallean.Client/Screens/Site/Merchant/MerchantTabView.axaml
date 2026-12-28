@@ -68,6 +68,7 @@
               </StackPanel>
             </ToolTip.Tip>
           </local:SpriteVisual>
+          <local:IconBadge Classes="item-badge" Icon="{Binding Badge}" />
           <Panel Classes="item-count" RenderOptions.BitmapInterpolationMode="HighQuality"
                  IsVisible="{Binding Count, Converter={x:Static local:GreaterThanConverter.Instance}, ConverterParameter=1}">
             <Ellipse />
