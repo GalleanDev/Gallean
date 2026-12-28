@@ -1,5 +1,6 @@
 using System.Collections.Immutable;
 using System.IO.Compression;
+using System.Text;
 using Gallean.Common;
 using Gallean.Configuration;
 using Gallean.Engine;
@@ -762,5 +763,152 @@ public sealed class ScenarioSelectScreenViewModelTests
         await error.ExecuteActionCommand.ExecuteAsync(null);
 
         Assert.That(gameViewModel.Screens, Is.EqualTo([scenarioSelect]));
+    }
+
+    [Test]
+    public async Task ImportNewVersionTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        byte[] data = File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "TestScenarios", "GreywaterCrossing.sg"));
+        string text = Encoding.Latin1.GetString(data);
+        byte[] newData = Encoding.Latin1.GetBytes(text.Replace("runs quiet again", "runs still again"));
+        CustomScenarioStore customScenarioStore = new(sb.GetPath("scenarios"));
+        GameViewModel gameViewModel = new TestGameViewModelBuilder().WithCustomScenarioStore(customScenarioStore).Build();
+
+        await gameViewModel.ShowScenarioSelectCommand.ExecuteAsync(null);
+
+        ScenarioSelectScreenViewModel viewModel = Assert.IsOfType<ScenarioSelectScreenViewModel>(gameViewModel.RootScreen);
+
+        await viewModel.ImportCommand.ExecuteAsync([new("Greywater Crossing.sg", data)]);
+        await viewModel.ImportCommand.ExecuteAsync([new("Greywater Crossing 1.1.sg", newData)]);
+
+        ScenarioSelectItemViewModel selected = Assert.NotNull(viewModel.SelectedScenario);
+
+        Assert.That(FormatCustomScenarios(viewModel.Scenarios), Is.EqualTo([
+            "Greywater Crossing | S900SC0000 | Gallean Contributors | 3b10a0d79c89c428c10cbc1913fce6bafc07ba19dc4a7cbc799a2ab6378338bb"
+        ]));
+        Assert.That(FormatCustomScenarios([selected]), Is.EqualTo([
+            "Greywater Crossing | S900SC0000 | Gallean Contributors | 3b10a0d79c89c428c10cbc1913fce6bafc07ba19dc4a7cbc799a2ab6378338bb"
+        ]));
+        Assert.That(sb.GetTree(), Is.EquivalentTo([
+            "scenarios/",
+            "scenarios/88b11601e7d7d3088a528cc3127feb1485f0646b879d44d87ff628ebbd0d6809.sg",
+            "scenarios/3b10a0d79c89c428c10cbc1913fce6bafc07ba19dc4a7cbc799a2ab6378338bb.sg"
+        ]));
+    }
+
+    [Test]
+    public async Task ImportOldVersionTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        byte[] data = File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "TestScenarios", "GreywaterCrossing.sg"));
+        string text = Encoding.Latin1.GetString(data);
+        byte[] newData = Encoding.Latin1.GetBytes(text.Replace("runs quiet again", "runs still again"));
+        CustomScenarioStore customScenarioStore = new(sb.GetPath("scenarios"));
+        GameViewModel gameViewModel = new TestGameViewModelBuilder().WithCustomScenarioStore(customScenarioStore).Build();
+
+        await gameViewModel.ShowScenarioSelectCommand.ExecuteAsync(null);
+
+        ScenarioSelectScreenViewModel viewModel = Assert.IsOfType<ScenarioSelectScreenViewModel>(gameViewModel.RootScreen);
+
+        await viewModel.ImportCommand.ExecuteAsync([
+            new("Greywater Crossing.sg", data),
+            new("Greywater Crossing 1.1.sg", newData),
+            new("Greywater Crossing.sg", data)
+        ]);
+
+        Assert.That(FormatCustomScenarios(viewModel.Scenarios), Is.EqualTo([
+            "Greywater Crossing | S900SC0000 | Gallean Contributors | 88b11601e7d7d3088a528cc3127feb1485f0646b879d44d87ff628ebbd0d6809"
+        ]));
+    }
+
+    [Test]
+    public async Task CustomScenarioVersionsTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        byte[] data = File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "TestScenarios", "GreywaterCrossing.sg"));
+        string text = Encoding.Latin1.GetString(data);
+        byte[] newData = Encoding.Latin1.GetBytes(text.Replace("runs quiet again", "runs still again"));
+        CustomScenarioStore customScenarioStore = new(sb.GetPath("scenarios"));
+
+        await customScenarioStore.SaveAsync(CustomScenarioFile.Create(modId: null, CustomScenarioType.Scenario, data));
+        await customScenarioStore.SaveAsync(CustomScenarioFile.Create(modId: null, CustomScenarioType.Scenario, newData));
+        File.SetLastWriteTimeUtc(sb.GetPath("scenarios/88b11601e7d7d3088a528cc3127feb1485f0646b879d44d87ff628ebbd0d6809.sg"), new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc));
+        File.SetLastWriteTimeUtc(sb.GetPath("scenarios/3b10a0d79c89c428c10cbc1913fce6bafc07ba19dc4a7cbc799a2ab6378338bb.sg"), new DateTime(2026, 1, 2, 0, 0, 0, DateTimeKind.Utc));
+
+        GameViewModel gameViewModel = new TestGameViewModelBuilder().WithCustomScenarioStore(customScenarioStore).Build();
+
+        await gameViewModel.ShowScenarioSelectCommand.ExecuteAsync(null);
+
+        ScenarioSelectScreenViewModel viewModel = Assert.IsOfType<ScenarioSelectScreenViewModel>(gameViewModel.RootScreen);
+
+        Assert.That(FormatCustomScenarios(viewModel.Scenarios), Is.EqualTo([
+            "Greywater Crossing | S900SC0000 | Gallean Contributors | 3b10a0d79c89c428c10cbc1913fce6bafc07ba19dc4a7cbc799a2ab6378338bb"
+        ]));
+    }
+
+    [Test]
+    public async Task DeleteVersionsTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        byte[] data = File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "TestScenarios", "GreywaterCrossing.sg"));
+        string text = Encoding.Latin1.GetString(data);
+        byte[] newData = Encoding.Latin1.GetBytes(text.Replace("runs quiet again", "runs still again"));
+        CustomScenarioStore customScenarioStore = new(sb.GetPath("scenarios"));
+
+        await customScenarioStore.SaveAsync(CustomScenarioFile.Create(modId: null, CustomScenarioType.Scenario, data));
+        await customScenarioStore.SaveAsync(CustomScenarioFile.Create(modId: null, CustomScenarioType.Scenario, newData));
+
+        GameViewModel gameViewModel = new TestGameViewModelBuilder().WithCustomScenarioStore(customScenarioStore).Build();
+
+        await gameViewModel.ShowScenarioSelectCommand.ExecuteAsync(null);
+
+        ScenarioSelectScreenViewModel viewModel = Assert.IsOfType<ScenarioSelectScreenViewModel>(gameViewModel.RootScreen);
+
+        viewModel.SelectedScenario = viewModel.Scenarios.First(scenario => scenario.Scenario.CustomScenarioId is not null);
+        viewModel.DeleteCommand.Execute(null);
+
+        ConfirmPromptViewModel prompt = Assert.IsOfType<ConfirmPromptViewModel>(gameViewModel.TopScreen);
+
+        await prompt.ConfirmCommand.ExecuteAsync(null);
+
+        Assert.That(FormatCustomScenarios(viewModel.Scenarios), Is.Empty);
+        Assert.That(sb.GetTree(), Is.EqualTo(["scenarios/"]));
+    }
+
+    [Test]
+    public async Task ImportBundledTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        byte[] data = File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "TestScenarios", "GreywaterCrossing.sg"));
+        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null);
+        (_, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = gameLoader.LoadCampaigns(Language.English);
+        GameScenario customScenario = gameLoader.LoadCustomScenario(CustomScenarioFile.Create(modId: null, CustomScenarioType.Scenario, data), Language.English);
+        GameScenario scenario = customScenario with { CustomScenarioId = null, Id = "S200SC0000", Description = "Hold the ford." };
+        GameCampaign campaign = new(CustomScenarioId: null, "C000CC0001", "Quests", new ScenarioRace(WorldRace.Dwarf, new GlobalTextId("X000TG0011")), IsSkirmish: true, [scenario]);
+        using GameViewModel gameViewModel = new TestGameViewModelBuilder().WithCustomScenarioStore(new CustomScenarioStore(sb.GetPath("scenarios"))).Build();
+        ScenarioSelectScreenViewModel viewModel = new(gameViewModel, NullAssetPreloader.Instance, [new ScenarioSelectSource(Mod: null, texts, definitions, stats, [campaign], CustomScenarios: [])]);
+
+        gameViewModel.ShowScreen(viewModel);
+
+        Assert.That(FormatScenarios(viewModel.Scenarios), Is.EqualTo(["S200SC0000"]));
+
+        await viewModel.ImportCommand.ExecuteAsync([new("Greywater Crossing.sg", data)]);
+
+        Assert.That(FormatScenarios(viewModel.Scenarios), Is.EqualTo(["S900SC0000"]));
+
+        viewModel.DeleteCommand.Execute(null);
+
+        ConfirmPromptViewModel prompt = Assert.IsOfType<ConfirmPromptViewModel>(gameViewModel.TopScreen);
+
+        await prompt.ConfirmCommand.ExecuteAsync(null);
+
+        Assert.That(FormatScenarios(viewModel.Scenarios), Is.EqualTo(["S200SC0000"]));
+        Assert.That(sb.GetTree(), Is.EqualTo(["scenarios/"]));
     }
 }

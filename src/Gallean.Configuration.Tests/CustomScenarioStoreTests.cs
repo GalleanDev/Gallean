@@ -31,7 +31,7 @@ public sealed class CustomScenarioStoreTests
         await store.SaveAsync(CustomScenarioFile.Create(modId: null, CustomScenarioType.Scenario, [7, 8, 9]));
         await store.SaveAsync(CustomScenarioFile.Create(modId: null, CustomScenarioType.Scenario, [1, 2, 3]));
 
-        Assert.That(FormatFiles(await store.EnumerateAsync(modId: null, CustomScenarioType.Scenario)), Is.EqualTo([
+        Assert.That(FormatFiles(await store.EnumerateAsync(modId: null, CustomScenarioType.Scenario)), Is.EquivalentTo([
             "039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81 Scenario 010203",
             "66a6757151f8ee55db127716c7e3dce0be8074b64e20eda542e5c1e46ca9c41e Scenario 070809"
         ]));
@@ -149,6 +149,27 @@ public sealed class CustomScenarioStoreTests
             "scenarios/039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81.sg",
             "scenarios/66a6757151f8ee55db127716c7e3dce0be8074b64e20eda542e5c1e46ca9c41e#renegades.sg",
             "scenarios/787c798e39a5bc1910355bae6d0cd87a36b2e10fd0202a83e3bb6b005da83472#renegades.csg"
+        ]));
+    }
+
+    [Test]
+    public async Task EnumerateOrderTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        CustomScenarioStore store = new(sb.RootPath);
+
+        await store.SaveAsync(CustomScenarioFile.Create(modId: null, CustomScenarioType.Scenario, [1, 2, 3]));
+        await store.SaveAsync(CustomScenarioFile.Create(modId: null, CustomScenarioType.Scenario, [7, 8, 9]));
+        await store.SaveAsync(CustomScenarioFile.Create(modId: null, CustomScenarioType.Scenario, [4, 5, 6]));
+        File.SetLastWriteTimeUtc(sb.GetPath("039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81.sg"), new DateTime(2026, 1, 2, 0, 0, 0, DateTimeKind.Utc));
+        File.SetLastWriteTimeUtc(sb.GetPath("66a6757151f8ee55db127716c7e3dce0be8074b64e20eda542e5c1e46ca9c41e.sg"), new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc));
+        File.SetLastWriteTimeUtc(sb.GetPath("787c798e39a5bc1910355bae6d0cd87a36b2e10fd0202a83e3bb6b005da83472.sg"), new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc));
+
+        Assert.That(FormatFiles(await store.EnumerateAsync(modId: null, CustomScenarioType.Scenario)), Is.EqualTo([
+            "66a6757151f8ee55db127716c7e3dce0be8074b64e20eda542e5c1e46ca9c41e Scenario 070809",
+            "787c798e39a5bc1910355bae6d0cd87a36b2e10fd0202a83e3bb6b005da83472 Scenario 040506",
+            "039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81 Scenario 010203"
         ]));
     }
 }

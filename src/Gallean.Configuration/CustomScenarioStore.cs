@@ -11,14 +11,14 @@ public sealed class CustomScenarioStore(string directory)
     {
         using IDisposable operation = await BeginOperationAsync(cancellationToken);
 
-        List<CustomScenarioId> ids = [.. EnumerateIds(modId, type)];
+        List<(CustomScenarioId Id, DateTime SavedAt)> entries = [.. EnumerateEntries(modId, type)];
         List<CustomScenarioFile> files = [];
 
-        ids.Sort(CompareIds);
+        entries.Sort(CompareEntries);
 
-        foreach (CustomScenarioId id in ids)
+        foreach ((CustomScenarioId Id, DateTime SavedAt) entry in entries)
         {
-            files.Add(await ReadAsync(modId, id, type, cancellationToken));
+            files.Add(await ReadAsync(modId, entry.Id, type, cancellationToken));
         }
 
         return files;
@@ -61,9 +61,23 @@ public sealed class CustomScenarioStore(string directory)
         }
     }
 
-    private static int CompareIds(CustomScenarioId left, CustomScenarioId right)
+    private static int CompareEntries((CustomScenarioId Id, DateTime SavedAt) left, (CustomScenarioId Id, DateTime SavedAt) right)
     {
-        return string.CompareOrdinal(left.Value, right.Value);
+        int rv;
+
+        rv = left.SavedAt.CompareTo(right.SavedAt);
+        if (rv != 0)
+        {
+            return rv;
+        }
+
+        rv = string.CompareOrdinal(left.Id.Value, right.Id.Value);
+        if (rv != 0)
+        {
+            return rv;
+        }
+
+        return 0;
     }
 
     private static string GetFileExtension(CustomScenarioType type)
@@ -113,7 +127,7 @@ public sealed class CustomScenarioStore(string directory)
         return new ActionDisposable(() => operationLock.Release());
     }
 
-    private IEnumerable<CustomScenarioId> EnumerateIds(ModId? modId, CustomScenarioType type)
+    private IEnumerable<(CustomScenarioId Id, DateTime SavedAt)> EnumerateEntries(ModId? modId, CustomScenarioType type)
     {
         if (!Directory.Exists(directory))
         {
@@ -126,7 +140,7 @@ public sealed class CustomScenarioStore(string directory)
 
             if (fileModId == modId && CustomScenarioId.TryParse(name) is { } id)
             {
-                yield return id;
+                yield return (id, File.GetLastWriteTimeUtc(path));
             }
         }
     }
