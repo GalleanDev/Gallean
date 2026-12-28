@@ -318,7 +318,6 @@ internal sealed partial class ScenarioSelectScreenViewModel : AbstractScreenView
     private async Task DeleteAsync(ScenarioSelectItemViewModel item)
     {
         List<(ScenarioSelectItemViewModel Item, CustomScenarioId Id)> versions = [];
-        bool deleted = true;
 
         foreach (ScenarioSelectItemViewModel other in items)
         {
@@ -331,23 +330,18 @@ internal sealed partial class ScenarioSelectScreenViewModel : AbstractScreenView
             }
         }
 
-        for (int index = 0; index < versions.Count && deleted; index++)
+        foreach ((ScenarioSelectItemViewModel version, CustomScenarioId id) in versions)
         {
-            (ScenarioSelectItemViewModel version, CustomScenarioId id) = versions[index];
-
-            deleted = await Game.TryDeleteCustomScenarioAsync(version.Source.Mod?.Id, id);
-
-            if (deleted)
+            if (!await Game.TryDeleteCustomScenarioAsync(version.Source.Mod?.Id, id))
             {
-                items.Remove(version);
+                return;
             }
+
+            items.Remove(version);
         }
 
-        if (deleted)
-        {
-            Scenarios = BuildScenarios(items);
-            SelectedScenario = Scenarios.Count > 0 ? Scenarios[0] : null;
-        }
+        Scenarios = BuildScenarios(items);
+        SelectedScenario = Scenarios.Count > 0 ? Scenarios[0] : null;
     }
 
     protected override bool TryClose()
