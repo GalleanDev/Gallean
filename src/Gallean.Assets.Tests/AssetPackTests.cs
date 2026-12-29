@@ -9,7 +9,7 @@ public sealed class AssetPackTests
 {
     private sealed class NullDecoder : IAssetDecoder<ReadOnlyMemory<byte>>, IStaticInstance<NullDecoder>
     {
-        public AssetSprite DecodeFrame(AssetSpriteMetadata metadata, ReadOnlyMemory<byte> data)
+        public AssetSprite DecodeFrame(AssetKey key, AssetSpriteMetadata metadata, ReadOnlyMemory<byte> data)
         {
             return new AssetSprite(metadata, data);
         }
@@ -29,7 +29,7 @@ public sealed class AssetPackTests
     {
         private int count;
 
-        public AssetSprite<int> DecodeFrame(AssetSpriteMetadata metadata, ReadOnlyMemory<byte> data)
+        public AssetSprite<int> DecodeFrame(AssetKey key, AssetSpriteMetadata metadata, ReadOnlyMemory<byte> data)
         {
             return new AssetSprite<int>(metadata, count++);
         }

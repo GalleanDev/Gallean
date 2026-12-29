@@ -13,7 +13,7 @@ public sealed class PackBuilderTests
 {
     private sealed class NullDecoder : IAssetDecoder<ReadOnlyMemory<byte>>, IStaticInstance<NullDecoder>
     {
-        public AssetSprite DecodeFrame(AssetSpriteMetadata metadata, ReadOnlyMemory<byte> data)
+        public AssetSprite DecodeFrame(AssetKey key, AssetSpriteMetadata metadata, ReadOnlyMemory<byte> data)
         {
             return new AssetSprite(metadata, data);
         }
@@ -31,7 +31,7 @@ public sealed class PackBuilderTests
 
     private sealed class MagickDecoder : IAssetDecoder<ReadOnlyMemory<byte>>, IStaticInstance<MagickDecoder>
     {
-        public AssetSprite DecodeFrame(AssetSpriteMetadata metadata, ReadOnlyMemory<byte> data)
+        public AssetSprite DecodeFrame(AssetKey key, AssetSpriteMetadata metadata, ReadOnlyMemory<byte> data)
         {
             return new AssetSprite(metadata, DecodePixels(data));
         }

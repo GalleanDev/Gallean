@@ -12,7 +12,7 @@ internal sealed class AssetImageDecoder : IAssetDecoder<SKImage>
         set => maxPixelScale = value;
     }
 
-    public AssetSprite<SKImage> DecodeFrame(AssetSpriteMetadata metadata, ReadOnlyMemory<byte> data)
+    public AssetSprite<SKImage> DecodeFrame(AssetKey key, AssetSpriteMetadata metadata, ReadOnlyMemory<byte> data)
     {
         AssetSpriteMetadata decoded = metadata with
         {
@@ -20,7 +20,18 @@ internal sealed class AssetImageDecoder : IAssetDecoder<SKImage>
             PixelHeight = LimitPixelScale(metadata.PixelHeight, metadata.PixelScale)
         };
 
-        return new AssetSprite<SKImage>(decoded, DecodeImage(data, decoded.PixelWidth, decoded.PixelHeight, premultiply: !metadata.Additive));
+        SKImage image;
+
+        if (key is AssetAnimationKey.BattleBackgroundOverlay)
+        {
+            image = DecodeThickness(data, decoded.PixelWidth, decoded.PixelHeight);
+        }
+        else
+        {
+            image = DecodeImage(data, decoded.PixelWidth, decoded.PixelHeight, premultiply: !metadata.Additive);
+        }
+
+        return new AssetSprite<SKImage>(decoded, image);
     }
 
     public AssetSpriteLayer<SKImage> DecodeLayer(AssetSpriteMetadata frame, int pixelWidth, int pixelHeight, ReadOnlyMemory<byte> data)
@@ -57,6 +68,20 @@ internal sealed class AssetImageDecoder : IAssetDecoder<SKImage>
         using SKData pixels = SKData.Create(imageInfo.BytesSize64);
 
         DecodePixels(encoded, imageInfo.WithAlphaType(decodedAlphaType), pixels.Data);
+
+        SKImage image = SKImage.FromPixels(imageInfo, pixels, imageInfo.RowBytes);
+        SkiaMemoryPressure.TrackImage(image);
+
+        return image;
+    }
+
+    private static SKImage DecodeThickness(ReadOnlyMemory<byte> encoded, int width, int height)
+    {
+        SKImageInfo imageInfo = new(width, height, SKColorType.Gray8, SKAlphaType.Opaque);
+        using SKImage colors = DecodeImage(encoded, width, height, premultiply: true);
+        using SKData pixels = SKData.Create(imageInfo.BytesSize64);
+
+        colors.ReadPixels(imageInfo, pixels.Data, imageInfo.RowBytes);
 
         SKImage image = SKImage.FromPixels(imageInfo, pixels, imageInfo.RowBytes);
         SkiaMemoryPressure.TrackImage(image);

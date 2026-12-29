@@ -72,7 +72,7 @@ public sealed class AssetPackSource<TPixels> : IAssetSource<TPixels>
     {
         if (TryGetBaseSprite(key, out (AssetPack Pack, AssetManifestSprite Sprite) found))
         {
-            return decoder.DecodeFrame(found.Sprite.Metadata, found.Pack.ReadSprite(found.Sprite));
+            return decoder.DecodeFrame(key, found.Sprite.Metadata, found.Pack.ReadSprite(found.Sprite));
         }
         else
         {
@@ -177,7 +177,7 @@ public sealed class AssetPackSource<TPixels> : IAssetSource<TPixels>
             {
                 if (!decoded.TryGetValue((frame.Metadata, frame.Offset, frame.Length), out AssetSprite<TPixels>? decodedFrame))
                 {
-                    decodedFrame = decoder.DecodeFrame(frame.Metadata, found.Pack.ReadAnimationFrame(frame));
+                    decodedFrame = decoder.DecodeFrame(key, frame.Metadata, found.Pack.ReadAnimationFrame(frame));
                     decoded.Add((frame.Metadata, frame.Offset, frame.Length), decodedFrame);
                 }
 
@@ -212,7 +212,7 @@ public sealed class AssetPackSource<TPixels> : IAssetSource<TPixels>
             {
                 AssetManifestAnimationFrame frame = found.Animation.Frames[index];
 
-                return decoder.DecodeFrame(frame.Metadata, found.Pack.ReadAnimationFrame(frame));
+                return decoder.DecodeFrame(key, frame.Metadata, found.Pack.ReadAnimationFrame(frame));
             }
             else
             {
