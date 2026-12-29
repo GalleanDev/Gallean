@@ -254,10 +254,16 @@
         </StackPanel>
 
         <StackPanel Grid.Column="1" Margin="22,20,24,22" Spacing="14">
-          <StackPanel Classes="details-header">
-            <local:OutlinedTextBlock Text="{Binding Name}" Classes="object-name title" />
-            <local:OutlinedTextBlock Text="{Binding LevelText}" Classes="label details-category" />
-          </StackPanel>
+          <Grid ColumnDefinitions="*,Auto">
+            <StackPanel Grid.Column="0" Classes="details-header">
+              <local:OutlinedTextBlock Text="{Binding Name}" Classes="object-name title" />
+              <local:OutlinedTextBlock Text="{Binding LevelText}" Classes="label details-category" />
+            </StackPanel>
+            <local:OutlinedTextBlock Grid.Column="1"
+                                     local:TextRuns.Spans="{Binding ExperienceKilledText}"
+                                     Classes="label details-category"
+                                     VerticalAlignment="Bottom" />
+          </Grid>
 
           <Grid ColumnDefinitions="Auto,*">
             <local:IconVisual Grid.Column="0" Classes="details-ornament" Moniker="OrnamentFinialSmall" />

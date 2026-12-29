@@ -13,6 +13,7 @@ internal sealed record UnitDetailsViewModel(
     int MaxHitpoints,
     int Experience,
     int NextLevelExperience,
+    int ExperienceKilled,
     bool IsMaxLevel,
     bool IsPendingUpgrade,
     bool IsUpgradeBlocked,
@@ -54,6 +55,7 @@ internal sealed record UnitDetailsViewModel(
 
     public bool CanHover { get; init; } = true;
     public string LevelText => Tr("Level {0}", Level);
+    public TextSpans ExperienceKilledText => TrSpans("Experience for killing: {0:*}", ExperienceKilled);
     public IReadOnlyList<UnitPermanentModifierViewModel> VisiblePermanentModifiers => PermanentModifiers.GetRange(0, PermanentModifierVisibleLimit);
     public IReadOnlyList<UnitPermanentModifierViewModel> PermanentModifierOverflowIcons => PermanentModifiers.GetRange(PermanentModifierVisibleLimit, PermanentModifierOverflowIconLimit);
     public int PermanentModifierOverflowCount => PermanentModifiers.Count - VisiblePermanentModifiers.Count;
@@ -106,6 +108,7 @@ internal sealed record UnitDetailsViewModel(
                MaxHitpoints == other.MaxHitpoints &&
                Experience == other.Experience &&
                NextLevelExperience == other.NextLevelExperience &&
+               ExperienceKilled == other.ExperienceKilled &&
                IsMaxLevel == other.IsMaxLevel &&
                IsPendingUpgrade == other.IsPendingUpgrade &&
                IsUpgradeBlocked == other.IsUpgradeBlocked &&
@@ -464,6 +467,7 @@ internal sealed record UnitDetailsViewModel(
             unitStats.MaxHitpoints,
             currentExperience,
             experience.NextLevel,
+            unitStats.ExperienceKilled,
             experience.IsMaxLevel,
             experience.IsPendingUpgrade && !isUpgradeBlocked,
             isUpgradeBlocked,
@@ -828,6 +832,7 @@ internal sealed record UnitDetailsViewModel(
         hash.Add(MaxHitpoints);
         hash.Add(Experience);
         hash.Add(NextLevelExperience);
+        hash.Add(ExperienceKilled);
         hash.Add(IsMaxLevel);
         hash.Add(IsPendingUpgrade);
         hash.Add(IsUpgradeBlocked);

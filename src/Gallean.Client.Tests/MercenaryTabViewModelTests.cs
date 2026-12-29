@@ -688,6 +688,7 @@ public sealed class MercenaryTabViewModelTests
             100,
             0,
             2000,
+            0,
             false,
             false,
             false,

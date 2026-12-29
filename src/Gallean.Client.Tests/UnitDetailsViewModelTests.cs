@@ -76,6 +76,7 @@ public sealed class UnitDetailsViewModelTests
             100,
             0,
             1000,
+            0,
             false,
             false,
             false,
@@ -283,6 +284,7 @@ public sealed class UnitDetailsViewModelTests
             100,
             0,
             1000,
+            0,
             false,
             false,
             false,
@@ -301,6 +303,63 @@ public sealed class UnitDetailsViewModelTests
             null,
             [],
             new UnitPermanentModifierListViewModel([]),
+            Summons: null,
+            GrantedWards: null,
+            BattleItems: [])));
+    }
+
+    [Test]
+    public void ExperienceKilledTest()
+    {
+        UnitModifierDefinition trophy = TestHelpers.SimpleModifier("trophy") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                ExperienceKilled = new UnitStatModifier(10, 0, 0)
+            }
+        };
+        UnitDefinition definition = TestHelpers.SimpleUnitDefinition("soldier", maxHitpoints: 100, initiative: 50, damage: 45) with
+        {
+            ExperienceKilled = 40
+        };
+
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
+            .AddUnitModifier(trophy)
+            .AddUnit(definition)
+            .Build();
+        IUnitStatsProvider stats = new UnitStatsProvider(definitions, new GlobalVariables(), GameScenarioProvider.Empty.Definition);
+        WorldUnit unit = new(new WorldUnitId("soldier"), definition.Id, 100, 0, definition.Level, [UnitModifier.FromEquipment(trophy.Id)], null, false);
+
+        UnitDetailsViewModel details = UnitDetailsViewModel.CreateFromWorld(unit, null, definitions, TestGameTextProvider.Instance, stats);
+
+        Assert.That(details, Is.EqualTo(new UnitDetailsViewModel(
+            new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(definition.Id)) { ModId = null },
+            "name",
+            TextSpans.FromText("description"),
+            1,
+            100,
+            100,
+            0,
+            1000,
+            50,
+            false,
+            false,
+            false,
+            false,
+            new UnitAttackViewModel("attack", new UnitAttackSourceViewModel(IconMoniker.AttackSourceWeapon, new AssetIconKey.AttackSource(UnitAttackSource.Weapon) { ModId = null }, "Weapon", Theme.AttackSource.WeaponColor), new UnitAttackAmountViewModel(new StatValueViewModel(TextSpans.FromText("45"), 0), false, null), false, null, null),
+            null,
+            null,
+            [
+                new StatRowViewModel(IconMoniker.Target, null, "Targets", new StatValueViewModel(new TextSpans([new TextSpan("1", TextStyle.Bold), new TextSpan(" ", TextStyle.None), new TextSpan("(Ranged)", TextStyle.Italic)]), 0), null, null, null),
+                new StatRowViewModel(IconMoniker.Armor, null, "Armor", new StatValueViewModel(TextSpans.FromText("0"), 0), null, null, null),
+                new StatRowViewModel(IconMoniker.Accuracy, null, "Accuracy", new StatValueViewModel(TextSpans.FromText("100%"), 0), null, null, null),
+                new StatRowViewModel(IconMoniker.Initiative, null, "Initiative", new StatValueViewModel(TextSpans.FromText("50"), 0), null, null, null)
+            ],
+            null,
+            null,
+            null,
+            [],
+            new UnitPermanentModifierListViewModel([new UnitPermanentModifierViewModel(IconMoniker.ModifierExperience, null, "+10 experience for killing this unit", null, "From equipment", null, 1)]),
             Summons: null,
             GrantedWards: null,
             BattleItems: [])));
