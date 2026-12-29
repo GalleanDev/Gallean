@@ -11375,4 +11375,81 @@ public sealed class WorldScreenViewModelTests
             "Bravo | unit-event-portrait/leader | name | level 1 | 3 / 10 | - | - | -"
         ]));
     }
+
+    [Test]
+    public async Task RepeatedScenarioSpellTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(3, 1);
+        WorldSpellDefinitionId restoreId = new("restore");
+
+        WorldSpellDefinition restore = new(
+            restoreId,
+            new GlobalTextId("Restoration"),
+            new GlobalTextId("description"),
+            new GlobalTextId("effect"),
+            WorldRace.Undead,
+            Level: 1,
+            WorldResourceSet.Empty,
+            PurchaseCost: WorldResourceSet.Empty,
+            AreaRadius: 0,
+            new WorldRestoreMovementSpellEffect(10),
+            AiType: WorldAiSpellType.All);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+
+        ScenarioLocationDefinition altar = new(
+            new ScenarioLocationId("Altar"),
+            new ScenarioTextId("Altar"),
+            new WorldPosition(1, 0),
+            0);
+
+        ScenarioEventDefinition scenarioEvent = new(
+            Id: new ScenarioEventId("Event1"),
+            AffectedRaces: [WorldRace.Undead],
+            VerifiedRaces: [WorldRace.Undead],
+            Conditions: [new ScenarioEventFrequencyCondition(1)],
+            Effects:
+            [
+                new ScenarioEventCastSpellMapEffect(restoreId, altar.Id, CasterId: null),
+                new ScenarioEventCastSpellMapEffect(restoreId, altar.Id, CasterId: null)
+            ],
+            Enabled: true,
+            OccurOnce: true,
+            Chance: 100,
+            Order: 0);
+
+        (GameSession session, _) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithDefinition(restore)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .WithScenarioLocation(altar)
+            .WithScenarioEvent(scenarioEvent)
+            .BuildSession();
+
+        GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
+        using GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
+        WorldScreenViewModel world = new(gameModel, gameViewModel, new RandomProvider(0));
+        gameViewModel.ShowScreen(world);
+        world.CompleteGameStart();
+
+        await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
+
+        WorldAnimationState? first = world.RenderRequest.Animation;
+
+        Assert.That(first, Is.EqualTo(new WorldAnimationState.SpellCast(restoreId, new WorldPosition(1, 0), SummonedStackId: null, AnimationRate.Sprites)));
+
+        world.CompleteAnimation();
+
+        WorldAnimationState? second = world.RenderRequest.Animation;
+
+        Assert.That(second, Is.EqualTo(new WorldAnimationState.SpellCast(restoreId, new WorldPosition(1, 0), SummonedStackId: null, AnimationRate.Sprites)));
+        Assert.That(second, Is.Not.SameAs(first));
+
+        world.CompleteAnimation();
+
+        Assert.That(world.RenderRequest.Animation, Is.Null);
+        Assert.That(world.EndTurnCommand.CanExecute(null), Is.True);
+    }
 }

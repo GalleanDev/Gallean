@@ -29,7 +29,7 @@ internal sealed record WorldRenderRequest(
                ViewPlayerId == other.ViewPlayerId &&
                Cursor == other.Cursor &&
                FogEnabled == other.FogEnabled &&
-               Animation == other.Animation &&
+               ReferenceEquals(Animation, other.Animation) &&
                IsPlayingEvent == other.IsPlayingEvent &&
                ReachHighlightEnabled == other.ReachHighlightEnabled &&
                MapGridEnabled == other.MapGridEnabled &&
@@ -44,7 +44,7 @@ internal sealed record WorldRenderRequest(
         hash.Add(ViewPlayerId);
         hash.Add(Cursor);
         hash.Add(FogEnabled);
-        hash.Add(Animation);
+        hash.Add(RuntimeHelpers.GetHashCode(Animation));
         hash.Add(IsPlayingEvent);
         hash.Add(ReachHighlightEnabled);
         hash.Add(MapGridEnabled);
