@@ -11452,4 +11452,82 @@ public sealed class WorldScreenViewModelTests
         Assert.That(world.RenderRequest.Animation, Is.Null);
         Assert.That(world.EndTurnCommand.CanExecute(null), Is.True);
     }
+
+    [Test]
+    public async Task CastSummonSpellTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(3, 1);
+
+        UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 10, leadership: 3);
+
+        UnitDefinition summonDefinition = TestHelpers.SimpleLeaderDefinition(
+                TestHelpers.SimpleUnitDefinition("summon", maxHitpoints: 100, initiative: 50, damage: 10),
+                movementPoints: 8, leadership: 1) with
+            {
+                Category = UnitCategory.Summon
+            };
+
+        WorldSpellDefinition summon = new(
+            new WorldSpellDefinitionId("summon"),
+            new GlobalTextId("Summon"),
+            new GlobalTextId("description"),
+            new GlobalTextId("effect"),
+            WorldRace.Undead,
+            Level: 1,
+            WorldResourceSet.Empty,
+            PurchaseCost: WorldResourceSet.Empty,
+            AreaRadius: 0,
+            new WorldSummonStackSpellEffect(summonDefinition.Id),
+            AiType: WorldAiSpellType.All);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map) with
+        {
+            Spellbook = new WorldPlayerSpellbook([], [summon.Id])
+        };
+
+        WorldStack alpha = TestHelpers.SimpleStack(
+            new WorldStackId("Alpha"),
+            player.Id,
+            new WorldPosition(0, 0),
+            TestHelpers.SingleUnitGrid(new WorldUnitId("leader"), leaderDefinition),
+            movementPoints: 2);
+
+        (GameSession session, _) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithDefinition(leaderDefinition)
+            .WithDefinition(summonDefinition)
+            .WithDefinition(summon)
+            .WithStack(alpha)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .BuildSession();
+
+        session.World.DispatchCommand(new WorldStartGameCommand());
+
+        GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
+        using GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
+        WorldScreenViewModel world = new(gameModel, gameViewModel, new RandomProvider(0));
+        gameViewModel.ShowScreen(world);
+        world.CompleteGameStart();
+
+        world.SelectStack(alpha.Id);
+        world.SelectAction(new WorldCursorAction.CastSpell(summon.Id));
+        await world.HandleMapClickAsync(new WorldPosition(2, 0), null, 1);
+
+        Assert.That(world.HasSelectedAction, Is.False);
+        Assert.That(FormatStackItems(world.StackItems), Is.EqualTo([
+            "Alpha | unit-event-portrait/leader | name | level 1 | 10 / 10 | - | - | -",
+            "Stack0001 | unit-event-portrait/summon | name | level 1 | 8 / 8 | selected | - | -"
+        ]));
+
+        world.CompleteAnimation();
+
+        Assert.That(FormatStackItems(world.StackItems), Is.EqualTo([
+            "Alpha | unit-event-portrait/leader | name | level 1 | 10 / 10 | - | - | -",
+            "Stack0001 | unit-event-portrait/summon | name | level 1 | 8 / 8 | selected | - | -"
+        ]));
+    }
 }

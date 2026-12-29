@@ -1111,9 +1111,18 @@ internal sealed partial class WorldScreenViewModel :
 
     private async Task DispatchSelectedActionAsync(WorldCursorAction action, WorldPosition position)
     {
-        if (await TryDispatchWorldActionAsync(action.CreateCommand(position)))
+        WorldCommandResult? commandResult = await DispatchWorldActionAsync(action.CreateCommand(position));
+
+        if (commandResult is not null)
         {
             SelectActionInternal(null);
+
+            WorldStackCreatedEvent? createdEvent = commandResult.Events.OfType<WorldStackCreatedEvent>().FirstOrDefault();
+
+            if (createdEvent is not null && createdEvent.Stack.OwnerId == ViewPlayerId)
+            {
+                SelectStackInternal(createdEvent.Stack.Id);
+            }
         }
     }
 
