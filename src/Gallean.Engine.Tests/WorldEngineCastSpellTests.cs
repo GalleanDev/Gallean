@@ -642,4 +642,35 @@ public sealed class WorldEngineCastSpellTests
                 new WorldStackMovementRestoredEvent(far.Id, 10)
             ]);
     }
+
+    [Test]
+    public void TargetRadiusTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(2, 2);
+
+        UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 10, leadership: 3);
+        WorldSpellDefinition spell = RestoreSpell(RestoreSpellId, percent: 50, castingCost: WorldResourceSet.Empty);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map) with
+        {
+            Spellbook = new WorldPlayerSpellbook([], [RestoreSpellId])
+        };
+
+        WorldStack stack = LeaderStack(new WorldUnitId("leader"), player.Id, leader, new WorldPosition(0, 0), movementPoints: 2);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leader)
+            .WithDefinition(spell)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithStack(stack)
+            .Build();
+
+        engine.CheckCommandError(
+            new WorldCastSpellCommand(RestoreSpellId, new WorldSpellTarget(new WorldPosition(1, 1), Radius: 1)),
+            WorldCommandError.SpellTargetInvalid);
+    }
 }

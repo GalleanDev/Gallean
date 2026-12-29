@@ -1008,4 +1008,43 @@ public sealed class WorldEngineSpellItemTests
 
         engine.CheckCommandError(command, WorldCommandError.ItemAlreadyUsedThisTurn);
     }
+
+    [Test]
+    public void TargetRadiusTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(2, 2);
+
+        UnitDefinition leaderDefinition = ScrollLeaderDefinition();
+        WorldSpellDefinition spell = HealSpell(areaRadius: 0);
+        ItemDefinition scroll = SpellItem("scroll1", ItemCategory.Scroll, WorldResourceSet.Empty);
+        WorldItem scrollItem = new(new WorldItemId("Scroll"), scroll.Id, Charges: null);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+
+        WorldStack stack = Stack(
+            new WorldUnitId("stack1Leader"),
+            new WorldStackId("Stack1"),
+            player.Id,
+            leaderDefinition,
+            new WorldPosition(0, 0),
+            leaderHitpoints: 40,
+            [scrollItem]);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leaderDefinition)
+            .WithDefinition(spell)
+            .WithDefinition(scroll)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithStack(stack)
+            .Build();
+
+        engine.CheckCommandError(
+            new WorldUseItemCommand(
+                new WorldUnitGroup.Stack(stack.Id),
+                scrollItem.Id,
+                new WorldItemTarget.Map(new WorldSpellTarget(new WorldPosition(1, 1), Radius: 1))),
+            WorldCommandError.SpellTargetInvalid);
+    }
 }

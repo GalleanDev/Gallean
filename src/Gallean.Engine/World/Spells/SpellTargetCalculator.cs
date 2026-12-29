@@ -18,6 +18,11 @@ internal static class SpellTargetCalculator
             return false;
         }
 
+        if (target.Radius != 0)
+        {
+            return false;
+        }
+
         if (!state.Map.IsValidPosition(target.Center))
         {
             return false;

@@ -75,7 +75,7 @@ internal sealed class WorldAiSpellcasting(IEngineContext engine)
         {
             foreach (WorldStack target in targets)
             {
-                WorldCastSpellCommand command = new(spell.Id, new WorldSpellTarget(target.Position, 1));
+                WorldCastSpellCommand command = new(spell.Id, new WorldSpellTarget(target.Position, 0));
                 WorldCommandResult commandResult = command.Execute(state, engine);
 
                 if (!commandResult.Failed)
