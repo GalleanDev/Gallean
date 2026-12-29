@@ -76,8 +76,7 @@ internal sealed partial class UnitPurchaseViewModel : AbstractGameScreenViewMode
                 unavailableReason = null;
             }
 
-            WorldUnit unit = new(UnitDetailsViewModel.PreviewUnitId, unitDefinitionId, definition.MaxHitpoints, Experience: 0, definition.Level, [], null, false);
-            UnitDetailsViewModel details = UnitDetailsViewModel.CreateFromWorld(unit, null, GameModel.Definitions, GameModel.Texts, GameModel.Stats);
+            UnitDetailsViewModel details = UnitDetailsViewModel.CreatePreview(unitDefinitionId, definition.Level, GameModel.Definitions, GameModel.Texts, GameModel.Stats);
 
             result.Add(new UnitPurchaseItemViewModel(
                 this,

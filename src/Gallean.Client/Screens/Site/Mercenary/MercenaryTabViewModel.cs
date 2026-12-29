@@ -331,7 +331,7 @@ internal sealed partial class MercenaryTabViewModel
                 unavailableReason = null;
             }
 
-            UnitDetailsViewModel details = BuildMercenaryDetails(mercenary);
+            UnitDetailsViewModel details = UnitDetailsViewModel.CreatePreview(mercenary.DefinitionId, mercenary.Level, GameModel.Definitions, GameModel.Texts, GameModel.Stats);
 
             MercenaryItemViewModel item = new(
                 this,
@@ -354,28 +354,6 @@ internal sealed partial class MercenaryTabViewModel
         return result;
     }
 
-    private UnitDetailsViewModel BuildMercenaryDetails(WorldGetMercenaryInfoCommand.Mercenary mercenary)
-    {
-        WorldUnit unit = new(
-            UnitDetailsViewModel.PreviewUnitId,
-            mercenary.DefinitionId,
-            Hitpoints: 0,
-            Experience: 0,
-            mercenary.Level,
-            [],
-            null,
-            false);
-
-        UnitStats unitStats = GameModel.Stats.GetWorldUnitStats(unit);
-
-        return UnitDetailsViewModel.CreateFromWorld(
-            unit with { Hitpoints = unitStats.MaxHitpoints },
-            null,
-            GameModel.Definitions,
-            GameModel.Texts,
-            GameModel.Stats);
-    }
-
     private SiteOfferViewModel? BuildOffer(WorldGetMercenaryInfoCommand.Result info)
     {
         if (selectedMercenary is { } reference && FindMercenary(info, reference) is { } mercenary)
@@ -394,7 +372,7 @@ internal sealed partial class MercenaryTabViewModel
 
             return new SiteOfferViewModel(
                 new IconViewModel.Unit(new AssetSpriteKey.UnitPortrait(mercenary.DefinitionId) { ModId = GameModel.ModId }),
-                BuildMercenaryDetails(mercenary),
+                UnitDetailsViewModel.CreatePreview(mercenary.DefinitionId, mercenary.Level, GameModel.Definitions, GameModel.Texts, GameModel.Stats),
                 GameModel.Texts.GetGlobalText(definition.NameTextId).Text,
                 TrSpans("Level {0:*}", mercenary.Level),
                 GameModel.Texts.GetGlobalText(definition.DescriptionTextId).Text,

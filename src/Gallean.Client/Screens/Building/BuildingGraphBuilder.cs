@@ -670,14 +670,12 @@ internal sealed class BuildingGraphBuilder(
 
     private BuildingUnitViewModel BuildUnit(UnitDefinition unitDefinition)
     {
-        WorldUnit unit = new(UnitDetailsViewModel.PreviewUnitId, unitDefinition.Id, unitDefinition.MaxHitpoints, Experience: 0, unitDefinition.Level, [], null, false);
-
         return new BuildingUnitViewModel(
             unitDefinition.Id,
             new AssetSpriteKey.UnitFace(unitDefinition.Id) { ModId = definitions.ModId },
             new AssetSpriteKey.UnitPortrait(unitDefinition.Id) { ModId = definitions.ModId },
             texts.GetGlobalText(unitDefinition.NameTextId).Text,
-            UnitDetailsViewModel.CreateFromWorld(unit, null, definitions, texts, stats));
+            UnitDetailsViewModel.CreatePreview(unitDefinition.Id, unitDefinition.Level, definitions, texts, stats));
     }
 
     private static int CompareBuildings(WorldPlayerBuildingDefinition left, WorldPlayerBuildingDefinition right)

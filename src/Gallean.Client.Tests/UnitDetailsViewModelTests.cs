@@ -392,4 +392,57 @@ public sealed class UnitDetailsViewModelTests
             new StatRowViewModel(IconMoniker.Initiative, null, "Initiative", new StatValueViewModel(TextSpans.FromText("50"), 0), null, null, null)
         ]));
     }
+
+    [Test]
+    public void PreviewTest()
+    {
+        UnitModifierDefinition vigor = TestHelpers.SimpleModifier("vigor") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(50, 0, 0) }
+        };
+        UnitDefinition definition = TestHelpers.SimpleUnitDefinition("hag", maxHitpoints: 100, initiative: 50, damage: 45) with
+        {
+            NativeModifierIds = [vigor.Id]
+        };
+
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
+            .AddUnitModifier(vigor)
+            .AddUnit(definition)
+            .Build();
+        IUnitStatsProvider stats = new UnitStatsProvider(definitions, new GlobalVariables(), GameScenarioProvider.Empty.Definition);
+
+        UnitDetailsViewModel details = UnitDetailsViewModel.CreatePreview(definition.Id, definition.Level, definitions, TestGameTextProvider.Instance, stats);
+
+        Assert.That(details, Is.EqualTo(new UnitDetailsViewModel(
+            new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(definition.Id)) { ModId = null },
+            "name",
+            TextSpans.FromText("description"),
+            1,
+            100,
+            150,
+            0,
+            1000,
+            0,
+            false,
+            false,
+            false,
+            false,
+            new UnitAttackViewModel("attack", new UnitAttackSourceViewModel(IconMoniker.AttackSourceWeapon, new AssetIconKey.AttackSource(UnitAttackSource.Weapon) { ModId = null }, "Weapon", Theme.AttackSource.WeaponColor), new UnitAttackAmountViewModel(new StatValueViewModel(TextSpans.FromText("45"), 0), false, null), false, null, null),
+            null,
+            null,
+            [
+                new StatRowViewModel(IconMoniker.Target, null, "Targets", new StatValueViewModel(new TextSpans([new TextSpan("1", TextStyle.Bold), new TextSpan(" ", TextStyle.None), new TextSpan("(Ranged)", TextStyle.Italic)]), 0), null, null, null),
+                new StatRowViewModel(IconMoniker.Armor, null, "Armor", new StatValueViewModel(TextSpans.FromText("0"), 0), null, null, null),
+                new StatRowViewModel(IconMoniker.Accuracy, null, "Accuracy", new StatValueViewModel(TextSpans.FromText("100%"), 0), null, null, null),
+                new StatRowViewModel(IconMoniker.Initiative, null, "Initiative", new StatValueViewModel(TextSpans.FromText("50"), 0), null, null, null)
+            ],
+            null,
+            null,
+            null,
+            [],
+            new UnitPermanentModifierListViewModel([new UnitPermanentModifierViewModel(IconMoniker.ModifierHitpoint, null, "+50 hit points", null, "Innate", null, 1)]),
+            Summons: null,
+            GrantedWards: null,
+            BattleItems: [])));
+    }
 }

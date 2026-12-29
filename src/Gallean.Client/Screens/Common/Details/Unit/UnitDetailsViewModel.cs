@@ -321,6 +321,25 @@ internal sealed record UnitDetailsViewModel(
             []);
     }
 
+    public static UnitDetailsViewModel CreatePreview(
+        UnitDefinitionId definitionId,
+        int level,
+        IGameDefinitionProvider definitions,
+        IGameTextProvider texts,
+        IUnitStatsProvider stats)
+    {
+        UnitDefinition definition = definitions.GetUnit(definitionId);
+        WorldUnit baseUnit = new(PreviewUnitId, definitionId, Hitpoints: 0, Experience: 0, level, [], null, false);
+        UnitStats baseStats = stats.GetWorldUnitStats(baseUnit);
+        WorldUnit unit = baseUnit with
+        {
+            Hitpoints = baseStats.MaxHitpoints,
+            Modifiers = [.. definition.NativeModifierIds.Select(UnitModifier.Native)]
+        };
+
+        return CreateFromWorld(unit, null, definitions, texts, stats);
+    }
+
     private static ImmutableArray<LeaderUpgradeDefinition> GetLeaderUpgrades(WorldPlayer? owner, IGameDefinitionProvider definitions)
     {
         if (owner is not null)
