@@ -12,6 +12,7 @@ internal static class PathMapCalculator
         ImmutableBitmap blockedCells,
         ImmutableBitmap terminalCells,
         ImmutableBitmap? interceptingCells,
+        bool avoidBattles,
         Func<WorldPosition, WorldPosition, int> stepCost)
     {
         if (blockedCells.Get(start.X, start.Y))
@@ -30,6 +31,10 @@ internal static class PathMapCalculator
         int[] distanceScore = new int[cellCount];
         Array.Fill(distanceScore, int.MaxValue);
         distanceScore[startIndex] = 0;
+
+        int[] interceptionScore = ArrayPool<int>.Shared.Rent(cellCount);
+        Array.Fill(interceptionScore, int.MaxValue, 0, cellCount);
+        interceptionScore[startIndex] = 0;
 
         int[] diagonalScore = ArrayPool<int>.Shared.Rent(cellCount);
         Array.Fill(diagonalScore, int.MaxValue, 0, cellCount);
@@ -56,7 +61,7 @@ internal static class PathMapCalculator
             WorldPosition? interceptingCell = FindInterceptingCell(map, current, start, interceptingCells);
             int neighborCount;
 
-            if (interceptingCell is null)
+            if (interceptingCell is null || !avoidBattles)
             {
                 neighborCount = GetNeighbors(map, current, fogOfWar, blockedCells, neighbors);
             }
@@ -82,21 +87,19 @@ internal static class PathMapCalculator
                 }
 
                 int tentativeDistance = distanceScore[currentIndex] + moveCost;
+                int tentativeInterceptions = interceptionScore[currentIndex] + (interceptingCell is null ? 0 : 1);
                 int tentativeDiagonals = diagonalScore[currentIndex] + (IsDiagonal(current, neighbor) ? 1 : 0);
+                (int, int, int) tentativeScore = (tentativeDistance, tentativeInterceptions, tentativeDiagonals);
+                (int, int, int) neighborScore = (distanceScore[neighborIndex], interceptionScore[neighborIndex], diagonalScore[neighborIndex]);
 
-                if (tentativeDistance > distanceScore[neighborIndex])
-                {
-                    continue;
-                }
-
-                if (tentativeDistance == distanceScore[neighborIndex] &&
-                    tentativeDiagonals >= diagonalScore[neighborIndex])
+                if (tentativeScore.CompareTo(neighborScore) >= 0)
                 {
                     continue;
                 }
 
                 predecessors[neighborIndex] = currentIndex;
                 distanceScore[neighborIndex] = tentativeDistance;
+                interceptionScore[neighborIndex] = tentativeInterceptions;
                 diagonalScore[neighborIndex] = tentativeDiagonals;
 
                 if (!terminalCells.Get(neighbor.X, neighbor.Y))
@@ -106,6 +109,7 @@ internal static class PathMapCalculator
             }
         }
 
+        ArrayPool<int>.Shared.Return(interceptionScore);
         ArrayPool<int>.Shared.Return(diagonalScore);
         ArrayPool<bool>.Shared.Return(closedSet);
 

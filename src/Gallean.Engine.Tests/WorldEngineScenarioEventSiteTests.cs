@@ -429,6 +429,7 @@ public sealed class WorldEngineScenarioEventSiteTests
             .WithPlayer(player)
             .WithDefinition(TestHelpers.SimpleLord(ally.LordId, ally.Race, LordCategory.Warrior))
             .WithPlayer(ally)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(stack)
             .WithStack(allyStack)
             .WithSite(site)

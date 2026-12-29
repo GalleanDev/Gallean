@@ -43,18 +43,9 @@ public sealed record WorldGetMoveInfoCommand(WorldStackId StackId, bool AvoidBat
         WorldPlan plan = WorldPlan.For(state);
         WorldMovementCalculator.MovementProfile profile = WorldMovementCalculator.GetMovementProfile(stack, context.Definitions);
         WorldPlayer player = state.Players[stack.OwnerId];
-        ImmutableBitmap? interceptingCells;
+        ImmutableBitmap interceptingCells = plan.GetInterceptingCells(stack, profile, context.Definitions);
 
-        if (AvoidBattles)
-        {
-            interceptingCells = plan.GetInterceptingCells(stack, profile, context.Definitions);
-        }
-        else
-        {
-            interceptingCells = null;
-        }
-
-        WorldPathMap? pathMap = plan.GetPathMap(stack.Position, player.FogOfWar, profile, interceptingCells, context.Globals);
+        WorldPathMap? pathMap = plan.GetPathMap(stack.Position, player.FogOfWar, profile, interceptingCells, AvoidBattles, context.Globals);
         ImmutableArray<WorldPosition>.Builder positions = ImmutableArray.CreateBuilder<WorldPosition>();
 
         if (pathMap is not null)

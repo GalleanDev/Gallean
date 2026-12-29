@@ -230,7 +230,7 @@ public sealed class PerformanceTests
 
         RunBenchmark("Pathfinding", 10, () =>
         {
-            WorldPlan.For(state).GetPath(start, end, fogOfWar, profile, WorldMovementLimit.Unlimited, interceptingCells: null, globals);
+            WorldPlan.For(state).GetPath(start, end, fogOfWar, profile, WorldMovementLimit.Unlimited, interceptingCells: null, avoidBattles: false, globals);
         });
     }
 
@@ -256,7 +256,7 @@ public sealed class PerformanceTests
 
         RunBenchmark("Path map", 200, () =>
         {
-            _ = PathMapCalculator.Calculate(map, start, fogOfWar, blocked, terminalCells, interceptingCells: null, stepCost);
+            _ = PathMapCalculator.Calculate(map, start, fogOfWar, blocked, terminalCells, interceptingCells: null, avoidBattles: false, stepCost);
         });
     }
 

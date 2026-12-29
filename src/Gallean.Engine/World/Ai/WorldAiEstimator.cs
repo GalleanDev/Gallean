@@ -168,7 +168,7 @@ internal sealed partial class WorldAiEstimator(IEngineContext context)
     {
         WorldPlan plan = WorldPlan.For(state);
         WorldMovementCalculator.MovementProfile profile = WorldMovementCalculator.GetMovementProfile(stack, context.Definitions);
-        WorldPathMap? pathMap = plan.GetPathMap(stack.Position, fogOfWar: null, profile, interceptingCells: null, context.Globals);
+        WorldPathMap? pathMap = plan.GetPathMap(stack.Position, fogOfWar: null, profile, interceptingCells: null, avoidBattles: false, context.Globals);
 
         yield return stack.Position;
 

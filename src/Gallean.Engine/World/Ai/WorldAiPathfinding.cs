@@ -10,18 +10,9 @@ internal sealed partial class WorldAiPathfinding(IEngineContext context)
         WorldPlayer player = state.Players[stack.OwnerId];
         ImmutableBitmap? fogOfWar = stack.Order.Accept(WorldAiFogOfWarVisitor.Instance, player);
         WorldMovementCalculator.MovementProfile profile = GetMovementProfile(stack);
-        ImmutableBitmap? interceptingCells;
+        ImmutableBitmap interceptingCells = plan.GetInterceptingCells(stack, profile, context.Definitions);
 
-        if (avoidBattles)
-        {
-            interceptingCells = plan.GetInterceptingCells(stack, profile, context.Definitions);
-        }
-        else
-        {
-            interceptingCells = null;
-        }
-
-        return plan.GetPathMap(stack.Position, fogOfWar, profile, interceptingCells, context.Globals);
+        return plan.GetPathMap(stack.Position, fogOfWar, profile, interceptingCells, avoidBattles, context.Globals);
     }
 
     public WorldPosition? FindMoveTowardCell(

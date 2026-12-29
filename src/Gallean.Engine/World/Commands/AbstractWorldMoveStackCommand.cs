@@ -66,18 +66,9 @@ public closed partial record AbstractWorldMoveStackCommand(
         WorldMovementLimit limit = new(stack.MovementPoints, stackStats.MaxMovementPoints, TurnLimit: 1);
 
         ImmutableBitmap? fogOfWar = GetFogOfWar(state, stack);
-        ImmutableBitmap? interceptingCells;
+        ImmutableBitmap interceptingCells = plan.GetInterceptingCells(stack, profile, context.Definitions);
 
-        if (AvoidBattles)
-        {
-            interceptingCells = plan.GetInterceptingCells(stack, profile, context.Definitions);
-        }
-        else
-        {
-            interceptingCells = null;
-        }
-
-        WorldPath? path = plan.GetPath(stack.Position, TargetPosition, fogOfWar, profile, limit, interceptingCells, context.Globals);
+        WorldPath? path = plan.GetPath(stack.Position, TargetPosition, fogOfWar, profile, limit, interceptingCells, AvoidBattles, context.Globals);
         if (path is null)
         {
             return WorldCommandResult.Fail(WorldCommandError.PathNotFound);

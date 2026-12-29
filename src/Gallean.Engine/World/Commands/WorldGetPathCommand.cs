@@ -28,18 +28,9 @@ public sealed partial record WorldGetPathCommand(
         WorldMovementLimit limit = new(stack.MovementPoints, stackStats.MaxMovementPoints, TurnLimit: int.MaxValue);
 
         WorldPlayer player = state.Players[stack.OwnerId];
-        ImmutableBitmap? interceptingCells;
+        ImmutableBitmap interceptingCells = plan.GetInterceptingCells(stack, profile, context.Definitions);
 
-        if (AvoidBattles)
-        {
-            interceptingCells = plan.GetInterceptingCells(stack, profile, context.Definitions);
-        }
-        else
-        {
-            interceptingCells = null;
-        }
-
-        WorldPath? path = plan.GetPath(stack.Position, TargetPosition, player.FogOfWar, profile, limit, interceptingCells, context.Globals);
+        WorldPath? path = plan.GetPath(stack.Position, TargetPosition, player.FogOfWar, profile, limit, interceptingCells, AvoidBattles, context.Globals);
         if (path is null)
         {
             return CommandResult.Fail(WorldCommandError.PathNotFound);

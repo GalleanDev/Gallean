@@ -1031,6 +1031,7 @@ public sealed class WorldEngineScenarioEventCityTests
             .WithPlayer(defender)
             .WithDefinition(TestHelpers.SimpleLord(otherPlayer.LordId, otherPlayer.Race, LordCategory.Warrior))
             .WithPlayer(otherPlayer)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(stack)
             .WithStack(defenderStack)
             .WithStack(otherDefenderStack)

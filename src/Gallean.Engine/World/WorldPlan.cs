@@ -18,7 +18,8 @@ public sealed class WorldPlan
         WorldPosition Start,
         ImmutableBitmap? FogOfWar,
         WorldMovementCalculator.MovementProfile Profile,
-        ImmutableBitmap? InterceptingCells);
+        ImmutableBitmap? InterceptingCells,
+        bool AvoidBattles);
 
     private static readonly ConditionalWeakTable<WorldState, WorldPlan> Cache = [];
 
@@ -589,9 +590,10 @@ public sealed class WorldPlan
         WorldMovementCalculator.MovementProfile profile,
         WorldMovementLimit limit,
         ImmutableBitmap? interceptingCells,
+        bool avoidBattles,
         GlobalVariables globals)
     {
-        WorldPathMap? pathMap = GetPathMap(start, fogOfWar, profile, interceptingCells, globals);
+        WorldPathMap? pathMap = GetPathMap(start, fogOfWar, profile, interceptingCells, avoidBattles, globals);
 
         if (pathMap is null)
         {
@@ -606,9 +608,10 @@ public sealed class WorldPlan
         ImmutableBitmap? fogOfWar,
         WorldMovementCalculator.MovementProfile profile,
         ImmutableBitmap? interceptingCells,
+        bool avoidBattles,
         GlobalVariables globals)
     {
-        PathMapKey key = new(start, fogOfWar, profile, interceptingCells);
+        PathMapKey key = new(start, fogOfWar, profile, interceptingCells, avoidBattles);
 
         if (!pathMaps.TryGetValue(key, out WorldPathMap? pathMap))
         {
@@ -619,6 +622,7 @@ public sealed class WorldPlan
                 GetBlockedCells(profile),
                 terminalCells.Value,
                 interceptingCells,
+                avoidBattles,
                 (from, to) => GetStepCost(from, to, profile, globals));
 
             pathMaps.Add(key, pathMap);

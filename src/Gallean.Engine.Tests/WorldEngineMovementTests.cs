@@ -2131,6 +2131,7 @@ public sealed class WorldEngineMovementTests
             .WithPlayer(player1)
             .WithDefinition(TestHelpers.SimpleLord(player2.LordId, player2.Race, LordCategory.Warrior))
             .WithPlayer(player2)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(stack)
             .WithStack(enemyStack)
             .WithBag(bag)
@@ -2456,6 +2457,7 @@ public sealed class WorldEngineMovementTests
             .WithDefinition(leader)
             .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
             .WithPlayer(player)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(mover)
             .WithStack(blocker)
             .Build();
@@ -2729,6 +2731,7 @@ public sealed class WorldEngineMovementTests
             .WithPlayer(player)
             .WithDefinition(TestHelpers.SimpleLord(otherPlayer.LordId, otherPlayer.Race, LordCategory.Warrior))
             .WithPlayer(otherPlayer)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(stack)
             .WithStack(otherStack)
             .Build();
@@ -3013,7 +3016,7 @@ public sealed class WorldEngineMovementTests
     [Test]
     public void ThiefPastEnemyStackTest()
     {
-        WorldMap map = TestHelpers.SimpleMap(7, 3);
+        WorldMap map = TestHelpers.SimpleMap(7, 2);
 
         UnitDefinition thief = TestHelpers.SimpleThiefDefinition();
         UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
@@ -3318,7 +3321,7 @@ public sealed class WorldEngineMovementTests
     [Test]
     public void GetPathPastEnemyAsThiefTest()
     {
-        WorldMap map = TestHelpers.SimpleMap(7, 3);
+        WorldMap map = TestHelpers.SimpleMap(7, 2);
 
         UnitDefinition thief = TestHelpers.SimpleThiefDefinition();
         UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
@@ -4818,6 +4821,73 @@ public sealed class WorldEngineMovementTests
             [
                 new WorldPathSegment(new WorldPosition(5, 4), new WorldPosition(4, 4), 0, Turn: 0)
             ]),
+            null)));
+    }
+
+    [Test]
+    public void GetPathAroundInterceptionTest()
+    {
+        WorldMap map = TestHelpers.BuildMap([
+            ".....",
+            ".....",
+            "..^..",
+            ".....",
+            "....."
+        ]);
+
+        WorldPlayer player1 = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+        WorldPlayer player2 = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Human, map);
+
+        UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 20, leadership: 6);
+
+        UnitDefinition enemyLeader = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("enemyLeader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 20, leadership: 6);
+
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("stack"),
+            player1.Id,
+            new WorldPosition(0, 2),
+            TestHelpers.SingleUnitGrid(new WorldUnitId("leader"), leader),
+            movementPoints: 20);
+
+        WorldStack enemyStack = TestHelpers.SimpleStack(
+            new WorldStackId("enemyStack"),
+            player2.Id,
+            new WorldPosition(2, 0),
+            TestHelpers.SingleUnitGrid(new WorldUnitId("leader2"), enemyLeader),
+            movementPoints: 20);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leader)
+            .WithDefinition(enemyLeader)
+            .WithDefinition(TestHelpers.SimpleLord(player1.LordId, player1.Race, LordCategory.Warrior))
+            .WithPlayer(player1)
+            .WithDefinition(TestHelpers.SimpleLord(player2.LordId, player2.Race, LordCategory.Warrior))
+            .WithPlayer(player2)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .WithStack(stack)
+            .WithStack(enemyStack)
+            .Build();
+
+        _ = engine.DispatchCommand(new WorldStartGameCommand());
+
+        WorldGetPathCommand.Result result = engine.CheckCommand(
+            new WorldGetPathCommand(stack.Id, new WorldPosition(4, 2), AvoidBattles: false),
+            []);
+
+        Assert.That(result, Is.EqualTo(new WorldGetPathCommand.Result(
+            new WorldPath(
+            [
+                new WorldPathSegment(new WorldPosition(0, 2), new WorldPosition(1, 2), 2, Turn: 0),
+                new WorldPathSegment(new WorldPosition(1, 2), new WorldPosition(2, 3), 2, Turn: 0),
+                new WorldPathSegment(new WorldPosition(2, 3), new WorldPosition(3, 2), 2, Turn: 0),
+                new WorldPathSegment(new WorldPosition(3, 2), new WorldPosition(4, 2), 2, Turn: 0)
+            ]),
+            new WorldPath([]),
             null)));
     }
 
