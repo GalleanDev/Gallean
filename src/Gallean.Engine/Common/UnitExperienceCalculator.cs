@@ -34,6 +34,24 @@ internal static class UnitExperienceCalculator
         return new UnitExperience(experience, stats.ExperienceNextLevel, isMaxLevel, isPendingUpgrade);
     }
 
+    public static int GetTotalExperience(
+        UnitDefinition definition,
+        int level,
+        int experience,
+        IGameDefinitionProvider definitions)
+    {
+        int total = experience;
+
+        for (int gainedLevel = definition.Level; gainedLevel < level; gainedLevel++)
+        {
+            UnitDynamicUpgrade upgrade = UnitDynamicUpgradeCalculator.Calculate(definition, gainedLevel, definitions);
+
+            total += definition.ExperienceNextLevel + upgrade.ExperienceNextLevel;
+        }
+
+        return total;
+    }
+
     private static bool CanGainExperience(UnitCategory category)
     {
         return category switch

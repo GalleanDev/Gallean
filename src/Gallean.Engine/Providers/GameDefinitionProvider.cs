@@ -539,6 +539,8 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
                 ConvertLeaderEquipmentSlots(RequiredField(worldModifier.Slots)),
                 RequiredField(worldModifier.Gold)),
             Db.UnitWorldModifierConditionType.Pick => new UnitWorldModifierCondition.Pick(pickIndex, pickCount),
+            Db.UnitWorldModifierConditionType.TotalExperience => new UnitWorldModifierCondition.TotalExperience(
+                RequiredField(worldModifier.Experience)),
             Db.UnitWorldModifierConditionType.ScenarioVariable => CreateScenarioVariableCondition(globalDb, worldModifier)
         };
 

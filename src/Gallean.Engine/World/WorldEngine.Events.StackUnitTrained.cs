@@ -12,10 +12,14 @@ internal partial class WorldEngine
         WorldStack updatedStack = stack with { Units = updatedUnits };
         WorldPlayer updatedPlayer = player with { Resources = ResourceSetCalculator.Subtract(player.Resources, ev.Cost) };
 
-        return state with
+        state = state with
         {
             Stacks = state.Stacks.SetItem(ev.StackId, updatedStack),
             Players = state.Players.SetItem(updatedPlayer.Id, updatedPlayer)
         };
+
+        state = UnitWorldModifierCalculator.UpdateUnitModifiers(state, Context.Definitions, Context.Scenario, Context.Globals);
+
+        return UnitGroupModifierCalculator.UpdateUnitModifiers(state, Context.Definitions);
     }
 }

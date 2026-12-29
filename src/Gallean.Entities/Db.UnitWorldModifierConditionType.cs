@@ -20,6 +20,7 @@ public static partial class Db
         EquipmentEmpty,
         EquipmentValue,
         Pick,
+        TotalExperience,
         ScenarioVariable
     }
 }

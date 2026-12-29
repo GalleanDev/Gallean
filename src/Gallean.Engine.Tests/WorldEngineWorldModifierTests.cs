@@ -1586,4 +1586,128 @@ public sealed class WorldEngineWorldModifierTests
                 .Build()
         }));
     }
+
+    [Test]
+    public void TotalExperienceTest()
+    {
+        WorldMap map = TestHelpers.BuildMap([
+            "^^^^^^",
+            "^^^^^^",
+            "^^^^^^",
+            "^^^^^^",
+            "^^^^..",
+            "^^^^.."
+        ]);
+
+        UnitModifierDefinition armor = TestHelpers.SimpleModifier("armor") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(1, 0, 0) }
+        };
+        UnitModifierDefinition elixir = TestHelpers.SimpleModifier("elixir") with
+        {
+            WorldModifiers =
+            [
+                new UnitWorldModifier(new UnitWorldModifierCondition.TotalExperience(999), armor.Id),
+                new UnitWorldModifier(new UnitWorldModifierCondition.TotalExperience(1000), armor.Id),
+                new UnitWorldModifier(new UnitWorldModifierCondition.TotalExperience(2150), armor.Id),
+                new UnitWorldModifier(new UnitWorldModifierCondition.TotalExperience(2151), armor.Id)
+            ]
+        };
+
+        UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 6, leadership: 3);
+        UnitDefinition soldierDefinition = TestHelpers.SimpleUnitDefinition("soldier", maxHitpoints: 100, initiative: 40, damage: 10) with
+        {
+            TrainingCost = new WorldResourceSet(1, 0, 0, 0, 0, 0)
+        };
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map) with
+        {
+            Resources = new WorldResourceSet(1000, 0, 0, 0, 0, 0)
+        };
+
+        WorldTrainerSite site = new(
+            Id: new WorldSiteId("trainer"),
+            Footprint: new WorldFootprint(new WorldPosition(2, 2), 3, 3),
+            Variant: new WorldObjectVariant(0),
+            TitleTextId: new ScenarioTextId("Title"),
+            GreetingTextId: new ScenarioTextId("Greeting"),
+            VisitorIds: [],
+            AiPriority: 3);
+
+        WorldUnit leader = TestHelpers.SimpleUnit(new WorldUnitId("leader"), leaderDefinition) with { Modifiers = [UnitModifier.Permanent(elixir.Id)] };
+        WorldUnit recruit = TestHelpers.SimpleUnit(new WorldUnitId("recruit"), soldierDefinition) with
+        {
+            Experience = 850,
+            Modifiers = [UnitModifier.Permanent(elixir.Id)]
+        };
+        WorldUnit veteran = TestHelpers.SimpleUnit(new WorldUnitId("veteran"), soldierDefinition) with
+        {
+            Level = 3,
+            Experience = 50,
+            Modifiers = [UnitModifier.Permanent(elixir.Id)]
+        };
+
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("stack"),
+            player.Id,
+            new WorldPosition(4, 4),
+            new UnitGrid<WorldUnit>.Builder()
+                .Place(leader, GridPosition.BackBottom, false)
+                .Place(recruit, GridPosition.FrontBottom, false)
+                .Place(veteran, GridPosition.FrontCenter, false)
+                .Build(),
+            movementPoints: 6);
+
+        (WorldEngine engine, IEngineContext context) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leaderDefinition)
+            .WithDefinition(soldierDefinition)
+            .WithUnitDynamicUpgrade(new UnitDynamicUpgradeDefinition(
+                soldierDefinition.Id,
+                UpgradeChangeLevel: 2,
+                LowLevelUpgrade: UnitDynamicUpgrade.Empty with { ExperienceNextLevel = 100 },
+                HighLevelUpgrade: UnitDynamicUpgrade.Empty with { ExperienceNextLevel = 10 }))
+            .WithDefinition(armor)
+            .WithDefinition(elixir)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithSite(site)
+            .WithStack(stack)
+            .BuildEngineWithContext();
+
+        _ = engine.DispatchCommand(new WorldStartGameCommand());
+
+        engine.CheckCommand(
+            new WorldTrainUnitCommand(stack.Id, recruit.Id),
+            [
+                new WorldStackUnitTrainedEvent(stack.Id, recruit.Id, 999, new WorldResourceSet(149, 0, 0, 0, 0, 0))
+            ]);
+
+        WorldUnit trainedRecruit = recruit with
+        {
+            Experience = 999,
+            Modifiers = [UnitModifier.Permanent(elixir.Id), UnitModifier.FromWorld(armor.Id)]
+        };
+        WorldUnit armoredVeteran = veteran with
+        {
+            Modifiers = [UnitModifier.Permanent(elixir.Id), UnitModifier.FromWorld(armor.Id), UnitModifier.FromWorld(armor.Id), UnitModifier.FromWorld(armor.Id)]
+        };
+
+        Assert.That(engine.State.Stacks[stack.Id].Units, Is.EqualTo(new UnitGrid<WorldUnit>.Builder()
+            .Place(leader, GridPosition.BackBottom, false)
+            .Place(trainedRecruit, GridPosition.FrontBottom, false)
+            .Place(armoredVeteran, GridPosition.FrontCenter, false)
+            .Build()));
+
+        Assert.That(context.UnitStats.GetWorldUnitStats(armoredVeteran), Is.EqualTo(new UnitStats(
+            MaxHitpoints: 100,
+            Armor: 3,
+            Regeneration: 5,
+            Initiative: 40,
+            ExperienceKilled: 0,
+            ExperienceNextLevel: 1110,
+            AttacksTwice: false)));
+    }
 }

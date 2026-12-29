@@ -128,6 +128,7 @@ internal static class UnitWorldModifierCalculator
             UnitWorldModifierCondition.EquipmentEmpty data => CountEmptyEquipment(data, equipment, units, definitions),
             UnitWorldModifierCondition.EquipmentValue data => Count(LeaderEquipmentCalculator.GetGoldValue(equipment, data.Slots, definitions) >= data.Gold),
             UnitWorldModifierCondition.Pick data => Count(GetIdNumber(unit.Id) % data.Count == data.Index),
+            UnitWorldModifierCondition.TotalExperience data => Count(GetTotalExperience(unit, definitions) >= data.Value),
             UnitWorldModifierCondition.ScenarioVariable data => Count(GetBonus(data, ownerId, state, scenario) != 0 && !IsIgnored(data, unit, ownerId, state, scenario, globals))
         };
 
@@ -162,6 +163,13 @@ internal static class UnitWorldModifierCalculator
                 return 0;
             }
         }
+    }
+
+    private static int GetTotalExperience(WorldUnit unit, IGameDefinitionProvider definitions)
+    {
+        UnitDefinition definition = definitions.GetUnit(unit.DefinitionId);
+
+        return UnitExperienceCalculator.GetTotalExperience(definition, unit.Level, unit.Experience, definitions);
     }
 
     private static int? GetMultiplier(

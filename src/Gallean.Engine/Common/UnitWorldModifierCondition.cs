@@ -141,6 +141,8 @@ public closed record UnitWorldModifierCondition
 
     public sealed record Pick(int Index, int Count) : UnitWorldModifierCondition;
 
+    public sealed record TotalExperience(int Value) : UnitWorldModifierCondition;
+
     public sealed record ScenarioVariable(string Name, ImmutableArray<UnitModifierDefinitionId> IgnoredByModifierIds) : UnitWorldModifierCondition
     {
         public bool Equals(ScenarioVariable? other)

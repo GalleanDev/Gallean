@@ -4307,6 +4307,7 @@ public sealed class GameDefinitionProviderTests
                 new Db.Id("g000um0002"),
                 Slots: [Db.LeaderEquipmentSlotType.Artifact1, Db.LeaderEquipmentSlotType.Tome],
                 Gold: 3000),
+            new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.TotalExperience, new Db.Id("g000um0003"), Experience: 2000),
             new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.Pick, new Db.Id("g000um0005")),
             new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.OwnTerrain, new Db.Id("g000um0002")),
             new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.Ruin, new Db.Id("g000um0003")),
@@ -4348,6 +4349,7 @@ public sealed class GameDefinitionProviderTests
             new UnitWorldModifier(
                 new UnitWorldModifierCondition.EquipmentValue([LeaderEquipmentSlot.Artifact1, LeaderEquipmentSlot.Tome], 3000),
                 new UnitModifierDefinitionId("g000um0002")),
+            new UnitWorldModifier(new UnitWorldModifierCondition.TotalExperience(2000), new UnitModifierDefinitionId("g000um0003")),
             new UnitWorldModifier(new UnitWorldModifierCondition.Pick(1, 2), new UnitModifierDefinitionId("g000um0005")),
             new UnitWorldModifier(new UnitWorldModifierCondition.OwnTerrain(), new UnitModifierDefinitionId("g000um0002")),
             new UnitWorldModifier(new UnitWorldModifierCondition.Ruin(), new UnitModifierDefinitionId("g000um0003")),
