@@ -75,6 +75,10 @@ public sealed partial record WorldGetPathCommand(
         {
             return WithFinalStep(traversal.Remainder, movementPoints);
         }
+        else if (encounter is WorldPathEncounter.Bag)
+        {
+            return WithFinalStep(traversal.Remainder, 0);
+        }
         else if (encounter == new WorldPathEncounter.Battle(TargetPosition))
         {
             int actionCost = WorldMovementCalculator.GetActionCost(stackStats, context.Globals);

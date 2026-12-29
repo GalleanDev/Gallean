@@ -14,14 +14,7 @@ public sealed partial record WorldGetPathCommand
 
         public WorldPathEncounter? Visit(PathTraversalCalculator.Encounter.Bag encounter, Context context)
         {
-            if (context.Stack.Position.GetDistance(encounter.Position) <= context.Engine.Globals.BagRange)
-            {
-                return new WorldPathEncounter.Bag(encounter.Target.Id);
-            }
-            else
-            {
-                return null;
-            }
+            return new WorldPathEncounter.Bag(encounter.Target.Id);
         }
 
         public WorldPathEncounter? Visit(PathTraversalCalculator.Encounter.Thief encounter, Context context)

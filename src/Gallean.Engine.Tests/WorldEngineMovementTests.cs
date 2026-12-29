@@ -3424,7 +3424,7 @@ public sealed class WorldEngineMovementTests
             new WorldPath([]),
             new WorldPath(
             [
-                new WorldPathSegment(new WorldPosition(0, 0), new WorldPosition(1, 0), 2, Turn: 0)
+                new WorldPathSegment(new WorldPosition(0, 0), new WorldPosition(1, 0), 0, Turn: 0)
             ]),
             new WorldPathEncounter.Bag(bag.Id))));
     }
@@ -3471,9 +3471,9 @@ public sealed class WorldEngineMovementTests
                 [new WorldPathSegment(new WorldPosition(0, 0), new WorldPosition(1, 0), 2, Turn: 0)]),
             new WorldPath(
             [
-                new WorldPathSegment(new WorldPosition(1, 0), new WorldPosition(2, 0), 2, Turn: 0)
+                new WorldPathSegment(new WorldPosition(1, 0), new WorldPosition(2, 0), 0, Turn: 0)
             ]),
-            null)));
+            new WorldPathEncounter.Bag(bag.Id))));
     }
 
     [Test]

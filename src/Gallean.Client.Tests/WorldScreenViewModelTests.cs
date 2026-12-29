@@ -5231,11 +5231,11 @@ public sealed class WorldScreenViewModelTests
 
         Assert.That(renderState, Is.EqualTo(renderState with
         {
-            Cursors = [new WorldRenderState.Cursor(new WorldPosition(2, 0), 1344, Theme.World.Path.UnreachedInnerColor, Theme.World.Path.UnreachedOuterColor, 1.0)],
+            Cursors = [new WorldRenderState.Cursor(new WorldPosition(2, 0), 1344, Theme.World.Path.ValidInnerColor, Theme.World.Path.ValidOuterColor, 1.0)],
             SelectedPath = new WorldRenderState.PathOverlay(new WorldPosition(0, 0),
             [
                 new WorldRenderState.PathStep(new WorldPosition(1, 0), Theme.World.Path.ValidInnerColor, Theme.World.Path.ValidOuterColor, "2"),
-                new WorldRenderState.PathStep(new WorldPosition(2, 0), Theme.World.Path.UnreachedInnerColor, Theme.World.Path.UnreachedOuterColor, "4")
+                new WorldRenderState.PathStep(new WorldPosition(2, 0), Theme.World.Path.ValidInnerColor, Theme.World.Path.ValidOuterColor, "2")
             ])
         }));
 

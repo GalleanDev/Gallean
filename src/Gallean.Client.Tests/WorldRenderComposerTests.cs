@@ -4047,7 +4047,7 @@ public sealed class WorldRenderComposerTests
             new WorldPathSegment(new WorldPosition(1, 1), new WorldPosition(2, 1), Cost: 2, Turn: 0)
         ]);
         WorldPath remainder = new([
-            new WorldPathSegment(new WorldPosition(2, 1), new WorldPosition(3, 1), Cost: 2, Turn: 0)
+            new WorldPathSegment(new WorldPosition(2, 1), new WorldPosition(3, 1), Cost: 0, Turn: 0)
         ]);
 
         WorldCursor cursor = WorldCursor.Empty.SelectStack(stackId) with
@@ -4059,7 +4059,7 @@ public sealed class WorldRenderComposerTests
 
         Assert.That(renderState.SelectedPath, Is.EqualTo(new PathOverlay(new WorldPosition(1, 1), [
             new PathStep(new WorldPosition(2, 1), Theme.World.Path.ValidInnerColor, Theme.World.Path.ValidOuterColor, "2"),
-            new PathStep(new WorldPosition(3, 1), Theme.World.Path.UnreachedInnerColor, Theme.World.Path.UnreachedOuterColor, "4")
+            new PathStep(new WorldPosition(3, 1), Theme.World.Path.ValidInnerColor, Theme.World.Path.ValidOuterColor, "2")
         ])));
     }
 

@@ -688,7 +688,8 @@ internal sealed partial class WorldRenderComposer(
             {
                 steps.Add(new PathStep(segment.End, Theme.World.Path.AttackInnerColor, Theme.World.Path.AttackOuterColor, FormatCost(totalCost)));
             }
-            else if (selection.Encounter is WorldPathEncounter.Site or WorldPathEncounter.Rod && segment.End == selection.Destination.Position)
+            else if (selection.Encounter is WorldPathEncounter.Bag or WorldPathEncounter.Site or WorldPathEncounter.Rod &&
+                     segment.End == selection.Destination.Position)
             {
                 steps.Add(new PathStep(segment.End, Theme.World.Path.ValidInnerColor, Theme.World.Path.ValidOuterColor, FormatCost(totalCost)));
             }

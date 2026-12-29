@@ -1396,7 +1396,14 @@ internal sealed partial class WorldScreenViewModel :
 
     async Task IWorldPathEncounterVisitor<SelectedMove, Task>.Visit(WorldPathEncounter.Bag encounter, SelectedMove move)
     {
-        await TryDispatchWorldActionAsync(new WorldPickUpBagCommand(move.Stack.Id, encounter.BagId));
+        if (move.Selection.Path.Segments.IsEmpty)
+        {
+            await TryDispatchWorldActionAsync(new WorldPickUpBagCommand(move.Stack.Id, encounter.BagId));
+        }
+        else
+        {
+            await MoveStackAsync(move.Stack.Id, move.Selection.Destination);
+        }
     }
 
     async Task IWorldPathEncounterVisitor<SelectedMove, Task>.Visit(WorldPathEncounter.Site encounter, SelectedMove move)
