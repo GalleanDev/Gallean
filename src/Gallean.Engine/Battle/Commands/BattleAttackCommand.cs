@@ -11,6 +11,17 @@ public sealed record BattleAttackCommand(BattleUnitId AttackerId, BattleAttackTa
             return BattleCommandResult.Fail(BattleCommandError.NotUnitTurn);
         }
 
+        bool targetInBattle = Target switch
+        {
+            BattleAttackUnitTarget unitTarget => state.TryGetUnit(unitTarget.UnitId) is not null,
+            BattleAttackTileTarget tileTarget => UnitGrid<BattleUnit>.IsValidPosition(tileTarget.Position)
+        };
+
+        if (!targetInBattle)
+        {
+            return BattleCommandResult.Fail(BattleCommandError.TargetNotInBattle);
+        }
+
         BattleAttackCalculator.AttackInfo info = BattleAttackCalculator.GetUnitAttackInfo(state, context, AttackerId, Target);
 
         if (info.Failed)

@@ -563,7 +563,7 @@ public sealed class WorldEnginePurchaseUnitTests
     }
 
     [Test]
-    public void OutOfGridPositionTest()
+    public void InvalidPositionTest()
     {
         WorldMap map = TestHelpers.BuildMap([
             "^^^^^^^",

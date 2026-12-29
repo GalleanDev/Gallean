@@ -50,12 +50,6 @@ internal static partial class BattleAttackCalculator
             return AttackInfo.Fail(BattleCommandError.ActionNotAvailable);
         }
 
-        BattleUnitId? targetUnitId = target.GetUnitId();
-        if (targetUnitId is not null && state.TryGetUnit(targetUnitId.Value) is null)
-        {
-            return AttackInfo.Fail(BattleCommandError.TargetNotInBattle);
-        }
-
         UnitAttacks attackerAttacks = context.UnitStats.GetBattleUnitAttacks(state, attackerId);
         UnitAttackDefinition attack = attackerAttacks.Attack;
         UnitAttackDefinition? alternativeAttack = GetAlternativeAttack(context, attack);

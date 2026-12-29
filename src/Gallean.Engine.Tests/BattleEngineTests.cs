@@ -555,4 +555,28 @@ public sealed class BattleEngineTests
         Assert.That(referenceResult.Events, Is.EqualTo(expectedEvents));
         Assert.That(engine.State, Is.EqualTo(referenceEngine.State));
     }
+
+    [Test]
+    public void AllReachInvalidPositionTest()
+    {
+        UnitDefinition mageDefinition = TestHelpers.SimpleUnitDefinition("mage", maxHitpoints: 10, initiative: 40, damage: 5) with
+        {
+            Attack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("mage"), initiative: 40, damage: 5, accuracy: 100, reach: UnitAttackReach.All)
+        };
+        UnitDefinition defenderDefinition = TestHelpers.SimpleUnitDefinition("defender", maxHitpoints: 10, initiative: 20, damage: 10);
+
+        BattleUnit mage = TestHelpers.SimpleBattleUnit(new BattleUnitId(1), null, mageDefinition.Id, BattleSide.Attacker, hitpoints: 10);
+        BattleUnit defender = TestHelpers.SimpleBattleUnit(new BattleUnitId(2), null, defenderDefinition.Id, BattleSide.Defender, hitpoints: 10);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithDefinition(mageDefinition)
+            .WithDefinition(defenderDefinition)
+            .WithAttacker(mage, GridPosition.BackCenter)
+            .WithDefender(defender, GridPosition.FrontCenter)
+            .Build();
+
+        engine.CheckCommandError(
+            new BattleAttackCommand(mage.Id, new BattleAttackTileTarget(BattleSide.Defender, new GridPosition(0, 3))),
+            BattleCommandError.TargetNotInBattle);
+    }
 }

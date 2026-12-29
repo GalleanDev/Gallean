@@ -11,6 +11,17 @@ public sealed record BattleUseItemCommand(BattleUnitId UnitId, LeaderEquipmentSl
             return BattleCommandResult.Fail(BattleCommandError.NotUnitTurn);
         }
 
+        bool targetInBattle = Target switch
+        {
+            BattleAttackUnitTarget unitTarget => state.TryGetUnit(unitTarget.UnitId) is not null,
+            BattleAttackTileTarget tileTarget => UnitGrid<BattleUnit>.IsValidPosition(tileTarget.Position)
+        };
+
+        if (!targetInBattle)
+        {
+            return BattleCommandResult.Fail(BattleCommandError.TargetNotInBattle);
+        }
+
         BattleItemCalculator.ItemInfo info = BattleItemCalculator.GetItemInfo(state, context, UnitId, Slot, Target);
 
         if (info.Failed)
