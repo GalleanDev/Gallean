@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using System.Diagnostics.CodeAnalysis;
 
 namespace Gallean.Engine;
@@ -34,19 +35,20 @@ internal static partial class WorldHealCalculator
             return new HealInfo(stats.MaxHitpoints, WorldResourceSet.Empty, WorldCommandError.UnitNotWounded);
         }
 
+        WorldResourceSet healCost = GetHealCost(unit, costs, context);
         int missingHitpoints = stats.MaxHitpoints - unit.Hitpoints;
-        int affordableHitpoints = GetAffordableHitpoints(state.CurrentPlayer.Resources, costs.HealCost);
+        int affordableHitpoints = GetAffordableHitpoints(state.CurrentPlayer.Resources, healCost);
         int healedHitpoints = Math.Min(missingHitpoints, affordableHitpoints);
 
         if (healedHitpoints > 0)
         {
-            WorldResourceSet cost = ResourceSetCalculator.Multiply(costs.HealCost, healedHitpoints);
+            WorldResourceSet cost = ResourceSetCalculator.Multiply(healCost, healedHitpoints);
 
             return new HealInfo(unit.Hitpoints + healedHitpoints, cost, Error: null);
         }
         else
         {
-            WorldResourceSet cost = ResourceSetCalculator.Multiply(costs.HealCost, missingHitpoints);
+            WorldResourceSet cost = ResourceSetCalculator.Multiply(healCost, missingHitpoints);
 
             return new HealInfo(stats.MaxHitpoints, cost, WorldCommandError.InsufficientResources);
         }
@@ -72,12 +74,14 @@ internal static partial class WorldHealCalculator
             return new ResurrectInfo(hitpoints, WorldResourceSet.Empty, WorldCommandError.UnitResurrectForbidden);
         }
 
-        if (!ResourceSetCalculator.CanAfford(state.CurrentPlayer.Resources, costs.ReviveCost))
+        WorldResourceSet reviveCost = GetReviveCost(unit, costs, context);
+
+        if (!ResourceSetCalculator.CanAfford(state.CurrentPlayer.Resources, reviveCost))
         {
-            return new ResurrectInfo(hitpoints, costs.ReviveCost, WorldCommandError.InsufficientResources);
+            return new ResurrectInfo(hitpoints, reviveCost, WorldCommandError.InsufficientResources);
         }
 
-        return new ResurrectInfo(hitpoints, costs.ReviveCost, Error: null);
+        return new ResurrectInfo(hitpoints, reviveCost, Error: null);
     }
 
     public static UnitGrid<WorldUnit> RegenerateStack(WorldState state, WorldStack stack, IEngineContext context)
@@ -209,6 +213,57 @@ internal static partial class WorldHealCalculator
                 LordCategory.Mage => 0,
                 LordCategory.Guildmaster => 0
             };
+        }
+    }
+
+    private static WorldResourceSet GetHealCost(WorldUnit unit, UnitCosts costs, IEngineContext context)
+    {
+        int discountPercent = 0;
+
+        foreach (UnitModifierEffects modifierEffects in GetModifierEffects(unit, context))
+        {
+            discountPercent += modifierEffects.HealDiscountPercent;
+        }
+
+        return Discount(costs.HealCost, discountPercent, context.Globals.MinHealCost);
+    }
+
+    private static WorldResourceSet GetReviveCost(WorldUnit unit, UnitCosts costs, IEngineContext context)
+    {
+        int discountPercent = 0;
+
+        foreach (UnitModifierEffects modifierEffects in GetModifierEffects(unit, context))
+        {
+            discountPercent += modifierEffects.ReviveDiscountPercent;
+        }
+
+        return Discount(costs.ReviveCost, discountPercent, context.Globals.MinReviveCost);
+    }
+
+    private static ImmutableArray<UnitModifierEffects> GetModifierEffects(WorldUnit unit, IEngineContext context)
+    {
+        UnitDefinition definition = context.Definitions.GetUnit(unit.DefinitionId);
+
+        return UnitModifierCalculator.GetEffectsAtAnyHitpoints(unit.Modifiers, definition, unit.Level, context.Definitions);
+    }
+
+    private static WorldResourceSet Discount(WorldResourceSet cost, int discountPercent, int minAmount)
+    {
+        int percent = Math.Clamp(discountPercent, 0, 100);
+
+        return new WorldResourceSet(
+            Discount(cost.Gold, percent, minAmount),
+            Discount(cost.DeathMana, percent, minAmount),
+            Discount(cost.RuneMana, percent, minAmount),
+            Discount(cost.LifeMana, percent, minAmount),
+            Discount(cost.InfernalMana, percent, minAmount),
+            Discount(cost.GroveMana, percent, minAmount));
+
+        static int Discount(int amount, int discountPercent, int minAmount)
+        {
+            int discounted = (int)Math.Round(amount * (100 - discountPercent) / 100.0, MidpointRounding.AwayFromZero);
+
+            return Math.Max(discounted, Math.Min(amount, minAmount));
         }
     }
 

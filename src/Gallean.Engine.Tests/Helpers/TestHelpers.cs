@@ -124,6 +124,8 @@ internal static class TestHelpers
             BoostSpellStrengthPercent: 0,
             FastRetreat: false,
             PurchaseDiscountPercent: 0,
+            HealDiscountPercent: 0,
+            ReviveDiscountPercent: 0,
             LeaderAbilities: LeaderAbility.None,
             DowngradedWardSources: [],
             Wards: []);

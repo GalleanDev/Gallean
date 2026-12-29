@@ -596,4 +596,112 @@ public sealed class WorldEngineHealUnitStackTests
                 })
             }));
     }
+
+    [Test]
+    public void DiscountTest()
+    {
+        WorldMap map = TestHelpers.BuildMap([
+            "^^^^^^",
+            "^^^^^^",
+            "^^^^^^",
+            "^^^^^^",
+            "^^^^..",
+            "^^^^.."
+        ]);
+
+        UnitModifierDefinition balm = TestHelpers.SimpleModifier("balm") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { HealDiscountPercent = 75 }
+        };
+
+        UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 6, leadership: 3);
+        UnitDefinition knightDefinition = TestHelpers.SimpleUnitDefinition("knight", maxHitpoints: 100, initiative: 40, damage: 10) with
+        {
+            HealCost = new WorldResourceSet(6, 0, 0, 0, 0, 0)
+        };
+        UnitDefinition squireDefinition = TestHelpers.SimpleUnitDefinition("squire", maxHitpoints: 100, initiative: 40, damage: 10) with
+        {
+            HealCost = new WorldResourceSet(2, 0, 0, 0, 0, 0)
+        };
+
+        WorldPlayerBuildingDefinition temple = new(
+            Id: new WorldPlayerBuildingDefinitionId("temple"),
+            NameTextId: new GlobalTextId("name"),
+            DescriptionTextId: new GlobalTextId("description"),
+            RequiredId: null,
+            Category: WorldPlayerBuildingCategory.Heal,
+            UnitBranch: null,
+            IsSideshow: false,
+            Level: 1,
+            Cost: WorldResourceSet.Empty,
+            UnitIds: []);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map) with
+        {
+            Resources = new WorldResourceSet(200, 0, 0, 0, 0, 0),
+            Buildings = new WorldPlayerBuildings([temple.Id], [temple.Id]),
+            Spellbook = new WorldPlayerSpellbook([], [])
+        };
+
+        WorldCapital capital = TestHelpers.SimpleCapital(
+            new WorldFortificationId("cap"),
+            player.Id,
+            new WorldPosition(4, 4),
+            UnitGrid<WorldUnit>.Empty);
+
+        WorldUnit leader = TestHelpers.SimpleUnit(new WorldUnitId("leader"), leaderDefinition);
+        WorldUnit knight = TestHelpers.SimpleUnit(new WorldUnitId("knight"), knightDefinition) with { Modifiers = [UnitModifier.Permanent(balm.Id)] };
+        WorldUnit squire = TestHelpers.SimpleUnit(new WorldUnitId("squire"), squireDefinition) with { Modifiers = [UnitModifier.Permanent(balm.Id)] };
+
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("Stack1"),
+            player.Id,
+            new WorldPosition(4, 4),
+            new UnitGrid<WorldUnit>.Builder()
+                .Place(leader, GridPosition.BackBottom, false)
+                .Place(knight with { Hitpoints = 30 }, GridPosition.FrontBottom, false)
+                .Place(squire with { Hitpoints = 50 }, GridPosition.FrontCenter, false)
+                .Build(),
+            movementPoints: 6);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leaderDefinition)
+            .WithDefinition(knightDefinition)
+            .WithDefinition(squireDefinition)
+            .WithDefinition(balm)
+            .WithDefinition(temple)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithCapital(capital)
+            .WithStack(stack)
+            .Build();
+
+        engine.CheckCommand(
+            new WorldHealUnitCommand(new WorldUnitGroup.Stack(stack.Id), knight.Id),
+            [
+                new WorldUnitHealedEvent(new WorldUnitGroup.Stack(stack.Id), knight.Id, 100, new WorldResourceSet(140, 0, 0, 0, 0, 0))
+            ]);
+        engine.CheckCommand(
+            new WorldHealUnitCommand(new WorldUnitGroup.Stack(stack.Id), squire.Id),
+            [
+                new WorldUnitHealedEvent(new WorldUnitGroup.Stack(stack.Id), squire.Id, 100, new WorldResourceSet(50, 0, 0, 0, 0, 0))
+            ]);
+
+        Assert.That(engine.State, Is.EqualTo(
+            engine.State with
+            {
+                Players = engine.State.Players.SetItem(player.Id, player with { Resources = new WorldResourceSet(10, 0, 0, 0, 0, 0) }),
+                Stacks = engine.State.Stacks.SetItem(stack.Id, stack with
+                {
+                    Units = new UnitGrid<WorldUnit>.Builder()
+                        .Place(leader, GridPosition.BackBottom, false)
+                        .Place(knight, GridPosition.FrontBottom, false)
+                        .Place(squire, GridPosition.FrontCenter, false)
+                        .Build()
+                })
+            }));
+    }
 }

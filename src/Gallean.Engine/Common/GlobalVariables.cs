@@ -201,7 +201,9 @@ public sealed record GlobalVariables
     internal int MinCriticalHitDamagePercent { get; init; } = 0;
     internal int MinExperienceKilled { get; init; } = 0;
     internal int MinExperienceNextLevel { get; init; } = 0;
+    internal int MinHealCost { get; init; } = 1;
     internal int MinHitpoints { get; init; } = 1;
+    internal int MinReviveCost { get; init; } = 1;
     internal int MinStackMovement { get; init; } = 0;
     internal int MinStackVisionRadius { get; init; } = 1;
     internal UnitModifierStacking ModifierStacking { get; init; } = new(

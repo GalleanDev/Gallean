@@ -78,6 +78,8 @@ internal sealed class UnitModifierBuilder
                     BoostSpellStrengthPercent = effects.BoostSpellStrengthPercent + other.BoostSpellStrengthPercent,
                     FastRetreat = effects.FastRetreat || other.FastRetreat,
                     PurchaseDiscountPercent = effects.PurchaseDiscountPercent + other.PurchaseDiscountPercent,
+                    HealDiscountPercent = effects.HealDiscountPercent + other.HealDiscountPercent,
+                    ReviveDiscountPercent = effects.ReviveDiscountPercent + other.ReviveDiscountPercent,
                     LeaderAbilities = effects.LeaderAbilities | other.LeaderAbilities,
                     DowngradedWardSources = [.. effects.DowngradedWardSources.Union(other.DowngradedWardSources)],
                     Wards = [.. effects.Wards.Union(other.Wards)]

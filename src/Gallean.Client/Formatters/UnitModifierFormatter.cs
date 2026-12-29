@@ -303,6 +303,16 @@ internal static class UnitModifierFormatter
             yield return Tr("{0}% lower prices", modifier.Effects.PurchaseDiscountPercent);
         }
 
+        if (modifier.Effects.HealDiscountPercent != 0)
+        {
+            yield return Tr("{0}% lower healing cost", modifier.Effects.HealDiscountPercent);
+        }
+
+        if (modifier.Effects.ReviveDiscountPercent != 0)
+        {
+            yield return Tr("{0}% lower resurrection cost", modifier.Effects.ReviveDiscountPercent);
+        }
+
         foreach (string ability in LeaderAbilityFormatter.Format(modifier.Effects.LeaderAbilities, texts))
         {
             yield return ability;

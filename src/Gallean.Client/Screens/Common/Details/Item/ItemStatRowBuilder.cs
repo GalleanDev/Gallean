@@ -351,6 +351,16 @@ internal static partial class ItemStatRowBuilder
             yield return CreateRow(IconMoniker.Coins, Tr("{0}% lower prices", modifier.Effects.PurchaseDiscountPercent));
         }
 
+        if (modifier.Effects.HealDiscountPercent != 0)
+        {
+            yield return CreateRow(IconMoniker.Coins, Tr("{0}% lower healing cost", modifier.Effects.HealDiscountPercent));
+        }
+
+        if (modifier.Effects.ReviveDiscountPercent != 0)
+        {
+            yield return CreateRow(IconMoniker.Coins, Tr("{0}% lower resurrection cost", modifier.Effects.ReviveDiscountPercent));
+        }
+
         foreach (LeaderAbility ability in Enum.GetValues<LeaderAbility>())
         {
             if (ability != LeaderAbility.None && modifier.Effects.LeaderAbilities.HasFlag(ability))

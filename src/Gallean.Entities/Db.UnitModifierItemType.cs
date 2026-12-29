@@ -64,6 +64,8 @@ public static partial class Db
         ExperienceGained = 58,
         BoostSpellStrength = 59,
         ImmunityDowngrade = 60,
-        MoveAbilityRemoval = 61
+        MoveAbilityRemoval = 61,
+        LowerHealCost = 62,
+        LowerReviveCost = 63
     }
 }

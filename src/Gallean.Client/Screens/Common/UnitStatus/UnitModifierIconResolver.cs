@@ -297,7 +297,7 @@ internal static class UnitModifierIconResolver
         {
             return IconMoniker.ModifierRetreat;
         }
-        else if (effects.PurchaseDiscountPercent > 0)
+        else if (effects.PurchaseDiscountPercent > 0 || effects.HealDiscountPercent > 0 || effects.ReviveDiscountPercent > 0)
         {
             return IconMoniker.ModifierCoins;
         }

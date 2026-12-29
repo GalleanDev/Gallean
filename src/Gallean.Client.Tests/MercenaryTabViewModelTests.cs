@@ -499,6 +499,8 @@ public sealed class MercenaryTabViewModelTests
                 BoostSpellStrengthPercent: 0,
                 FastRetreat: false,
                 PurchaseDiscountPercent: 10,
+                HealDiscountPercent: 0,
+                ReviveDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
                 DowngradedWardSources: [],
                 Wards: []),
