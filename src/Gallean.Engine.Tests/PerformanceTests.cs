@@ -311,6 +311,53 @@ public sealed class PerformanceTests
     }
 
     [Test]
+    public void RodInfoTest()
+    {
+        UnitDefinition rodLeaderDefinition = StackLeaderDefinition with
+        {
+            Id = new UnitDefinitionId("rod-leader"),
+            LeaderAbilities = LeaderAbility.Rod
+        };
+        TestGameDefinitionProviderBuilder builder = new();
+        builder.AddUnit(StackLeaderDefinition);
+        builder.AddUnit(rodLeaderDefinition);
+        builder.AddLord(TestHelpers.SimpleLord(new LordDefinitionId("Lord1"), WorldRace.Human, LordCategory.Warrior));
+        builder.AddLord(TestHelpers.SimpleLord(new LordDefinitionId("Lord2"), WorldRace.Human, LordCategory.Warrior));
+        builder.AddLord(TestHelpers.SimpleLord(new LordDefinitionId("Lord3"), WorldRace.Human, LordCategory.Warrior));
+        builder.AddLord(TestHelpers.SimpleLord(new LordDefinitionId("Lord4"), WorldRace.Human, LordCategory.Warrior));
+        IGameDefinitionProvider definitions = builder.Build();
+
+        WorldState state = CreateWorldState(80, 80, 4, 12, 20, definitions);
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("Stack0"),
+            new WorldPlayerId(1),
+            new WorldPosition(39, 40),
+            TestHelpers.SingleUnitGrid(new WorldUnitId("Leader0"), rodLeaderDefinition),
+            movementPoints: 20);
+        WorldPlayer player = state.Players[stack.OwnerId] with { Resources = new WorldResourceSet(150, 0, 0, 0, 0, 0) };
+        state = state with
+        {
+            Stacks = state.Stacks.SetItem(stack.Id, stack),
+            Players = state.Players.SetItem(player.Id, player)
+        };
+        TestWorldStateValidator.Validate(state, definitions);
+
+        GlobalVariables globals = new();
+        WorldEngine engine = new(new EngineContext(new TestSeedRandomProvider(), definitions, new UnitStatsProvider(definitions, globals, GameScenarioProvider.Empty.Definition), GameScenarioProvider.Empty, globals), state);
+
+        WorldGetRodInfoCommand command = new(stack.Id);
+        ICommandResult<WorldCommandError, WorldEvent, WorldGetRodInfoCommand.Result> result = engine.DispatchCommand(command, dryRun: true);
+        WorldGetRodInfoCommand.Result info = Assert.NotNull(result.Data);
+
+        Assert.That(info.PlantPositions, Has.Length.EqualTo(596));
+
+        RunBenchmark($"Rod info ({info.PlantPositions.Length:N0} tiles)", 10, () =>
+        {
+            engine.DispatchCommand(command, dryRun: true);
+        });
+    }
+
+    [Test]
     public void EndTurnTest()
     {
         IGameDefinitionProvider definitions = CreateDefinitions(6);

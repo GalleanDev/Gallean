@@ -1111,17 +1111,57 @@ internal sealed partial class WorldScreenViewModel :
 
     private async Task DispatchSelectedActionAsync(WorldCursorAction action, WorldPosition position)
     {
-        WorldCommandResult? commandResult = await DispatchWorldActionAsync(action.CreateCommand(position));
-
-        if (commandResult is not null)
+        if (action is WorldCursorAction.CreateRod createRod && createRod.Positions.Contains(position))
         {
             SelectActionInternal(null);
+            CreateRodAsync(createRod, position).FileAndForget();
+        }
+        else
+        {
+            WorldCommandResult? commandResult = await DispatchWorldActionAsync(action.CreateCommand(position));
 
-            WorldStackCreatedEvent? createdEvent = commandResult.Events.OfType<WorldStackCreatedEvent>().FirstOrDefault();
-
-            if (createdEvent is not null && createdEvent.Stack.OwnerId == ViewPlayerId)
+            if (commandResult is not null)
             {
-                SelectStackInternal(createdEvent.Stack.Id);
+                SelectActionInternal(null);
+
+                WorldStackCreatedEvent? createdEvent = commandResult.Events.OfType<WorldStackCreatedEvent>().FirstOrDefault();
+
+                if (createdEvent is not null && createdEvent.Stack.OwnerId == ViewPlayerId)
+                {
+                    SelectStackInternal(createdEvent.Stack.Id);
+                }
+            }
+        }
+    }
+
+    private async Task CreateRodAsync(WorldCursorAction.CreateRod action, WorldPosition position)
+    {
+        WorldPathDestination destination = new(position, AvoidBattles: true);
+        WorldPathSelection? selection = BuildPathSelection(WorldState.Stacks[action.StackId], destination);
+
+        if (selection is not null)
+        {
+            ImmutableArray<WorldPosition> path = selection.Path.Positions;
+            bool inPosition;
+
+            if (path.Length > 1)
+            {
+                WorldPathDestination approach = destination with { Position = path[^2] };
+                inPosition = await MoveStackAsync(action.StackId, approach);
+            }
+            else
+            {
+                inPosition = true;
+            }
+
+            if (inPosition)
+            {
+                WorldCommandResult commandResult = await GameModel.World.DispatchCommandAsync(action.CreateCommand(position));
+
+                if (commandResult.Failed)
+                {
+                    Game.ShowError(WorldCommandErrorFormatter.Format(commandResult.Error.Value));
+                }
             }
         }
     }
@@ -2061,7 +2101,7 @@ internal sealed partial class WorldScreenViewModel :
 
         WorldCommandResult commandResult = GameModel.World.DryRunCommand(action.CreateCommand(position));
 
-        if (commandResult.Error is null)
+        if (commandResult.Error is null || action.TargetPositions.Contains(position))
         {
             return valid;
         }

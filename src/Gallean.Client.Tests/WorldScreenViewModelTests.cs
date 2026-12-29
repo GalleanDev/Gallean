@@ -7190,7 +7190,7 @@ public sealed class WorldScreenViewModelTests
 
         Assert.That(world.StackActions, Is.EqualTo(new WorldStackActionsViewModel(
             [
-                new WorldStackActionItemViewModel("Plant rod", IconMoniker.PlantRod, "R", IsAvailable: false, IsHighlighted: false, new WorldStackAction.CreateRod(nearRod.Id)),
+                new WorldStackActionItemViewModel("Plant rod", IconMoniker.PlantRod, "R", IsAvailable: true, IsHighlighted: false, new WorldStackAction.CreateRod(nearRod.Id)),
                 new WorldStackActionItemViewModel("Destroy rod", IconMoniker.DestroyRod, "Shift+R", IsAvailable: true, IsHighlighted: true, new WorldStackAction.DestroyRod(nearRod.Id))
             ])));
 
@@ -7198,7 +7198,7 @@ public sealed class WorldScreenViewModelTests
 
         Assert.That(world.StackActions, Is.EqualTo(new WorldStackActionsViewModel(
             [
-                new WorldStackActionItemViewModel("Plant rod", IconMoniker.PlantRod, "R", IsAvailable: false, IsHighlighted: false, new WorldStackAction.CreateRod(inCity.Id)),
+                new WorldStackActionItemViewModel("Plant rod", IconMoniker.PlantRod, "R", IsAvailable: true, IsHighlighted: false, new WorldStackAction.CreateRod(inCity.Id)),
                 new WorldStackActionItemViewModel("Destroy rod", IconMoniker.DestroyRod, "Shift+R", IsAvailable: false, IsHighlighted: false, new WorldStackAction.DestroyRod(inCity.Id))
             ])));
     }
@@ -10761,6 +10761,122 @@ public sealed class WorldScreenViewModelTests
         Assert.That(gameViewModel.Screens, Is.EqualTo([world]));
         Assert.That(gameModel.Snapshot.WorldState.Stacks[stack.Id].Position, Is.EqualTo(new WorldPosition(2, 0)));
         Assert.That(gameModel.Snapshot.WorldState.Rods, Is.Empty);
+    }
+
+    [Test]
+    public async Task CreateRodDistantTileTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(5, 1);
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map) with
+        {
+            Resources = new WorldResourceSet(150, 0, 0, 0, 0, 0)
+        };
+
+        UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
+                TestHelpers.SimpleUnitDefinition("Leader", maxHitpoints: 10, initiative: 50, damage: 5),
+                movementPoints: 10, leadership: 6) with
+            {
+                LeaderAbilities = LeaderAbility.Rod
+            };
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("Stack"),
+            player.Id,
+            new WorldPosition(0, 0),
+            TestHelpers.SingleUnitGrid(new WorldUnitId("leader"), leader),
+            movementPoints: 10);
+
+        (GameSession session, _) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leader)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithStack(stack)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .BuildSession();
+
+        GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
+        GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
+        WorldScreenViewModel world = new(gameModel, gameViewModel, new RandomProvider(0));
+        gameViewModel.ShowScreen(world);
+        world.CompleteGameStart();
+
+        await world.HandleMapClickAsync(new WorldPosition(0, 0), null, 1);
+        await world.ActivateStackActionCommand.ExecuteAsync(new WorldStackAction.CreateRod(stack.Id));
+
+        Assert.That(FormatReach(map, Assert.NotNull(BuildWorldState(world).Reach)), Is.EqualTo([".****"]));
+
+        world.UpdateHover(new WorldPosition(3, 0), null);
+
+        Assert.That(world.CursorType, Is.EqualTo(AssetAnimationKey.CursorType.CreateRod));
+
+        await world.HandleMapClickAsync(new WorldPosition(3, 0), null, 1);
+
+        Assert.That(gameModel.Snapshot.WorldState.Stacks[stack.Id].Position, Is.EqualTo(new WorldPosition(1, 0)));
+        Assert.That(gameModel.Snapshot.WorldState.Rods, Is.Empty);
+
+        world.CompleteAnimation();
+
+        Assert.That(gameModel.Snapshot.WorldState.Stacks[stack.Id].Position, Is.EqualTo(new WorldPosition(2, 0)));
+        Assert.That(gameModel.Snapshot.WorldState.Rods.Values, Is.EqualTo([new WorldRod(new WorldRodId("Rod0001"), player.Id, new WorldPosition(3, 0))]));
+    }
+
+    [Test]
+    public async Task CreateRodInvalidTileTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(7, 1);
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map) with
+        {
+            Resources = new WorldResourceSet(150, 0, 0, 0, 0, 0)
+        };
+
+        UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
+                TestHelpers.SimpleUnitDefinition("Leader", maxHitpoints: 10, initiative: 50, damage: 5),
+                movementPoints: 10, leadership: 6) with
+            {
+                LeaderAbilities = LeaderAbility.Rod
+            };
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("Stack"),
+            player.Id,
+            new WorldPosition(0, 0),
+            TestHelpers.SingleUnitGrid(new WorldUnitId("leader"), leader),
+            movementPoints: 10);
+        WorldRod rod = new(new WorldRodId("Rod"), player.Id, new WorldPosition(6, 0));
+
+        (GameSession session, _) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leader)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithStack(stack)
+            .WithRod(rod)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .BuildSession();
+
+        GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
+        GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
+        WorldScreenViewModel world = new(gameModel, gameViewModel, new RandomProvider(0));
+        gameViewModel.ShowScreen(world);
+        world.CompleteGameStart();
+
+        await world.HandleMapClickAsync(new WorldPosition(0, 0), null, 1);
+        await world.ActivateStackActionCommand.ExecuteAsync(new WorldStackAction.CreateRod(stack.Id));
+
+        Assert.That(FormatReach(map, Assert.NotNull(BuildWorldState(world).Reach)), Is.EqualTo([".***..."]));
+
+        world.UpdateHover(new WorldPosition(5, 0), null);
+
+        Assert.That(world.CursorType, Is.EqualTo(AssetAnimationKey.CursorType.CreateRodInvalid));
+
+        await world.HandleMapClickAsync(new WorldPosition(5, 0), null, 1);
+
+        Assert.That(gameViewModel.Alert.Current, Is.EqualTo(new Alert(
+            AlertType.Error,
+            IconMoniker.Warning,
+            "A rod cannot be planted there",
+            Details: null)));
+        Assert.That(gameModel.Snapshot.WorldState.Stacks[stack.Id].Position, Is.EqualTo(new WorldPosition(0, 0)));
+        Assert.That(gameModel.Snapshot.WorldState.Rods.Values, Is.EqualTo([rod]));
     }
 
     [Test]

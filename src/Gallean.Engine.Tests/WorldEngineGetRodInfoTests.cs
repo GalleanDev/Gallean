@@ -32,7 +32,7 @@ public sealed class WorldEngineGetRodInfoTests
             new UnitGrid<WorldUnit>.Builder()
                 .Place(TestHelpers.SimpleUnit(new WorldUnitId("rodLeader"), rodLeaderDefinition), GridPosition.FrontBottom, false)
                 .Build(),
-            movementPoints: 20);
+            movementPoints: 4);
 
         WorldEngine engine = new TestWorldEngineBuilder()
             .WithMap(map)
@@ -51,7 +51,13 @@ public sealed class WorldEngineGetRodInfoTests
                 new WorldPosition(1, 0),
                 new WorldPosition(1, 1),
                 new WorldPosition(0, 2),
-                new WorldPosition(1, 2)
+                new WorldPosition(1, 2),
+                new WorldPosition(2, 0),
+                new WorldPosition(2, 1),
+                new WorldPosition(2, 2),
+                new WorldPosition(0, 3),
+                new WorldPosition(1, 3),
+                new WorldPosition(2, 3)
             ],
             [])));
     }
@@ -162,5 +168,112 @@ public sealed class WorldEngineGetRodInfoTests
         WorldGetRodInfoCommand.Result result = engine.CheckCommand(new WorldGetRodInfoCommand(stack.Id), []);
 
         Assert.That(result, Is.EqualTo(new WorldGetRodInfoCommand.Result(new WorldResourceSet(150, 0, 0, 0, 0, 0), [], [])));
+    }
+
+    [Test]
+    public void LeaderRequiredTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(4, 4);
+
+        UnitDefinition leaderDefinition = RodLeaderDefinition() with
+        {
+            LeaderCategory = UnitLeaderCategory.Fighter,
+            LeaderAbilities = LeaderAbility.None
+        };
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map) with
+        {
+            Resources = new WorldResourceSet(150, 0, 0, 0, 0, 0)
+        };
+
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("leader"),
+            player.Id,
+            new WorldPosition(0, 1),
+            new UnitGrid<WorldUnit>.Builder()
+                .Place(TestHelpers.SimpleUnit(new WorldUnitId("leader"), leaderDefinition), GridPosition.FrontBottom, false)
+                .Build(),
+            movementPoints: 20);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leaderDefinition)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithStack(stack)
+            .Build();
+
+        WorldGetRodInfoCommand.Result result = engine.CheckCommand(new WorldGetRodInfoCommand(stack.Id), []);
+
+        Assert.That(result, Is.EqualTo(new WorldGetRodInfoCommand.Result(new WorldResourceSet(150, 0, 0, 0, 0, 0), [], [])));
+    }
+
+    [Test]
+    public void LeaderDeadTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(4, 4);
+
+        UnitDefinition rodLeaderDefinition = RodLeaderDefinition();
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map) with
+        {
+            Resources = new WorldResourceSet(150, 0, 0, 0, 0, 0)
+        };
+
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("rod-leader"),
+            player.Id,
+            new WorldPosition(0, 1),
+            new UnitGrid<WorldUnit>.Builder()
+                .Place(TestHelpers.SimpleUnit(new WorldUnitId("rodLeader"), rodLeaderDefinition) with { Hitpoints = 0 }, GridPosition.FrontBottom, false)
+                .Build(),
+            movementPoints: 20);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(rodLeaderDefinition)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithStack(stack)
+            .Build();
+
+        WorldGetRodInfoCommand.Result result = engine.CheckCommand(new WorldGetRodInfoCommand(stack.Id), []);
+
+        Assert.That(result, Is.EqualTo(new WorldGetRodInfoCommand.Result(new WorldResourceSet(150, 0, 0, 0, 0, 0), [], [])));
+    }
+
+    [Test]
+    public void SpacingTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(7, 1);
+
+        UnitDefinition rodLeaderDefinition = RodLeaderDefinition();
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map) with
+        {
+            Resources = new WorldResourceSet(150, 0, 0, 0, 0, 0)
+        };
+
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("rod-leader"),
+            player.Id,
+            new WorldPosition(0, 0),
+            new UnitGrid<WorldUnit>.Builder()
+                .Place(TestHelpers.SimpleUnit(new WorldUnitId("rodLeader"), rodLeaderDefinition), GridPosition.FrontBottom, false)
+                .Build(),
+            movementPoints: 20);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(rodLeaderDefinition)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithStack(stack)
+            .WithRod(new WorldRod(new WorldRodId("Rod0001"), player.Id, new WorldPosition(6, 0)))
+            .Build();
+
+        WorldGetRodInfoCommand.Result result = engine.CheckCommand(new WorldGetRodInfoCommand(stack.Id), []);
+
+        Assert.That(result, Is.EqualTo(new WorldGetRodInfoCommand.Result(
+            new WorldResourceSet(150, 0, 0, 0, 0, 0),
+            [new WorldPosition(1, 0), new WorldPosition(2, 0), new WorldPosition(3, 0)],
+            [])));
     }
 }

@@ -52,34 +52,14 @@ public sealed record WorldCreateRodCommand(
             return WorldCommandResult.Fail(WorldCommandError.TargetOutOfBounds);
         }
 
-        if (stack.Position.GetDistance(TargetPosition) > context.Globals.RodPlantRange)
-        {
-            return WorldCommandResult.Fail(WorldCommandError.TargetTooFar);
-        }
-
-        foreach (WorldRod rod in state.Rods.Values)
-        {
-            if (rod.Position.GetDistance(TargetPosition) <= context.Globals.RodSpacingRange)
-            {
-                return WorldCommandResult.Fail(WorldCommandError.RodInvalidLocation);
-            }
-        }
-
-        if (!plan.CanPlaceRodAt(TargetPosition))
+        if (!RodCalculator.CanPlant(state, currentPlayer, TargetPosition, context.Globals))
         {
             return WorldCommandResult.Fail(WorldCommandError.RodInvalidLocation);
         }
 
-        WorldPlayerId? landOwnerId = plan.GetLandOwner(TargetPosition);
-
-        if (landOwnerId is not null && landOwnerId != currentPlayer)
+        if (stack.Position.GetDistance(TargetPosition) > context.Globals.RodPlantRange)
         {
-            WorldRelation relation = DiplomacyCalculator.GetRelation(state, currentPlayer, landOwnerId.Value);
-
-            if (relation.Alliance)
-            {
-                return WorldCommandResult.Fail(WorldCommandError.RodInvalidLocation);
-            }
+            return WorldCommandResult.Fail(WorldCommandError.TargetTooFar);
         }
 
         WorldRodId rodId = GenerateRodId(state);

@@ -65,6 +65,27 @@ public sealed record WorldGetRodInfoCommand(WorldStackId StackId) : IWorldComman
             }
         }
 
+        WorldPlan plan = WorldPlan.For(state);
+        WorldMovementCalculator.MovementProfile profile = WorldMovementCalculator.GetMovementProfile(stack, context.Definitions);
+        WorldPlayer player = state.Players[stack.OwnerId];
+
+        if (profile.IsRodPlanter && !profile.IsLeaderDead && ResourceSetCalculator.CanAfford(player.Resources, context.Globals.RodCost))
+        {
+            ImmutableBitmap interceptingCells = plan.GetInterceptingCells(stack, profile, context.Definitions);
+            WorldPathMap? pathMap = plan.GetPathMap(stack.Position, player.FogOfWar, profile, interceptingCells, avoidBattles: true, context.Globals);
+
+            if (pathMap is not null)
+            {
+                foreach (WorldPosition position in pathMap.GetReachablePositions(stack.MovementPoints))
+                {
+                    if (stack.Position.GetDistance(position) > range && RodCalculator.CanPlant(state, stack.OwnerId, position, context.Globals))
+                    {
+                        plantPositions.Add(position);
+                    }
+                }
+            }
+        }
+
         ImmutableArray<WorldPosition>.Builder removePositions = ImmutableArray.CreateBuilder<WorldPosition>();
 
         foreach (WorldRod rod in state.Rods.Values)
