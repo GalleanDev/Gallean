@@ -4675,7 +4675,7 @@ public sealed class StackTabViewModelTests
 
         using (Assert.EnterMultipleScope())
         {
-            Assert.That(alert, Is.EqualTo(new Alert(AlertType.Error, IconMoniker.Warning, "The hero name is too long", null)));
+            Assert.That(alert, Is.EqualTo(new Alert(AlertType.Error, IconMoniker.Warning, "The hero name is too long or contains invalid characters", null)));
             Assert.That(screen.StackGridTitle, Is.EqualTo("Guardian of the Lost Knowledge's party"));
         }
 

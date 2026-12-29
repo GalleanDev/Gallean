@@ -301,7 +301,36 @@ internal sealed partial class ScenarioConfigurationScreenViewModel : AbstractScr
             LeaderName,
             Tr("Default name"),
             MaxLeaderNameLength,
-            async name => LeaderName = name));
+            EditLeaderNameConfirmedAsync));
+    }
+
+    private async Task EditLeaderNameConfirmedAsync(string name)
+    {
+        if (IsValidName(name))
+        {
+            LeaderName = name;
+        }
+        else
+        {
+            Game.ShowError(WorldCommandErrorFormatter.Format(WorldCommandError.LeaderNameInvalid));
+        }
+
+        static bool IsValidName(string name)
+        {
+            foreach (char ch in name)
+            {
+                if (char.IsLetterOrDigit(ch) || char.IsPunctuation(ch) || ch == ' ')
+                {
+                    continue;
+                }
+                else
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
     }
 
     [RelayCommand]

@@ -55,7 +55,7 @@ internal static class WorldCommandErrorFormatter
             WorldCommandError.LeaderDead => Tr("The party leader is dead"),
             WorldCommandError.LeaderDisbandForbidden => Tr("The party leader cannot be disbanded"),
             WorldCommandError.LeaderNameEmpty => Tr("The hero name cannot be empty"),
-            WorldCommandError.LeaderNameTooLong => Tr("The hero name is too long"),
+            WorldCommandError.LeaderNameInvalid => Tr("The hero name is too long or contains invalid characters"),
             WorldCommandError.LeadershipExceeded => Tr("The party does not have enough leadership"),
             WorldCommandError.LeaderTransferForbidden => Tr("The leader cannot be transferred"),
             WorldCommandError.LeaderUpgradeNotAvailable => Tr("The leader cannot learn this ability"),

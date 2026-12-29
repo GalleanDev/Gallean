@@ -49,7 +49,7 @@ public enum WorldCommandError
     LeaderDead,
     LeaderDisbandForbidden,
     LeaderNameEmpty,
-    LeaderNameTooLong,
+    LeaderNameInvalid,
     LeadershipExceeded,
     LeaderTransferForbidden,
     LeaderUpgradeNotAvailable,

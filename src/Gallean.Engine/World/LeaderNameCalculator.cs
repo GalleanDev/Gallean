@@ -26,4 +26,26 @@ internal static class LeaderNameCalculator
             return null;
         }
     }
+
+    public static bool IsNameValid(string name, GlobalVariables globals)
+    {
+        if (name.Length > globals.MaxLeaderNameLength)
+        {
+            return false;
+        }
+
+        foreach (char ch in name)
+        {
+            if (char.IsLetterOrDigit(ch) || char.IsPunctuation(ch) || ch == ' ')
+            {
+                continue;
+            }
+            else
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
 }

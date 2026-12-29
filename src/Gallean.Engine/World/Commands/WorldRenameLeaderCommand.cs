@@ -20,9 +20,9 @@ public sealed record WorldRenameLeaderCommand(
             return WorldCommandResult.Fail(WorldCommandError.LeaderNameEmpty);
         }
 
-        if (name.Length > context.Globals.MaxLeaderNameLength)
+        if (!LeaderNameCalculator.IsNameValid(name, context.Globals))
         {
-            return WorldCommandResult.Fail(WorldCommandError.LeaderNameTooLong);
+            return WorldCommandResult.Fail(WorldCommandError.LeaderNameInvalid);
         }
 
         (WorldUnit leader, _, _) = stack.GetLeader(context.Definitions);

@@ -4349,7 +4349,17 @@ public sealed class ScenarioLoaderTests
 
         InvalidOperationException ex = Assert.Throws<InvalidOperationException>(() => ScenarioLoader.Create(globalDb, scenarioDb, campaignDb, new ScenarioId("S201SC0000"), definitions, globals, configuration));
 
-        Assert.That(ex.Message, Is.EqualTo("Leader name 'Aldric the Unyielding' is too long."));
+        Assert.That(ex.Message, Is.EqualTo("Leader name 'Aldric the Unyielding' is invalid."));
+    }
+
+    [Test]
+    public void LeaderNameInvalidTest()
+    {
+        ScenarioConfiguration configuration = new([new ScenarioPlayerConfiguration(WorldRace.Human, LordCategory.Warrior, new WorldObjectVariant(0), new UnitDefinitionId("G000UU0019"), "Aldric\u202e the Bold")], WorldDifficulty.Average, Leader: null, ModId: null);
+
+        InvalidOperationException ex = Assert.Throws<InvalidOperationException>(() => ScenarioLoader.Create(globalDb, scenarioDb, campaignDb, new ScenarioId("S201SC0000"), definitions, globals, configuration));
+
+        Assert.That(ex.Message, Is.EqualTo("Leader name 'Aldric\u202e the Bold' is invalid."));
     }
 
     [Test]

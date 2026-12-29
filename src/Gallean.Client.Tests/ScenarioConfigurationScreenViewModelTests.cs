@@ -165,7 +165,7 @@ public sealed class ScenarioConfigurationScreenViewModelTests
         Assert.That(prompt.Placeholder, Is.EqualTo("Default name"));
         Assert.That(prompt.MaxLength, Is.EqualTo(20));
 
-        prompt.Text = "  Aldric ";
+        prompt.Text = "  Aldric\t";
         prompt.ConfirmCommand.Execute(null);
         viewModel.NextLordFaceCommand.Execute(null);
         viewModel.NextLordFaceCommand.Execute(null);
@@ -173,12 +173,12 @@ public sealed class ScenarioConfigurationScreenViewModelTests
         Assert.That(
             viewModel.SelectedLordDescription,
             Is.EqualTo("The Guildmaster's spell research is limited to level four, but thieves can perform more actions and cities cost 50% less to upgrade."));
-        Assert.That(viewModel.LeaderName, Is.EqualTo("  Aldric "));
+        Assert.That(viewModel.LeaderName, Is.EqualTo("  Aldric\t"));
         Assert.That(prompt.IsOpen, Is.False);
         Assert.That(viewModel.PortraitKey, Is.EqualTo(new AssetSpriteKey.LordFace(WorldRace.Human, 1, IsLarge: true) { ModId = null }));
         Assert.That(
             viewModel.GameConfiguration,
-            Is.EqualTo(new GameConfiguration("S107SC0000", new ScenarioConfiguration([new ScenarioPlayerConfiguration(WorldRace.Human, LordCategory.Guildmaster, new WorldObjectVariant(1), new UnitDefinitionId("G000UU0020"), "  Aldric ")], WorldDifficulty.Hard, Leader: null, ModId: null), CustomScenarioId: null, ModId: null)));
+            Is.EqualTo(new GameConfiguration("S107SC0000", new ScenarioConfiguration([new ScenarioPlayerConfiguration(WorldRace.Human, LordCategory.Guildmaster, new WorldObjectVariant(1), new UnitDefinitionId("G000UU0020"), "  Aldric\t")], WorldDifficulty.Hard, Leader: null, ModId: null), CustomScenarioId: null, ModId: null)));
     }
 
     [Test]
@@ -595,5 +595,47 @@ public sealed class ScenarioConfigurationScreenViewModelTests
         Assert.That(
             viewModel.GameConfiguration,
             Is.EqualTo(new GameConfiguration("S107SC0000", new ScenarioConfiguration([new ScenarioPlayerConfiguration(WorldRace.Human, LordCategory.Warrior, new WorldObjectVariant(0), null, LeaderName: "")], WorldDifficulty.Average, Leader: null, ModId: null), CustomScenarioId: null, ModId: null)));
+    }
+
+    [Test]
+    public void LeaderNameInvalidTest()
+    {
+        GameScenario scenario = new(
+            ModId: null,
+            CustomScenarioId: null,
+            "S107SC0000",
+            "The Necromancer's Spirit",
+            null,
+            "Destroy the cult",
+            1,
+            48,
+            5,
+            "Strategy First",
+            IsSkirmish: false,
+            CanImportLeader: false,
+            [],
+            [WorldRace.Human]);
+        (_, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null).LoadCampaigns(Language.English);
+        GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
+        ScenarioModViewModel mod = new(Mod: null, texts, definitions, stats);
+        ScenarioConfigurationScreenViewModel viewModel = new(
+            gameViewModel,
+            mod,
+            [mod],
+            scenario,
+            [new ScenarioRace(WorldRace.Human, new GlobalTextId("X000TG0000"))]);
+
+        viewModel.EditLeaderNameCommand.Execute(null);
+
+        TextPromptViewModel prompt = Assert.IsOfType<TextPromptViewModel>(gameViewModel.TopScreen);
+
+        prompt.Text = "Aldric\u202e the Bold";
+        prompt.ConfirmCommand.Execute(null);
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(viewModel.LeaderName, Is.EqualTo(""));
+            Assert.That(gameViewModel.Alert.Current, Is.EqualTo(new Alert(AlertType.Error, IconMoniker.Warning, "The hero name is too long or contains invalid characters", null)));
+        }
     }
 }

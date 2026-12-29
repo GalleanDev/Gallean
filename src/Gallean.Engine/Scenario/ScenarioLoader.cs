@@ -1995,9 +1995,9 @@ public static class ScenarioLoader
 
             string leaderName = player.LeaderName.Trim();
 
-            if (leaderName.Length > globals.MaxLeaderNameLength)
+            if (!LeaderNameCalculator.IsNameValid(leaderName, globals))
             {
-                throw new InvalidOperationException($"Leader name '{leaderName}' is too long.");
+                throw new InvalidOperationException($"Leader name '{leaderName}' is invalid.");
             }
 
             if (leaderName.Length > 0)

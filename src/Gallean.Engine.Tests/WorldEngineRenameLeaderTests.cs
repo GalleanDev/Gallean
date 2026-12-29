@@ -96,7 +96,45 @@ public sealed class WorldEngineRenameLeaderTests
         engine.CheckCommandError(new WorldRenameLeaderCommand(new WorldStackId("missing"), "Arthas"), WorldCommandError.StackNotFound);
         engine.CheckCommandError(new WorldRenameLeaderCommand(enemyStack.Id, "Arthas"), WorldCommandError.StackNotFound);
         engine.CheckCommandError(new WorldRenameLeaderCommand(stack.Id, "   "), WorldCommandError.LeaderNameEmpty);
-        engine.CheckCommandError(new WorldRenameLeaderCommand(stack.Id, "Arthas the Unyielding"), WorldCommandError.LeaderNameTooLong);
+        engine.CheckCommandError(new WorldRenameLeaderCommand(stack.Id, "Arthas the Unyielding"), WorldCommandError.LeaderNameInvalid);
+        engine.CheckCommandError(new WorldRenameLeaderCommand(stack.Id, "Arthas\nthe Bold"), WorldCommandError.LeaderNameInvalid);
+        engine.CheckCommandError(new WorldRenameLeaderCommand(stack.Id, "Arthas\u202e the Bold"), WorldCommandError.LeaderNameInvalid);
+        engine.CheckCommandError(new WorldRenameLeaderCommand(stack.Id, "Arthas \u2605"), WorldCommandError.LeaderNameInvalid);
+    }
+
+    [Test]
+    public void AllowedCharactersTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(1, 1);
+
+        UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 6, leadership: 3);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("Stack1"),
+            player.Id,
+            new WorldPosition(0, 0),
+            new UnitGrid<WorldUnit>.Builder()
+                .Place(TestHelpers.SimpleUnit(new WorldUnitId("leader"), leaderDefinition), GridPosition.BackBottom, false)
+                .Build(),
+            movementPoints: 6);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leaderDefinition)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithStack(stack)
+            .Build();
+
+        engine.CheckCommand(
+            new WorldRenameLeaderCommand(stack.Id, "St. Ела'ач-Łuk, 2"),
+            [
+                new WorldLeaderRenamedEvent(stack.Id, new WorldUnitId("leader"), new LiteralUnitName("St. Ела'ач-Łuk, 2"))
+            ]);
     }
 
     [Test]
