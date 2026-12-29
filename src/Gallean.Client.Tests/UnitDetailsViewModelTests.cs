@@ -364,4 +364,32 @@ public sealed class UnitDetailsViewModelTests
             GrantedWards: null,
             BattleItems: [])));
     }
+
+    [Test]
+    public void DamageRatioTest()
+    {
+        UnitDefinition definition = TestHelpers.SimpleUnitDefinition("giant", maxHitpoints: 100, initiative: 50, damage: 55) with
+        {
+            Attack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("lightning"), initiative: 50, damage: 55, accuracy: 80, reach: UnitAttackReach.All) with
+            {
+                DamageRatio = new UnitAttackDamageRatio.Additional(50)
+            }
+        };
+
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
+            .AddUnit(definition)
+            .Build();
+        IUnitStatsProvider stats = new UnitStatsProvider(definitions, new GlobalVariables(), GameScenarioProvider.Empty.Definition);
+        WorldUnit unit = new(new WorldUnitId("giant"), definition.Id, 100, 0, definition.Level, [], null, false);
+
+        UnitDetailsViewModel details = UnitDetailsViewModel.CreateFromWorld(unit, null, definitions, TestGameTextProvider.Instance, stats);
+
+        Assert.That(details.Stats, Is.EqualTo([
+            new StatRowViewModel(IconMoniker.Target, null, "Targets", new StatValueViewModel(new TextSpans([new TextSpan("6", TextStyle.Bold), new TextSpan(" ", TextStyle.None), new TextSpan("(All)", TextStyle.Italic)]), 0), null, null, null),
+            new StatRowViewModel(IconMoniker.Damage, null, "Damage to other targets 50%", new StatValueViewModel(TextSpans.Empty, 0), null, null, null),
+            new StatRowViewModel(IconMoniker.Armor, null, "Armor", new StatValueViewModel(TextSpans.FromText("0"), 0), null, null, null),
+            new StatRowViewModel(IconMoniker.Accuracy, null, "Accuracy", new StatValueViewModel(TextSpans.FromText("80%"), 0), null, null, null),
+            new StatRowViewModel(IconMoniker.Initiative, null, "Initiative", new StatValueViewModel(TextSpans.FromText("50"), 0), null, null, null)
+        ]));
+    }
 }

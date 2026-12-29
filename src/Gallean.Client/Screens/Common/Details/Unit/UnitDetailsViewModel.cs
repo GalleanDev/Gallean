@@ -446,6 +446,12 @@ internal sealed record UnitDetailsViewModel(
             new(IconMoniker.Initiative, null, Tr("Initiative"), new StatValueViewModel(TextSpans.FromText(baseStats.Initiative.ToString()), unitStats.Initiative - baseStats.Initiative), null, null, null)
         ];
 
+        string? damageRatio = FormatDamageRatio(attackDetails);
+        if (damageRatio is not null)
+        {
+            rows.Insert(1, new StatRowViewModel(IconMoniker.Damage, null, damageRatio, new StatValueViewModel(TextSpans.Empty, 0), null, null, null));
+        }
+
         StatRowViewModel? leadershipRow;
         if (definition.LeaderCategory is not null)
         {
@@ -692,6 +698,25 @@ internal sealed record UnitDetailsViewModel(
         else if (baseStats.ReduceInitiativePercent > 0)
         {
             return new UnitAttackAmountViewModel(new StatValueViewModel(TextSpans.FromText($"-{baseStats.ReduceInitiativePercent}%"), 0), false, null);
+        }
+        else
+        {
+            return null;
+        }
+    }
+
+    private static string? FormatDamageRatio(AttackDetails attackDetails)
+    {
+        if (attackDetails.Attack.Type is UnitAttackType.Damage or UnitAttackType.DrainLife or UnitAttackType.DrainLifeOverflow &&
+            attackDetails.Stats.Reach.MaxTargets > 1)
+        {
+            return attackDetails.Stats.DamageRatio switch
+            {
+                UnitAttackDamageRatio.Additional { Percent: 100 } => null,
+                UnitAttackDamageRatio.Additional additional => Tr("Damage to other targets {0}%", additional.Percent),
+                UnitAttackDamageRatio.Repeat repeat => Tr("Damage to each next target {0}%", repeat.Percent),
+                UnitAttackDamageRatio.Split => Tr("Damage is split between targets")
+            };
         }
         else
         {
