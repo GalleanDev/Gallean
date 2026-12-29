@@ -92,19 +92,17 @@ internal static class PathMapCalculator
                 (int, int, int) tentativeScore = (tentativeDistance, tentativeInterceptions, tentativeDiagonals);
                 (int, int, int) neighborScore = (distanceScore[neighborIndex], interceptionScore[neighborIndex], diagonalScore[neighborIndex]);
 
-                if (tentativeScore.CompareTo(neighborScore) >= 0)
+                if (tentativeScore.CompareTo(neighborScore) < 0)
                 {
-                    continue;
-                }
+                    predecessors[neighborIndex] = currentIndex;
+                    distanceScore[neighborIndex] = tentativeDistance;
+                    interceptionScore[neighborIndex] = tentativeInterceptions;
+                    diagonalScore[neighborIndex] = tentativeDiagonals;
 
-                predecessors[neighborIndex] = currentIndex;
-                distanceScore[neighborIndex] = tentativeDistance;
-                interceptionScore[neighborIndex] = tentativeInterceptions;
-                diagonalScore[neighborIndex] = tentativeDiagonals;
-
-                if (!terminalCells.Get(neighbor.X, neighbor.Y))
-                {
-                    openSet.Enqueue(neighbor, GetPriority(tentativeDistance, neighborIndex));
+                    if (!terminalCells.Get(neighbor.X, neighbor.Y))
+                    {
+                        openSet.Enqueue(neighbor, GetPriority(tentativeDistance, neighborIndex));
+                    }
                 }
             }
         }
