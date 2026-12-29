@@ -114,13 +114,13 @@ internal static class AttackAreaCalculator
         {
             return centerFlank;
         }
-        else if (block.FollowsAttacker && attackerPosition.Flank < centerFlank)
+        else if (block.FollowsAttacker && attackerPosition.Flank > centerFlank)
         {
-            return centerFlank - 1;
+            return centerFlank + 1;
         }
         else
         {
-            return centerFlank + 1;
+            return centerFlank - 1;
         }
     }
 }

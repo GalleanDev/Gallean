@@ -534,10 +534,10 @@ public sealed class BattleEngineGetAttackInfoTests
         [
             new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackUnitTarget(attacker.Id), [], BattleCommandError.TargetIncorrect),
             new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackUnitTarget(frontBottom.Id), [new BattleAttackUnitTarget(frontBottom.Id), new BattleAttackUnitTarget(backBottom.Id), new BattleAttackUnitTarget(frontCenter.Id), new BattleAttackUnitTarget(backCenter.Id)], null),
-            new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackUnitTarget(frontCenter.Id), [new BattleAttackUnitTarget(frontCenter.Id), new BattleAttackUnitTarget(backCenter.Id), new BattleAttackUnitTarget(frontTop.Id), new BattleAttackUnitTarget(backTop.Id)], null),
+            new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackUnitTarget(frontCenter.Id), [new BattleAttackUnitTarget(frontCenter.Id), new BattleAttackUnitTarget(backCenter.Id), new BattleAttackUnitTarget(frontBottom.Id), new BattleAttackUnitTarget(backBottom.Id)], null),
             new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackUnitTarget(frontTop.Id), [new BattleAttackUnitTarget(frontTop.Id), new BattleAttackUnitTarget(backTop.Id), new BattleAttackUnitTarget(frontCenter.Id), new BattleAttackUnitTarget(backCenter.Id)], null),
             new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackUnitTarget(backBottom.Id), [new BattleAttackUnitTarget(backBottom.Id), new BattleAttackUnitTarget(frontBottom.Id), new BattleAttackUnitTarget(frontCenter.Id), new BattleAttackUnitTarget(backCenter.Id)], null),
-            new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackUnitTarget(backCenter.Id), [new BattleAttackUnitTarget(backCenter.Id), new BattleAttackUnitTarget(frontCenter.Id), new BattleAttackUnitTarget(frontTop.Id), new BattleAttackUnitTarget(backTop.Id)], null),
+            new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackUnitTarget(backCenter.Id), [new BattleAttackUnitTarget(backCenter.Id), new BattleAttackUnitTarget(frontCenter.Id), new BattleAttackUnitTarget(frontBottom.Id), new BattleAttackUnitTarget(backBottom.Id)], null),
             new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackUnitTarget(backTop.Id), [new BattleAttackUnitTarget(backTop.Id), new BattleAttackUnitTarget(frontTop.Id), new BattleAttackUnitTarget(frontCenter.Id), new BattleAttackUnitTarget(backCenter.Id)], null),
             new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackTileTarget(BattleSide.Attacker, GridPosition.FrontBottom), [], BattleCommandError.AttackRequiresUnitTarget),
             new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackTileTarget(BattleSide.Attacker, GridPosition.FrontCenter), [], BattleCommandError.AttackRequiresUnitTarget),
@@ -582,7 +582,7 @@ public sealed class BattleEngineGetAttackInfoTests
         BattleEngine engine = new TestBattleEngineBuilder()
             .WithDefinition(attackerDefinition)
             .WithDefinition(defenderDefinition)
-            .WithAttacker(attacker, GridPosition.FrontBottom)
+            .WithAttacker(attacker, GridPosition.FrontTop)
             .WithDefender(frontBottom, GridPosition.FrontBottom)
             .WithDefender(frontCenter, GridPosition.FrontCenter)
             .WithDefender(frontTop, GridPosition.FrontTop)
@@ -594,7 +594,7 @@ public sealed class BattleEngineGetAttackInfoTests
         [
             new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackUnitTarget(attacker.Id), [], BattleCommandError.TargetIncorrect),
             new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackUnitTarget(frontBottom.Id), [new BattleAttackUnitTarget(frontBottom.Id), new BattleAttackUnitTarget(frontCenter.Id)], null),
-            new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackUnitTarget(frontCenter.Id), [new BattleAttackUnitTarget(frontCenter.Id), new BattleAttackUnitTarget(frontBottom.Id)], null),
+            new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackUnitTarget(frontCenter.Id), [new BattleAttackUnitTarget(frontCenter.Id), new BattleAttackUnitTarget(frontTop.Id)], null),
             new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackUnitTarget(frontTop.Id), [new BattleAttackUnitTarget(frontTop.Id), new BattleAttackUnitTarget(frontCenter.Id)], null),
             new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackTileTarget(BattleSide.Attacker, GridPosition.FrontBottom), [], BattleCommandError.AttackRequiresUnitTarget),
             new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackTileTarget(BattleSide.Attacker, GridPosition.FrontCenter), [], BattleCommandError.AttackRequiresUnitTarget),
@@ -1651,10 +1651,10 @@ public sealed class BattleEngineGetAttackInfoTests
             new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackUnitTarget(summoner.Id), [], BattleCommandError.SummonTargetOccupied),
             new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackUnitTarget(defender.Id), [], BattleCommandError.SummonTargetInvalid),
             new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackTileTarget(BattleSide.Attacker, GridPosition.FrontBottom), [], BattleCommandError.SummonTargetOccupied),
-            new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackTileTarget(BattleSide.Attacker, GridPosition.FrontCenter), [new BattleAttackTileTarget(BattleSide.Attacker, GridPosition.FrontCenter), new BattleAttackTileTarget(BattleSide.Attacker, GridPosition.BackCenter), new BattleAttackTileTarget(BattleSide.Attacker, GridPosition.FrontTop), new BattleAttackTileTarget(BattleSide.Attacker, GridPosition.BackTop)], null),
+            new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackTileTarget(BattleSide.Attacker, GridPosition.FrontCenter), [new BattleAttackTileTarget(BattleSide.Attacker, GridPosition.FrontCenter), new BattleAttackTileTarget(BattleSide.Attacker, GridPosition.BackCenter), new BattleAttackTileTarget(BattleSide.Attacker, GridPosition.BackBottom)], null),
             new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackTileTarget(BattleSide.Attacker, GridPosition.FrontTop), [new BattleAttackTileTarget(BattleSide.Attacker, GridPosition.FrontTop), new BattleAttackTileTarget(BattleSide.Attacker, GridPosition.BackTop), new BattleAttackTileTarget(BattleSide.Attacker, GridPosition.FrontCenter), new BattleAttackTileTarget(BattleSide.Attacker, GridPosition.BackCenter)], null),
             new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackTileTarget(BattleSide.Attacker, GridPosition.BackBottom), [new BattleAttackTileTarget(BattleSide.Attacker, GridPosition.BackBottom), new BattleAttackTileTarget(BattleSide.Attacker, GridPosition.FrontCenter), new BattleAttackTileTarget(BattleSide.Attacker, GridPosition.BackCenter)], null),
-            new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackTileTarget(BattleSide.Attacker, GridPosition.BackCenter), [new BattleAttackTileTarget(BattleSide.Attacker, GridPosition.BackCenter), new BattleAttackTileTarget(BattleSide.Attacker, GridPosition.FrontCenter), new BattleAttackTileTarget(BattleSide.Attacker, GridPosition.FrontTop), new BattleAttackTileTarget(BattleSide.Attacker, GridPosition.BackTop)], null),
+            new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackTileTarget(BattleSide.Attacker, GridPosition.BackCenter), [new BattleAttackTileTarget(BattleSide.Attacker, GridPosition.BackCenter), new BattleAttackTileTarget(BattleSide.Attacker, GridPosition.FrontCenter), new BattleAttackTileTarget(BattleSide.Attacker, GridPosition.BackBottom)], null),
             new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackTileTarget(BattleSide.Attacker, GridPosition.BackTop), [new BattleAttackTileTarget(BattleSide.Attacker, GridPosition.BackTop), new BattleAttackTileTarget(BattleSide.Attacker, GridPosition.FrontTop), new BattleAttackTileTarget(BattleSide.Attacker, GridPosition.FrontCenter), new BattleAttackTileTarget(BattleSide.Attacker, GridPosition.BackCenter)], null),
             new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackTileTarget(BattleSide.Defender, GridPosition.FrontBottom), [], BattleCommandError.SummonTargetInvalid),
             new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackTileTarget(BattleSide.Defender, GridPosition.FrontCenter), [], BattleCommandError.SummonTargetInvalid),
