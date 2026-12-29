@@ -6184,4 +6184,57 @@ public sealed class GameDefinitionProviderTests
             () => new GameDefinitionProvider(globalDb, modId: null),
             Throws.InstanceOf<InvalidDataException>().With.Message.EqualTo("Required game data field is missing."));
     }
+
+    [Test]
+    public void UnitModifierLeadershipConditionTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        List<Db.UnitModifierConditionalEffects> conditionalEffects =
+        [
+            new(
+                new Db.Id("G000UM9036"),
+                [new Db.UnitModifierCondition(Db.UnitModifierConditionType.Leadership, Db.UnitModifierComparisonType.GreaterOrEqual, 4)],
+                [new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.CriticalHitDamage, Percent: 5)])
+        ];
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            UnitModifierConditionalEffects = conditionalEffects,
+            UnitModifierConditionalEffectsByBelongsToId = conditionalEffects.ToLookup(entry => entry.BelongsToId)
+        };
+
+        GameDefinitionProvider provider = new(globalDb, modId: null);
+        UnitModifierDefinition modifier = provider.GetUnitModifier(new UnitModifierDefinitionId("G000UM9036"));
+
+        Assert.That(modifier.ConditionalEffects.SelectMany(entry => entry.Conditions), Is.EqualTo(new UnitModifierCondition[]
+        {
+            new UnitModifierCondition.Leadership(UnitModifierCondition.ComparisonType.GreaterOrEqual, 4)
+        }));
+        Assert.That(modifier.ConditionalEffects.Select(entry => entry.Effects.CriticalHitDamagePercent), Is.EqualTo([5]));
+    }
+
+    [Test]
+    public void LeadershipUnderLeadershipConditionTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        List<Db.UnitModifierConditionalEffects> conditionalEffects =
+        [
+            new(
+                new Db.Id("G000UM9036"),
+                [new Db.UnitModifierCondition(Db.UnitModifierConditionType.Leadership, Db.UnitModifierComparisonType.GreaterOrEqual, 4)],
+                [new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.Leadership, Number: 1)])
+        ];
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            UnitModifierConditionalEffects = conditionalEffects,
+            UnitModifierConditionalEffectsByBelongsToId = conditionalEffects.ToLookup(entry => entry.BelongsToId)
+        };
+
+        Assert.That(
+            () => new GameDefinitionProvider(globalDb, modId: null),
+            Throws.InstanceOf<InvalidDataException>().With.Message.EqualTo("Unit modifier conditional effect is invalid."));
+    }
 }

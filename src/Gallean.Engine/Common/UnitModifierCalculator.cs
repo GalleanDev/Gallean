@@ -87,10 +87,12 @@ internal static class UnitModifierCalculator
                 definitions,
                 globals);
 
+            int leadership = UnitStatsCalculator.GetLeadership(definition, level, modifiers, definitions);
+
             return GetEffects(
                 modifiers,
                 modifierDefinitions,
-                condition => Check(condition, modifiers, definition, level, hitpoints, maxHitpoints, stats, attacks, attackStats, definitions),
+                condition => Check(condition, modifiers, definition, level, hitpoints, maxHitpoints, stats, attacks, attackStats, leadership, definitions),
                 woundPercent,
                 isSecondaryAttack);
         }
@@ -136,6 +138,7 @@ internal static class UnitModifierCalculator
                 UnitModifierCondition.Initiative => true,
                 UnitModifierCondition.Damage => true,
                 UnitModifierCondition.Accuracy => true,
+                UnitModifierCondition.Leadership => true,
                 UnitModifierCondition.AttackClass => true,
                 UnitModifierCondition.AttackReach => true,
                 UnitModifierCondition.AttackSource => true,
@@ -170,6 +173,7 @@ internal static class UnitModifierCalculator
                 UnitModifierCondition.Initiative => true,
                 UnitModifierCondition.Damage => true,
                 UnitModifierCondition.Accuracy => true,
+                UnitModifierCondition.Leadership => true,
                 UnitModifierCondition.AttackClass => true,
                 UnitModifierCondition.AttackReach => true,
                 UnitModifierCondition.AttackSource => true,
@@ -384,6 +388,7 @@ internal static class UnitModifierCalculator
         UnitStats stats,
         UnitAttacks attacks,
         UnitAttackStats attackStats,
+        int leadership,
         IGameDefinitionProvider definitions)
     {
         return condition switch
@@ -401,6 +406,7 @@ internal static class UnitModifierCalculator
             UnitModifierCondition.Initiative initiative => Compare(stats.Initiative, initiative.Value, initiative.Comparison),
             UnitModifierCondition.Damage damage => Compare(attackStats.Damage, damage.Value, damage.Comparison),
             UnitModifierCondition.Accuracy accuracy => Compare(attackStats.Accuracy, accuracy.Value, accuracy.Comparison),
+            UnitModifierCondition.Leadership leadershipCondition => Compare(leadership, leadershipCondition.Value, leadershipCondition.Comparison),
             UnitModifierCondition.AttackClass attackClass => attacks.Attack.Type == attackClass.Type,
             UnitModifierCondition.AttackReach attackReach => attackStats.Reach == attackReach.Reach,
             UnitModifierCondition.AttackSource attackSource => attackStats.Source == attackSource.Source,
@@ -435,6 +441,7 @@ internal static class UnitModifierCalculator
             UnitModifierCondition.Initiative => false,
             UnitModifierCondition.Damage => false,
             UnitModifierCondition.Accuracy => false,
+            UnitModifierCondition.Leadership => false,
             UnitModifierCondition.AttackClass => false,
             UnitModifierCondition.AttackReach => false,
             UnitModifierCondition.AttackSource => false,
@@ -467,6 +474,7 @@ internal static class UnitModifierCalculator
             UnitModifierCondition.Initiative => false,
             UnitModifierCondition.Damage => false,
             UnitModifierCondition.Accuracy => false,
+            UnitModifierCondition.Leadership => false,
             UnitModifierCondition.AttackClass => false,
             UnitModifierCondition.AttackReach => false,
             UnitModifierCondition.AttackSource => false,

@@ -36,6 +36,8 @@ public closed record UnitModifierCondition
 
     public sealed record Accuracy(ComparisonType Comparison, int Value) : UnitModifierCondition;
 
+    public sealed record Leadership(ComparisonType Comparison, int Value) : UnitModifierCondition;
+
     public sealed record AttackClass(UnitAttackType Type) : UnitModifierCondition;
 
     public sealed record AttackReach(UnitAttackReach Reach) : UnitModifierCondition;

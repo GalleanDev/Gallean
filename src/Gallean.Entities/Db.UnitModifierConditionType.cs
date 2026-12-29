@@ -24,6 +24,7 @@ public static partial class Db
         NoSecondaryAttack,
         BehindFrontLine,
         Transformed,
-        NoLeaderAbility
+        NoLeaderAbility,
+        Leadership
     }
 }

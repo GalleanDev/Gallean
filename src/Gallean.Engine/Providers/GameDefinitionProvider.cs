@@ -698,6 +698,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             Db.UnitModifierConditionType.Initiative => false,
             Db.UnitModifierConditionType.QuantityDamage => false,
             Db.UnitModifierConditionType.Power => false,
+            Db.UnitModifierConditionType.Leadership => false,
             Db.UnitModifierConditionType.AttackClass => false,
             Db.UnitModifierConditionType.AttackReach => false,
             Db.UnitModifierConditionType.AttackSource => false,
@@ -722,6 +723,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             Db.UnitModifierConditionType.Initiative => true,
             Db.UnitModifierConditionType.QuantityDamage => true,
             Db.UnitModifierConditionType.Power => true,
+            Db.UnitModifierConditionType.Leadership => true,
             Db.UnitModifierConditionType.NoModifier => true,
             Db.UnitModifierConditionType.NoLeaderAbility => true,
             Db.UnitModifierConditionType.AttackClass => true,
@@ -819,6 +821,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             UnitModifierCondition.Initiative => true,
             UnitModifierCondition.Damage => true,
             UnitModifierCondition.Accuracy => true,
+            UnitModifierCondition.Leadership => true,
             UnitModifierCondition.AttackClass => true,
             UnitModifierCondition.AttackReach => true,
             UnitModifierCondition.AttackSource => true,
@@ -1071,6 +1074,9 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
                 ConvertUnitModifierComparisonType(RequiredField(condition.Comparison)),
                 RequiredField(condition.Value)),
             Db.UnitModifierConditionType.Power => new UnitModifierCondition.Accuracy(
+                ConvertUnitModifierComparisonType(RequiredField(condition.Comparison)),
+                RequiredField(condition.Value)),
+            Db.UnitModifierConditionType.Leadership => new UnitModifierCondition.Leadership(
                 ConvertUnitModifierComparisonType(RequiredField(condition.Comparison)),
                 RequiredField(condition.Value)),
             Db.UnitModifierConditionType.NoModifier => new UnitModifierCondition.NoModifier(

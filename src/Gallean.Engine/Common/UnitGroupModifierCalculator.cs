@@ -250,6 +250,7 @@ internal static class UnitGroupModifierCalculator
             UnitModifierCondition.Initiative => false,
             UnitModifierCondition.Damage => false,
             UnitModifierCondition.Accuracy => false,
+            UnitModifierCondition.Leadership => false,
             UnitModifierCondition.AttackClass => false,
             UnitModifierCondition.AttackReach => false,
             UnitModifierCondition.AttackSource => false,
