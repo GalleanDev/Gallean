@@ -4995,11 +4995,11 @@ public sealed class VisualTests
 
         MarketTabViewModel market = Assert.IsOfType<MarketTabViewModel>(management.Tab);
         market.Exchanges[0].SelectCommand.Execute(null);
-        market.Count = 3;
+        market.CountText = "3";
 
         await CaptureAsync(window, "selected");
 
-        market.Count = 8;
+        market.CountText = "8";
 
         await CaptureAsync(window, "unavailable");
     }

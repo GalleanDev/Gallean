@@ -54,7 +54,9 @@ internal sealed partial class MarketTabViewModel
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(DecreaseCountCommand))]
-    public partial int Count { get; set; } = 1;
+    public partial string CountText { get; set; } = "1";
+
+    private int Count => int.TryParse(CountText, out int count) ? count : 0;
 
     public void SelectResource(MarketResourceItemViewModel resource)
     {
@@ -67,7 +69,7 @@ internal sealed partial class MarketTabViewModel
         {
             selectedResource = resource.Resource.Type;
             selectedExchange = null;
-            Count = 1;
+            CountText = "1";
 
             RefreshView();
         }
@@ -89,7 +91,7 @@ internal sealed partial class MarketTabViewModel
             selectedExchange = exchange.Reference;
         }
 
-        Count = 1;
+        CountText = "1";
 
         RefreshView();
     }
@@ -97,7 +99,7 @@ internal sealed partial class MarketTabViewModel
     [RelayCommand(CanExecute = nameof(CanDecreaseCount))]
     private void DecreaseCount()
     {
-        Count--;
+        CountText = (Count - 1).ToString();
     }
 
     private bool CanDecreaseCount()
@@ -108,7 +110,7 @@ internal sealed partial class MarketTabViewModel
     [RelayCommand]
     private void IncreaseCount()
     {
-        Count++;
+        CountText = (Count + 1).ToString();
     }
 
     [RelayCommand(CanExecute = nameof(CanExchange))]
@@ -142,7 +144,7 @@ internal sealed partial class MarketTabViewModel
         RefreshView();
     }
 
-    partial void OnCountChanged(int value)
+    partial void OnCountTextChanged(string value)
     {
         Offer = BuildOffer();
 
