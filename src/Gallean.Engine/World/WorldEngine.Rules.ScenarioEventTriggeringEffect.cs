@@ -562,7 +562,7 @@ internal partial class WorldEngine
 
         public ScenarioEventEffectResult Visit(ScenarioEventChangeObjectiveEffect effect, ScenarioEventEffectContext context)
         {
-            return Empty(context.State);
+            return new ScenarioEventEffectResult(context.State, [new WorldScenarioObjectiveChangedEvent(effect.TextId)]);
         }
 
         public ScenarioEventEffectResult Visit(ScenarioEventChangeLandmarkEffect effect, ScenarioEventEffectContext context)

@@ -154,10 +154,7 @@ internal partial class WorldEngine
 
         public WorldState Visit(ScenarioEventChangeObjectiveEffect effect, Context context)
         {
-            return context.State with
-            {
-                ScenarioState = context.State.ScenarioState with { ObjectiveTextId = effect.TextId }
-            };
+            return context.State;
         }
 
         public WorldState Visit(ScenarioEventChangeLandmarkEffect effect, Context context)

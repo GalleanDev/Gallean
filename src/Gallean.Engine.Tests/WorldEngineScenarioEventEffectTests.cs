@@ -3523,7 +3523,14 @@ public sealed class WorldEngineScenarioEventEffectTests
             .WithScenarioEvent(scenarioEvent)
             .Build();
 
-        _ = engine.DispatchCommand(new WorldStartGameCommand());
+        engine.CheckCommand(new WorldStartGameCommand(), [
+            new WorldTurnStartingEvent(player.Id),
+            new WorldTurnStartedEvent(player.Id),
+            new WorldTurnResourcesGeneratedEvent(player.Id, new WorldResourceSet(100, 0, 0, 25, 0, 0)),
+            new WorldScenarioEventTriggeringEvent(scenarioEvent.Id, player.Id, new ScenarioEventTurnStartedTrigger(player.Id)),
+            new WorldScenarioObjectiveChangedEvent(new ScenarioTextId("Capture the city.")),
+            new WorldScenarioEventTriggeredEvent(scenarioEvent.Id, player.Id, new ScenarioEventTurnStartedTrigger(player.Id))
+        ]);
 
         Assert.That(engine.State, Is.EqualTo(
             engine.State with
@@ -5178,6 +5185,111 @@ public sealed class WorldEngineScenarioEventEffectTests
                 ScenarioState = WorldScenarioState.Empty with
                 {
                     EventStates = ImmutableSortedDictionary<ScenarioEventId, bool>.Empty.Add(scenarioEvent.Id, false)
+                }
+            }));
+    }
+
+    [Test]
+    public void BattleEffectAfterObjectiveChangeTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(3, 3);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
+        WorldPlayer enemy = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Undead, map);
+        UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 6, leadership: 6);
+        UnitDefinition raider = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("raider", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 6, leadership: 6);
+
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("Stack1"),
+            player.Id,
+            new WorldPosition(0, 0),
+            TestHelpers.SingleUnitGrid(new WorldUnitId("leader"), leader),
+            movementPoints: 6);
+
+        WorldStack ambush = TestHelpers.SimpleStack(
+            new WorldStackId("Ambush"),
+            enemy.Id,
+            new WorldPosition(1, 1),
+            TestHelpers.SingleUnitGrid(new WorldUnitId("raider"), raider),
+            movementPoints: 6);
+
+        ScenarioLocationDefinition zone = new(new ScenarioLocationId("Zone1"), new ScenarioTextId("Ambush"), new WorldPosition(0, 1), 0);
+
+        ScenarioEventDefinition scenarioEvent = new(
+            new ScenarioEventId("Event1"),
+            [WorldRace.Human],
+            [WorldRace.Human],
+            [new ScenarioEventEnteringZoneCondition(zone.Id)],
+            [
+                new ScenarioEventChangeObjectiveEffect(new ScenarioTextId("Defeat the raiders.")),
+                new ScenarioEventBattleEffect(new ScenarioStackReference.Stack(ambush.Id))
+            ],
+            Enabled: true,
+            OccurOnce: true,
+            Chance: 100,
+            Order: 0);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leader)
+            .WithDefinition(raider)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithDefinition(TestHelpers.SimpleLord(enemy.LordId, enemy.Race, LordCategory.Warrior))
+            .WithPlayer(enemy)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .WithStack(stack)
+            .WithStack(ambush)
+            .WithScenarioLocation(zone)
+            .WithScenarioEvent(scenarioEvent)
+            .Build();
+
+        _ = engine.DispatchCommand(new WorldStartGameCommand());
+
+        engine.CheckCommand(
+            new WorldMoveStackCommand(stack.Id, new WorldPosition(0, 1), AvoidBattles: false),
+            [
+                new WorldStackMovingEvent(
+                    stack.Id,
+                    new WorldPosition(0, 0),
+                    new WorldPosition(0, 1),
+                    WorldStackDirection.SouthWest,
+                    4,
+                    [], ambush.Position),
+                new WorldStackMovedEvent(
+                    stack.Id,
+                    new WorldPosition(0, 0),
+                    new WorldPosition(0, 1),
+                    WorldStackDirection.SouthWest,
+                    4,
+                    [], ambush.Position),
+                new WorldScenarioEventTriggeringEvent(scenarioEvent.Id, player.Id, new ScenarioEventStackMovedTrigger(stack.Id)),
+                new WorldScenarioObjectiveChangedEvent(new ScenarioTextId("Defeat the raiders.")),
+                new WorldStackBattleStartedEvent(
+                    ambush.Id,
+                    stack.Id,
+                    new WorldPosition(0, 1),
+                    ExpectedBattleState(raider, new WorldUnitId("raider"), attackerName: null, leader, new WorldUnitId("leader"), defenderName: null), IsDuel: false),
+                new WorldScenarioEventTriggeredEvent(scenarioEvent.Id, player.Id, new ScenarioEventStackMovedTrigger(stack.Id))
+            ]);
+
+        Assert.That(engine.State, Is.EqualTo(
+            engine.State with
+            {
+                Stacks = engine.State.Stacks.SetItem(stack.Id, stack with
+                {
+                    Position = new WorldPosition(0, 1),
+                    Direction = WorldStackDirection.SouthWest,
+                    MovementPoints = 4
+                }),
+                ScenarioState = WorldScenarioState.Empty with
+                {
+                    EventStates = ImmutableSortedDictionary<ScenarioEventId, bool>.Empty.Add(scenarioEvent.Id, false),
+                    ObjectiveTextId = new ScenarioTextId("Defeat the raiders.")
                 }
             }));
     }

@@ -11280,6 +11280,12 @@ public sealed class WorldScreenViewModelTests
 
         await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
 
+        ObjectiveChangeScreenViewModel objectiveChange = Assert.IsOfType<ObjectiveChangeScreenViewModel>(gameViewModel.TopScreen);
+
+        Assert.That(objectiveChange.Objective, Is.EqualTo("Capture the city."));
+
+        gameViewModel.EscapeCommand.Execute(null);
+
         ScenarioEventPopupViewModel popup = Assert.IsOfType<ScenarioEventPopupViewModel>(gameViewModel.TopScreen);
 
         Assert.That(
@@ -11288,12 +11294,6 @@ public sealed class WorldScreenViewModelTests
             {
                 new(new ScenarioEventPopupMessage([new ScenarioTextSpan("The city has fallen.", ScenarioTextSpanType.Text)], Emote: null, "", PortraitKey: null, IsPortraitLeft: true, Voice: new AssetSoundKey.ScenarioEventVoice(new ScenarioId("test-scenario"), new ScenarioTextId("The city has fallen.")) { ModId = null }))
             }));
-
-        gameViewModel.EscapeCommand.Execute(null);
-
-        ObjectiveChangeScreenViewModel objectiveChange = Assert.IsOfType<ObjectiveChangeScreenViewModel>(gameViewModel.TopScreen);
-
-        Assert.That(objectiveChange.Objective, Is.EqualTo("Capture the city."));
 
         gameViewModel.EscapeCommand.Execute(null);
 

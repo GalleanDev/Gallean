@@ -512,14 +512,6 @@ internal sealed partial class WorldEventQueue
 
     Empty IWorldEventVisitor<EngineStep<WorldState, WorldEvent>, Empty>.Visit(WorldScenarioEventTriggeredEvent ev, EngineStep<WorldState, WorldEvent> step)
     {
-        ScenarioEventDefinition definition = scenario.GetEvent(ev.EventId);
-
-        if (definition.Effects.Any(effect => effect is ScenarioEventChangeObjectiveEffect) &&
-            step.NewState.ScenarioState.ObjectiveTextId is { } textId)
-        {
-            queue.Add(new Entry.ObjectiveChange(step.NewState, textId));
-        }
-
         return Empty.Value;
     }
 
@@ -555,6 +547,13 @@ internal sealed partial class WorldEventQueue
         ScenarioLocationDefinition location = scenario.GetLocation(ev.Location);
 
         queue.Add(new Entry.Unfog(step.NewState, location.Position, ev.PlayerId));
+
+        return Empty.Value;
+    }
+
+    Empty IWorldEventVisitor<EngineStep<WorldState, WorldEvent>, Empty>.Visit(WorldScenarioObjectiveChangedEvent ev, EngineStep<WorldState, WorldEvent> step)
+    {
+        queue.Add(new Entry.ObjectiveChange(step.NewState, ev.TextId));
 
         return Empty.Value;
     }

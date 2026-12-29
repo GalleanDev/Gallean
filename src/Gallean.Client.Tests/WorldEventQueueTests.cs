@@ -1635,6 +1635,43 @@ public sealed class WorldEventQueueTests
     }
 
     [Test]
+    public void ObjectiveChangeBeforeBattleTest()
+    {
+        WorldPlayerId triggerer = new(1);
+        WorldState state = BuildStateWithStack(new WorldUnitId("leader"), new WorldStackId("s2"), triggerer, new WorldPlayerId(2));
+        Subject<EngineStep<WorldState, WorldEvent>> events = new();
+        WorldEventQueue queue = new(GameScenarioProvider.Empty, events);
+
+        events.OnNext(new EngineStep<WorldState, WorldEvent>(
+            state,
+            state,
+            new WorldScenarioObjectiveChangedEvent(new ScenarioTextId("Defeat the raiders."))));
+        events.OnNext(StackBattleStarted(state));
+        events.OnNext(new EngineStep<WorldState, WorldEvent>(
+            state,
+            state,
+            new WorldScenarioEventTriggeredEvent(new ScenarioEventId("Event1"), triggerer, new ScenarioEventStackMovedTrigger(new WorldStackId("s2")))));
+
+        Entry objectiveChange = Assert.NotNull(queue.PlayNext());
+
+        Assert.That(objectiveChange, Is.EqualTo(new Entry.ObjectiveChange(state, new ScenarioTextId("Defeat the raiders."))));
+        Assert.That(objectiveChange.GetFocusPosition(triggerer), Is.Null);
+
+        queue.Stop();
+
+        Entry battle = Assert.NotNull(queue.PlayNext());
+
+        Assert.That(battle, Is.EqualTo(new Entry.Battle(
+            state,
+            new WorldStackId("s1"),
+            new WorldPosition(0, 2))));
+
+        queue.Stop();
+
+        Assert.That(queue.IsIdle, Is.True);
+    }
+
+    [Test]
     public void LeaderUpgradeFocusTest()
     {
         WorldStackId stackId = new("Stack1");

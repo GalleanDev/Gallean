@@ -144,6 +144,7 @@ public sealed partial class GameSession
         public Empty Visit(WorldScenarioEffectEvent ev, Empty context) => Empty.Value;
         public Empty Visit(WorldScenarioPopupEvent ev, Empty context) => Empty.Value;
         public Empty Visit(WorldScenarioUnfogEvent ev, Empty context) => Empty.Value;
+        public Empty Visit(WorldScenarioObjectiveChangedEvent ev, Empty context) => Empty.Value;
         public Empty Visit(WorldPlayerDefeatedEvent ev, Empty context) => Empty.Value;
         public Empty Visit(WorldScenarioEndedEvent ev, Empty context) => Empty.Value;
         public Empty Visit(WorldRuinLootedEvent ev, Empty context) => Empty.Value;
