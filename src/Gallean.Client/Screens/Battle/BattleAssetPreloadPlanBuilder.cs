@@ -89,8 +89,7 @@ internal sealed partial class BattleAssetPreloadPlanBuilder(
             AddSprite(resolved, new AssetSpriteKey.UnitFace(form.DefinitionId) { ModId = definitions.ModId });
             AddSprite(resolved, new AssetSpriteKey.UnitPortrait(form.DefinitionId) { ModId = definitions.ModId });
             AddSprite(resolved, new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(form.DefinitionId)) { ModId = definitions.ModId });
-            AddUnitSounds(resolved, form.DefinitionId);
-            AddActionAnimations(resolved, form);
+            AddPose(resolved, form.DefinitionId, AssetAnimationKey.BattleUnitPose.Idle, form.Facing);
         }
 
         return new AssetPreloadPlan(

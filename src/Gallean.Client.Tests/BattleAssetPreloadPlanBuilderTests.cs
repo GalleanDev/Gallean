@@ -635,32 +635,8 @@ public sealed class BattleAssetPreloadPlanBuilderTests
             "remaining sprite unit-face/atk2",
             "remaining sprite unit-portrait/atk2",
             "remaining sprite unit-event-portrait/atk2",
-            "remaining sound battle-unit-attack/atk2/0",
-            "remaining sound battle-unit-attack/atk2/1",
-            "remaining sound battle-unit-attack/atk2/2",
-            "remaining sound battle-unit-attack/atk2/3",
-            "remaining sound battle-unit-attack/atk2/4",
-            "remaining sound battle-unit-attack/atk2/5",
-            "remaining sound battle-unit-hit/atk2/0",
-            "remaining sound battle-unit-hit/atk2/1",
-            "remaining sound battle-unit-hit/atk2/2",
-            "remaining sound battle-unit-hit/atk2/3",
-            "remaining sound battle-unit-hit/atk2/4",
-            "remaining sound battle-unit-touch/atk2/0",
-            "remaining sound battle-unit-touch/atk2/1",
-            "remaining sound battle-unit-touch/atk2/2",
-            "remaining sound battle-unit-touch/atk2/3",
-            "remaining sound battle-unit-touch/atk2/4",
-            "remaining sound battle-unit-damaged/atk2/0",
-            "remaining sound battle-unit-damaged/atk2/1",
-            "remaining sound battle-unit-damaged/atk2/2",
-            "remaining sound battle-unit-damaged/atk2/3",
             "remaining animation battle-unit-shadow/atk2/idle/attacker",
-            "remaining animation battle-unit/atk2/idle/attacker",
-            "remaining animation battle-unit-shadow/atk2/attack/attacker",
-            "remaining animation battle-unit/atk2/attack/attacker",
-            "remaining animation battle-unit-shadow/atk2/hit/attacker",
-            "remaining animation battle-unit/atk2/hit/attacker"
+            "remaining animation battle-unit/atk2/idle/attacker"
         ]));
     }
 
