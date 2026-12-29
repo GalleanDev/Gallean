@@ -1707,10 +1707,7 @@ internal sealed class ScenarioFileParser(ScenarioRecordReader reader, ScenarioFi
 
     private void AddText(Db.Id objectId, string stringId, int sequenceNumber, string text)
     {
-        if (text.Length > 0)
-        {
-            texts.Add(new Db.TextScenario(scenarioId, objectId, stringId, text, sequenceNumber));
-        }
+        texts.Add(new Db.TextScenario(scenarioId, objectId, stringId, text, sequenceNumber));
     }
 
     private Db.Id ReadSubraceId(Db.Id ownerId)
