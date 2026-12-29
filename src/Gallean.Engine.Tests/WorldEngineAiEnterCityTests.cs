@@ -51,7 +51,7 @@ public sealed class WorldEngineAiEnterCityTests
         Assert.That(session.World.State.Stacks[roamStack.Id], Is.EqualTo(roamStack with
         {
             Position = city.Entrance,
-            Direction = WorldStackDirection.West,
+            Direction = WorldStackDirection.NorthWest,
             MovementPoints = 12
         }));
     }
@@ -173,7 +173,7 @@ public sealed class WorldEngineAiEnterCityTests
         Assert.That(session.World.State.Stacks[roamStack.Id], Is.EqualTo(roamStack with
         {
             Position = city.Entrance,
-            Direction = WorldStackDirection.West,
+            Direction = WorldStackDirection.NorthWest,
             MovementPoints = 16
         }));
         Assert.That(session.World.State.Stacks[weakStack.Id], Is.EqualTo(weakStack with
@@ -239,7 +239,7 @@ public sealed class WorldEngineAiEnterCityTests
 
         Assert.That(TestWorldAiTraceFormatter.Format(runner.PlayTurn()), Is.EqualTo([
             "[P2 910] Move Roam -> (28, 3) (Attacker wins)",
-            "[P2 904] Move Roam -> (22, 2)"
+            "[P2 904] Move Roam -> (22, 3)"
         ]));
         Assert.That(session.World.State.Stacks.Keys, Is.EqualTo([roamStack.Id]));
     }
@@ -433,7 +433,7 @@ public sealed class WorldEngineAiEnterCityTests
 
         TestWorldAiRunner runner = new(session, engine);
 
-        Assert.That(TestWorldAiTraceFormatter.Format(runner.PlayTurn()), Is.EqualTo(["[P2 932] Move Roam -> (10, 2)"]));
+        Assert.That(TestWorldAiTraceFormatter.Format(runner.PlayTurn()), Is.EqualTo(["[P2 932] Move Roam -> (10, 3)"]));
         Assert.That(session.World.State.Stacks.Keys, Is.EquivalentTo([roamStack.Id, weakStack.Id]));
     }
 

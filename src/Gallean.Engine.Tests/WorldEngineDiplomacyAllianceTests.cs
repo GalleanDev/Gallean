@@ -325,44 +325,44 @@ public sealed class WorldEngineDiplomacyAllianceTests
                 new WorldStackMovingEvent(
                     StackId: stack.Id,
                     SourcePosition: new WorldPosition(6, 3),
-                    TargetPosition: new WorldPosition(5, 2),
-                    NewDirection: WorldStackDirection.North,
+                    TargetPosition: new WorldPosition(5, 3),
+                    NewDirection: WorldStackDirection.NorthWest,
                     NewMovementPoints: 4,
-                    RemainingPath: [new WorldPosition(4, 2), new WorldPosition(3, 3)], null),
+                    RemainingPath: [new WorldPosition(4, 3), new WorldPosition(3, 3)], null),
                 new WorldStackMovedEvent(
                     StackId: stack.Id,
                     SourcePosition: new WorldPosition(6, 3),
-                    TargetPosition: new WorldPosition(5, 2),
-                    NewDirection: WorldStackDirection.North,
+                    TargetPosition: new WorldPosition(5, 3),
+                    NewDirection: WorldStackDirection.NorthWest,
                     NewMovementPoints: 4,
-                    RemainingPath: [new WorldPosition(4, 2), new WorldPosition(3, 3)], null),
+                    RemainingPath: [new WorldPosition(4, 3), new WorldPosition(3, 3)], null),
                 new WorldStackMovingEvent(
                     StackId: stack.Id,
-                    SourcePosition: new WorldPosition(5, 2),
-                    TargetPosition: new WorldPosition(4, 2),
+                    SourcePosition: new WorldPosition(5, 3),
+                    TargetPosition: new WorldPosition(4, 3),
                     NewDirection: WorldStackDirection.NorthWest,
                     NewMovementPoints: 2,
                     RemainingPath: [new WorldPosition(3, 3)], null),
                 new WorldStackMovedEvent(
                     StackId: stack.Id,
-                    SourcePosition: new WorldPosition(5, 2),
-                    TargetPosition: new WorldPosition(4, 2),
+                    SourcePosition: new WorldPosition(5, 3),
+                    TargetPosition: new WorldPosition(4, 3),
                     NewDirection: WorldStackDirection.NorthWest,
                     NewMovementPoints: 2,
                     RemainingPath: [new WorldPosition(3, 3)], null),
                 new WorldStackMovingEvent(
                     StackId: stack.Id,
-                    SourcePosition: new WorldPosition(4, 2),
+                    SourcePosition: new WorldPosition(4, 3),
                     TargetPosition: new WorldPosition(3, 3),
-                    NewDirection: WorldStackDirection.West,
+                    NewDirection: WorldStackDirection.NorthWest,
                     NewMovementPoints: 2,
                     RemainingPath: [], null),
                 new WorldFortificationEnteredEvent(new WorldStackId("Stack1"), new WorldFortificationId("City1")),
                 new WorldStackMovedEvent(
                     StackId: stack.Id,
-                    SourcePosition: new WorldPosition(4, 2),
+                    SourcePosition: new WorldPosition(4, 3),
                     TargetPosition: new WorldPosition(3, 3),
-                    NewDirection: WorldStackDirection.West,
+                    NewDirection: WorldStackDirection.NorthWest,
                     NewMovementPoints: 2,
                     RemainingPath: [], null)
             ]);
@@ -373,7 +373,7 @@ public sealed class WorldEngineDiplomacyAllianceTests
                 Stacks = engine.State.Stacks.SetItem(stack.Id, stack with
                 {
                     Position = city.Entrance,
-                    Direction = WorldStackDirection.West,
+                    Direction = WorldStackDirection.NorthWest,
                     MovementPoints = 2
                 }),
                 Fortifications = engine.State.Fortifications.SetItem(city.Id, city)

@@ -1671,11 +1671,11 @@ public sealed class WorldEngineMovementTests
         engine.CheckCommand(
             new WorldMoveStackCommand(stack.Id, city.Entrance, AvoidBattles: false),
             [
-                new WorldStackMovingEvent(stack.Id, new WorldPosition(5, 3), new WorldPosition(4, 2), WorldStackDirection.North, 4, [city.Entrance], null),
-                new WorldStackMovedEvent(stack.Id, new WorldPosition(5, 3), new WorldPosition(4, 2), WorldStackDirection.North, 4, [city.Entrance], null),
-                new WorldStackMovingEvent(stack.Id, new WorldPosition(4, 2), city.Entrance, WorldStackDirection.West, 4, [], null),
+                new WorldStackMovingEvent(stack.Id, new WorldPosition(5, 3), new WorldPosition(4, 3), WorldStackDirection.NorthWest, 4, [city.Entrance], null),
+                new WorldStackMovedEvent(stack.Id, new WorldPosition(5, 3), new WorldPosition(4, 3), WorldStackDirection.NorthWest, 4, [city.Entrance], null),
+                new WorldStackMovingEvent(stack.Id, new WorldPosition(4, 3), city.Entrance, WorldStackDirection.NorthWest, 4, [], null),
                 new WorldFortificationEnteredEvent(new WorldStackId("stack"), new WorldFortificationId("city")),
-                new WorldStackMovedEvent(stack.Id, new WorldPosition(4, 2), city.Entrance, WorldStackDirection.West, 4, [], null)
+                new WorldStackMovedEvent(stack.Id, new WorldPosition(4, 3), city.Entrance, WorldStackDirection.NorthWest, 4, [], null)
             ]);
 
         Assert.That(engine.State, Is.EqualTo(
@@ -1684,7 +1684,7 @@ public sealed class WorldEngineMovementTests
                 Stacks = engine.State.Stacks.SetItem(stack.Id, stack with
                 {
                     Position = city.Entrance,
-                    Direction = WorldStackDirection.West,
+                    Direction = WorldStackDirection.NorthWest,
                     MovementPoints = 4
                 })
             }));
@@ -3520,13 +3520,62 @@ public sealed class WorldEngineMovementTests
         Assert.That(result, Is.EqualTo(new WorldGetPathCommand.Result(
             new WorldPath(
             [
-                new WorldPathSegment(new WorldPosition(6, 4), new WorldPosition(5, 3), 2, Turn: 0)
+                new WorldPathSegment(new WorldPosition(6, 4), new WorldPosition(5, 4), 2, Turn: 0)
             ]),
             new WorldPath(
             [
-                new WorldPathSegment(new WorldPosition(5, 3), new WorldPosition(4, 4), 0, Turn: 0)
+                new WorldPathSegment(new WorldPosition(5, 4), new WorldPosition(4, 4), 0, Turn: 0)
             ]),
             new WorldPathEncounter.Site(site.Id))));
+    }
+
+    [Test]
+    public void GetPathToCityTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(7, 7);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+        UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 20, leadership: 6);
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("Stack1"),
+            player.Id,
+            new WorldPosition(6, 4),
+            TestHelpers.SingleUnitGrid(new WorldUnitId("leader"), leader),
+            movementPoints: 20);
+        WorldCityDefinition cityDefinition = TestHelpers.SimpleCityDefinition(new WorldCityDefinitionId(WorldRace.Undead, 1), WorldResourceSet.Empty);
+        WorldCity city = TestHelpers.SimpleCity(
+            new WorldFortificationId("city"),
+            cityDefinition,
+            player.Id,
+            new WorldPosition(4, 4),
+            UnitGrid<WorldUnit>.Empty);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leader)
+            .WithDefinition(cityDefinition)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithStack(stack)
+            .WithCity(city)
+            .Build();
+
+        _ = engine.DispatchCommand(new WorldStartGameCommand());
+
+        WorldGetPathCommand.Result result = engine.CheckCommand(
+            new WorldGetPathCommand(stack.Id, city.Entrance, AvoidBattles: false),
+            []);
+
+        Assert.That(result, Is.EqualTo(new WorldGetPathCommand.Result(
+            new WorldPath(
+            [
+                new WorldPathSegment(new WorldPosition(6, 4), new WorldPosition(5, 4), 2, Turn: 0),
+                new WorldPathSegment(new WorldPosition(5, 4), new WorldPosition(4, 4), 0, Turn: 0)
+            ]),
+            new WorldPath([]),
+            null)));
     }
 
     [Test]
@@ -3571,11 +3620,11 @@ public sealed class WorldEngineMovementTests
         Assert.That(result, Is.EqualTo(new WorldGetPathCommand.Result(
             new WorldPath(
             [
-                new WorldPathSegment(new WorldPosition(6, 4), new WorldPosition(5, 3), 2, Turn: 0)
+                new WorldPathSegment(new WorldPosition(6, 4), new WorldPosition(5, 4), 2, Turn: 0)
             ]),
             new WorldPath(
             [
-                new WorldPathSegment(new WorldPosition(5, 3), new WorldPosition(4, 4), 0, Turn: 0)
+                new WorldPathSegment(new WorldPosition(5, 4), new WorldPosition(4, 4), 0, Turn: 0)
             ]),
             new WorldPathEncounter.Thief(new WorldPosition(4, 4)))));
     }
@@ -3622,11 +3671,11 @@ public sealed class WorldEngineMovementTests
         Assert.That(result, Is.EqualTo(new WorldGetPathCommand.Result(
             new WorldPath(
             [
-                new WorldPathSegment(new WorldPosition(6, 4), new WorldPosition(5, 3), 2, Turn: 0)
+                new WorldPathSegment(new WorldPosition(6, 4), new WorldPosition(5, 4), 2, Turn: 0)
             ]),
             new WorldPath(
             [
-                new WorldPathSegment(new WorldPosition(5, 3), new WorldPosition(4, 4), 0, Turn: 0)
+                new WorldPathSegment(new WorldPosition(5, 4), new WorldPosition(4, 4), 0, Turn: 0)
             ]),
             null)));
     }
@@ -3674,8 +3723,8 @@ public sealed class WorldEngineMovementTests
         Assert.That(result, Is.EqualTo(new WorldGetPathCommand.Result(
             new WorldPath(
             [
-                new WorldPathSegment(new WorldPosition(5, 3), new WorldPosition(4, 2), 2, Turn: 0),
-                new WorldPathSegment(new WorldPosition(4, 2), new WorldPosition(3, 3), 0, Turn: 0)
+                new WorldPathSegment(new WorldPosition(5, 3), new WorldPosition(4, 3), 2, Turn: 0),
+                new WorldPathSegment(new WorldPosition(4, 3), new WorldPosition(3, 3), 0, Turn: 0)
             ]),
             new WorldPath([]),
             new WorldPathEncounter.Thief(new WorldPosition(3, 3)))));
@@ -3724,8 +3773,8 @@ public sealed class WorldEngineMovementTests
         Assert.That(result, Is.EqualTo(new WorldGetPathCommand.Result(
             new WorldPath(
             [
-                new WorldPathSegment(new WorldPosition(5, 3), new WorldPosition(4, 2), 2, Turn: 0),
-                new WorldPathSegment(new WorldPosition(4, 2), new WorldPosition(3, 3), 0, Turn: 0)
+                new WorldPathSegment(new WorldPosition(5, 3), new WorldPosition(4, 3), 2, Turn: 0),
+                new WorldPathSegment(new WorldPosition(4, 3), new WorldPosition(3, 3), 0, Turn: 0)
             ]),
             new WorldPath([]),
             null)));
@@ -3777,8 +3826,8 @@ public sealed class WorldEngineMovementTests
         Assert.That(result, Is.EqualTo(new WorldGetPathCommand.Result(
             new WorldPath(
             [
-                new WorldPathSegment(new WorldPosition(5, 3), new WorldPosition(4, 2), 2, Turn: 0),
-                new WorldPathSegment(new WorldPosition(4, 2), new WorldPosition(3, 3), 0, Turn: 0)
+                new WorldPathSegment(new WorldPosition(5, 3), new WorldPosition(4, 3), 2, Turn: 0),
+                new WorldPathSegment(new WorldPosition(4, 3), new WorldPosition(3, 3), 0, Turn: 0)
             ]),
             new WorldPath([]),
             null)));
@@ -3828,11 +3877,11 @@ public sealed class WorldEngineMovementTests
         Assert.That(result, Is.EqualTo(new WorldGetPathCommand.Result(
             new WorldPath(
             [
-                new WorldPathSegment(new WorldPosition(6, 4), new WorldPosition(5, 3), 2, Turn: 0)
+                new WorldPathSegment(new WorldPosition(6, 4), new WorldPosition(5, 4), 2, Turn: 0)
             ]),
             new WorldPath(
             [
-                new WorldPathSegment(new WorldPosition(5, 3), new WorldPosition(4, 4), 0, Turn: 0)
+                new WorldPathSegment(new WorldPosition(5, 4), new WorldPosition(4, 4), 0, Turn: 0)
             ]),
             new WorldPathEncounter.Thief(new WorldPosition(4, 4)))));
     }
@@ -3889,8 +3938,8 @@ public sealed class WorldEngineMovementTests
         Assert.That(result, Is.EqualTo(new WorldGetPathCommand.Result(
             new WorldPath(
             [
-                new WorldPathSegment(new WorldPosition(5, 3), new WorldPosition(4, 2), 2, Turn: 0),
-                new WorldPathSegment(new WorldPosition(4, 2), new WorldPosition(3, 3), 0, Turn: 0)
+                new WorldPathSegment(new WorldPosition(5, 3), new WorldPosition(4, 3), 2, Turn: 0),
+                new WorldPathSegment(new WorldPosition(4, 3), new WorldPosition(3, 3), 0, Turn: 0)
             ]),
             new WorldPath([]),
             Encounter: null)));
@@ -4494,8 +4543,8 @@ public sealed class WorldEngineMovementTests
         engine.CheckCommand(
             new WorldMoveStackCommand(stack.Id, site.Entrance, AvoidBattles: false),
             [
-                new WorldStackMovingEvent(stack.Id, new WorldPosition(6, 4), new WorldPosition(5, 3), WorldStackDirection.North, 18, [], null),
-                new WorldStackMovedEvent(stack.Id, new WorldPosition(6, 4), new WorldPosition(5, 3), WorldStackDirection.North, 18, [], null)
+                new WorldStackMovingEvent(stack.Id, new WorldPosition(6, 4), new WorldPosition(5, 4), WorldStackDirection.NorthWest, 18, [], null),
+                new WorldStackMovedEvent(stack.Id, new WorldPosition(6, 4), new WorldPosition(5, 4), WorldStackDirection.NorthWest, 18, [], null)
             ]);
 
         Assert.That(engine.State, Is.EqualTo(
@@ -4503,8 +4552,8 @@ public sealed class WorldEngineMovementTests
             {
                 Stacks = engine.State.Stacks.SetItem(stack.Id, stack with
                 {
-                    Position = new WorldPosition(5, 3),
-                    Direction = WorldStackDirection.North,
+                    Position = new WorldPosition(5, 4),
+                    Direction = WorldStackDirection.NorthWest,
                     MovementPoints = 18
                 }),
                 Sites = ImmutableSortedDictionary<WorldSiteId, WorldSite>.Empty.Add(site.Id, site)
@@ -4557,11 +4606,11 @@ public sealed class WorldEngineMovementTests
         Assert.That(result, Is.EqualTo(new WorldGetPathCommand.Result(
             new WorldPath(
             [
-                new WorldPathSegment(new WorldPosition(6, 4), new WorldPosition(5, 3), 2, Turn: 0)
+                new WorldPathSegment(new WorldPosition(6, 4), new WorldPosition(5, 4), 2, Turn: 0)
             ]),
             new WorldPath(
             [
-                new WorldPathSegment(new WorldPosition(5, 3), new WorldPosition(4, 4), 0, Turn: 0)
+                new WorldPathSegment(new WorldPosition(5, 4), new WorldPosition(4, 4), 0, Turn: 0)
             ]),
             null)));
     }
@@ -4604,8 +4653,8 @@ public sealed class WorldEngineMovementTests
         engine.CheckCommand(
             new WorldMoveStackCommand(stack.Id, site.Entrance, AvoidBattles: false),
             [
-                new WorldStackMovingEvent(stack.Id, new WorldPosition(6, 4), new WorldPosition(5, 3), WorldStackDirection.North, 18, [], null),
-                new WorldStackMovedEvent(stack.Id, new WorldPosition(6, 4), new WorldPosition(5, 3), WorldStackDirection.North, 18, [], null)
+                new WorldStackMovingEvent(stack.Id, new WorldPosition(6, 4), new WorldPosition(5, 4), WorldStackDirection.NorthWest, 18, [], null),
+                new WorldStackMovedEvent(stack.Id, new WorldPosition(6, 4), new WorldPosition(5, 4), WorldStackDirection.NorthWest, 18, [], null)
             ]);
 
         Assert.That(engine.State, Is.EqualTo(
@@ -4613,8 +4662,8 @@ public sealed class WorldEngineMovementTests
             {
                 Stacks = engine.State.Stacks.SetItem(stack.Id, stack with
                 {
-                    Position = new WorldPosition(5, 3),
-                    Direction = WorldStackDirection.North,
+                    Position = new WorldPosition(5, 4),
+                    Direction = WorldStackDirection.NorthWest,
                     MovementPoints = 18
                 }),
                 Sites = ImmutableSortedDictionary<WorldSiteId, WorldSite>.Empty.Add(site.Id, site)
@@ -4711,11 +4760,11 @@ public sealed class WorldEngineMovementTests
         Assert.That(result, Is.EqualTo(new WorldGetPathCommand.Result(
             new WorldPath(
             [
-                new WorldPathSegment(new WorldPosition(6, 4), new WorldPosition(5, 3), 2, Turn: 0)
+                new WorldPathSegment(new WorldPosition(6, 4), new WorldPosition(5, 4), 2, Turn: 0)
             ]),
             new WorldPath(
             [
-                new WorldPathSegment(new WorldPosition(5, 3), new WorldPosition(4, 4), 0, Turn: 0)
+                new WorldPathSegment(new WorldPosition(5, 4), new WorldPosition(4, 4), 0, Turn: 0)
             ]),
             new WorldPathEncounter.Thief(new WorldPosition(4, 4)))));
     }
@@ -4763,11 +4812,11 @@ public sealed class WorldEngineMovementTests
         Assert.That(result, Is.EqualTo(new WorldGetPathCommand.Result(
             new WorldPath(
             [
-                new WorldPathSegment(new WorldPosition(6, 4), new WorldPosition(5, 3), 2, Turn: 0)
+                new WorldPathSegment(new WorldPosition(6, 4), new WorldPosition(5, 4), 2, Turn: 0)
             ]),
             new WorldPath(
             [
-                new WorldPathSegment(new WorldPosition(5, 3), new WorldPosition(4, 4), 0, Turn: 0)
+                new WorldPathSegment(new WorldPosition(5, 4), new WorldPosition(4, 4), 0, Turn: 0)
             ]),
             null)));
     }

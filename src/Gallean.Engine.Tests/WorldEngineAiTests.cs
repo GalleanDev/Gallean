@@ -2425,7 +2425,7 @@ public sealed class WorldEngineAiTests
 
         Assert.That(TestWorldAiTraceFormatter.Format(runner.PlayTurn()), Is.EqualTo([
             "[P2 910] Move Main -> (3, 9) (Attacker wins)",
-            "[P1 1000] Move Main -> (5, 8)"
+            "[P1 1000] Move Main -> (5, 9)"
         ]));
     }
 

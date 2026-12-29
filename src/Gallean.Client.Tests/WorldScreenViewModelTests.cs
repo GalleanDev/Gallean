@@ -4340,7 +4340,7 @@ public sealed class WorldScreenViewModelTests
             Cursors = [new WorldRenderState.Cursor(new WorldPosition(5, 5), 5440, Theme.World.Path.ValidInnerColor, Theme.World.Path.ValidOuterColor, 1.0)],
             SelectedPath = new WorldRenderState.PathOverlay(new WorldPosition(5, 7),
             [
-                new WorldRenderState.PathStep(new WorldPosition(4, 6), Theme.World.Path.ValidInnerColor, Theme.World.Path.ValidOuterColor, "2"),
+                new WorldRenderState.PathStep(new WorldPosition(5, 6), Theme.World.Path.ValidInnerColor, Theme.World.Path.ValidOuterColor, "2"),
                 new WorldRenderState.PathStep(new WorldPosition(5, 5), Theme.World.Path.ValidInnerColor, Theme.World.Path.ValidOuterColor, "2")
             ])
         }));
@@ -4482,7 +4482,7 @@ public sealed class WorldScreenViewModelTests
             Cursors = [new WorldRenderState.Cursor(new WorldPosition(5, 5), 5440, Theme.World.Path.ValidInnerColor, Theme.World.Path.ValidOuterColor, 1.0)],
             SelectedPath = new WorldRenderState.PathOverlay(new WorldPosition(5, 7),
             [
-                new WorldRenderState.PathStep(new WorldPosition(4, 6), Theme.World.Path.ValidInnerColor, Theme.World.Path.ValidOuterColor, "2"),
+                new WorldRenderState.PathStep(new WorldPosition(5, 6), Theme.World.Path.ValidInnerColor, Theme.World.Path.ValidOuterColor, "2"),
                 new WorldRenderState.PathStep(new WorldPosition(5, 5), Theme.World.Path.ValidInnerColor, Theme.World.Path.ValidOuterColor, "2")
             ])
         }));
@@ -4567,7 +4567,7 @@ public sealed class WorldScreenViewModelTests
             Cursors = [new WorldRenderState.Cursor(new WorldPosition(5, 5), 5440, Theme.World.Path.ValidInnerColor, Theme.World.Path.ValidOuterColor, 1.0)],
             SelectedPath = new WorldRenderState.PathOverlay(new WorldPosition(5, 7),
             [
-                new WorldRenderState.PathStep(new WorldPosition(4, 6), Theme.World.Path.ValidInnerColor, Theme.World.Path.ValidOuterColor, "2"),
+                new WorldRenderState.PathStep(new WorldPosition(5, 6), Theme.World.Path.ValidInnerColor, Theme.World.Path.ValidOuterColor, "2"),
                 new WorldRenderState.PathStep(new WorldPosition(5, 5), Theme.World.Path.ValidInnerColor, Theme.World.Path.ValidOuterColor, "2")
             ])
         }));
@@ -4638,7 +4638,7 @@ public sealed class WorldScreenViewModelTests
             Cursors = [new WorldRenderState.Cursor(new WorldPosition(4, 4), 4416, Theme.World.Path.ValidInnerColor, Theme.World.Path.ValidOuterColor, 1.0)],
             SelectedPath = new WorldRenderState.PathOverlay(new WorldPosition(4, 6),
             [
-                new WorldRenderState.PathStep(new WorldPosition(3, 5), Theme.World.Path.ValidInnerColor, Theme.World.Path.ValidOuterColor, "2"),
+                new WorldRenderState.PathStep(new WorldPosition(4, 5), Theme.World.Path.ValidInnerColor, Theme.World.Path.ValidOuterColor, "2"),
                 new WorldRenderState.PathStep(new WorldPosition(4, 4), Theme.World.Path.ValidInnerColor, Theme.World.Path.ValidOuterColor, "2")
             ])
         }));
@@ -4646,7 +4646,7 @@ public sealed class WorldScreenViewModelTests
         await world.HandleMapClickAsync(new WorldPosition(4, 4), null, 1);
         world.CompleteAnimation();
 
-        Assert.That(gameModel.Snapshot.WorldState.Stacks[stack.Id].Position, Is.EqualTo(new WorldPosition(3, 5)));
+        Assert.That(gameModel.Snapshot.WorldState.Stacks[stack.Id].Position, Is.EqualTo(new WorldPosition(4, 5)));
     }
 
     [Test]
@@ -4709,7 +4709,7 @@ public sealed class WorldScreenViewModelTests
             Cursors = [new WorldRenderState.Cursor(new WorldPosition(4, 4), 4416, Theme.World.Path.ValidInnerColor, Theme.World.Path.ValidOuterColor, 1.0)],
             SelectedPath = new WorldRenderState.PathOverlay(new WorldPosition(4, 6),
             [
-                new WorldRenderState.PathStep(new WorldPosition(3, 5), Theme.World.Path.ValidInnerColor, Theme.World.Path.ValidOuterColor, "2"),
+                new WorldRenderState.PathStep(new WorldPosition(4, 5), Theme.World.Path.ValidInnerColor, Theme.World.Path.ValidOuterColor, "2"),
                 new WorldRenderState.PathStep(new WorldPosition(4, 4), Theme.World.Path.ValidInnerColor, Theme.World.Path.ValidOuterColor, "2")
             ])
         }));
@@ -4717,7 +4717,7 @@ public sealed class WorldScreenViewModelTests
         await world.HandleMapClickAsync(new WorldPosition(2, 2), null, 1);
         world.CompleteAnimation();
 
-        Assert.That(gameModel.Snapshot.WorldState.Stacks[stack.Id].Position, Is.EqualTo(new WorldPosition(3, 5)));
+        Assert.That(gameModel.Snapshot.WorldState.Stacks[stack.Id].Position, Is.EqualTo(new WorldPosition(4, 5)));
     }
 
     [Test]
@@ -6148,7 +6148,7 @@ public sealed class WorldScreenViewModelTests
 
         Assert.That(gameViewModel.Screens, Is.EqualTo(new AbstractScreenViewModel[] { world, siteScreen }));
         Assert.That(siteScreen.Tab, Is.InstanceOf<MerchantTabViewModel>());
-        Assert.That(gameModel.Snapshot.WorldState.Stacks[stack.Id].Position, Is.EqualTo(new WorldPosition(5, 3)));
+        Assert.That(gameModel.Snapshot.WorldState.Stacks[stack.Id].Position, Is.EqualTo(new WorldPosition(5, 4)));
         Assert.That(audioPlayer.Actions, Is.EqualTo(["Sound:site-enter"]));
         Assert.That(world.EndTurnCommand.CanExecute(null), Is.True);
 
@@ -6353,8 +6353,8 @@ public sealed class WorldScreenViewModelTests
         Assert.That(FormatThiefActions(thiefScreen), Is.EqualTo([WorldThiefActionType.StealMerchant]));
         Assert.That(gameModel.Snapshot.WorldState.Stacks[thiefStack.Id], Is.EqualTo(thiefStack with
         {
-            Position = new WorldPosition(5, 3),
-            Direction = WorldStackDirection.North,
+            Position = new WorldPosition(5, 4),
+            Direction = WorldStackDirection.NorthWest,
             MovementPoints = 18
         }));
 
@@ -6441,8 +6441,8 @@ public sealed class WorldScreenViewModelTests
         ]));
         Assert.That(gameModel.Snapshot.WorldState.Stacks[thiefStack.Id], Is.EqualTo(thiefStack with
         {
-            Position = new WorldPosition(4, 2),
-            Direction = WorldStackDirection.North,
+            Position = new WorldPosition(4, 3),
+            Direction = WorldStackDirection.NorthWest,
             MovementPoints = 18
         }));
 

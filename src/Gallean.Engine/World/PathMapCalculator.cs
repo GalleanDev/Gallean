@@ -53,11 +53,6 @@ internal static class PathMapCalculator
 
             closedSet[currentIndex] = true;
 
-            if (current != start && terminalCells.Get(current.X, current.Y))
-            {
-                continue;
-            }
-
             WorldPosition? interceptingCell = FindInterceptingCell(map, current, start, interceptingCells);
             int neighborCount;
 
@@ -103,7 +98,11 @@ internal static class PathMapCalculator
                 predecessors[neighborIndex] = currentIndex;
                 distanceScore[neighborIndex] = tentativeDistance;
                 diagonalScore[neighborIndex] = tentativeDiagonals;
-                openSet.Enqueue(neighbor, GetPriority(tentativeDistance, neighborIndex));
+
+                if (!terminalCells.Get(neighbor.X, neighbor.Y))
+                {
+                    openSet.Enqueue(neighbor, GetPriority(tentativeDistance, neighborIndex));
+                }
             }
         }
 
