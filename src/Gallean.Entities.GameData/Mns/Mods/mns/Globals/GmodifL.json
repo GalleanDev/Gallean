@@ -7958,6 +7958,32 @@
       "DESC": "x000tg6000"
     },
     {
+      "TYPE": "LowerHealCost",
+      "PERCENT": 75,
+      "NUMBER": null,
+      "ABILITY": null,
+      "IMMUNITY": null,
+      "IMMUNECAT": null,
+      "MOVE": null,
+      "IMMUNITYC": null,
+      "IMMUNECATC": null,
+      "BELONGS_TO": "g040um0060",
+      "DESC": "x000tg6000"
+    },
+    {
+      "TYPE": "LowerReviveCost",
+      "PERCENT": 75,
+      "NUMBER": null,
+      "ABILITY": null,
+      "IMMUNITY": null,
+      "IMMUNECAT": null,
+      "MOVE": null,
+      "IMMUNITYC": null,
+      "IMMUNECATC": null,
+      "BELONGS_TO": "g040um0060",
+      "DESC": "x000tg6000"
+    },
+    {
       "TYPE": 15,
       "PERCENT": 25,
       "NUMBER": null,
