@@ -85,13 +85,7 @@
           </Grid.ColumnDefinitions>
           <Border Grid.Column="1" Background="Transparent" Padding="12,0,0,0">
             <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
-              <Button Classes="icon-button iron" local:PlateChrome.TextureSeed="2" Command="{Binding $parent[local:MarketTabView].((local:MarketTabViewModel)DataContext).DecreaseCountCommand}" VerticalAlignment="Center">
-                <local:IconVisual Moniker="Minus" />
-              </Button>
-              <TextBox Classes="iron" Text="{Binding $parent[local:MarketTabView].((local:MarketTabViewModel)DataContext).CountText}" Width="52" Padding="4,6" HorizontalContentAlignment="Center" VerticalAlignment="Center" />
-              <Button Classes="icon-button iron" local:PlateChrome.TextureSeed="3" Command="{Binding $parent[local:MarketTabView].((local:MarketTabViewModel)DataContext).IncreaseCountCommand}" VerticalAlignment="Center">
-                <local:IconVisual Moniker="Plus" />
-              </Button>
+              <NumericUpDown Classes="iron" Value="{Binding $parent[local:MarketTabView].((local:MarketTabViewModel)DataContext).Count}" Minimum="1" Width="124" VerticalAlignment="Center" />
             </StackPanel>
           </Border>
         </Grid>

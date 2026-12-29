@@ -188,16 +188,15 @@ public sealed class MarketTabViewModelTests
 
         screen.Exchanges[0].SelectCommand.Execute(null);
 
-        Assert.That(screen.CountText, Is.EqualTo("1"));
+        Assert.That(screen.Count, Is.EqualTo(1));
         Assert.That(FormatOffer(Assert.NotNull(screen.Offer)), Is.EqualTo("75 gold -> 25 life mana | available"));
         Assert.That(FormatEnabled(screen.ExchangeCommand.CanExecute(null)), Is.EqualTo("enabled"));
         Assert.That(FormatExchanges(screen.Exchanges), Is.EqualTo([
             "75 gold -> 25 life mana | In stock: 100 | available | selected"
         ]));
 
-        screen.IncreaseCountCommand.Execute(null);
+        screen.Count = 2;
 
-        Assert.That(screen.CountText, Is.EqualTo("2"));
         Assert.That(FormatOffer(Assert.NotNull(screen.Offer)), Is.EqualTo("150 gold -> 50 life mana | available"));
 
         await screen.ExchangeCommand.ExecuteAsync(null);
@@ -207,7 +206,7 @@ public sealed class MarketTabViewModelTests
         {
             Resources = new WorldResourceSet(650, 0, 0, 50, 0, 0)
         }));
-        Assert.That(screen.CountText, Is.EqualTo("2"));
+        Assert.That(screen.Count, Is.EqualTo(2));
         Assert.That(FormatOffer(Assert.NotNull(screen.Offer)), Is.EqualTo("150 gold -> 50 life mana | available"));
         Assert.That(FormatEnabled(screen.ExchangeCommand.CanExecute(null)), Is.EqualTo("enabled"));
         Assert.That(FormatResources(screen.Resources), Is.EqualTo([
@@ -262,19 +261,13 @@ public sealed class MarketTabViewModelTests
         MarketTabViewModel screen = BuildScreen(session, engine, site.Id, stack.Id);
 
         screen.Exchanges[0].SelectCommand.Execute(null);
-        screen.CountText = "3";
+        screen.Count = 3;
 
         Assert.That(FormatOffer(Assert.NotNull(screen.Offer)), Is.EqualTo("225 gold -> 75 life mana | available"));
-        Assert.That(FormatEnabled(screen.DecreaseCountCommand.CanExecute(null)), Is.EqualTo("enabled"));
-
-        screen.DecreaseCountCommand.Execute(null);
-
-        Assert.That(screen.CountText, Is.EqualTo("2"));
-        Assert.That(FormatOffer(Assert.NotNull(screen.Offer)), Is.EqualTo("150 gold -> 50 life mana | available"));
 
         screen.Resources[1].SelectCommand.Execute(null);
 
-        Assert.That(screen.CountText, Is.EqualTo("1"));
+        Assert.That(screen.Count, Is.EqualTo(1));
         Assert.That(screen.Offer, Is.Null);
         Assert.That(FormatEnabled(screen.ExchangeCommand.CanExecute(null)), Is.EqualTo("disabled"));
         Assert.That(FormatResources(screen.Resources), Is.EqualTo([
@@ -288,9 +281,8 @@ public sealed class MarketTabViewModelTests
         screen.Exchanges[0].SelectCommand.Execute(null);
         screen.Resources[1].SelectCommand.Execute(null);
 
-        Assert.That(screen.CountText, Is.EqualTo("1"));
+        Assert.That(screen.Count, Is.EqualTo(1));
         Assert.That(FormatOffer(Assert.NotNull(screen.Offer)), Is.EqualTo("30 life mana -> 20 gold | available"));
-        Assert.That(FormatEnabled(screen.DecreaseCountCommand.CanExecute(null)), Is.EqualTo("disabled"));
         Assert.That(FormatExchanges(screen.Exchanges), Is.EqualTo([
             "30 life mana -> 20 gold | In stock: 500 | available | selected"
         ]));
@@ -349,7 +341,7 @@ public sealed class MarketTabViewModelTests
 
         Assert.That(FormatOffer(Assert.NotNull(screen.Offer)), Is.EqualTo("75 gold -> 25 life mana | available"));
 
-        screen.IncreaseCountCommand.Execute(null);
+        screen.Count = 2;
 
         Assert.That(FormatOffer(Assert.NotNull(screen.Offer)), Is.EqualTo("150 gold (unaffordable) -> 50 life mana | unavailable: Not enough resources"));
         Assert.That(FormatEnabled(screen.ExchangeCommand.CanExecute(null)), Is.EqualTo("disabled"));
@@ -406,7 +398,7 @@ public sealed class MarketTabViewModelTests
         ]));
 
         screen.Exchanges[0].SelectCommand.Execute(null);
-        screen.IncreaseCountCommand.Execute(null);
+        screen.Count = 2;
 
         Assert.That(FormatOffer(Assert.NotNull(screen.Offer)), Is.EqualTo("150 gold -> 50 life mana | unavailable: The market does not have enough of this resource"));
         Assert.That(FormatEnabled(screen.ExchangeCommand.CanExecute(null)), Is.EqualTo("disabled"));
@@ -458,7 +450,7 @@ public sealed class MarketTabViewModelTests
         ]));
 
         screen.Exchanges[0].SelectCommand.Execute(null);
-        screen.CountText = "4";
+        screen.Count = 4;
 
         Assert.That(FormatOffer(Assert.NotNull(screen.Offer)), Is.EqualTo("300 gold -> 100 life mana | available"));
 
@@ -519,37 +511,24 @@ public sealed class MarketTabViewModelTests
         MarketTabViewModel screen = BuildScreen(session, engine, site.Id, stack.Id);
 
         screen.Exchanges[0].SelectCommand.Execute(null);
-        screen.CountText = "0";
+        screen.Count = 0;
 
         Assert.That(FormatOffer(Assert.NotNull(screen.Offer)), Is.EqualTo("0 gold -> 0 gold | unavailable: This amount cannot be exchanged"));
         Assert.That(FormatEnabled(screen.ExchangeCommand.CanExecute(null)), Is.EqualTo("disabled"));
-        Assert.That(FormatEnabled(screen.DecreaseCountCommand.CanExecute(null)), Is.EqualTo("disabled"));
 
-        screen.IncreaseCountCommand.Execute(null);
+        screen.Count = 1;
 
-        Assert.That(screen.CountText, Is.EqualTo("1"));
         Assert.That(FormatOffer(Assert.NotNull(screen.Offer)), Is.EqualTo("75 gold -> 25 life mana | available"));
 
-        screen.CountText = "10000";
+        screen.Count = 10000;
 
         Assert.That(FormatOffer(Assert.NotNull(screen.Offer)), Is.EqualTo("0 gold -> 0 gold | unavailable: This amount cannot be exchanged"));
         Assert.That(FormatEnabled(screen.ExchangeCommand.CanExecute(null)), Is.EqualTo("disabled"));
 
-        screen.CountText = "2-";
+        screen.Count = null;
 
         Assert.That(FormatOffer(Assert.NotNull(screen.Offer)), Is.EqualTo("0 gold -> 0 gold | unavailable: This amount cannot be exchanged"));
         Assert.That(FormatEnabled(screen.ExchangeCommand.CanExecute(null)), Is.EqualTo("disabled"));
-        Assert.That(FormatEnabled(screen.DecreaseCountCommand.CanExecute(null)), Is.EqualTo("disabled"));
-
-        screen.CountText = string.Empty;
-
-        Assert.That(FormatOffer(Assert.NotNull(screen.Offer)), Is.EqualTo("0 gold -> 0 gold | unavailable: This amount cannot be exchanged"));
-        Assert.That(FormatEnabled(screen.ExchangeCommand.CanExecute(null)), Is.EqualTo("disabled"));
-
-        screen.IncreaseCountCommand.Execute(null);
-
-        Assert.That(screen.CountText, Is.EqualTo("1"));
-        Assert.That(FormatOffer(Assert.NotNull(screen.Offer)), Is.EqualTo("75 gold -> 25 life mana | available"));
     }
 
     [Test]

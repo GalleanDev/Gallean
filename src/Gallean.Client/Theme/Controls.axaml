@@ -875,18 +875,18 @@
     <Setter Property="Opacity" Value="0.4" />
   </Style>
 
-  <Style Selector="Button.icon-button.iron /template/ local|PlateChrome#PlateChrome">
+  <Style Selector="Button.icon-button.iron /template/ local|PlateChrome#PlateChrome, NumericUpDown.iron /template/ ButtonSpinner#PART_Spinner /template/ Button.icon-button /template/ local|PlateChrome#PlateChrome">
     <Setter Property="Stroke" Value="{StaticResource IronPlateBorderGradientBrush}" />
     <Setter Property="Fill" Value="{StaticResource IronPlateFaceGradientBrush}" />
     <Setter Property="Texture" Value="{StaticResource IronPlateTextureBrush}" />
   </Style>
-  <Style Selector="Button.icon-button.iron:pointerover /template/ local|PlateChrome#PlateChrome">
+  <Style Selector="Button.icon-button.iron:pointerover /template/ local|PlateChrome#PlateChrome, NumericUpDown.iron /template/ ButtonSpinner#PART_Spinner /template/ Button.icon-button:pointerover /template/ local|PlateChrome#PlateChrome">
     <Setter Property="Fill" Value="{StaticResource IronPlateHoverFaceGradientBrush}" />
   </Style>
-  <Style Selector="Button.icon-button.iron local|IconVisual">
+  <Style Selector="Button.icon-button.iron local|IconVisual, NumericUpDown.iron /template/ ButtonSpinner#PART_Spinner /template/ Button.icon-button local|IconVisual">
     <Setter Property="Foreground" Value="{StaticResource IronSocketIconBrush}" />
   </Style>
-  <Style Selector="Button.icon-button.iron:pointerover local|IconVisual">
+  <Style Selector="Button.icon-button.iron:pointerover local|IconVisual, NumericUpDown.iron /template/ ButtonSpinner#PART_Spinner /template/ Button.icon-button:pointerover local|IconVisual">
     <Setter Property="Foreground" Value="{StaticResource IronSocketHighlightedIconBrush}" />
   </Style>
 
@@ -1805,21 +1805,79 @@
     <Setter Property="BorderBrush" Value="{StaticResource FieldBorderGradientBrush}" />
   </Style>
 
-  <Style Selector="TextBox.iron">
+  <Style Selector="TextBox.iron, NumericUpDown.iron /template/ TextBox#PART_TextBox">
     <Setter Property="Background" Value="{StaticResource IronComboBoxFaceGradientBrush}" />
     <Setter Property="BorderBrush" Value="{StaticResource IronComboBoxBorderGradientBrush}" />
   </Style>
-  <Style Selector="TextBox.iron:pointerover /template/ Border#PART_BorderElement">
+  <Style Selector="TextBox.iron:pointerover /template/ Border#PART_BorderElement, NumericUpDown.iron /template/ TextBox#PART_TextBox:pointerover /template/ Border#PART_BorderElement">
     <Setter Property="Background" Value="{StaticResource IronComboBoxHoverFaceGradientBrush}" />
     <Setter Property="BorderBrush" Value="{StaticResource IronComboBoxBorderGradientBrush}" />
   </Style>
-  <Style Selector="TextBox.iron:focus /template/ Border#PART_BorderElement">
+  <Style Selector="TextBox.iron:focus /template/ Border#PART_BorderElement, NumericUpDown.iron /template/ TextBox#PART_TextBox:focus /template/ Border#PART_BorderElement">
     <Setter Property="Background" Value="{StaticResource IronComboBoxHoverFaceGradientBrush}" />
     <Setter Property="BorderBrush" Value="{StaticResource IronComboBoxOpenBorderBrush}" />
   </Style>
-  <Style Selector="TextBox.iron:disabled /template/ Border#PART_BorderElement">
+  <Style Selector="TextBox.iron:disabled /template/ Border#PART_BorderElement, NumericUpDown.iron /template/ TextBox#PART_TextBox:disabled /template/ Border#PART_BorderElement">
     <Setter Property="Background" Value="{StaticResource IronComboBoxFaceGradientBrush}" />
     <Setter Property="BorderBrush" Value="{StaticResource IronComboBoxBorderGradientBrush}" />
+  </Style>
+
+  <Style Selector="NumericUpDown">
+    <Setter Property="Maximum" Value="2147483647" />
+    <Setter Property="ParsingNumberStyle" Value="None" />
+    <Setter Property="FormatString" Value="0" />
+    <Setter Property="MinWidth" Value="0" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="Padding" Value="4,6" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <ButtonSpinner x:Name="PART_Spinner"
+                       IsTabStop="False"
+                       AllowSpin="{TemplateBinding AllowSpin}">
+          <TextBox x:Name="PART_TextBox"
+                   MinWidth="0"
+                   Padding="{TemplateBinding Padding}"
+                   IsReadOnly="{TemplateBinding IsReadOnly}"
+                   HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                   VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                   Text="{TemplateBinding Text}"
+                   AcceptsReturn="False"
+                   TextWrapping="NoWrap" />
+        </ButtonSpinner>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="NumericUpDown /template/ ButtonSpinner#PART_Spinner">
+    <Setter Property="MinWidth" Value="0" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="4">
+          <Button x:Name="PART_DecreaseButton"
+                  Grid.Column="0"
+                  Classes="icon-button"
+                  local:PlateChrome.TextureSeed="2"
+                  IsTabStop="False"
+                  VerticalAlignment="Center">
+            <local:IconVisual Moniker="Minus" />
+          </Button>
+          <ContentPresenter x:Name="PART_ContentPresenter"
+                            Grid.Column="1"
+                            Content="{TemplateBinding Content}"
+                            VerticalAlignment="Center" />
+          <Button x:Name="PART_IncreaseButton"
+                  Grid.Column="2"
+                  Classes="icon-button"
+                  local:PlateChrome.TextureSeed="3"
+                  IsTabStop="False"
+                  VerticalAlignment="Center">
+            <local:IconVisual Moniker="Plus" />
+          </Button>
+        </Grid>
+      </ControlTemplate>
+    </Setter>
   </Style>
 
   <Style Selector="local|ModalFrameDecorator">

@@ -7,7 +7,6 @@ namespace Gallean.Client;
 
 internal sealed partial class DiplomacyTabViewModel : ManagementTabViewModel
 {
-    private const int AmountStep = 50;
     private const int DefaultGift = 100;
 
     private DiplomacyOfferViewModel? selectedOffer;
@@ -44,7 +43,7 @@ internal sealed partial class DiplomacyTabViewModel : ManagementTabViewModel
     public partial string PromptText { get; private set; } = string.Empty;
 
     [ObservableProperty]
-    public partial string AmountText { get; set; } = string.Empty;
+    public partial int? Amount { get; set; }
 
     public void SelectPlayer(DiplomacyPlayerViewModel player)
     {
@@ -75,7 +74,7 @@ internal sealed partial class DiplomacyTabViewModel : ManagementTabViewModel
             case DiplomacyActionType.GiveGold:
                 selectedOffer = null;
                 PromptText = Tr("How much gold do you want to give the {0}?", player.RaceName);
-                AmountText = DefaultGift.ToString();
+                Amount = DefaultGift;
                 Step = DiplomacyStep.Amount;
                 break;
             case DiplomacyActionType.ProposeAlliance:
@@ -109,34 +108,8 @@ internal sealed partial class DiplomacyTabViewModel : ManagementTabViewModel
     {
         selectedOffer = offer;
         PromptText = Tr("Name a price for {0}. It is worth {1} gold.", offer.Name, offer.Value);
-        AmountText = offer.Value.ToString();
+        Amount = offer.Value;
         Step = DiplomacyStep.Amount;
-    }
-
-    [RelayCommand]
-    private void DecreaseAmount()
-    {
-        if (int.TryParse(AmountText, out int amount))
-        {
-            AmountText = Math.Max(amount - AmountStep, 0).ToString();
-        }
-        else
-        {
-            AmountText = "0";
-        }
-    }
-
-    [RelayCommand]
-    private void IncreaseAmount()
-    {
-        if (int.TryParse(AmountText, out int amount))
-        {
-            AmountText = (amount + AmountStep).ToString();
-        }
-        else
-        {
-            AmountText = AmountStep.ToString();
-        }
     }
 
     [RelayCommand]
@@ -147,7 +120,7 @@ internal sealed partial class DiplomacyTabViewModel : ManagementTabViewModel
             return;
         }
 
-        if (!int.TryParse(AmountText, out int amount) || amount < 0)
+        if (Amount is not { } amount || amount < 0)
         {
             Game.ShowError(Tr("Please enter a valid amount of gold"));
 

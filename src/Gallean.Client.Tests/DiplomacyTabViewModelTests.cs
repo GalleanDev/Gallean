@@ -317,9 +317,9 @@ public sealed class DiplomacyTabViewModelTests
 
         Assert.That(diplomacy.Step, Is.EqualTo(DiplomacyStep.Amount));
         Assert.That(diplomacy.PromptText, Is.EqualTo("Name a price for Sword. It is worth 200 gold."));
-        Assert.That(diplomacy.AmountText, Is.EqualTo("200"));
+        Assert.That(diplomacy.Amount, Is.EqualTo(200));
 
-        diplomacy.AmountText = "100";
+        diplomacy.Amount = 100;
         await diplomacy.ConfirmAmountCommand.ExecuteAsync(null);
 
         Assert.That(diplomacy.Step, Is.EqualTo(DiplomacyStep.Actions));
@@ -385,16 +385,16 @@ public sealed class DiplomacyTabViewModelTests
 
         Assert.That(diplomacy.Step, Is.EqualTo(DiplomacyStep.Amount));
         Assert.That(diplomacy.PromptText, Is.EqualTo("How much gold do you want to give the Legions of the Damned?"));
-        Assert.That(diplomacy.AmountText, Is.EqualTo("100"));
+        Assert.That(diplomacy.Amount, Is.EqualTo(100));
 
-        diplomacy.AmountText = "abc";
+        diplomacy.Amount = null;
         await diplomacy.ConfirmAmountCommand.ExecuteAsync(null);
 
         Assert.That(diplomacy.Step, Is.EqualTo(DiplomacyStep.Amount));
         Alert alert = Assert.NotNull(diplomacy.Game.Alert.Current);
         Assert.That(alert, Is.EqualTo(new Alert(AlertType.Error, IconMoniker.Warning, "Please enter a valid amount of gold", Details: null)));
 
-        diplomacy.AmountText = "50";
+        diplomacy.Amount = 50;
         await diplomacy.ConfirmAmountCommand.ExecuteAsync(null);
 
         Assert.That(diplomacy.Step, Is.EqualTo(DiplomacyStep.Actions));

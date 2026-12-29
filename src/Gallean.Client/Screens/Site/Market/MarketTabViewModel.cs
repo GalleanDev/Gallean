@@ -53,10 +53,7 @@ internal sealed partial class MarketTabViewModel
     public partial MarketOfferViewModel? Offer { get; private set; }
 
     [ObservableProperty]
-    [NotifyCanExecuteChangedFor(nameof(DecreaseCountCommand))]
-    public partial string CountText { get; set; } = "1";
-
-    private int Count => int.TryParse(CountText, out int count) ? count : 0;
+    public partial int? Count { get; set; } = 1;
 
     public void SelectResource(MarketResourceItemViewModel resource)
     {
@@ -69,7 +66,7 @@ internal sealed partial class MarketTabViewModel
         {
             selectedResource = resource.Resource.Type;
             selectedExchange = null;
-            CountText = "1";
+            Count = 1;
 
             RefreshView();
         }
@@ -91,34 +88,17 @@ internal sealed partial class MarketTabViewModel
             selectedExchange = exchange.Reference;
         }
 
-        CountText = "1";
+        Count = 1;
 
         RefreshView();
-    }
-
-    [RelayCommand(CanExecute = nameof(CanDecreaseCount))]
-    private void DecreaseCount()
-    {
-        CountText = (Count - 1).ToString();
-    }
-
-    private bool CanDecreaseCount()
-    {
-        return Count > 1;
-    }
-
-    [RelayCommand]
-    private void IncreaseCount()
-    {
-        CountText = (Count + 1).ToString();
     }
 
     [RelayCommand(CanExecute = nameof(CanExchange))]
     private async Task ExchangeAsync()
     {
-        if (selectedExchange is { } reference)
+        if (selectedExchange is { } reference && Count is { } count)
         {
-            WorldExchangeResourcesCommand command = new(stackId, siteId, reference.PlayerResource, reference.MarketResource, Count);
+            WorldExchangeResourcesCommand command = new(stackId, siteId, reference.PlayerResource, reference.MarketResource, count);
 
             if (await TryDispatchWorldActionAsync(command))
             {
@@ -144,7 +124,7 @@ internal sealed partial class MarketTabViewModel
         RefreshView();
     }
 
-    partial void OnCountTextChanged(string value)
+    partial void OnCountChanged(int? value)
     {
         Offer = BuildOffer();
 
@@ -354,7 +334,7 @@ internal sealed partial class MarketTabViewModel
             return null;
         }
 
-        WorldGetMarketInfoCommand.Result info = ResolveMarketInfo(Count);
+        WorldGetMarketInfoCommand.Result info = ResolveMarketInfo(Count ?? 0);
         WorldGetMarketInfoCommand.Exchange? exchange = FindExchange(info, reference);
 
         if (exchange is null)

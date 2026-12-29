@@ -196,15 +196,7 @@
                   <TextBlock Text="{Binding PromptText}"
                              Classes="body"
                              TextWrapping="Wrap" />
-                  <StackPanel Orientation="Horizontal" Spacing="8">
-                    <Button Classes="icon-button" local:PlateChrome.TextureSeed="2" Command="{Binding DecreaseAmountCommand}" VerticalAlignment="Center">
-                      <local:IconVisual Moniker="Minus" />
-                    </Button>
-                    <TextBox Text="{Binding AmountText}" Width="90" HorizontalContentAlignment="Center" VerticalAlignment="Center" />
-                    <Button Classes="icon-button" local:PlateChrome.TextureSeed="3" Command="{Binding IncreaseAmountCommand}" VerticalAlignment="Center">
-                      <local:IconVisual Moniker="Plus" />
-                    </Button>
-                  </StackPanel>
+                  <NumericUpDown Value="{Binding Amount}" Minimum="0" Increment="50" Width="162" HorizontalAlignment="Left" />
                 </StackPanel>
               </StackPanel>
             </ScrollViewer>
