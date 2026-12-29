@@ -306,7 +306,7 @@ internal sealed partial class ScenarioConfigurationScreenViewModel : AbstractScr
 
     private async Task EditLeaderNameConfirmedAsync(string name)
     {
-        if (IsValidName(name))
+        if (IsValidName(name.Trim()))
         {
             LeaderName = name;
         }
