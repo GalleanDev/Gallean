@@ -9,6 +9,7 @@ internal sealed partial class WorldAiPlanner
             private const int MaxInterest = 200;
             private const int MaxPriority = 6;
             private const int UnitsLostDivisor = 2;
+            private const int RoamingPowerPercent = 140;
             private const int VitalPowerPercent = 140;
             private const int VitalThreatRadius = 3;
             private const int VitalThreatPowerPercent = 140;
@@ -44,6 +45,18 @@ internal sealed partial class WorldAiPlanner
             public static UtilityScore.Consideration RouteSafety(ActionContext context, WorldPath path)
             {
                 return UtilityScore.Flag(!context.Threat.Value.Threatens(path));
+            }
+
+            public static UtilityScore.Consideration PowerFilter(BattleInfo? battleInfo)
+            {
+                if (battleInfo is null)
+                {
+                    return UtilityScore.Full;
+                }
+                else
+                {
+                    return UtilityScore.Flag(battleInfo.Power.AtLeast(BattleSide.Attacker, RoamingPowerPercent));
+                }
             }
 
             public static UtilityScore.Consideration PowerPrefilter(BattleInfo? battleInfo)

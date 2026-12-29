@@ -9,6 +9,7 @@ internal sealed partial class WorldAiPlanner
         private enum ScoringType
         {
             Default,
+            Roaming,
             Ordered,
             Committed
         }
@@ -73,7 +74,7 @@ internal sealed partial class WorldAiPlanner
                     targets = targets.Concat(Enumerate(state, stack, TargetType.Bag, bagArea, Context.Engine.Definitions));
                 }
 
-                return PlanMove(context, targets, ScoringType.Default);
+                return PlanMove(context, targets, ScoringType.Roaming);
             }
             else
             {
@@ -287,6 +288,7 @@ internal sealed partial class WorldAiPlanner
             return scoring switch
             {
                 ScoringType.Default => UtilityScore.Combine(EnumerateConsiderations()),
+                ScoringType.Roaming => UtilityScore.Combine(EnumerateRoamingConsiderations()),
                 ScoringType.Ordered => MaxScore,
                 ScoringType.Committed => UtilityScore.Combine(EnumerateConsiderations())
             };
@@ -297,6 +299,18 @@ internal sealed partial class WorldAiPlanner
                 BattleInfo? battleInfo = GetBattleInfo(
                     Context, context.State, context.Stack, targetPath.Target, targetPath.Position, traversal.Encounter);
 
+                yield return Considerations.TargetBattleOutcome(Context.Estimator, battleInfo);
+                yield return Considerations.TargetSurvival(Context.Estimator, context, battleInfo);
+                yield return Considerations.VitalStackSurvival(Context, context, pathMap, targetPath);
+            }
+
+            IEnumerable<UtilityScore.Consideration> EnumerateRoamingConsiderations()
+            {
+                PathTraversalCalculator.TraversalInfo traversal = Context.Pathfinding.GetTraversalInfo(context.State, context.Stack, targetPath.Path);
+                BattleInfo? battleInfo = GetBattleInfo(
+                    Context, context.State, context.Stack, targetPath.Target, targetPath.Position, traversal.Encounter);
+
+                yield return Considerations.PowerFilter(battleInfo);
                 yield return Considerations.TargetBattleOutcome(Context.Estimator, battleInfo);
                 yield return Considerations.TargetSurvival(Context.Estimator, context, battleInfo);
                 yield return Considerations.VitalStackSurvival(Context, context, pathMap, targetPath);
@@ -443,6 +457,7 @@ internal sealed partial class WorldAiPlanner
             return scoring switch
             {
                 ScoringType.Default => context.Memory,
+                ScoringType.Roaming => context.Memory,
                 ScoringType.Ordered => context.Memory,
                 ScoringType.Committed => context.Memory.WithStackMemory(context.Stack.Id, stackMemory with { Target = target })
             };
@@ -461,6 +476,12 @@ internal sealed partial class WorldAiPlanner
             return scoring switch
             {
                 ScoringType.Default =>
+                [
+                    .. EnumerateScoredTargets(context, targetPaths)
+                        .OrderByDescending(entry => entry.Score)
+                        .Select(entry => entry.TargetPath)
+                ],
+                ScoringType.Roaming =>
                 [
                     .. EnumerateScoredTargets(context, targetPaths)
                         .OrderByDescending(entry => entry.Score)

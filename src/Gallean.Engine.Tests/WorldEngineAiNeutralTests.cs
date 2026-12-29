@@ -657,4 +657,58 @@ public sealed class WorldEngineAiNeutralTests
             "[P2 674] Move Dragon -> (3, 1) (Attacker wins)"
         ]));
     }
+
+    [Test]
+    public void RoamPowerPercentTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(6, 1);
+
+        UnitDefinition attacker = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("attacker", maxHitpoints: 100, initiative: 60, damage: 100),
+            movementPoints: 6, leadership: 6);
+        UnitDefinition defender = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("defender", maxHitpoints: 100, initiative: 50, damage: 60),
+            movementPoints: 6, leadership: 6);
+
+        WorldPlayer neutral = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Neutral, map) with { IsAi = true };
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Heretic, map);
+
+        WorldStack neutralStack = TestHelpers.SimpleStack(
+                new WorldStackId("Neutral"),
+                neutral.Id,
+                new WorldPosition(0, 0),
+                new UnitGrid<WorldUnit>.Builder()
+                    .Place(TestHelpers.SimpleUnit(new WorldUnitId("attacker"), attacker), GridPosition.FrontBottom, false)
+                    .Build(),
+                movementPoints: 6) with
+            {
+                Order = WorldStackOrder.Roam.Instance
+            };
+        WorldStack playerStack = TestHelpers.SimpleStack(
+            new WorldStackId("Player"),
+            player.Id,
+            new WorldPosition(5, 0),
+            new UnitGrid<WorldUnit>.Builder()
+                .Place(TestHelpers.SimpleUnit(new WorldUnitId("defender"), defender), GridPosition.FrontBottom, false)
+                .Build(),
+            movementPoints: 0);
+
+        (GameSession session, IEngineContext engine) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(attacker)
+            .WithDefinition(defender)
+            .WithDefinition(TestHelpers.SimpleLord(neutral.LordId, neutral.Race, LordCategory.Warrior))
+            .WithPlayer(neutral)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .WithStack(neutralStack)
+            .WithStack(playerStack)
+            .BuildSession();
+
+        TestWorldAiRunner runner = new(session, engine);
+
+        Assert.That(TestWorldAiTraceFormatter.Format(runner.PlayTurn()), Is.Empty);
+        Assert.That(session.World.State.Stacks[neutralStack.Id], Is.EqualTo(neutralStack));
+    }
 }
