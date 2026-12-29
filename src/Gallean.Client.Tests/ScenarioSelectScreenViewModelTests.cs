@@ -1110,4 +1110,69 @@ public sealed class ScenarioSelectScreenViewModelTests
 
         Assert.That(gameViewModel.Screens, Is.EqualTo(new AbstractScreenViewModel[] { scenarioSelect, raceSelect, scenarioConfiguration }));
     }
+
+    [Test]
+    public async Task FiltersTest()
+    {
+        GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
+
+        await gameViewModel.ShowScenarioSelectCommand.ExecuteAsync(null);
+
+        ScenarioSelectScreenViewModel viewModel = Assert.IsOfType<ScenarioSelectScreenViewModel>(gameViewModel.RootScreen);
+
+        Assert.That(viewModel.RaceFilters, Is.EqualTo([
+            new ScenarioSelectRaceFilterViewModel(Race: null, "All races"),
+            new ScenarioSelectRaceFilterViewModel(WorldRace.Human, "Empire"),
+            new ScenarioSelectRaceFilterViewModel(WorldRace.Dwarf, "Mountain Clans"),
+            new ScenarioSelectRaceFilterViewModel(WorldRace.Heretic, "Legions of the Damned"),
+            new ScenarioSelectRaceFilterViewModel(WorldRace.Undead, "Undead Hordes"),
+            new ScenarioSelectRaceFilterViewModel(WorldRace.Elf, "Elven Alliance")
+        ]));
+        Assert.That(viewModel.MapSizeFilters, Is.EqualTo([
+            new ScenarioSelectMapSizeFilterViewModel(MapSize: null, "All sizes"),
+            new ScenarioSelectMapSizeFilterViewModel(48, "48 × 48"),
+            new ScenarioSelectMapSizeFilterViewModel(72, "72 × 72"),
+            new ScenarioSelectMapSizeFilterViewModel(96, "96 × 96"),
+            new ScenarioSelectMapSizeFilterViewModel(120, "120 × 120"),
+            new ScenarioSelectMapSizeFilterViewModel(144, "144 × 144")
+        ]));
+        Assert.That(viewModel.SelectedRaceFilter, Is.EqualTo(new ScenarioSelectRaceFilterViewModel(Race: null, "All races")));
+        Assert.That(viewModel.SelectedMapSizeFilter, Is.EqualTo(new ScenarioSelectMapSizeFilterViewModel(MapSize: null, "All sizes")));
+
+        viewModel.SelectedRaceFilter = new ScenarioSelectRaceFilterViewModel(WorldRace.Elf, "Elven Alliance");
+        viewModel.SelectedMapSizeFilter = new ScenarioSelectMapSizeFilterViewModel(144, "144 × 144");
+
+        ScenarioSelectItemViewModel selected = Assert.NotNull(viewModel.SelectedScenario);
+
+        Assert.That(FormatScenarios(viewModel.Scenarios), Is.EqualTo(["S216SC0000", "S239SC0000"]));
+        Assert.That(selected.Scenario.Id, Is.EqualTo("S216SC0000"));
+    }
+
+    [Test]
+    public async Task ImportFilteredTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        CustomScenarioStore customScenarioStore = new(sb.GetPath("scenarios"));
+        GameViewModel gameViewModel = new TestGameViewModelBuilder().WithCustomScenarioStore(customScenarioStore).Build();
+
+        await gameViewModel.ShowScenarioSelectCommand.ExecuteAsync(null);
+
+        ScenarioSelectScreenViewModel viewModel = Assert.IsOfType<ScenarioSelectScreenViewModel>(gameViewModel.RootScreen);
+
+        viewModel.SelectedRaceFilter = new ScenarioSelectRaceFilterViewModel(WorldRace.Elf, "Elven Alliance");
+        viewModel.SelectedMapSizeFilter = new ScenarioSelectMapSizeFilterViewModel(144, "144 × 144");
+
+        await viewModel.ImportCommand.ExecuteAsync([
+            new("Greywater Crossing.sg", File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "TestScenarios", "GreywaterCrossing.sg")))
+        ]);
+
+        ScenarioSelectItemViewModel selected = Assert.NotNull(viewModel.SelectedScenario);
+
+        Assert.That(viewModel.SelectedRaceFilter, Is.EqualTo(new ScenarioSelectRaceFilterViewModel(Race: null, "All races")));
+        Assert.That(viewModel.SelectedMapSizeFilter, Is.EqualTo(new ScenarioSelectMapSizeFilterViewModel(MapSize: null, "All sizes")));
+        Assert.That(FormatCustomScenarios([selected]), Is.EqualTo([
+            "Greywater Crossing | S900SC0000 | Gallean Contributors | 88b11601e7d7d3088a528cc3127feb1485f0646b879d44d87ff628ebbd0d6809"
+        ]));
+    }
 }

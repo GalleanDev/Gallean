@@ -23,6 +23,7 @@ internal sealed partial class ScenarioSelectScreenViewModel : AbstractScreenView
     private readonly List<ModInfo> mods = [];
     private readonly List<ScenarioSelectItemViewModel> items = [];
     private readonly MusicQueue musicQueue = MusicQueue.Create([new AssetSoundKey.MenuMusic { ModId = null }], isLooping: true);
+    private IReadOnlyList<ScenarioSelectItemViewModel> scenarios;
 
     public ScenarioSelectScreenViewModel(GameViewModel gameViewModel, IAssetPreloader assetPreloader, IReadOnlyList<ScenarioSelectSource> sources)
     {
@@ -61,13 +62,29 @@ internal sealed partial class ScenarioSelectScreenViewModel : AbstractScreenView
             }
         }
 
-        Scenarios = BuildScenarios(items);
-        SelectedScenario = Scenarios.Count > 0 ? Scenarios[0] : null;
+        scenarios = BuildScenarios(items);
+        Scenarios = scenarios;
+        RaceFilters = BuildRaceFilters(scenarios);
+        MapSizeFilters = BuildMapSizeFilters(scenarios);
+        SelectedRaceFilter = RaceFilters[0];
+        SelectedMapSizeFilter = MapSizeFilters[0];
         Background = MainMenuBackgroundViewModel.Create();
     }
 
     [ObservableProperty]
     public partial IReadOnlyList<ScenarioSelectItemViewModel> Scenarios { get; private set; }
+
+    [ObservableProperty]
+    public partial IReadOnlyList<ScenarioSelectRaceFilterViewModel> RaceFilters { get; private set; }
+
+    [ObservableProperty]
+    public partial IReadOnlyList<ScenarioSelectMapSizeFilterViewModel> MapSizeFilters { get; private set; }
+
+    [ObservableProperty]
+    public partial ScenarioSelectRaceFilterViewModel? SelectedRaceFilter { get; set; }
+
+    [ObservableProperty]
+    public partial ScenarioSelectMapSizeFilterViewModel? SelectedMapSizeFilter { get; set; }
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(StartCommand))]
@@ -160,6 +177,95 @@ internal sealed partial class ScenarioSelectScreenViewModel : AbstractScreenView
         return 0;
     }
 
+    private static int GetRaceOrder(WorldRace race)
+    {
+        return race switch
+        {
+            WorldRace.Human => 0,
+            WorldRace.Dwarf => 1,
+            WorldRace.Heretic => 2,
+            WorldRace.Undead => 3,
+            WorldRace.Elf => 4,
+            WorldRace.Neutral => 5
+        };
+    }
+
+    private static int CompareRaces(ScenarioRace left, ScenarioRace right)
+    {
+        int leftOrder = GetRaceOrder(left.Race);
+        int rightOrder = GetRaceOrder(right.Race);
+
+        return leftOrder.CompareTo(rightOrder);
+    }
+
+    private static IReadOnlyList<ScenarioSelectRaceFilterViewModel> BuildRaceFilters(IReadOnlyList<ScenarioSelectItemViewModel> scenarios)
+    {
+        List<ScenarioRace> races = [];
+        Dictionary<WorldRace, string> names = [];
+
+        foreach (ScenarioSelectItemViewModel item in scenarios)
+        {
+            foreach (ScenarioRace race in item.Scenario.PlayableRaces)
+            {
+                if (!names.ContainsKey(race.Race))
+                {
+                    GlobalText name = item.Source.Texts.GetGlobalText(race.NameTextId);
+
+                    races.Add(race);
+                    names.Add(race.Race, name.Text);
+                }
+            }
+        }
+
+        races.Sort(CompareRaces);
+
+        List<ScenarioSelectRaceFilterViewModel> filters = [new ScenarioSelectRaceFilterViewModel(Race: null, Tr("All races"))];
+
+        foreach (ScenarioRace race in races)
+        {
+            filters.Add(new ScenarioSelectRaceFilterViewModel(race.Race, names[race.Race]));
+        }
+
+        return filters;
+    }
+
+    private static IReadOnlyList<ScenarioSelectMapSizeFilterViewModel> BuildMapSizeFilters(IReadOnlyList<ScenarioSelectItemViewModel> scenarios)
+    {
+        SortedSet<int> mapSizes = [];
+
+        foreach (ScenarioSelectItemViewModel item in scenarios)
+        {
+            mapSizes.Add(item.Scenario.MapSize);
+        }
+
+        List<ScenarioSelectMapSizeFilterViewModel> filters = [new ScenarioSelectMapSizeFilterViewModel(MapSize: null, Tr("All sizes"))];
+
+        foreach (int mapSize in mapSizes)
+        {
+            filters.Add(new ScenarioSelectMapSizeFilterViewModel(mapSize, FormatMapSize(mapSize)));
+        }
+
+        return filters;
+    }
+
+    private static bool IsPlayableRace(GameScenario scenario, WorldRace race)
+    {
+        foreach (ScenarioRace playableRace in scenario.PlayableRaces)
+        {
+            if (playableRace.Race == race)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private static string FormatMapSize(int mapSize)
+    {
+        return $"{mapSize} × {mapSize}";
+    }
+
     private static string? FormatRaces(ScenarioSelectItemViewModel? item)
     {
         if (item is not null)
@@ -197,12 +303,89 @@ internal sealed partial class ScenarioSelectScreenViewModel : AbstractScreenView
     {
         if (scenario is not null)
         {
-            return $"{scenario.MapSize} × {scenario.MapSize}";
+            return FormatMapSize(scenario.MapSize);
         }
         else
         {
             return null;
         }
+    }
+
+    partial void OnSelectedRaceFilterChanged(ScenarioSelectRaceFilterViewModel? value)
+    {
+        FilterScenarios();
+    }
+
+    partial void OnSelectedMapSizeFilterChanged(ScenarioSelectMapSizeFilterViewModel? value)
+    {
+        FilterScenarios();
+    }
+
+    private void FilterScenarios()
+    {
+        WorldRace? race = SelectedRaceFilter?.Race;
+        int? mapSize = SelectedMapSizeFilter?.MapSize;
+        ScenarioSelectItemViewModel? selectedScenario = SelectedScenario;
+        List<ScenarioSelectItemViewModel> filteredScenarios = [];
+
+        foreach (ScenarioSelectItemViewModel item in scenarios)
+        {
+            if ((race is null || IsPlayableRace(item.Scenario, race.Value)) &&
+                (mapSize is null || item.Scenario.MapSize == mapSize))
+            {
+                filteredScenarios.Add(item);
+            }
+        }
+
+        SelectedScenario = null;
+        Scenarios = filteredScenarios;
+
+        if (selectedScenario is not null && filteredScenarios.Contains(selectedScenario))
+        {
+            SelectedScenario = selectedScenario;
+        }
+        else
+        {
+            SelectedScenario = filteredScenarios.Count > 0 ? filteredScenarios[0] : null;
+        }
+    }
+
+    private void ShowScenarios(WorldRace? race, int? mapSize)
+    {
+        scenarios = BuildScenarios(items);
+
+        SelectedRaceFilter = null;
+        SelectedMapSizeFilter = null;
+        RaceFilters = BuildRaceFilters(scenarios);
+        MapSizeFilters = BuildMapSizeFilters(scenarios);
+        SelectedRaceFilter = FindRaceFilter(race);
+        SelectedMapSizeFilter = FindMapSizeFilter(mapSize);
+    }
+
+    private ScenarioSelectRaceFilterViewModel FindRaceFilter(WorldRace? race)
+    {
+        foreach (ScenarioSelectRaceFilterViewModel filter in RaceFilters)
+        {
+            if (filter.Race == race)
+            {
+                return filter;
+            }
+        }
+
+        return RaceFilters[0];
+    }
+
+    private ScenarioSelectMapSizeFilterViewModel FindMapSizeFilter(int? mapSize)
+    {
+        foreach (ScenarioSelectMapSizeFilterViewModel filter in MapSizeFilters)
+        {
+            if (filter.MapSize == mapSize)
+            {
+                return filter;
+            }
+        }
+
+        return MapSizeFilters[0];
     }
 
     private ScenarioSelectItemViewModel CreateItem(GameScenario scenario, ScenarioSelectSource source)
@@ -308,7 +491,7 @@ internal sealed partial class ScenarioSelectScreenViewModel : AbstractScreenView
                 importedItems.Add(importedItem);
             }
 
-            Scenarios = BuildScenarios(items);
+            ShowScenarios(race: null, mapSize: null);
             SelectedScenario = Scenarios.FirstOrDefault(importedItems.Contains);
         }
     }
@@ -354,8 +537,7 @@ internal sealed partial class ScenarioSelectScreenViewModel : AbstractScreenView
             items.Remove(version);
         }
 
-        Scenarios = BuildScenarios(items);
-        SelectedScenario = Scenarios.Count > 0 ? Scenarios[0] : null;
+        ShowScenarios(SelectedRaceFilter?.Race, SelectedMapSizeFilter?.MapSize);
     }
 
     protected override bool TryClose()

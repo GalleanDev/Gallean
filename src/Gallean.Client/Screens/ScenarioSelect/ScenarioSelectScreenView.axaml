@@ -15,6 +15,11 @@
         </LinearGradientBrush>
       </Setter>
     </Style>
+    <Style Selector="ComboBox.scenario-filter">
+      <Setter Property="Height" Value="30" />
+      <Setter Property="Padding" Value="14,0,6,0" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+    </Style>
     <Style Selector="TextBlock.prose">
       <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}" />
       <Setter Property="LineHeight" Value="24" />
@@ -47,9 +52,9 @@
     <Grid MaxHeight="820"
           Margin="56,32,0,32"
           HorizontalAlignment="Left"
-          VerticalAlignment="Center"
+          VerticalAlignment="Stretch"
           ColumnDefinitions="500,56,440"
-          RowDefinitions="Auto,Auto,Auto,*,Auto">
+          RowDefinitions="Auto,Auto,Auto,Auto,*,Auto">
 
       <local:AnimatedTextBlock Grid.Row="0"
                                Grid.Column="0"
@@ -85,7 +90,40 @@
                 VerticalAlignment="Bottom" />
       </Grid>
 
-      <ListBox Grid.Row="3"
+      <Grid Grid.Row="3" Grid.Column="0" ColumnDefinitions="*,*" ColumnSpacing="12" Margin="0,0,0,10">
+        <ComboBox Grid.Column="0"
+                  Classes="scenario-filter"
+                  ItemsSource="{Binding RaceFilters}"
+                  SelectedItem="{Binding SelectedRaceFilter}"
+                  ToolTip.Tip="{local:Text 'Show the quests this race can play'}">
+          <ComboBox.ItemTemplate>
+            <DataTemplate x:DataType="local:ScenarioSelectRaceFilterViewModel">
+              <TextBlock Text="{Binding Name}" Classes="caption" VerticalAlignment="Center" />
+            </DataTemplate>
+          </ComboBox.ItemTemplate>
+        </ComboBox>
+        <ComboBox Grid.Column="1"
+                  Classes="scenario-filter"
+                  ItemsSource="{Binding MapSizeFilters}"
+                  SelectedItem="{Binding SelectedMapSizeFilter}"
+                  ToolTip.Tip="{local:Text 'Show the quests on a map of this size'}">
+          <ComboBox.ItemTemplate>
+            <DataTemplate x:DataType="local:ScenarioSelectMapSizeFilterViewModel">
+              <TextBlock Text="{Binding Name}" Classes="caption" VerticalAlignment="Center" />
+            </DataTemplate>
+          </ComboBox.ItemTemplate>
+        </ComboBox>
+      </Grid>
+
+      <TextBlock Grid.Row="4"
+                 Grid.Column="0"
+                 Text="{local:Text 'No quests match the filters.'}"
+                 Classes="caption"
+                 Foreground="{StaticResource SecondaryTextBrush}"
+                 Margin="14,12,0,0"
+                 IsVisible="{Binding Scenarios.Count, Converter={x:Static local:LessThanConverter.Instance}, ConverterParameter=1}" />
+
+      <ListBox Grid.Row="4"
                Grid.Column="0"
                Classes="select-list"
                Padding="0,0,0,72"
@@ -141,7 +179,7 @@
         </ListBox.ItemTemplate>
       </ListBox>
 
-      <Grid Grid.Row="4" Grid.Column="0" Classes="focus-group pill-group" ColumnDefinitions="*,*" Margin="0,20,0,0">
+      <Grid Grid.Row="5" Grid.Column="0" Classes="focus-group pill-group" ColumnDefinitions="*,*" Margin="0,20,0,0">
         <Button Grid.Column="0"
                 Classes="pill"
                 local:PlateChrome.TextureSeed="1"
@@ -151,7 +189,7 @@
       </Grid>
 
       <StackPanel Grid.Row="2"
-                  Grid.RowSpan="3"
+                  Grid.RowSpan="4"
                   Grid.Column="2"
                   VerticalAlignment="Top"
                   IsVisible="{Binding SelectedScenario, Converter={x:Static ObjectConverters.IsNotNull}}">
