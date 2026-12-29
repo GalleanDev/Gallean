@@ -321,7 +321,7 @@ internal static partial class StackAutoFitCalculator
 
     private static List<Selection> BuildSelections(IReadOnlyList<Candidate> candidates)
     {
-        List<Selection> selections = [new([], 0, 0, 0, 0, 0)];
+        List<Selection> selections = [new([], 0, 0, 0, 0, 0, 0)];
 
         foreach (Candidate candidate in candidates)
         {
@@ -338,6 +338,7 @@ internal static partial class StackAutoFitCalculator
                     selections.Add(new Selection(
                         newCandidates,
                         size,
+                        CountBackLineMeleeUnits(newCandidates),
                         selection.Gold + candidate.Costs.PurchaseCost.Gold + (candidate.Unit.Experience * candidate.Costs.TrainingCost.Gold),
                         selection.Experience + candidate.Unit.Experience,
                         selection.Hitpoints + candidate.Unit.Hitpoints,
@@ -347,6 +348,25 @@ internal static partial class StackAutoFitCalculator
         }
 
         return selections;
+    }
+
+    private static int CountBackLineMeleeUnits(IReadOnlyList<Candidate> candidates)
+    {
+        IReadOnlyList<(Candidate Candidate, GridPosition Position)>? layout = ComputeLayout(candidates);
+        int result = 0;
+
+        if (layout is not null)
+        {
+            foreach ((Candidate candidate, GridPosition position) in layout)
+            {
+                if (position.IsBackLine && candidate.Definition.Attack.Reach.IsMelee)
+                {
+                    result++;
+                }
+            }
+        }
+
+        return result;
     }
 
     private static UnitGrid<WorldUnit>? TryBuildStackUnits(

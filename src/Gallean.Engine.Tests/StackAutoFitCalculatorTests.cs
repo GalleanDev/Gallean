@@ -1343,4 +1343,121 @@ public sealed class StackAutoFitCalculatorTests
                 .With(LeaderEquipmentSlot.Battle2, orbItem)
         )));
     }
+
+    [Test]
+    public void BackLineMeleeTest()
+    {
+        UnitDefinition leaderDefinition = CreateUnitDefinition("leader", 300, false, UnitAttackReach.Adjacent) with
+        {
+            Category = UnitCategory.Leader,
+            LeaderCategory = UnitLeaderCategory.Fighter,
+            Leadership = 4
+        };
+        UnitDefinition knightDefinition = CreateUnitDefinition("knight", 200, false, UnitAttackReach.Adjacent);
+        UnitDefinition squireDefinition = CreateUnitDefinition("squire", 100, false, UnitAttackReach.Adjacent);
+        UnitDefinition peasantDefinition = CreateUnitDefinition("peasant", 40, false, UnitAttackReach.Any);
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
+            .AddUnit(leaderDefinition)
+            .AddUnit(knightDefinition)
+            .AddUnit(squireDefinition)
+            .AddUnit(peasantDefinition)
+            .Build();
+
+        WorldUnit leader = new(new WorldUnitId("leader"), leaderDefinition.Id, 100, 0, 1, [], null, false);
+        WorldUnit knight1 = new(new WorldUnitId("knight1"), knightDefinition.Id, 100, 0, 1, [], null, false);
+        WorldUnit knight2 = new(new WorldUnitId("knight2"), knightDefinition.Id, 100, 0, 1, [], null, false);
+        WorldUnit squire = new(new WorldUnitId("squire"), squireDefinition.Id, 100, 0, 1, [], null, false);
+        WorldUnit peasant = new(new WorldUnitId("peasant"), peasantDefinition.Id, 100, 0, 1, [], null, false);
+
+        UnitGrid<WorldUnit> stack = new UnitGrid<WorldUnit>.Builder()
+            .Place(leader, GridPosition.FrontBottom, false)
+            .Place(knight1, GridPosition.FrontCenter, false)
+            .Place(knight2, GridPosition.FrontTop, false)
+            .Place(squire, GridPosition.BackCenter, false)
+            .Build();
+
+        UnitGrid<WorldUnit> garrison = new UnitGrid<WorldUnit>.Builder()
+            .Place(peasant, GridPosition.FrontBottom, false)
+            .Build();
+
+        StackAutoFitCalculator.Result result = CheckCalculate(
+            stack,
+            garrison,
+            WorldInventory.Empty,
+            WorldInventory.Empty,
+            LeaderEquipment.Empty,
+            GridPosition.Count,
+            definitions);
+
+        Assert.That(result, Is.EqualTo(new StackAutoFitCalculator.Result(
+            StackUnits: new UnitGrid<WorldUnit>.Builder()
+                .Place(knight1, GridPosition.FrontCenter, false)
+                .Place(knight2, GridPosition.FrontBottom, false)
+                .Place(leader, GridPosition.FrontTop, false)
+                .Place(peasant, GridPosition.BackCenter, false)
+                .Build(),
+            GarrisonUnits: new UnitGrid<WorldUnit>.Builder()
+                .Place(squire, GridPosition.FrontCenter, false)
+                .Build(),
+            StackInventory: WorldInventory.Empty,
+            GarrisonInventory: WorldInventory.Empty,
+            Equipment: LeaderEquipment.Empty
+        )));
+    }
+
+    [Test]
+    public void MeleeOnlyTest()
+    {
+        UnitDefinition leaderDefinition = CreateUnitDefinition("leader", 300, false, UnitAttackReach.Adjacent) with
+        {
+            Category = UnitCategory.Leader,
+            LeaderCategory = UnitLeaderCategory.Fighter,
+            Leadership = 4
+        };
+        UnitDefinition knightDefinition = CreateUnitDefinition("knight", 200, false, UnitAttackReach.Adjacent);
+        UnitDefinition squireDefinition = CreateUnitDefinition("squire", 100, false, UnitAttackReach.Adjacent);
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
+            .AddUnit(leaderDefinition)
+            .AddUnit(knightDefinition)
+            .AddUnit(squireDefinition)
+            .Build();
+
+        WorldUnit leader = new(new WorldUnitId("leader"), leaderDefinition.Id, 100, 0, 1, [], null, false);
+        WorldUnit knight = new(new WorldUnitId("knight"), knightDefinition.Id, 100, 0, 1, [], null, false);
+        WorldUnit squire1 = new(new WorldUnitId("squire1"), squireDefinition.Id, 100, 0, 1, [], null, false);
+        WorldUnit squire2 = new(new WorldUnitId("squire2"), squireDefinition.Id, 100, 0, 1, [], null, false);
+
+        UnitGrid<WorldUnit> stack = new UnitGrid<WorldUnit>.Builder()
+            .Place(leader, GridPosition.FrontBottom, false)
+            .Place(squire1, GridPosition.FrontCenter, false)
+            .Build();
+
+        UnitGrid<WorldUnit> garrison = new UnitGrid<WorldUnit>.Builder()
+            .Place(squire2, GridPosition.FrontBottom, false)
+            .Place(knight, GridPosition.FrontCenter, false)
+            .Build();
+
+        StackAutoFitCalculator.Result result = CheckCalculate(
+            stack,
+            garrison,
+            WorldInventory.Empty,
+            WorldInventory.Empty,
+            LeaderEquipment.Empty,
+            GridPosition.Count,
+            definitions);
+
+        Assert.That(result, Is.EqualTo(new StackAutoFitCalculator.Result(
+            StackUnits: new UnitGrid<WorldUnit>.Builder()
+                .Place(knight, GridPosition.FrontCenter, false)
+                .Place(leader, GridPosition.FrontBottom, false)
+                .Place(squire1, GridPosition.FrontTop, false)
+                .Build(),
+            GarrisonUnits: new UnitGrid<WorldUnit>.Builder()
+                .Place(squire2, GridPosition.FrontCenter, false)
+                .Build(),
+            StackInventory: WorldInventory.Empty,
+            GarrisonInventory: WorldInventory.Empty,
+            Equipment: LeaderEquipment.Empty
+        )));
+    }
 }

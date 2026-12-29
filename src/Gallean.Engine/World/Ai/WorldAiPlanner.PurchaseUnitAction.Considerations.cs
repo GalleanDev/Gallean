@@ -8,6 +8,7 @@ internal sealed partial class WorldAiPlanner
         {
             private const int AllReachScore = MaxScore * 9 / 10;
             private const int AnyReachScore = MaxScore * 4 / 5;
+            private const int NoReachScore = MaxScore / 2;
             private const int AffordabilityPenalty = MaxScore / 2;
             private const int RepetitionPenalty = MaxScore * 3 / 4;
             private const int OccupancyPenalty = MaxScore / 2;
@@ -27,10 +28,11 @@ internal sealed partial class WorldAiPlanner
                 return UtilityScore.Ratio(unit.PurchaseCost.Gold, player.Resources.Gold, AffordabilityCurve);
             }
 
-            public static UtilityScore.Consideration ReachPreference(UnitDefinition unit)
+            public static UtilityScore.Consideration ReachPreference(UnitDefinition unit, GridPosition position)
             {
                 return unit.Attack.Reach switch
                 {
+                    { IsMelee: true } when position.IsBackLine => UtilityScore.Of(NoReachScore),
                     { IsMelee: true } => UtilityScore.Full,
                     { Area: UnitAttackArea.All or UnitAttackArea.AllReachable or UnitAttackArea.NearestLineOrAll } => UtilityScore.Of(AllReachScore),
                     { Area: UnitAttackArea.Pattern or UnitAttackArea.Block or UnitAttackArea.NearNeighbor or UnitAttackArea.NearLine or UnitAttackArea.NearPierce } => UtilityScore.Of(AnyReachScore),

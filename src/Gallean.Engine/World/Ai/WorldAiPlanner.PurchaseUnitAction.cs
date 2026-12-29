@@ -29,11 +29,21 @@ internal sealed partial class WorldAiPlanner
                     int occupied = GarrisonCalculator.GetOccupiedCapacity(fortification.Garrison, Context.Engine.Definitions);
                     int capacity = GarrisonCalculator.GetTotalCapacity(fortification, Context.Engine.Globals);
                     WorldStack? visitingStack = plan.GetStackAt(fortification.Entrance);
+                    UnitGrid<WorldUnit> groupUnits;
+
+                    if (visitingStack is not null && visitingStack.OwnerId == playerId)
+                    {
+                        groupUnits = visitingStack.Units;
+                    }
+                    else
+                    {
+                        groupUnits = fortification.Garrison;
+                    }
 
                     foreach (UnitDefinitionId unitId in purchasableUnitIds)
                     {
                         UnitDefinition unit = Context.Engine.Definitions.GetUnit(unitId);
-                        GridPosition? position = FindFreePosition(fortification.Garrison, unit.IsLarge);
+                        GridPosition? position = FindFreePosition(fortification.Garrison, unit);
 
                         if (position is not null)
                         {
@@ -42,7 +52,8 @@ internal sealed partial class WorldAiPlanner
 
                             if (!commandResult.Failed)
                             {
-                                int score = ScorePurchase(unit, player, composition, occupied, capacity, visitingStack);
+                                GridPosition groupPosition = FindFreePosition(groupUnits, unit) ?? position;
+                                int score = ScorePurchase(unit, groupPosition, player, composition, occupied, capacity, visitingStack);
 
                                 if (score > bestScore)
                                 {
@@ -65,6 +76,7 @@ internal sealed partial class WorldAiPlanner
 
         private static int ScorePurchase(
             UnitDefinition unit,
+            GridPosition position,
             WorldPlayer player,
             List<UnitDefinitionId> composition,
             int occupied,
@@ -74,7 +86,7 @@ internal sealed partial class WorldAiPlanner
             List<UtilityScore.Consideration> considerations =
             [
                 Considerations.Affordability(unit, player),
-                Considerations.ReachPreference(unit),
+                Considerations.ReachPreference(unit, position),
                 Considerations.Repetition(unit, composition),
                 Considerations.Occupancy(occupied, capacity),
                 Considerations.VisitingStack(player, visitingStack)
@@ -105,33 +117,48 @@ internal sealed partial class WorldAiPlanner
             return result;
         }
 
-        private static GridPosition? FindFreePosition(UnitGrid<WorldUnit> garrison, bool isLarge)
+        private static GridPosition? FindFreePosition(UnitGrid<WorldUnit> units, UnitDefinition unit)
         {
-            if (isLarge)
+            if (unit.IsLarge)
             {
                 for (int flank = 0; flank < GridPosition.FlankCount; flank++)
                 {
                     GridPosition front = GridPosition.AtFrontLine(flank);
                     GridPosition back = GridPosition.AtBackLine(flank);
 
-                    if (garrison[front] is null && garrison[back] is null)
+                    if (units[front] is null && units[back] is null)
                     {
                         return front;
                     }
                 }
+
+                return null;
+            }
+            else if (unit.Attack.Reach.IsMelee)
+            {
+                return FindPosition(GridPosition.FrontLine) ??
+                       FindPosition(GridPosition.BackLine);
             }
             else
             {
-                foreach (GridPosition position in GridPosition.All)
+                return FindPosition(GridPosition.BackLine) ??
+                       FindPosition(GridPosition.FrontLine);
+            }
+
+            GridPosition? FindPosition(int line)
+            {
+                for (int flank = 0; flank < GridPosition.FlankCount; flank++)
                 {
-                    if (garrison[position] is null)
+                    GridPosition position = new(line, flank);
+
+                    if (units[position] is null)
                     {
                         return position;
                     }
                 }
-            }
 
-            return null;
+                return null;
+            }
         }
     }
 }

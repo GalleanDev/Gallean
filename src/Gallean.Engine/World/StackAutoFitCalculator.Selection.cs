@@ -5,6 +5,7 @@ internal static partial class StackAutoFitCalculator
     private sealed record Selection(
         IReadOnlyList<Candidate> Candidates,
         int Size,
+        int BackLineMeleeUnits,
         int Gold,
         int Experience,
         int Hitpoints,
@@ -18,6 +19,12 @@ internal static partial class StackAutoFitCalculator
             }
 
             int rv;
+
+            rv = BackLineMeleeUnits.CompareTo(other.BackLineMeleeUnits);
+            if (rv != 0)
+            {
+                return rv;
+            }
 
             rv = other.Gold.CompareTo(Gold);
             if (rv != 0)
