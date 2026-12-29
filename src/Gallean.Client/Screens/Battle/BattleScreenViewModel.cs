@@ -1596,7 +1596,7 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
     {
         BattleTimeOfDay[] timesOfDay = Enum.GetValues<BattleTimeOfDay>();
         BattleTimeOfDay timeOfDay = timesOfDay[random.Next(timesOfDay.Length)];
-        bool rain = random.Next(2) != 0;
+        bool rain = random.Next(5) < 2;
         bool storm = random.Next(2) != 0;
         bool snow = random.Next(2) != 0;
         BattleWindDirection[] windDirections = Enum.GetValues<BattleWindDirection>();
