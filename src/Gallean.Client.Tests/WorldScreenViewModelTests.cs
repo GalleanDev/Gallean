@@ -6994,7 +6994,10 @@ public sealed class WorldScreenViewModelTests
     {
         WorldMap map = TestHelpers.SimpleMap(8, 8);
 
-        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map) with
+        {
+            Resources = new WorldResourceSet(150, 0, 0, 0, 0, 0)
+        };
 
         UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(
                 TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
