@@ -46,6 +46,7 @@ public sealed class WorldEngineGetRodInfoTests
 
         Assert.That(result, Is.EqualTo(new WorldGetRodInfoCommand.Result(
             new WorldResourceSet(150, 0, 0, 0, 0, 0),
+            null,
             [
                 new WorldPosition(0, 0),
                 new WorldPosition(1, 0),
@@ -92,7 +93,7 @@ public sealed class WorldEngineGetRodInfoTests
 
         WorldGetRodInfoCommand.Result result = engine.CheckCommand(new WorldGetRodInfoCommand(stack.Id), []);
 
-        Assert.That(result, Is.EqualTo(new WorldGetRodInfoCommand.Result(new WorldResourceSet(150, 0, 0, 0, 0, 0), [], [])));
+        Assert.That(result, Is.EqualTo(new WorldGetRodInfoCommand.Result(new WorldResourceSet(150, 0, 0, 0, 0, 0), WorldCommandError.InsufficientResources, [], [])));
     }
 
     [Test]
@@ -129,6 +130,7 @@ public sealed class WorldEngineGetRodInfoTests
 
         Assert.That(result, Is.EqualTo(new WorldGetRodInfoCommand.Result(
             new WorldResourceSet(150, 0, 0, 0, 0, 0),
+            WorldCommandError.InsufficientResources,
             [],
             [new WorldPosition(1, 0)])));
     }
@@ -167,7 +169,7 @@ public sealed class WorldEngineGetRodInfoTests
 
         WorldGetRodInfoCommand.Result result = engine.CheckCommand(new WorldGetRodInfoCommand(stack.Id), []);
 
-        Assert.That(result, Is.EqualTo(new WorldGetRodInfoCommand.Result(new WorldResourceSet(150, 0, 0, 0, 0, 0), [], [])));
+        Assert.That(result, Is.EqualTo(new WorldGetRodInfoCommand.Result(new WorldResourceSet(150, 0, 0, 0, 0, 0), null, [], [])));
     }
 
     [Test]
@@ -204,7 +206,7 @@ public sealed class WorldEngineGetRodInfoTests
 
         WorldGetRodInfoCommand.Result result = engine.CheckCommand(new WorldGetRodInfoCommand(stack.Id), []);
 
-        Assert.That(result, Is.EqualTo(new WorldGetRodInfoCommand.Result(new WorldResourceSet(150, 0, 0, 0, 0, 0), [], [])));
+        Assert.That(result, Is.EqualTo(new WorldGetRodInfoCommand.Result(new WorldResourceSet(150, 0, 0, 0, 0, 0), null, [], [])));
     }
 
     [Test]
@@ -237,7 +239,7 @@ public sealed class WorldEngineGetRodInfoTests
 
         WorldGetRodInfoCommand.Result result = engine.CheckCommand(new WorldGetRodInfoCommand(stack.Id), []);
 
-        Assert.That(result, Is.EqualTo(new WorldGetRodInfoCommand.Result(new WorldResourceSet(150, 0, 0, 0, 0, 0), [], [])));
+        Assert.That(result, Is.EqualTo(new WorldGetRodInfoCommand.Result(new WorldResourceSet(150, 0, 0, 0, 0, 0), null, [], [])));
     }
 
     [Test]
@@ -273,6 +275,7 @@ public sealed class WorldEngineGetRodInfoTests
 
         Assert.That(result, Is.EqualTo(new WorldGetRodInfoCommand.Result(
             new WorldResourceSet(150, 0, 0, 0, 0, 0),
+            null,
             [new WorldPosition(1, 0), new WorldPosition(2, 0), new WorldPosition(3, 0)],
             [])));
     }

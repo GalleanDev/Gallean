@@ -8,6 +8,7 @@ public sealed record WorldGetRodInfoCommand(WorldStackId StackId) : IWorldComman
 {
     public sealed record Result(
         WorldResourceSet Cost,
+        WorldCommandError? PlantError,
         ImmutableArray<WorldPosition> PlantPositions,
         ImmutableArray<WorldPosition> RemovePositions)
     {
@@ -24,6 +25,7 @@ public sealed record WorldGetRodInfoCommand(WorldStackId StackId) : IWorldComman
             }
 
             return Cost == other.Cost &&
+                   PlantError == other.PlantError &&
                    PlantPositions.SequenceEqual(other.PlantPositions) &&
                    RemovePositions.SequenceEqual(other.RemovePositions);
         }
@@ -33,6 +35,7 @@ public sealed record WorldGetRodInfoCommand(WorldStackId StackId) : IWorldComman
             HashCode hash = new();
 
             hash.Add(Cost);
+            hash.Add(PlantError);
             hash.AddSequence(PlantPositions);
             hash.AddSequence(RemovePositions);
 
@@ -68,8 +71,18 @@ public sealed record WorldGetRodInfoCommand(WorldStackId StackId) : IWorldComman
         WorldPlan plan = WorldPlan.For(state);
         WorldMovementCalculator.MovementProfile profile = WorldMovementCalculator.GetMovementProfile(stack, context.Definitions);
         WorldPlayer player = state.Players[stack.OwnerId];
+        WorldCommandError? plantError;
 
-        if (profile.IsRodPlanter && !profile.IsLeaderDead && ResourceSetCalculator.CanAfford(player.Resources, context.Globals.RodCost))
+        if (ResourceSetCalculator.CanAfford(player.Resources, context.Globals.RodCost))
+        {
+            plantError = null;
+        }
+        else
+        {
+            plantError = WorldCommandError.InsufficientResources;
+        }
+
+        if (profile.IsRodPlanter && !profile.IsLeaderDead && plantError is null)
         {
             ImmutableBitmap interceptingCells = plan.GetInterceptingCells(stack, profile, context.Definitions);
             WorldPathMap? pathMap = plan.GetPathMap(stack.Position, player.FogOfWar, profile, interceptingCells, avoidBattles: true, context.Globals);
@@ -100,7 +113,7 @@ public sealed record WorldGetRodInfoCommand(WorldStackId StackId) : IWorldComman
         }
 
         return CommandResult.Success(
-            new Result(context.Globals.RodCost, plantPositions.ToImmutable(), removePositions.ToImmutable()),
+            new Result(context.Globals.RodCost, plantError, plantPositions.ToImmutable(), removePositions.ToImmutable()),
             []);
     }
 }

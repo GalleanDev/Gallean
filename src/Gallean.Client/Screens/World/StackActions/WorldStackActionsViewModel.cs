@@ -52,7 +52,7 @@ internal sealed record WorldStackActionsViewModel(IReadOnlyList<WorldStackAction
 
         if (leaderAbilities.HasFlag(LeaderAbility.Rod))
         {
-            bool canPlant = rodInfo is not null && rodInfo.PlantPositions.Length > 0;
+            bool canPlant = rodInfo is not null && (rodInfo.PlantPositions.Length > 0 || rodInfo.PlantError is not null);
             bool canDestroy = rodInfo is not null && rodInfo.RemovePositions.Length > 0;
 
             items.Add(new WorldStackActionItemViewModel(Tr("Plant rod"), IconMoniker.PlantRod, Tr("R"), canPlant, IsHighlighted: false, new WorldStackAction.CreateRod(stack.Id)));

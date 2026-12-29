@@ -7062,7 +7062,7 @@ public sealed class WorldScreenViewModelTests
         Assert.That(world.StackActions, Is.EqualTo(new WorldStackActionsViewModel(
             [
                 new WorldStackActionItemViewModel("Learn a new ability (1)", IconMoniker.LearnAbility, "L", IsAvailable: true, IsHighlighted: true, new WorldStackAction.LearnAbility(stack.Id)),
-                new WorldStackActionItemViewModel("Plant rod", IconMoniker.PlantRod, "R", IsAvailable: false, IsHighlighted: false, new WorldStackAction.CreateRod(stack.Id)),
+                new WorldStackActionItemViewModel("Plant rod", IconMoniker.PlantRod, "R", IsAvailable: true, IsHighlighted: false, new WorldStackAction.CreateRod(stack.Id)),
                 new WorldStackActionItemViewModel("Destroy rod", IconMoniker.DestroyRod, "Shift+R", IsAvailable: false, IsHighlighted: false, new WorldStackAction.DestroyRod(stack.Id))
             ])));
         Assert.That(world.InspectStackCommand.CanExecute(null), Is.True);
@@ -11645,5 +11645,60 @@ public sealed class WorldScreenViewModelTests
             "Alpha | unit-event-portrait/leader | name | level 1 | 10 / 10 | - | - | -",
             "Stack0001 | unit-event-portrait/summon | name | level 1 | 8 / 8 | selected | - | -"
         ]));
+    }
+
+    [Test]
+    public async Task CreateRodUnaffordableTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(5, 1);
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map) with
+        {
+            Resources = WorldResourceSet.Empty
+        };
+
+        UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
+                TestHelpers.SimpleUnitDefinition("Leader", maxHitpoints: 10, initiative: 50, damage: 5),
+                movementPoints: 10, leadership: 6) with
+            {
+                LeaderAbilities = LeaderAbility.Rod
+            };
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("Stack"),
+            player.Id,
+            new WorldPosition(0, 0),
+            TestHelpers.SingleUnitGrid(new WorldUnitId("leader"), leader),
+            movementPoints: 10);
+
+        (GameSession session, _) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leader)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithStack(stack)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .BuildSession();
+
+        GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
+        GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
+        WorldScreenViewModel world = new(gameModel, gameViewModel, new RandomProvider(0));
+        gameViewModel.ShowScreen(world);
+        world.CompleteGameStart();
+
+        await world.HandleMapClickAsync(new WorldPosition(0, 0), null, 1);
+
+        Assert.That(world.StackActions, Is.EqualTo(new WorldStackActionsViewModel(
+            [
+                new WorldStackActionItemViewModel("Plant rod", IconMoniker.PlantRod, "R", IsAvailable: true, IsHighlighted: false, new WorldStackAction.CreateRod(stack.Id)),
+                new WorldStackActionItemViewModel("Destroy rod", IconMoniker.DestroyRod, "Shift+R", IsAvailable: false, IsHighlighted: false, new WorldStackAction.DestroyRod(stack.Id))
+            ])));
+
+        await world.ActivateStackActionCommand.ExecuteAsync(new WorldStackAction.CreateRod(stack.Id));
+
+        Assert.That(gameViewModel.Alert.Current, Is.EqualTo(new Alert(
+            AlertType.Error,
+            IconMoniker.Warning,
+            "Not enough resources",
+            Details: null)));
+        Assert.That(world.HasSelectedAction, Is.False);
     }
 }

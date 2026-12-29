@@ -2022,6 +2022,10 @@ internal sealed partial class WorldScreenViewModel :
         {
             Game.ShowError(WorldCommandErrorFormatter.Format(commandResult.Error.Value));
         }
+        else if (commandResult.Data.PlantError is not null)
+        {
+            Game.ShowError(WorldCommandErrorFormatter.Format(commandResult.Data.PlantError.Value));
+        }
         else
         {
             SelectAction(new WorldCursorAction.CreateRod(action.StackId, commandResult.Data.Cost, commandResult.Data.PlantPositions));
