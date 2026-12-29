@@ -518,17 +518,33 @@ internal sealed partial class GameViewModel : ObservableObject, IDisposable
         GameLoader? gameLoader = TryGetGameLoader(modId);
         ModInfo? mod = gameLoader?.Mod;
 
-        if (mod is not null && !assets.ModIds.Contains(mod.Id))
+        if (mod is not null)
         {
-            log.Write($"The assets of the mod '{mod.Id}' are not installed.");
-            OpenScreen(new ModAssetsPromptViewModel(mod));
+            if (!HasModAssets(mod.Id))
+            {
+                log.Write($"The assets of the mod '{mod.Id}' are not installed.");
+                OpenScreen(new ModAssetsPromptViewModel(mod));
 
-            return false;
+                return false;
+            }
         }
-        else
+
+        return true;
+    }
+
+    private bool HasModAssets(ModId modId)
+    {
+        return modId.Value switch
         {
-            return true;
-        }
+            "mns" =>
+                assets.GetOptionalAnimationMetadata(new AssetAnimationKey.BattleUnit(
+                    new UnitDefinitionId("g000uu2001"), AssetAnimationKey.BattleUnitPose.Idle, BattleSide.Attacker) { ModId = modId }) is not null,
+            "dzieje-nevendaar" =>
+                assets.GetOptionalAnimationMetadata(new AssetAnimationKey.BattleUnit(
+                    new UnitDefinitionId("g000uu9120"), AssetAnimationKey.BattleUnitPose.Idle, BattleSide.Attacker) { ModId = modId }) is not null,
+            _ =>
+                assets.ModIds.Contains(modId)
+        };
     }
 
     private (GameSession Session, IGameTextProvider Texts) StartScenario(GameConfiguration configuration, CustomScenarioFile? customScenario)
