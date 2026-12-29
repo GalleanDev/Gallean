@@ -91497,6 +91497,225 @@
       ]
     },
     {
+      "BELONGS_TO": "g040um0256",
+      "CONDITIONS": [],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHit",
+          "CRIT_DAM": 0
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0256",
+      "CONDITIONS": [],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHit",
+          "CRIT_DAM": 0
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0256",
+      "CONDITIONS": [
+        {
+          "TYPE": "Leadership",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 1
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 5
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0256",
+      "CONDITIONS": [
+        {
+          "TYPE": "Leadership",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 1
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 5
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0256",
+      "CONDITIONS": [
+        {
+          "TYPE": "Leadership",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 2
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 5
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0256",
+      "CONDITIONS": [
+        {
+          "TYPE": "Leadership",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 2
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 5
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0256",
+      "CONDITIONS": [
+        {
+          "TYPE": "Leadership",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 3
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 5
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0256",
+      "CONDITIONS": [
+        {
+          "TYPE": "Leadership",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 3
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 5
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0256",
+      "CONDITIONS": [
+        {
+          "TYPE": "Leadership",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 4
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 5
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0256",
+      "CONDITIONS": [
+        {
+          "TYPE": "Leadership",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 4
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 5
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0256",
+      "CONDITIONS": [
+        {
+          "TYPE": "Leadership",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 5
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 5
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0256",
+      "CONDITIONS": [
+        {
+          "TYPE": "Leadership",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 5
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 5
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
+      "BELONGS_TO": "g040um0256",
+      "CONDITIONS": [
+        {
+          "TYPE": "Leadership",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 6
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 5
+        }
+      ]
+    },
+    {
+      "BELONGS_TO": "g040um0256",
+      "CONDITIONS": [
+        {
+          "TYPE": "Leadership",
+          "COMPARE": "GreaterOrEqual",
+          "VALUE": 6
+        }
+      ],
+      "EFFECTS": [
+        {
+          "TYPE": "CriticalHitDamage",
+          "PERCENT": 5
+        }
+      ],
+      "ATTACK2": true
+    },
+    {
       "BELONGS_TO": "g024um0252",
       "CONDITIONS": [],
       "EFFECTS": [
