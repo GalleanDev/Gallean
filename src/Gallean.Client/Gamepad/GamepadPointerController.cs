@@ -51,6 +51,7 @@ internal sealed class GamepadPointerController : IDisposable
 
     public void Update(
         GamepadSnapshot snapshot,
+        Vector cursorVector,
         bool wasAPressed,
         bool wasYPressed,
         TimeSpan delta,
@@ -63,7 +64,6 @@ internal sealed class GamepadPointerController : IDisposable
             return;
         }
 
-        Vector cursorVector = snapshot.ResolveCursorVector();
         bool movingCursor = cursorVector is not { X: 0, Y: 0 };
         bool aPressedNow = !suppressClick && snapshot.A && !wasAPressed;
         bool aReleasedNow = (!snapshot.A || suppressClick) && leftButtonPressed;

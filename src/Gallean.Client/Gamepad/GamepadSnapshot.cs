@@ -120,14 +120,4 @@ internal readonly record struct GamepadSnapshot(
         return new Vector(nx / magnitude * scaled, ny / magnitude * scaled);
     }
 
-    /// <summary>Rectangular deadzone check — cheaper than ResolveCursorVector() != default.</summary>
-    public bool IsCursorStickActive(int deadZone = DefaultDeadZone)
-        => Math.Abs((long)LeftStickX) > deadZone || Math.Abs((long)LeftStickY) > deadZone;
-
-    /// <summary>True when any pan input (dpad or right stick) is outside the dead zone.</summary>
-    public bool IsPanActive(int deadZone = DefaultDeadZone)
-    {
-        if (DpadUp || DpadDown || DpadLeft || DpadRight) return true;
-        return Math.Abs((long)RightStickX) > deadZone || Math.Abs((long)RightStickY) > deadZone;
-    }
 }

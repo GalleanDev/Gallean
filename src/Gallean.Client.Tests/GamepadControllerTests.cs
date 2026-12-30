@@ -40,6 +40,12 @@ public sealed class GamepadControllerTests
         }
     }
 
+    // UI tests advance frames explicitly; held directions must not repeat in wall-clock time.
+    private sealed class FrozenTimeProvider : TimeProvider
+    {
+        public override long GetTimestamp() => 0;
+    }
+
     [OneTimeSetUp]
     public void OneTimeSetUp()
     {
@@ -70,31 +76,58 @@ public sealed class GamepadControllerTests
         bool rightTrigger = false) =>
         new(a, b, y, start, dpadUp, dpadDown, dpadLeft, dpadRight, stickX, stickY, rightShoulder, rightStickX, rightStickY, select, leftShoulder, x, leftTrigger, glyphStyle, rightTrigger);
 
-    private (GameView Window, GameViewModel Game, FakeGamepadStateReader Reader) CreateHarness(Sandbox sb)
+    private TestAssetProvider CreateTestAssets()
     {
-        GameViewModel gameViewModel = new TestGameViewModelBuilder()
+        TestAssetProviderBuilder assetBuilder = new();
+        Sprite ground = assetBuilder.CreateSprite(SKColors.Gray, 64, 32);
+        Sprite feature = assetBuilder.CreateSprite(SKColors.Red, 8, 8);
+        Animation animation = assetBuilder.CreateAnimation(
+            new AssetAnimationMetadata(FrameCount: 1, Width: 8, Height: 8, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null),
+            [feature]);
+        TestAssetProvider testAssets = cleanupList.Add(assetBuilder
+            .ResolveSprite(key => key is AssetSpriteKey.Ground ? ground : feature, long.MaxValue)
+            .ResolveAnimation(_ => animation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
+            .Build());
+        return testAssets;
+    }
+
+    private (GameView Window, GameViewModel Game, FakeGamepadStateReader Reader) CreateHarness(
+        Sandbox sb, TestAssetProvider? testAssets = null, bool showWindow = true)
+    {
+        TestGameViewModelBuilder builder = new TestGameViewModelBuilder()
             .WithSaveStore(new GameSaveStore(sb.GetPath("saves"), 10))
             .WithLeaderStore(new LeaderStore(sb.GetPath("leaders")))
-            .WithSettingsStore(new GameSettingsStore(sb.GetPath("config")))
-            .Build();
-
+            .WithSettingsStore(new GameSettingsStore(sb.GetPath("config")));
+        NullAudioPlayer audioPlayer = new();
+        if (testAssets is not null)
+        {
+            builder.WithAssets(testAssets).WithAudioPlayer(audioPlayer);
+        }
+        GameViewModel gameViewModel = builder.Build();
         GameView window = new() { DataContext = gameViewModel };
+        if (testAssets is not null)
+        {
+            window.WindowState = WindowState.Normal;
+            window.SizeToContent = SizeToContent.Manual;
+            window.Width = 1366;
+            window.Height = 768;
+            AssetScope.SetAssets(window, testAssets);
+            AudioScope.SetAudio(window, audioPlayer);
+        }
         FakeGamepadStateReader reader = new();
-        GamepadController controller = new(
-            window,
-            reader,
-            timeProvider: new TestTimeProvider(DateTimeOffset.UtcNow, TimeZoneInfo.Utc));
-
-        cleanupList.Add(controller);
+        cleanupList.Add(new GamepadController(window, reader,
+            timeProvider: new FrozenTimeProvider()));
         cleanupList.Add(new ActionDisposable(() =>
         {
             window.Close();
             Dispatcher.UIThread.RunJobs();
         }));
         cleanupList.Add(gameViewModel);
-
-        window.Show();
-
+        if (showWindow)
+        {
+            window.Show();
+        }
         return (window, gameViewModel, reader);
     }
 
@@ -732,51 +765,9 @@ public sealed class GamepadControllerTests
         bool adjacentStacks = false,
         bool withCity = false)
     {
-        TestAssetProviderBuilder assetBuilder = new();
-        Sprite ground = assetBuilder.CreateSprite(SKColors.Gray, 64, 32);
-        Sprite feature = assetBuilder.CreateSprite(SKColors.Red, 8, 8);
-        Animation animation = assetBuilder.CreateAnimation(
-            new AssetAnimationMetadata(FrameCount: 1, Width: 8, Height: 8, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null),
-            [feature]);
-        TestAssetProvider testAssets = cleanupList.Add(assetBuilder
-            .ResolveSprite(key => key is AssetSpriteKey.Ground ? ground : feature, long.MaxValue)
-            .ResolveAnimation(_ => animation, long.MaxValue)
-            .ResolveSound(_ => null, long.MaxValue)
-            .Build());
+        TestAssetProvider testAssets = CreateTestAssets();
 
-        NullAudioPlayer audioPlayer = new();
-        GameViewModel gameViewModel = new TestGameViewModelBuilder()
-            .WithAssets(testAssets)
-            .WithAudioPlayer(audioPlayer)
-            .WithSaveStore(new GameSaveStore(sb.GetPath("saves"), 10))
-            .WithLeaderStore(new LeaderStore(sb.GetPath("leaders")))
-            .WithSettingsStore(new GameSettingsStore(sb.GetPath("config")))
-            .Build();
-
-        GameView window = new()
-        {
-            DataContext = gameViewModel,
-            WindowState = WindowState.Normal,
-            SizeToContent = SizeToContent.Manual,
-            Width = 1366,
-            Height = 768
-        };
-        AssetScope.SetAssets(window, testAssets);
-        AudioScope.SetAudio(window, audioPlayer);
-
-        FakeGamepadStateReader reader = new();
-        GamepadController controller = new(
-            window,
-            reader,
-            timeProvider: new TestTimeProvider(DateTimeOffset.UtcNow, TimeZoneInfo.Utc));
-
-        cleanupList.Add(controller);
-        cleanupList.Add(new ActionDisposable(() =>
-        {
-            window.Close();
-            Dispatcher.UIThread.RunJobs();
-        }));
-        cleanupList.Add(gameViewModel);
+        (GameView window, GameViewModel gameViewModel, FakeGamepadStateReader reader) = CreateHarness(sb, testAssets, showWindow: false);
 
         string[] mapRows = Enumerable.Repeat(new string('.', 24), 24).ToArray();
         WorldMap map = TestHelpers.BuildMap(mapRows);
@@ -972,6 +963,23 @@ public sealed class GamepadControllerTests
     }
 
     [AvaloniaTest]
+    public async Task World_DiagonalSticks_ActivateGamepadAndRespectMouseTakeover()
+    {
+        using Sandbox sb = Sandbox.Create();
+        (GameView window, _, _, _, FakeGamepadStateReader reader) = await CreateWorldHarnessAsync(sb);
+        foreach (GamepadSnapshot snapshot in new[] { Snapshot(stickX: 6000, stickY: 6000), Snapshot(rightStickX: 6000, rightStickY: 6000) })
+        {
+            reader.Snapshot = snapshot;
+            await WaitUntilAsync(() => GamepadScope.GetIsGamepadInput(window), "Diagonal stick did not activate gamepad input.");
+            window.MouseMove(new Point(200, 200));
+            await SkipFramesAsync(3);
+            Assert.That(GamepadScope.GetIsGamepadInput(window), Is.False, "Held diagonal stick reclaimed input from the mouse.");
+            reader.Snapshot = Snapshot();
+            await WaitForPollAsync(reader);
+        }
+    }
+
+    [AvaloniaTest]
     public async Task World_RealMouseMove_HidesVirtualCursor()
     {
         using Sandbox sb = Sandbox.Create();
@@ -1116,51 +1124,9 @@ public sealed class GamepadControllerTests
     {
         using Sandbox sb = Sandbox.Create();
 
-        TestAssetProviderBuilder assetBuilder = new();
-        Sprite ground = assetBuilder.CreateSprite(SKColors.Gray, 64, 32);
-        Sprite feature = assetBuilder.CreateSprite(SKColors.Red, 8, 8);
-        Animation animation = assetBuilder.CreateAnimation(
-            new AssetAnimationMetadata(FrameCount: 1, Width: 8, Height: 8, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null),
-            [feature]);
-        TestAssetProvider testAssets = cleanupList.Add(assetBuilder
-            .ResolveSprite(key => key is AssetSpriteKey.Ground ? ground : feature, long.MaxValue)
-            .ResolveAnimation(_ => animation, long.MaxValue)
-            .ResolveSound(_ => null, long.MaxValue)
-            .Build());
+        TestAssetProvider testAssets = CreateTestAssets();
 
-        NullAudioPlayer audioPlayer = new();
-        GameViewModel gameViewModel = new TestGameViewModelBuilder()
-            .WithAssets(testAssets)
-            .WithAudioPlayer(audioPlayer)
-            .WithSaveStore(new GameSaveStore(sb.GetPath("saves"), 10))
-            .WithLeaderStore(new LeaderStore(sb.GetPath("leaders")))
-            .WithSettingsStore(new GameSettingsStore(sb.GetPath("config")))
-            .Build();
-
-        GameView window = new()
-        {
-            DataContext = gameViewModel,
-            WindowState = WindowState.Normal,
-            SizeToContent = SizeToContent.Manual,
-            Width = 1366,
-            Height = 768
-        };
-        AssetScope.SetAssets(window, testAssets);
-        AudioScope.SetAudio(window, audioPlayer);
-
-        FakeGamepadStateReader reader = new();
-        GamepadController controller = new(
-            window,
-            reader,
-            timeProvider: new TestTimeProvider(DateTimeOffset.UtcNow, TimeZoneInfo.Utc));
-
-        cleanupList.Add(controller);
-        cleanupList.Add(new ActionDisposable(() =>
-        {
-            window.Close();
-            Dispatcher.UIThread.RunJobs();
-        }));
-        cleanupList.Add(gameViewModel);
+        (GameView window, GameViewModel gameViewModel, FakeGamepadStateReader reader) = CreateHarness(sb, testAssets, showWindow: false);
 
         WorldMap map = TestHelpers.SimpleMap(12, 12);
         WorldPlayerBuildingDefinition temple = new(
@@ -1344,51 +1310,9 @@ public sealed class GamepadControllerTests
     {
         using Sandbox sb = Sandbox.Create();
 
-        TestAssetProviderBuilder assetBuilder = new();
-        Sprite ground = assetBuilder.CreateSprite(SKColors.Gray, 64, 32);
-        Sprite feature = assetBuilder.CreateSprite(SKColors.Red, 8, 8);
-        Animation animation = assetBuilder.CreateAnimation(
-            new AssetAnimationMetadata(FrameCount: 1, Width: 8, Height: 8, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null),
-            [feature]);
-        TestAssetProvider testAssets = cleanupList.Add(assetBuilder
-            .ResolveSprite(key => key is AssetSpriteKey.Ground ? ground : feature, long.MaxValue)
-            .ResolveAnimation(_ => animation, long.MaxValue)
-            .ResolveSound(_ => null, long.MaxValue)
-            .Build());
+        TestAssetProvider testAssets = CreateTestAssets();
 
-        NullAudioPlayer audioPlayer = new();
-        GameViewModel gameViewModel = new TestGameViewModelBuilder()
-            .WithAssets(testAssets)
-            .WithAudioPlayer(audioPlayer)
-            .WithSaveStore(new GameSaveStore(sb.GetPath("saves"), 10))
-            .WithLeaderStore(new LeaderStore(sb.GetPath("leaders")))
-            .WithSettingsStore(new GameSettingsStore(sb.GetPath("config")))
-            .Build();
-
-        GameView window = new()
-        {
-            DataContext = gameViewModel,
-            WindowState = WindowState.Normal,
-            SizeToContent = SizeToContent.Manual,
-            Width = 1366,
-            Height = 768
-        };
-        AssetScope.SetAssets(window, testAssets);
-        AudioScope.SetAudio(window, audioPlayer);
-
-        FakeGamepadStateReader reader = new();
-        GamepadController controller = new(
-            window,
-            reader,
-            timeProvider: new TestTimeProvider(DateTimeOffset.UtcNow, TimeZoneInfo.Utc));
-
-        cleanupList.Add(controller);
-        cleanupList.Add(new ActionDisposable(() =>
-        {
-            window.Close();
-            Dispatcher.UIThread.RunJobs();
-        }));
-        cleanupList.Add(gameViewModel);
+        (GameView window, GameViewModel gameViewModel, FakeGamepadStateReader reader) = CreateHarness(sb, testAssets, showWindow: false);
 
         WorldMap map = TestHelpers.SimpleMap(12, 12);
         WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
@@ -1572,51 +1496,9 @@ public sealed class GamepadControllerTests
     {
         using Sandbox sb = Sandbox.Create();
 
-        TestAssetProviderBuilder assetBuilder = new();
-        Sprite ground = assetBuilder.CreateSprite(SKColors.Gray, 64, 32);
-        Sprite feature = assetBuilder.CreateSprite(SKColors.Red, 8, 8);
-        Animation animation = assetBuilder.CreateAnimation(
-            new AssetAnimationMetadata(FrameCount: 1, Width: 8, Height: 8, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null),
-            [feature]);
-        TestAssetProvider testAssets = cleanupList.Add(assetBuilder
-            .ResolveSprite(key => key is AssetSpriteKey.Ground ? ground : feature, long.MaxValue)
-            .ResolveAnimation(_ => animation, long.MaxValue)
-            .ResolveSound(_ => null, long.MaxValue)
-            .Build());
+        TestAssetProvider testAssets = CreateTestAssets();
 
-        NullAudioPlayer audioPlayer = new();
-        GameViewModel gameViewModel = new TestGameViewModelBuilder()
-            .WithAssets(testAssets)
-            .WithAudioPlayer(audioPlayer)
-            .WithSaveStore(new GameSaveStore(sb.GetPath("saves"), 10))
-            .WithLeaderStore(new LeaderStore(sb.GetPath("leaders")))
-            .WithSettingsStore(new GameSettingsStore(sb.GetPath("config")))
-            .Build();
-
-        GameView window = new()
-        {
-            DataContext = gameViewModel,
-            WindowState = WindowState.Normal,
-            SizeToContent = SizeToContent.Manual,
-            Width = 1366,
-            Height = 768
-        };
-        AssetScope.SetAssets(window, testAssets);
-        AudioScope.SetAudio(window, audioPlayer);
-
-        FakeGamepadStateReader reader = new();
-        GamepadController controller = new(
-            window,
-            reader,
-            timeProvider: new TestTimeProvider(DateTimeOffset.UtcNow, TimeZoneInfo.Utc));
-
-        cleanupList.Add(controller);
-        cleanupList.Add(new ActionDisposable(() =>
-        {
-            window.Close();
-            Dispatcher.UIThread.RunJobs();
-        }));
-        cleanupList.Add(gameViewModel);
+        (GameView window, GameViewModel gameViewModel, FakeGamepadStateReader reader) = CreateHarness(sb, testAssets, showWindow: false);
 
         WorldMap map = TestHelpers.SimpleMap(12, 12);
         WorldPlayerBuildingDefinition temple = new(
@@ -1726,51 +1608,9 @@ public sealed class GamepadControllerTests
     {
         using Sandbox sb = Sandbox.Create();
 
-        TestAssetProviderBuilder assetBuilder = new();
-        Sprite ground = assetBuilder.CreateSprite(SKColors.Gray, 64, 32);
-        Sprite feature = assetBuilder.CreateSprite(SKColors.Red, 8, 8);
-        Animation animation = assetBuilder.CreateAnimation(
-            new AssetAnimationMetadata(FrameCount: 1, Width: 8, Height: 8, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null),
-            [feature]);
-        TestAssetProvider testAssets = cleanupList.Add(assetBuilder
-            .ResolveSprite(key => key is AssetSpriteKey.Ground ? ground : feature, long.MaxValue)
-            .ResolveAnimation(_ => animation, long.MaxValue)
-            .ResolveSound(_ => null, long.MaxValue)
-            .Build());
+        TestAssetProvider testAssets = CreateTestAssets();
 
-        NullAudioPlayer audioPlayer = new();
-        GameViewModel gameViewModel = new TestGameViewModelBuilder()
-            .WithAssets(testAssets)
-            .WithAudioPlayer(audioPlayer)
-            .WithSaveStore(new GameSaveStore(sb.GetPath("saves"), 10))
-            .WithLeaderStore(new LeaderStore(sb.GetPath("leaders")))
-            .WithSettingsStore(new GameSettingsStore(sb.GetPath("config")))
-            .Build();
-
-        GameView window = new()
-        {
-            DataContext = gameViewModel,
-            WindowState = WindowState.Normal,
-            SizeToContent = SizeToContent.Manual,
-            Width = 1366,
-            Height = 768
-        };
-        AssetScope.SetAssets(window, testAssets);
-        AudioScope.SetAudio(window, audioPlayer);
-
-        FakeGamepadStateReader reader = new();
-        GamepadController controller = new(
-            window,
-            reader,
-            timeProvider: new TestTimeProvider(DateTimeOffset.UtcNow, TimeZoneInfo.Utc));
-
-        cleanupList.Add(controller);
-        cleanupList.Add(new ActionDisposable(() =>
-        {
-            window.Close();
-            Dispatcher.UIThread.RunJobs();
-        }));
-        cleanupList.Add(gameViewModel);
+        (GameView window, GameViewModel gameViewModel, FakeGamepadStateReader reader) = CreateHarness(sb, testAssets, showWindow: false);
 
         WorldMap map = TestHelpers.SimpleMap(12, 12);
         WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map) with
@@ -1934,51 +1774,9 @@ public sealed class GamepadControllerTests
     public async Task PartyTab_ShowsOnePartyGridForAnExistingLeader()
     {
         using Sandbox sb = Sandbox.Create();
-        TestAssetProviderBuilder assetBuilder = new();
-        Sprite ground = assetBuilder.CreateSprite(SKColors.Gray, 64, 32);
-        Sprite feature = assetBuilder.CreateSprite(SKColors.Red, 8, 8);
-        Animation animation = assetBuilder.CreateAnimation(
-            new AssetAnimationMetadata(FrameCount: 1, Width: 8, Height: 8, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null),
-            [feature]);
-        TestAssetProvider testAssets = cleanupList.Add(assetBuilder
-            .ResolveSprite(key => key is AssetSpriteKey.Ground ? ground : feature, long.MaxValue)
-            .ResolveAnimation(_ => animation, long.MaxValue)
-            .ResolveSound(_ => null, long.MaxValue)
-            .Build());
+        TestAssetProvider testAssets = CreateTestAssets();
 
-        NullAudioPlayer audioPlayer = new();
-        GameViewModel gameViewModel = new TestGameViewModelBuilder()
-            .WithAssets(testAssets)
-            .WithAudioPlayer(audioPlayer)
-            .WithSaveStore(new GameSaveStore(sb.GetPath("saves"), 10))
-            .WithLeaderStore(new LeaderStore(sb.GetPath("leaders")))
-            .WithSettingsStore(new GameSettingsStore(sb.GetPath("config")))
-            .Build();
-
-        GameView window = new()
-        {
-            DataContext = gameViewModel,
-            WindowState = WindowState.Normal,
-            SizeToContent = SizeToContent.Manual,
-            Width = 1366,
-            Height = 768
-        };
-        AssetScope.SetAssets(window, testAssets);
-        AudioScope.SetAudio(window, audioPlayer);
-
-        FakeGamepadStateReader reader = new();
-        GamepadController controller = new(
-            window,
-            reader,
-            timeProvider: new TestTimeProvider(DateTimeOffset.UtcNow, TimeZoneInfo.Utc));
-
-        cleanupList.Add(controller);
-        cleanupList.Add(new ActionDisposable(() =>
-        {
-            window.Close();
-            Dispatcher.UIThread.RunJobs();
-        }));
-        cleanupList.Add(gameViewModel);
+        (GameView window, GameViewModel gameViewModel, FakeGamepadStateReader reader) = CreateHarness(sb, testAssets, showWindow: false);
 
         WorldMap map = TestHelpers.SimpleMap(12, 12);
         WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map) with
@@ -2045,51 +1843,9 @@ public sealed class GamepadControllerTests
     public async Task PartyTab_MoveUnitAndUnitWheel_DismissesAndLocks()
     {
         using Sandbox sb = Sandbox.Create();
-        TestAssetProviderBuilder assetBuilder = new();
-        Sprite ground = assetBuilder.CreateSprite(SKColors.Gray, 64, 32);
-        Sprite feature = assetBuilder.CreateSprite(SKColors.Red, 8, 8);
-        Animation animation = assetBuilder.CreateAnimation(
-            new AssetAnimationMetadata(FrameCount: 1, Width: 8, Height: 8, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null),
-            [feature]);
-        TestAssetProvider testAssets = cleanupList.Add(assetBuilder
-            .ResolveSprite(key => key is AssetSpriteKey.Ground ? ground : feature, long.MaxValue)
-            .ResolveAnimation(_ => animation, long.MaxValue)
-            .ResolveSound(_ => null, long.MaxValue)
-            .Build());
+        TestAssetProvider testAssets = CreateTestAssets();
 
-        NullAudioPlayer audioPlayer = new();
-        GameViewModel gameViewModel = new TestGameViewModelBuilder()
-            .WithAssets(testAssets)
-            .WithAudioPlayer(audioPlayer)
-            .WithSaveStore(new GameSaveStore(sb.GetPath("saves"), 10))
-            .WithLeaderStore(new LeaderStore(sb.GetPath("leaders")))
-            .WithSettingsStore(new GameSettingsStore(sb.GetPath("config")))
-            .Build();
-
-        GameView window = new()
-        {
-            DataContext = gameViewModel,
-            WindowState = WindowState.Normal,
-            SizeToContent = SizeToContent.Manual,
-            Width = 1366,
-            Height = 768
-        };
-        AssetScope.SetAssets(window, testAssets);
-        AudioScope.SetAudio(window, audioPlayer);
-
-        FakeGamepadStateReader reader = new();
-        GamepadController controller = new(
-            window,
-            reader,
-            timeProvider: new TestTimeProvider(DateTimeOffset.UtcNow, TimeZoneInfo.Utc));
-
-        cleanupList.Add(controller);
-        cleanupList.Add(new ActionDisposable(() =>
-        {
-            window.Close();
-            Dispatcher.UIThread.RunJobs();
-        }));
-        cleanupList.Add(gameViewModel);
+        (GameView window, GameViewModel gameViewModel, FakeGamepadStateReader reader) = CreateHarness(sb, testAssets, showWindow: false);
 
         WorldMap map = TestHelpers.SimpleMap(12, 12);
         WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
@@ -2234,51 +1990,9 @@ public sealed class GamepadControllerTests
     public async Task PartyTab_GamepadInventory_SelectsPotionOrArtifactThenAppliesIt()
     {
         using Sandbox sb = Sandbox.Create();
-        TestAssetProviderBuilder assetBuilder = new();
-        Sprite ground = assetBuilder.CreateSprite(SKColors.Gray, 64, 32);
-        Sprite feature = assetBuilder.CreateSprite(SKColors.Red, 8, 8);
-        Animation animation = assetBuilder.CreateAnimation(
-            new AssetAnimationMetadata(FrameCount: 1, Width: 8, Height: 8, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null),
-            [feature]);
-        TestAssetProvider testAssets = cleanupList.Add(assetBuilder
-            .ResolveSprite(key => key is AssetSpriteKey.Ground ? ground : feature, long.MaxValue)
-            .ResolveAnimation(_ => animation, long.MaxValue)
-            .ResolveSound(_ => null, long.MaxValue)
-            .Build());
+        TestAssetProvider testAssets = CreateTestAssets();
 
-        NullAudioPlayer audioPlayer = new();
-        GameViewModel gameViewModel = new TestGameViewModelBuilder()
-            .WithAssets(testAssets)
-            .WithAudioPlayer(audioPlayer)
-            .WithSaveStore(new GameSaveStore(sb.GetPath("saves"), 10))
-            .WithLeaderStore(new LeaderStore(sb.GetPath("leaders")))
-            .WithSettingsStore(new GameSettingsStore(sb.GetPath("config")))
-            .Build();
-
-        GameView window = new()
-        {
-            DataContext = gameViewModel,
-            WindowState = WindowState.Normal,
-            SizeToContent = SizeToContent.Manual,
-            Width = 1366,
-            Height = 768
-        };
-        AssetScope.SetAssets(window, testAssets);
-        AudioScope.SetAudio(window, audioPlayer);
-
-        FakeGamepadStateReader reader = new();
-        GamepadController controller = new(
-            window,
-            reader,
-            timeProvider: new TestTimeProvider(DateTimeOffset.UtcNow, TimeZoneInfo.Utc));
-
-        cleanupList.Add(controller);
-        cleanupList.Add(new ActionDisposable(() =>
-        {
-            window.Close();
-            Dispatcher.UIThread.RunJobs();
-        }));
-        cleanupList.Add(gameViewModel);
+        (GameView window, GameViewModel gameViewModel, FakeGamepadStateReader reader) = CreateHarness(sb, testAssets, showWindow: false);
 
         WorldMap map = TestHelpers.SimpleMap(12, 12);
         WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
@@ -2581,51 +2295,9 @@ public sealed class GamepadControllerTests
     public async Task ManagementScreen_ReplacesQAndEWithL1AndR1WhenGamepadConnected()
     {
         using Sandbox sb = Sandbox.Create();
-        TestAssetProviderBuilder assetBuilder = new();
-        Sprite ground = assetBuilder.CreateSprite(SKColors.Gray, 64, 32);
-        Sprite feature = assetBuilder.CreateSprite(SKColors.Red, 8, 8);
-        Animation animation = assetBuilder.CreateAnimation(
-            new AssetAnimationMetadata(FrameCount: 1, Width: 8, Height: 8, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null),
-            [feature]);
-        TestAssetProvider testAssets = cleanupList.Add(assetBuilder
-            .ResolveSprite(key => key is AssetSpriteKey.Ground ? ground : feature, long.MaxValue)
-            .ResolveAnimation(_ => animation, long.MaxValue)
-            .ResolveSound(_ => null, long.MaxValue)
-            .Build());
+        TestAssetProvider testAssets = CreateTestAssets();
 
-        NullAudioPlayer audioPlayer = new();
-        GameViewModel gameViewModel = new TestGameViewModelBuilder()
-            .WithAssets(testAssets)
-            .WithAudioPlayer(audioPlayer)
-            .WithSaveStore(new GameSaveStore(sb.GetPath("saves"), 10))
-            .WithLeaderStore(new LeaderStore(sb.GetPath("leaders")))
-            .WithSettingsStore(new GameSettingsStore(sb.GetPath("config")))
-            .Build();
-
-        GameView window = new()
-        {
-            DataContext = gameViewModel,
-            WindowState = WindowState.Normal,
-            SizeToContent = SizeToContent.Manual,
-            Width = 1366,
-            Height = 768
-        };
-        AssetScope.SetAssets(window, testAssets);
-        AudioScope.SetAudio(window, audioPlayer);
-
-        FakeGamepadStateReader reader = new();
-        GamepadController controller = new(
-            window,
-            reader,
-            timeProvider: new TestTimeProvider(DateTimeOffset.UtcNow, TimeZoneInfo.Utc));
-
-        cleanupList.Add(controller);
-        cleanupList.Add(new ActionDisposable(() =>
-        {
-            window.Close();
-            Dispatcher.UIThread.RunJobs();
-        }));
-        cleanupList.Add(gameViewModel);
+        (GameView window, GameViewModel gameViewModel, FakeGamepadStateReader reader) = CreateHarness(sb, testAssets, showWindow: false);
 
         WorldMap map = TestHelpers.SimpleMap(12, 12);
         WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
@@ -2715,51 +2387,9 @@ public sealed class GamepadControllerTests
     public async Task ManagementScreen_TopBarCannotReceiveFocus()
     {
         using Sandbox sb = Sandbox.Create();
-        TestAssetProviderBuilder assetBuilder = new();
-        Sprite ground = assetBuilder.CreateSprite(SKColors.Gray, 64, 32);
-        Sprite feature = assetBuilder.CreateSprite(SKColors.Red, 8, 8);
-        Animation animation = assetBuilder.CreateAnimation(
-            new AssetAnimationMetadata(FrameCount: 1, Width: 8, Height: 8, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null),
-            [feature]);
-        TestAssetProvider testAssets = cleanupList.Add(assetBuilder
-            .ResolveSprite(key => key is AssetSpriteKey.Ground ? ground : feature, long.MaxValue)
-            .ResolveAnimation(_ => animation, long.MaxValue)
-            .ResolveSound(_ => null, long.MaxValue)
-            .Build());
+        TestAssetProvider testAssets = CreateTestAssets();
 
-        NullAudioPlayer audioPlayer = new();
-        GameViewModel gameViewModel = new TestGameViewModelBuilder()
-            .WithAssets(testAssets)
-            .WithAudioPlayer(audioPlayer)
-            .WithSaveStore(new GameSaveStore(sb.GetPath("saves"), 10))
-            .WithLeaderStore(new LeaderStore(sb.GetPath("leaders")))
-            .WithSettingsStore(new GameSettingsStore(sb.GetPath("config")))
-            .Build();
-
-        GameView window = new()
-        {
-            DataContext = gameViewModel,
-            WindowState = WindowState.Normal,
-            SizeToContent = SizeToContent.Manual,
-            Width = 1366,
-            Height = 768
-        };
-        AssetScope.SetAssets(window, testAssets);
-        AudioScope.SetAudio(window, audioPlayer);
-
-        FakeGamepadStateReader reader = new();
-        GamepadController controller = new(
-            window,
-            reader,
-            timeProvider: new TestTimeProvider(DateTimeOffset.UtcNow, TimeZoneInfo.Utc));
-
-        cleanupList.Add(controller);
-        cleanupList.Add(new ActionDisposable(() =>
-        {
-            window.Close();
-            Dispatcher.UIThread.RunJobs();
-        }));
-        cleanupList.Add(gameViewModel);
+        (GameView window, GameViewModel gameViewModel, FakeGamepadStateReader reader) = CreateHarness(sb, testAssets, showWindow: false);
 
         WorldMap map = TestHelpers.SimpleMap(12, 12);
         WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
@@ -2822,51 +2452,9 @@ public sealed class GamepadControllerTests
     public async Task CityTab_PurchaseUnit_FocusesPurchasedUnit()
     {
         using Sandbox sb = Sandbox.Create();
-        TestAssetProviderBuilder assetBuilder = new();
-        Sprite ground = assetBuilder.CreateSprite(SKColors.Gray, 64, 32);
-        Sprite feature = assetBuilder.CreateSprite(SKColors.Red, 8, 8);
-        Animation animation = assetBuilder.CreateAnimation(
-            new AssetAnimationMetadata(FrameCount: 1, Width: 8, Height: 8, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null),
-            [feature]);
-        TestAssetProvider testAssets = cleanupList.Add(assetBuilder
-            .ResolveSprite(key => key is AssetSpriteKey.Ground ? ground : feature, long.MaxValue)
-            .ResolveAnimation(_ => animation, long.MaxValue)
-            .ResolveSound(_ => null, long.MaxValue)
-            .Build());
+        TestAssetProvider testAssets = CreateTestAssets();
 
-        NullAudioPlayer audioPlayer = new();
-        GameViewModel gameViewModel = new TestGameViewModelBuilder()
-            .WithAssets(testAssets)
-            .WithAudioPlayer(audioPlayer)
-            .WithSaveStore(new GameSaveStore(sb.GetPath("saves"), 10))
-            .WithLeaderStore(new LeaderStore(sb.GetPath("leaders")))
-            .WithSettingsStore(new GameSettingsStore(sb.GetPath("config")))
-            .Build();
-
-        GameView window = new()
-        {
-            DataContext = gameViewModel,
-            WindowState = WindowState.Normal,
-            SizeToContent = SizeToContent.Manual,
-            Width = 1366,
-            Height = 768
-        };
-        AssetScope.SetAssets(window, testAssets);
-        AudioScope.SetAudio(window, audioPlayer);
-
-        FakeGamepadStateReader reader = new();
-        GamepadController controller = new(
-            window,
-            reader,
-            timeProvider: new TestTimeProvider(DateTimeOffset.UtcNow, TimeZoneInfo.Utc));
-
-        cleanupList.Add(controller);
-        cleanupList.Add(new ActionDisposable(() =>
-        {
-            window.Close();
-            Dispatcher.UIThread.RunJobs();
-        }));
-        cleanupList.Add(gameViewModel);
+        (GameView window, GameViewModel gameViewModel, FakeGamepadStateReader reader) = CreateHarness(sb, testAssets, showWindow: false);
 
         WorldMap map = TestHelpers.SimpleMap(12, 12);
         WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map) with
@@ -3050,51 +2638,9 @@ public sealed class GamepadControllerTests
     public async Task CityTab_CityWheel_UpgradesCityNotCapital()
     {
         using Sandbox sb = Sandbox.Create();
-        TestAssetProviderBuilder assetBuilder = new();
-        Sprite ground = assetBuilder.CreateSprite(SKColors.Gray, 64, 32);
-        Sprite feature = assetBuilder.CreateSprite(SKColors.Red, 8, 8);
-        Animation animation = assetBuilder.CreateAnimation(
-            new AssetAnimationMetadata(FrameCount: 1, Width: 8, Height: 8, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null),
-            [feature]);
-        TestAssetProvider testAssets = cleanupList.Add(assetBuilder
-            .ResolveSprite(key => key is AssetSpriteKey.Ground ? ground : feature, long.MaxValue)
-            .ResolveAnimation(_ => animation, long.MaxValue)
-            .ResolveSound(_ => null, long.MaxValue)
-            .Build());
+        TestAssetProvider testAssets = CreateTestAssets();
 
-        NullAudioPlayer audioPlayer = new();
-        GameViewModel gameViewModel = new TestGameViewModelBuilder()
-            .WithAssets(testAssets)
-            .WithAudioPlayer(audioPlayer)
-            .WithSaveStore(new GameSaveStore(sb.GetPath("saves"), 10))
-            .WithLeaderStore(new LeaderStore(sb.GetPath("leaders")))
-            .WithSettingsStore(new GameSettingsStore(sb.GetPath("config")))
-            .Build();
-
-        GameView window = new()
-        {
-            DataContext = gameViewModel,
-            WindowState = WindowState.Normal,
-            SizeToContent = SizeToContent.Manual,
-            Width = 1366,
-            Height = 768
-        };
-        AssetScope.SetAssets(window, testAssets);
-        AudioScope.SetAudio(window, audioPlayer);
-
-        FakeGamepadStateReader reader = new();
-        GamepadController controller = new(
-            window,
-            reader,
-            timeProvider: new TestTimeProvider(DateTimeOffset.UtcNow, TimeZoneInfo.Utc));
-
-        cleanupList.Add(controller);
-        cleanupList.Add(new ActionDisposable(() =>
-        {
-            window.Close();
-            Dispatcher.UIThread.RunJobs();
-        }));
-        cleanupList.Add(gameViewModel);
+        (GameView window, GameViewModel gameViewModel, FakeGamepadStateReader reader) = CreateHarness(sb, testAssets, showWindow: false);
 
         WorldMap map = TestHelpers.SimpleMap(16, 16);
         WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map) with
@@ -3164,51 +2710,9 @@ public sealed class GamepadControllerTests
     public async Task CityTab_InitialFocus_PrefersHeroThenGuardianThenDefender()
     {
         using Sandbox sb = Sandbox.Create();
-        TestAssetProviderBuilder assetBuilder = new();
-        Sprite ground = assetBuilder.CreateSprite(SKColors.Gray, 64, 32);
-        Sprite feature = assetBuilder.CreateSprite(SKColors.Red, 8, 8);
-        Animation animation = assetBuilder.CreateAnimation(
-            new AssetAnimationMetadata(FrameCount: 1, Width: 8, Height: 8, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null),
-            [feature]);
-        TestAssetProvider testAssets = cleanupList.Add(assetBuilder
-            .ResolveSprite(key => key is AssetSpriteKey.Ground ? ground : feature, long.MaxValue)
-            .ResolveAnimation(_ => animation, long.MaxValue)
-            .ResolveSound(_ => null, long.MaxValue)
-            .Build());
+        TestAssetProvider testAssets = CreateTestAssets();
 
-        NullAudioPlayer audioPlayer = new();
-        GameViewModel gameViewModel = new TestGameViewModelBuilder()
-            .WithAssets(testAssets)
-            .WithAudioPlayer(audioPlayer)
-            .WithSaveStore(new GameSaveStore(sb.GetPath("saves"), 10))
-            .WithLeaderStore(new LeaderStore(sb.GetPath("leaders")))
-            .WithSettingsStore(new GameSettingsStore(sb.GetPath("config")))
-            .Build();
-
-        GameView window = new()
-        {
-            DataContext = gameViewModel,
-            WindowState = WindowState.Normal,
-            SizeToContent = SizeToContent.Manual,
-            Width = 1366,
-            Height = 768
-        };
-        AssetScope.SetAssets(window, testAssets);
-        AudioScope.SetAudio(window, audioPlayer);
-
-        FakeGamepadStateReader reader = new();
-        GamepadController controller = new(
-            window,
-            reader,
-            timeProvider: new TestTimeProvider(DateTimeOffset.UtcNow, TimeZoneInfo.Utc));
-
-        cleanupList.Add(controller);
-        cleanupList.Add(new ActionDisposable(() =>
-        {
-            window.Close();
-            Dispatcher.UIThread.RunJobs();
-        }));
-        cleanupList.Add(gameViewModel);
+        (GameView window, GameViewModel gameViewModel, FakeGamepadStateReader reader) = CreateHarness(sb, testAssets, showWindow: false);
 
         WorldMap map = TestHelpers.SimpleMap(16, 16);
         WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
@@ -3440,39 +2944,7 @@ public sealed class GamepadControllerTests
             .ResolveSound(_ => null, long.MaxValue)
             .Build());
 
-        NullAudioPlayer audioPlayer = new();
-        GameViewModel gameViewModel = new TestGameViewModelBuilder()
-            .WithAssets(testAssets)
-            .WithAudioPlayer(audioPlayer)
-            .WithSaveStore(new GameSaveStore(sb.GetPath("saves"), 10))
-            .WithLeaderStore(new LeaderStore(sb.GetPath("leaders")))
-            .WithSettingsStore(new GameSettingsStore(sb.GetPath("config")))
-            .Build();
-
-        GameView window = new()
-        {
-            DataContext = gameViewModel,
-            WindowState = WindowState.Normal,
-            SizeToContent = SizeToContent.Manual,
-            Width = 1366,
-            Height = 768
-        };
-        AssetScope.SetAssets(window, testAssets);
-        AudioScope.SetAudio(window, audioPlayer);
-
-        FakeGamepadStateReader reader = new();
-        GamepadController controller = new(
-            window,
-            reader,
-            timeProvider: new TestTimeProvider(DateTimeOffset.UtcNow, TimeZoneInfo.Utc));
-
-        cleanupList.Add(controller);
-        cleanupList.Add(new ActionDisposable(() =>
-        {
-            window.Close();
-            Dispatcher.UIThread.RunJobs();
-        }));
-        cleanupList.Add(gameViewModel);
+        (GameView window, GameViewModel gameViewModel, FakeGamepadStateReader reader) = CreateHarness(sb, testAssets, showWindow: false);
 
         BattleScreenViewModel battleVm = new(
             gameModel,
@@ -3734,39 +3206,7 @@ public sealed class GamepadControllerTests
             .ResolveSound(_ => null, long.MaxValue)
             .Build());
 
-        NullAudioPlayer audioPlayer = new();
-        GameViewModel gameViewModel = new TestGameViewModelBuilder()
-            .WithAssets(testAssets)
-            .WithAudioPlayer(audioPlayer)
-            .WithSaveStore(new GameSaveStore(sb.GetPath("saves"), 10))
-            .WithLeaderStore(new LeaderStore(sb.GetPath("leaders")))
-            .WithSettingsStore(new GameSettingsStore(sb.GetPath("config")))
-            .Build();
-
-        GameView window = new()
-        {
-            DataContext = gameViewModel,
-            WindowState = WindowState.Normal,
-            SizeToContent = SizeToContent.Manual,
-            Width = 1366,
-            Height = 768
-        };
-        AssetScope.SetAssets(window, testAssets);
-        AudioScope.SetAudio(window, audioPlayer);
-
-        FakeGamepadStateReader reader = new();
-        GamepadController controller = new(
-            window,
-            reader,
-            timeProvider: new TestTimeProvider(DateTimeOffset.UtcNow, TimeZoneInfo.Utc));
-
-        cleanupList.Add(controller);
-        cleanupList.Add(new ActionDisposable(() =>
-        {
-            window.Close();
-            Dispatcher.UIThread.RunJobs();
-        }));
-        cleanupList.Add(gameViewModel);
+        (GameView window, GameViewModel gameViewModel, FakeGamepadStateReader reader) = CreateHarness(sb, testAssets, showWindow: false);
 
         BattleScreenViewModel battleVm = new(
             gameModel,
@@ -3954,39 +3394,8 @@ public sealed class GamepadControllerTests
             .ResolveSound(_ => null, long.MaxValue)
             .Build());
 
-        NullAudioPlayer audioPlayer = new();
-        GameViewModel gameViewModel = new TestGameViewModelBuilder()
-            .WithAssets(testAssets)
-            .WithAudioPlayer(audioPlayer)
-            .WithSaveStore(new GameSaveStore(sb.GetPath("saves"), 10))
-            .WithLeaderStore(new LeaderStore(sb.GetPath("leaders")))
-            .WithSettingsStore(new GameSettingsStore(sb.GetPath("config")))
-            .Build();
-
-        GameView window = new()
-        {
-            DataContext = gameViewModel,
-            WindowState = WindowState.Normal,
-            SizeToContent = SizeToContent.Manual,
-            Width = 1366,
-            Height = 768
-        };
-        AssetScope.SetAssets(window, testAssets);
-        AudioScope.SetAudio(window, audioPlayer);
-
-        FakeGamepadStateReader reader = new() { Snapshot = Snapshot() };
-        GamepadController controller = new(
-            window,
-            reader,
-            timeProvider: new TestTimeProvider(DateTimeOffset.UtcNow, TimeZoneInfo.Utc));
-
-        cleanupList.Add(controller);
-        cleanupList.Add(new ActionDisposable(() =>
-        {
-            window.Close();
-            Dispatcher.UIThread.RunJobs();
-        }));
-        cleanupList.Add(gameViewModel);
+        (GameView window, GameViewModel gameViewModel, FakeGamepadStateReader reader) = CreateHarness(sb, testAssets, showWindow: false);
+        reader.Snapshot = Snapshot();
 
         BattleScreenViewModel battleVm = new(
             gameModel,
@@ -4079,29 +3488,8 @@ public sealed class GamepadControllerTests
     [AvaloniaTest]
     public async Task BuildingTab_GamepadCursor_OnlyNavigatesBuildingsConstructsOnCrossAndTogglesDetailsOnTriangle()
     {
-        using CleanupList cleanupList = new();
-
-        GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        GameView window = new()
-        {
-            DataContext = gameViewModel,
-            Width = 1366,
-            Height = 768
-        };
-
-        FakeGamepadStateReader reader = new();
-        GamepadController controller = new(
-            window,
-            reader,
-            timeProvider: new TestTimeProvider(DateTimeOffset.UtcNow, TimeZoneInfo.Utc));
-
-        cleanupList.Add(controller);
-        cleanupList.Add(new ActionDisposable(() =>
-        {
-            window.Close();
-            Dispatcher.UIThread.RunJobs();
-        }));
-        cleanupList.Add(gameViewModel);
+        using Sandbox sb = Sandbox.Create();
+        (GameView window, GameViewModel gameViewModel, FakeGamepadStateReader reader) = CreateHarness(sb, showWindow: false);
 
         WorldMap map = TestHelpers.SimpleMap(12, 12);
 
@@ -4262,44 +3650,9 @@ public sealed class GamepadControllerTests
     [AvaloniaTest]
     public async Task SpellbookTab_GamepadCursor_OnlyNavigatesSpellsActivatesOnCrossAndTogglesDetailsOnTriangle()
     {
-        using CleanupList cleanupList = new();
-
-        TestAssetProviderBuilder assetBuilder = new();
-        Sprite ground = assetBuilder.CreateSprite(SKColors.Gray, 64, 32);
-        Sprite feature = assetBuilder.CreateSprite(SKColors.Red, 8, 8);
-        Animation animation = assetBuilder.CreateAnimation(
-            new AssetAnimationMetadata(FrameCount: 1, Width: 8, Height: 8, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null),
-            [feature]);
-        TestAssetProvider testAssets = cleanupList.Add(assetBuilder
-            .ResolveSprite(key => key is AssetSpriteKey.Ground ? ground : feature, long.MaxValue)
-            .ResolveAnimation(_ => animation, long.MaxValue)
-            .ResolveSound(_ => null, long.MaxValue)
-            .Build());
-        NullAudioPlayer audioPlayer = new();
-        GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAssets(testAssets).WithAudioPlayer(audioPlayer).Build();
-        GameView window = new()
-        {
-            DataContext = gameViewModel,
-            Width = 1366,
-            Height = 768
-        };
-
-        AssetScope.SetAssets(window, testAssets);
-        AudioScope.SetAudio(window, audioPlayer);
-
-        FakeGamepadStateReader reader = new();
-        GamepadController controller = new(
-            window,
-            reader,
-            timeProvider: new TestTimeProvider(DateTimeOffset.UtcNow, TimeZoneInfo.Utc));
-
-        cleanupList.Add(controller);
-        cleanupList.Add(new ActionDisposable(() =>
-        {
-            window.Close();
-            Dispatcher.UIThread.RunJobs();
-        }));
-        cleanupList.Add(gameViewModel);
+        using Sandbox sb = Sandbox.Create();
+        TestAssetProvider testAssets = CreateTestAssets();
+        (GameView window, GameViewModel gameViewModel, FakeGamepadStateReader reader) = CreateHarness(sb, testAssets, showWindow: false);
 
         WorldMap map = TestHelpers.SimpleMap(12, 12);
 
@@ -4484,29 +3837,8 @@ public sealed class GamepadControllerTests
     [AvaloniaTest]
     public async Task ManagementScreen_R1AndL1_SwitchTabsEvenWhenTabHasNoFocusableControls()
     {
-        using CleanupList cleanupList = new();
-
-        GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        GameView window = new()
-        {
-            DataContext = gameViewModel,
-            Width = 1366,
-            Height = 768
-        };
-
-        FakeGamepadStateReader reader = new();
-        GamepadController controller = new(
-            window,
-            reader,
-            timeProvider: new TestTimeProvider(DateTimeOffset.UtcNow, TimeZoneInfo.Utc));
-
-        cleanupList.Add(controller);
-        cleanupList.Add(new ActionDisposable(() =>
-        {
-            window.Close();
-            Dispatcher.UIThread.RunJobs();
-        }));
-        cleanupList.Add(gameViewModel);
+        using Sandbox sb = Sandbox.Create();
+        (GameView window, GameViewModel gameViewModel, FakeGamepadStateReader reader) = CreateHarness(sb, showWindow: false);
 
         WorldMap map = TestHelpers.SimpleMap(12, 12);
         WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map) with

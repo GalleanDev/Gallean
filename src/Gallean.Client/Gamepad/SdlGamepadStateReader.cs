@@ -422,7 +422,7 @@ internal sealed unsafe class SdlGamepadStateReader : IGamepadStateReader, IDispo
                 rightStickY = curRy;
             }
 
-            GamepadGlyphStyle style = ResolveGlyphStyle(handle);
+            GamepadGlyphStyle style = entry.GlyphStyle;
             fallbackStyle ??= style;
 
             bool hasActivity = curA || curB || curX || curY || curStart || curSelect ||
@@ -526,7 +526,7 @@ internal sealed unsafe class SdlGamepadStateReader : IGamepadStateReader, IDispo
                         }
                     }
 
-                    controllers.Add(new OpenedController(instanceId, handle));
+                    controllers.Add(new OpenedController(instanceId, handle, ResolveGlyphStyle(handle)));
                     LogControllerInfo(handle, index, instanceId);
                     openedAny = true;
                     continue;
@@ -727,5 +727,5 @@ internal sealed unsafe class SdlGamepadStateReader : IGamepadStateReader, IDispo
         return ["libSDL2-2.0.dylib", "libSDL2.dylib"];
     }
 
-    private readonly record struct OpenedController(int InstanceId, nint Handle);
+    private readonly record struct OpenedController(int InstanceId, nint Handle, GamepadGlyphStyle GlyphStyle);
 }

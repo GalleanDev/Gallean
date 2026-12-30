@@ -271,10 +271,16 @@ public sealed class GamepadKeyEmulatorTests
     private sealed class MutableTimeProvider(DateTimeOffset now) : TimeProvider
     {
         private DateTimeOffset current = now;
+        private long timestamp;
+
+        public override long TimestampFrequency => TimeSpan.TicksPerSecond;
+        public override long GetTimestamp() => timestamp;
+        public void AdjustClock(TimeSpan span) => current += span;
 
         public void Advance(TimeSpan span)
         {
             current += span;
+            timestamp += span.Ticks;
         }
 
         public override DateTimeOffset GetUtcNow() => current;
@@ -427,6 +433,25 @@ public sealed class GamepadKeyEmulatorTests
         timeProvider.Advance(TimeSpan.FromMilliseconds(60));
         IReadOnlyList<GamepadKeyEvent> secondRepeat = emulator.ComputeKeyEvents(Direction(GamepadDirection.Down));
         Assert.That(secondRepeat, Is.EqualTo(new[] { new GamepadKeyEvent(Key.Down, IsUp: false) }));
+    }
+
+    [TestCase(-24)]
+    [TestCase(24)]
+    public void DirectionHeld_ClockAdjustment_DoesNotAffectRepeat(int hours)
+    {
+        MutableTimeProvider time = new(DateTimeOffset.UtcNow);
+        GamepadKeyEmulator emulator = new(time);
+        GamepadSnapshot snapshot = Direction(GamepadDirection.Down);
+        emulator.ComputeKeyEvents(snapshot);
+        time.AdjustClock(TimeSpan.FromHours(hours));
+        Assert.That(emulator.ComputeKeyEvents(snapshot), Is.Empty);
+        time.Advance(TimeSpan.FromMilliseconds(260));
+        Assert.That(emulator.ComputeKeyEvents(snapshot), Is.EqualTo(new[] { new GamepadKeyEvent(Key.Down, IsUp: false) }));
+        time.AdjustClock(TimeSpan.FromHours(-hours));
+        time.Advance(TimeSpan.FromMilliseconds(109));
+        Assert.That(emulator.ComputeKeyEvents(snapshot), Is.Empty);
+        time.Advance(TimeSpan.FromMilliseconds(1));
+        Assert.That(emulator.ComputeKeyEvents(snapshot), Is.EqualTo(new[] { new GamepadKeyEvent(Key.Down, IsUp: false) }));
     }
 
     [Test]
@@ -741,6 +766,23 @@ public sealed class GamepadKeyEmulatorTests
                 new GamepadKeyEvent(GamepadVirtualKeys.RightTriggerX, IsUp: false),
                 new GamepadKeyEvent(GamepadVirtualKeys.RightTriggerY, IsUp: true),
             }));
+    }
+
+    [TestCase(true)]
+    [TestCase(false)]
+    public void SwitchingTriggers_ReleasesOldChordsWithoutReplayingHeldButtons(bool fromLeft)
+    {
+        GamepadKeyEmulator emulator = new(new MutableTimeProvider(DateTimeOffset.UtcNow));
+        GamepadSnapshot held = Empty() with { A = true, B = true, X = true, Y = true,
+            LeftTrigger = fromLeft, RightTrigger = !fromLeft };
+        emulator.ComputeKeyEvents(held);
+        Key[] left = [GamepadVirtualKeys.LeftTriggerA, GamepadVirtualKeys.LeftTriggerB, GamepadVirtualKeys.LeftTriggerX, GamepadVirtualKeys.LeftTriggerY];
+        Key[] right = [GamepadVirtualKeys.RightTriggerA, GamepadVirtualKeys.RightTriggerB, GamepadVirtualKeys.RightTriggerX, GamepadVirtualKeys.RightTriggerY];
+        held = held with { LeftTrigger = !fromLeft, RightTrigger = fromLeft };
+        Assert.That(emulator.ComputeKeyEvents(held), Is.EqualTo((fromLeft ? left : right).Select(key => new GamepadKeyEvent(key, IsUp: true))));
+        Assert.That(emulator.ComputeKeyEvents(held), Is.Empty);
+        emulator.ComputeKeyEvents(held with { A = false, B = false, X = false, Y = false });
+        Assert.That(emulator.ComputeKeyEvents(held), Is.EqualTo((fromLeft ? right : left).Select(key => new GamepadKeyEvent(key, IsUp: false))));
     }
 
     [Test]

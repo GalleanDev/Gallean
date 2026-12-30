@@ -22,6 +22,8 @@ internal sealed class GamepadController : IDisposable
     private bool disposed;
     private bool loggedInactiveGate;
     private GamepadSnapshot? previousSnapshot;
+    private bool previousCursorActive;
+    private bool previousPanActive;
     private Visual? lastFallbackRoot;
     private WorldScreenView? lastActiveWorld;
     private RadialMenu? lastActionWheel;
@@ -114,8 +116,6 @@ internal sealed class GamepadController : IDisposable
             bool wasBPressed = previousSnapshot?.B ?? false;
             bool wasYPressed = previousSnapshot?.Y ?? false;
             bool wasSquarePressed = previousSnapshot?.X ?? false;
-            bool wasCursorStickActive = previousSnapshot?.IsCursorStickActive() ?? false;
-            bool wasPanActive = previousSnapshot?.IsPanActive() ?? false;
             bool wasLeftTriggerHeld = previousSnapshot?.LeftTrigger ?? false;
             bool wasRightTriggerHeld = previousSnapshot?.RightTrigger ?? false;
 
@@ -168,7 +168,8 @@ internal sealed class GamepadController : IDisposable
             bool openMapMenu = leftTriggerHeld && !wasLeftTriggerHeld;
             bool openHeroMenu = rightTriggerHeld && !wasRightTriggerHeld;
             bool squarePressed = snapshot?.X ?? false;
-            bool cursorStickActive = snapshot?.IsCursorStickActive() ?? false;
+            Vector cursorVector = snapshot?.ResolveCursorVector() ?? default;
+            bool cursorStickActive = cursorVector != default;
             Vector panVector = snapshot?.ResolvePanVector() ?? default;
             bool panActive = panVector != default;
             bool openQuickcast = squarePressed && !wasSquarePressed && !leftTriggerHeld && !rightTriggerHeld &&
@@ -184,7 +185,7 @@ internal sealed class GamepadController : IDisposable
             else if (HasAnyKeyDown(events) || openMapMenu || openHeroMenu ||
                      (input.A && !wasAPressed) || (input.B && !wasBPressed) ||
                      (squarePressed && !wasSquarePressed) || (input.Y && !wasYPressed) ||
-                     (cursorStickActive && !wasCursorStickActive) || (panActive && !wasPanActive))
+                     (cursorStickActive && !previousCursorActive) || (panActive && !previousPanActive))
             {
                 GamepadScope.SetIsGamepadInput(window, true);
             }
@@ -253,6 +254,7 @@ internal sealed class GamepadController : IDisposable
                 activeWorld!.World.SetGamepadPanDirection(panVector);
                 pointerController.Update(
                     snapshot!.Value,
+                    cursorVector,
                     wasAPressed,
                     wasYPressed,
                     delta,
@@ -280,6 +282,8 @@ internal sealed class GamepadController : IDisposable
             }
 
             previousSnapshot = snapshot;
+            previousCursorActive = cursorStickActive;
+            previousPanActive = panActive;
 
             foreach (GamepadKeyEvent evt in events)
             {
