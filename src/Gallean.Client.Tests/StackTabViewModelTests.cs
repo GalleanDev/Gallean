@@ -6352,6 +6352,10 @@ public sealed class StackTabViewModelTests
         Assert.That(FormatInventory(tab.InventoryTransfer.OtherInventory), Is.EqualTo(["Potion x1"]));
 
         tab.DragDrop.BeginDrag(FindEquipmentSlot(tab, LeaderEquipmentSlot.Artifact2).Reference);
+
+        Assert.That(tab.InventoryTransfer.Inventory.IsHighlighted, Is.True);
+        Assert.That(tab.InventoryTransfer.OtherInventory.IsHighlighted, Is.True);
+
         await tab.DragDrop.DropAsync(tab.InventoryTransfer.OtherInventory.DropReference);
 
         Assert.That(session.World.State.Stacks[stack.Id].Equipment, Is.EqualTo(LeaderEquipment.Empty));
