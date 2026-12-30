@@ -53,6 +53,7 @@
     <PackageReference Include="NAudio.Wasapi" />
     <PackageReference Include="NVorbis" />
     <PackageReference Include="SkiaSharp" />
+    <PackageReference Include="Ultz.Native.SDL" />
   </ItemGroup>
 
   <ItemGroup>

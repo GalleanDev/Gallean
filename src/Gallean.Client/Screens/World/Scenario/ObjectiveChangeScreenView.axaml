@@ -35,12 +35,19 @@
                                  SmokeColor="{x:Static local:Theme+Parchment+ScenarioDialog.SmokeColor}" />
 
         <Button x:Name="ContinueButton"
-                Content="{local:Text 'Continue'}"
                 Classes="pill"
                 Command="{Binding CloseCommand}"
                 HorizontalAlignment="Center"
                 Margin="0,24,0,0"
-                MinWidth="180" />
+                MinWidth="180">
+          <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
+            <TextBlock Text="{local:Text 'Continue'}" VerticalAlignment="Center" />
+            <local:GamepadHint Button="A"
+                               IconSize="18"
+                               LeadingSpacing="0"
+                               IsVisible="{Binding $self.(local:GamepadScope.IsGamepadInput)}" />
+          </StackPanel>
+        </Button>
       </StackPanel>
 
     </local:ModalPanel>

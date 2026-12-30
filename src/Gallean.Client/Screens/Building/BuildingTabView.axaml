@@ -293,6 +293,8 @@
     <DataTemplate x:Key="BuildingNodeTemplate" x:DataType="local:BuildingNodeViewModel">
       <Panel>
         <Button Classes="node"
+                Focusable="{Binding !IsBranchRoot}"
+                IsTabStop="{Binding !IsBranchRoot}"
                 Classes.constructible="{Binding IsConstructible}"
                 Classes.unavailable="{Binding IsUnavailable}"
                 Classes.built="{Binding IsBuilt}"
@@ -340,6 +342,7 @@
               <Binding Path="IsSelected" />
               <Binding ElementName="Screen" Path="((local:BuildingTabViewModel)DataContext).IsUiVisible" />
               <Binding ElementName="Screen" Path="((local:BuildingTabViewModel)DataContext).IsInForeground" />
+              <Binding ElementName="Screen" Path="((local:BuildingTabViewModel)DataContext).IsDetailsVisible" />
             </MultiBinding>
           </Popup.IsOpen>
           <ContentControl Content="{Binding PaneContent}">
@@ -363,6 +366,8 @@
                                TextWrapping="Wrap" />
                   </Grid>
                   <local:PriceButton Classes="pill"
+                                     Focusable="False"
+                                     IsTabStop="False"
                                      local:PlateChrome.TextureSeed="1"
                                      Content="{local:Text 'Construct building'}"
                                      Status="{Binding Offer}"
@@ -442,6 +447,8 @@
 
   <Grid Background="Transparent" local:Backdrop.CloseCommand="{Binding Screen.CloseCommand}">
     <Button Theme="{StaticResource BackgroundButtonTheme}"
+            Focusable="False"
+            IsTabStop="False"
             HorizontalAlignment="Stretch"
             VerticalAlignment="Stretch"
             Command="{Binding ShowUiCommand}"
@@ -454,6 +461,8 @@
       <Border Background="{StaticResource CapitalSceneFootOverlayGradientBrush}" IsHitTestVisible="False" />
 
       <Button Theme="{StaticResource BackgroundButtonTheme}"
+              Focusable="False"
+              IsTabStop="False"
               HorizontalAlignment="Stretch"
               VerticalAlignment="Stretch"
               Command="{Binding ClearSelectionCommand}"
@@ -462,6 +471,8 @@
       <Viewbox Classes="cached" Stretch="Uniform" Margin="24,4,24,4" ClipToBounds="False">
         <Grid ClipToBounds="False">
           <Button Theme="{StaticResource BackgroundButtonTheme}"
+                  Focusable="False"
+                  IsTabStop="False"
                   HorizontalAlignment="Stretch"
                   VerticalAlignment="Stretch"
                   Command="{Binding ClearSelectionCommand}" />
@@ -522,20 +533,10 @@
     </Panel>
 
     <Panel Classes="ui-toggle" IsVisible="{Binding CapitalScene, Converter={x:Static ObjectConverters.IsNotNull}}">
-      <Button Classes="iron-socket" Background="{StaticResource IronSocketNeutralBackgroundBrush}" Command="{Binding ToggleUiCommand}" IsVisible="{Binding IsUiVisible}">
-        <ToolTip.Tip>
-          <ToolTip Classes="action-caption">
-            <local:OutlinedTextBlock Classes="action-caption" Text="{local:Text 'Hide interface'}" />
-          </ToolTip>
-        </ToolTip.Tip>
+      <Button Classes="icon-button" Focusable="False" IsTabStop="False" Command="{Binding ToggleUiCommand}" IsVisible="{Binding IsUiVisible}" ToolTip.Tip="{local:Text 'Hide interface'}">
         <local:IconVisual Moniker="Vision" />
       </Button>
-      <Button Classes="iron-socket" Background="{StaticResource IronSocketNeutralBackgroundBrush}" Command="{Binding ToggleUiCommand}" IsVisible="{Binding !IsUiVisible}">
-        <ToolTip.Tip>
-          <ToolTip Classes="action-caption">
-            <local:OutlinedTextBlock Classes="action-caption" Text="{local:Text 'Show interface'}" />
-          </ToolTip>
-        </ToolTip.Tip>
+      <Button Classes="icon-button" Focusable="False" IsTabStop="False" Command="{Binding ToggleUiCommand}" IsVisible="{Binding !IsUiVisible}" ToolTip.Tip="{local:Text 'Show interface'}">
         <local:IconVisual Moniker="Vision" />
       </Button>
     </Panel>

@@ -10,6 +10,7 @@ internal sealed partial class ScenarioSelectScreenView : UserControl
     public ScenarioSelectScreenView()
     {
         AvaloniaXamlLoader.Load(this);
+        GamepadActions.Attach(this, confirm: () => (DataContext as ScenarioSelectScreenViewModel)?.StartCommand);
     }
 
     private ScenarioSelectScreenViewModel ViewModel => (ScenarioSelectScreenViewModel)DataContext!;

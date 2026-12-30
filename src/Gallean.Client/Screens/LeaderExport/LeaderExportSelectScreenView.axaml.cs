@@ -9,6 +9,9 @@ internal sealed partial class LeaderExportSelectScreenView : UserControl
     public LeaderExportSelectScreenView()
     {
         AvaloniaXamlLoader.Load(this);
+        GamepadActions.Attach(this,
+            confirm: () => (DataContext as LeaderExportSelectScreenViewModel)?.ExportCommand,
+            cancel: () => (DataContext as LeaderExportSelectScreenViewModel)?.CloseCommand);
     }
 
     private LeaderExportSelectScreenViewModel ViewModel => (LeaderExportSelectScreenViewModel)DataContext!;

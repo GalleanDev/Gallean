@@ -1,4 +1,6 @@
 * text=auto eol=crlf
+justfile text eol=lf
+*.sh text eol=lf
 *.cs text eol=crlf
 *.csproj text eol=crlf
 *.xaml text eol=crlf

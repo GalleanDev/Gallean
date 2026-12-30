@@ -131,9 +131,16 @@
               <Button Grid.Column="1"
                       Classes="pill"
                       local:PlateChrome.TextureSeed="5"
-                      Content="{local:Text 'Import leader'}"
                       Command="{Binding ImportLeaderCommand}"
-                      IsVisible="{Binding CanImportLeader}" />
+                      IsVisible="{Binding CanImportLeader}">
+                <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
+                  <TextBlock Text="{local:Text 'Import leader'}" VerticalAlignment="Center" />
+                  <local:GamepadHint Button="Y"
+                                     IconSize="18"
+                                     LeadingSpacing="0"
+                                     IsVisible="{Binding $self.(local:GamepadScope.IsGamepadInput)}" />
+                </StackPanel>
+              </Button>
             </Grid>
             <TextBlock Text="{Binding SelectedLeader.Description}"
                        Classes="body"

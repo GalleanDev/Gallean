@@ -255,6 +255,8 @@
             <MultiBinding Converter="{x:Static BoolConverters.And}">
               <Binding Path="IsSelected" />
               <Binding ElementName="Screen" Path="((local:SpellbookTabViewModel)DataContext).IsInForeground" />
+              <Binding ElementName="Screen" Path="((local:SpellbookTabViewModel)DataContext).IsDetailsVisible" />
+              <Binding ElementName="QuickcastAssignmentMenu" Path="!IsVisible" />
             </MultiBinding>
           </Popup.IsOpen>
           <local:ParchmentDecorator HasRod="False" Width="364"
@@ -267,6 +269,8 @@
                       IsVisible="{Binding ActionText, Converter={x:Static ObjectConverters.IsNotNull}}"
                       PointerPressed="OnActionZonePointerPressed">
                 <local:PriceButton Classes="pill"
+                                   Focusable="False"
+                                   IsTabStop="False"
                                    local:PlateChrome.TextureSeed="1"
                                    Content="{Binding ActionText}"
                                    Status="{Binding Status}"
@@ -364,6 +368,8 @@
             <ContentControl Content="{Binding Status}" Classes="caption" IsVisible="{Binding Status.IsReasonVisible}" />
           </StackPanel>
           <local:PriceButton Grid.Column="2"
+                             Focusable="False"
+                             IsTabStop="False"
                              Content="{Binding ConstructText}"
                              Status="{Binding Status}"
                              Classes="pill"
@@ -376,77 +382,81 @@
     </DataTemplate>
   </UserControl.Resources>
 
-  <local:ModalPanel Margin="0,28,0,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
-    <local:ModalPanel.Footer>
-      <Grid ColumnDefinitions="Auto,Auto,*,Auto" ColumnSpacing="16">
-        <local:OutlinedTextBlock Grid.Column="0"
-                                 Text="{local:Text 'Quick cast'}"
-                                 Classes="label"
-                                 VerticalAlignment="Center" />
-        <ItemsControl Grid.Column="1"
-                      ItemsSource="{Binding QuickcastSlots}"
-                      ItemTemplate="{StaticResource QuickcastSlotTemplate}"
-                      VerticalAlignment="Center"
-                      ClipToBounds="False">
-          <ItemsControl.ItemsPanel>
-            <ItemsPanelTemplate>
-              <StackPanel Orientation="Horizontal" Spacing="10" />
-            </ItemsPanelTemplate>
-          </ItemsControl.ItemsPanel>
-        </ItemsControl>
-        <ContentControl Grid.Column="2"
-                        Content="{Binding UnpinZone}"
-                        ContentTemplate="{StaticResource UnpinZoneTemplate}"
-                        Margin="8,0,0,0"
-                        HorizontalAlignment="Left"
+  <Panel>
+    <local:ModalPanel Margin="0,28,0,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+      <local:ModalPanel.Footer>
+        <Grid ColumnDefinitions="Auto,Auto,*,Auto" ColumnSpacing="16">
+          <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+            <local:GamepadHint Button="X" IsVisible="{Binding $self.(local:GamepadScope.IsGamepadInput)}" />
+            <local:OutlinedTextBlock Text="{local:Text 'Quick cast'}" Classes="label" VerticalAlignment="Center" />
+          </StackPanel>
+          <ItemsControl Grid.Column="1"
+                        ItemsSource="{Binding QuickcastSlots}"
+                        ItemTemplate="{StaticResource QuickcastSlotTemplate}"
                         VerticalAlignment="Center"
-                        IsVisible="{Binding UnpinZone.IsVisible}" />
-        <Button Grid.Column="3"
-                Content="{local:Text 'Close'}"
-                Classes="pill"
-                MinWidth="160"
-                VerticalAlignment="Center"
-                Command="{Binding Screen.CloseCommand}" />
-      </Grid>
-    </local:ModalPanel.Footer>
-
-    <DockPanel>
-      <local:OutlinedTextBlock DockPanel.Dock="Top"
-                               Text="{Binding TabHeader}"
-                               Classes="h3"
-                               Margin="0,4,0,16"
-                               HorizontalAlignment="Center" />
-
-      <Grid RowDefinitions="Auto,Auto,*" Background="Transparent" PointerPressed="OnContentPointerPressed">
-        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,12,12">
-          <TextBlock Grid.Column="0"
-                     Text="{Binding ResearchedCountText}"
-                     Classes="body"
-                     VerticalAlignment="Center" />
-          <TextBlock Grid.Column="1"
-                     Text="{local:Text 'Tip: double-click a spell to cast it immediately'}"
-                     Classes="body"
-                     Foreground="{StaticResource ParchmentMutedInkBrush}"
-                     FontStyle="Italic"
-                     VerticalAlignment="Center" />
-        </Grid>
-
-        <ContentControl Grid.Row="1"
-                        Margin="0,0,12,0"
-                        Content="{Binding RequiredBuilding}"
-                        ContentTemplate="{StaticResource RequiredBuildingTemplate}" />
-
-        <ScrollViewer Grid.Row="2" Classes="fade" Background="Transparent" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
-          <ItemsControl Margin="0,0,12,0" ItemsSource="{Binding Levels}" ItemTemplate="{StaticResource SpellLevelTemplate}">
-            <local:Blankslate.Content>
-              <TextBlock Text="{local:Text 'Your race has no spells.'}"
-                         Classes="caption"
-                         Foreground="{StaticResource ParchmentMutedInkBrush}" />
-            </local:Blankslate.Content>
+                        ClipToBounds="False">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <StackPanel Orientation="Horizontal" Spacing="10" />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
           </ItemsControl>
-        </ScrollViewer>
-      </Grid>
-    </DockPanel>
-  </local:ModalPanel>
+          <ContentControl Grid.Column="2"
+                          Content="{Binding UnpinZone}"
+                          ContentTemplate="{StaticResource UnpinZoneTemplate}"
+                          Margin="8,0,0,0"
+                          HorizontalAlignment="Left"
+                          VerticalAlignment="Center"
+                          IsVisible="{Binding UnpinZone.IsVisible}" />
+          <Button Grid.Column="3"
+                  Content="{local:Text 'Close'}"
+                  Classes="pill"
+                  MinWidth="160"
+                  VerticalAlignment="Center"
+                  Command="{Binding Screen.CloseCommand}" />
+        </Grid>
+      </local:ModalPanel.Footer>
+
+      <DockPanel>
+        <local:OutlinedTextBlock DockPanel.Dock="Top"
+                                 Text="{Binding TabHeader}"
+                                 Classes="h3"
+                                 Margin="0,4,0,16"
+                                 HorizontalAlignment="Center" />
+
+        <Grid RowDefinitions="Auto,Auto,*" Background="Transparent" PointerPressed="OnContentPointerPressed">
+          <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,12,12">
+            <TextBlock Grid.Column="0"
+                       Text="{Binding ResearchedCountText}"
+                       Classes="body"
+                       VerticalAlignment="Center" />
+            <TextBlock Grid.Column="1"
+                       Text="{local:Text 'Tip: double-click a spell to cast it immediately'}"
+                       Classes="body"
+                       Foreground="{StaticResource ParchmentMutedInkBrush}"
+                       FontStyle="Italic"
+                       VerticalAlignment="Center" />
+          </Grid>
+
+          <ContentControl Grid.Row="1"
+                          Margin="0,0,12,0"
+                          Content="{Binding RequiredBuilding}"
+                          ContentTemplate="{StaticResource RequiredBuildingTemplate}" />
+
+          <ScrollViewer Grid.Row="2" Classes="fade" Focusable="False" Background="Transparent" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+            <ItemsControl x:Name="LevelsControl" Margin="0,0,12,0" ItemsSource="{Binding Levels}" ItemTemplate="{StaticResource SpellLevelTemplate}">
+              <local:Blankslate.Content>
+                <TextBlock Text="{local:Text 'Your race has no spells.'}"
+                           Classes="caption"
+                           Foreground="{StaticResource ParchmentMutedInkBrush}" />
+              </local:Blankslate.Content>
+            </ItemsControl>
+          </ScrollViewer>
+        </Grid>
+      </DockPanel>
+    </local:ModalPanel>
+    <local:RadialMenu x:Name="QuickcastAssignmentMenu" IsVisible="False"
+                      HorizontalAlignment="Center" VerticalAlignment="Center" />
+  </Panel>
 
 </UserControl>

@@ -12,6 +12,7 @@ internal sealed partial class BuildingTabViewModel : ManagementTabViewModel
 
     private WorldPlayerBuildingDefinitionId? selectedBuildingId;
     private WorldPlayerBuildingDefinitionId? constructedBuildingId;
+    private bool isGamepadConnected;
 
     private readonly CleanupList assetLeases = new();
 
@@ -47,9 +48,143 @@ internal sealed partial class BuildingTabViewModel : ManagementTabViewModel
     [ObservableProperty]
     public partial bool IsUiVisible { get; private set; } = true;
 
+    [ObservableProperty]
+    public partial bool IsDetailsVisible { get; private set; } = true;
+
+    public string ConstructText => Tr("Build {0}", SelectedBuilding?.Name);
+
     protected override void OnSnapshotChanged(GameSnapshot current)
     {
         RefreshView();
+    }
+
+    protected override void OnSelectionChanged(bool isSelected)
+    {
+        if (!isSelected && constructedBuildingId is not null)
+        {
+            constructedBuildingId = null;
+            IsUiVisible = true;
+            RefreshView();
+        }
+        else if (isSelected)
+        {
+            EnsureGamepadSelection();
+        }
+    }
+
+    partial void OnIsUiVisibleChanged(bool value)
+    {
+        if (value)
+        {
+            EnsureGamepadSelection();
+        }
+    }
+
+    public void SetGamepadConnected(bool connected)
+    {
+        if (isGamepadConnected == connected)
+        {
+            return;
+        }
+
+        isGamepadConnected = connected;
+
+        if (connected)
+        {
+            EnsureGamepadSelection();
+        }
+    }
+
+    public void ToggleDetails()
+    {
+        IsDetailsVisible = !IsDetailsVisible;
+    }
+
+    public void MoveGamepadSelection(Avalonia.Input.Key direction)
+    {
+        if (!IsUiVisible)
+        {
+            return;
+        }
+
+        List<BuildingNodeViewModel> candidates = GetSelectableNodes();
+
+        if (candidates.Count == 0)
+        {
+            return;
+        }
+
+        BuildingNodeViewModel? current = SelectedBuilding is { BuildingId: not null } active && candidates.Contains(active)
+            ? active
+            : null;
+
+        if (current is null)
+        {
+            selectedBuildingId = candidates[0].BuildingId;
+            ApplySelection();
+            return;
+        }
+
+        (double dx, double dy) = direction switch
+        {
+            Avalonia.Input.Key.Left => (-1.0, 0.0),
+            Avalonia.Input.Key.Right => (1.0, 0.0),
+            Avalonia.Input.Key.Up => (0.0, -1.0),
+            Avalonia.Input.Key.Down => (0.0, 1.0),
+            _ => (0.0, 0.0)
+        };
+
+        if (dx == 0.0 && dy == 0.0)
+        {
+            return;
+        }
+
+        BuildingNodeViewModel? bestInCone = null;
+        double bestInConeScore = double.MaxValue;
+        BuildingNodeViewModel? bestFallback = null;
+        double bestFallbackScore = double.MaxValue;
+
+        foreach (BuildingNodeViewModel candidate in candidates)
+        {
+            if (ReferenceEquals(candidate, current))
+            {
+                continue;
+            }
+
+            double deltaX = candidate.X - current.X;
+            double deltaY = candidate.Y - current.Y;
+            double primary = deltaX * dx + deltaY * dy;
+
+            if (primary <= 0.1)
+            {
+                continue;
+            }
+
+            double perpendicular = Math.Abs(deltaX * dy - deltaY * dx);
+            double score = primary + perpendicular * 2.0;
+
+            if (perpendicular <= primary * 2.5)
+            {
+                if (score < bestInConeScore)
+                {
+                    bestInConeScore = score;
+                    bestInCone = candidate;
+                }
+            }
+            else if (score < bestFallbackScore)
+            {
+                bestFallbackScore = score;
+                bestFallback = candidate;
+            }
+        }
+
+        BuildingNodeViewModel? next = bestInCone ?? bestFallback;
+
+        if (next is not null && next.BuildingId != selectedBuildingId)
+        {
+            selectedBuildingId = next.BuildingId;
+            ApplySelection();
+        }
     }
 
     protected override void OnDispose()
@@ -79,6 +214,7 @@ internal sealed partial class BuildingTabViewModel : ManagementTabViewModel
     private void SelectBuilding(BuildingNodeViewModel building)
     {
         selectedBuildingId = building.BuildingId;
+        IsDetailsVisible = true;
 
         ApplySelection();
     }
@@ -179,6 +315,11 @@ internal sealed partial class BuildingTabViewModel : ManagementTabViewModel
     {
         BuildingNodeViewModel? selected = FindNode(selectedBuildingId);
 
+        if (selected is null && isGamepadConnected && IsSelected && IsUiVisible)
+        {
+            selected = FindNode(constructedBuildingId) ?? FindFirstSelectableNode();
+        }
+
         foreach (BuildingNodeViewModel node in Graph.Nodes)
         {
             node.IsSelected = ReferenceEquals(node, selected);
@@ -187,6 +328,44 @@ internal sealed partial class BuildingTabViewModel : ManagementTabViewModel
 
         SelectedBuilding = selected;
         selectedBuildingId = selected?.BuildingId;
+    }
+
+    private void EnsureGamepadSelection()
+    {
+        if (!isGamepadConnected || !IsSelected || !IsUiVisible || SelectedBuilding is not null)
+        {
+            return;
+        }
+
+        ApplySelection();
+    }
+
+    private List<BuildingNodeViewModel> GetSelectableNodes()
+    {
+        List<BuildingNodeViewModel> result = [];
+
+        foreach (BuildingNodeViewModel node in Graph.Nodes)
+        {
+            if (node.BuildingId is not null)
+            {
+                result.Add(node);
+            }
+        }
+
+        return result;
+    }
+
+    private BuildingNodeViewModel? FindFirstSelectableNode()
+    {
+        foreach (BuildingNodeViewModel node in Graph.Nodes)
+        {
+            if (node.BuildingId is not null)
+            {
+                return node;
+            }
+        }
+
+        return null;
     }
 
     private BuildingNodeViewModel? FindNode(WorldPlayerBuildingDefinitionId? buildingId)

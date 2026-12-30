@@ -88,9 +88,24 @@
         <Button Grid.Column="0"
                 Classes="pill"
                 local:PlateChrome.TextureSeed="1"
-                Content="{local:Text 'Back'}"
-                Command="{Binding CloseCommand}" />
-        <Button Grid.Column="1" Classes="pill primary default" local:PlateChrome.TextureSeed="2" Content="{local:Text 'Next'}" Command="{Binding NextCommand}" />
+                Command="{Binding CloseCommand}">
+          <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
+            <TextBlock Text="{local:Text 'Back'}" VerticalAlignment="Center" />
+            <local:GamepadHint Button="B"
+                               IconSize="18"
+                               LeadingSpacing="0"
+                               IsVisible="{Binding $self.(local:GamepadScope.IsGamepadInput)}" />
+          </StackPanel>
+        </Button>
+        <Button Grid.Column="1" Classes="pill primary default" local:PlateChrome.TextureSeed="2" Command="{Binding NextCommand}">
+          <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
+            <TextBlock Text="{local:Text 'Next'}" VerticalAlignment="Center" />
+            <local:GamepadHint Button="A"
+                               IconSize="18"
+                               LeadingSpacing="0"
+                               IsVisible="{Binding $self.(local:GamepadScope.IsGamepadInput)}" />
+          </StackPanel>
+        </Button>
       </Grid>
     </Grid>
   </Grid>

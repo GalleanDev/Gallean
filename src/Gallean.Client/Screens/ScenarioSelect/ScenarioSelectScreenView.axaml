@@ -125,6 +125,7 @@
 
       <ListBox Grid.Row="4"
                Grid.Column="0"
+               local:GamepadFocus.IsInitial="True"
                Classes="select-list"
                Padding="0,0,0,72"
                Grid.IsSharedSizeScope="True"

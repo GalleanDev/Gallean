@@ -12,10 +12,10 @@ public sealed class GameSettingsStoreTests
 
         GameSettingsStore store = new(sb.GetPath("config"));
 
-        store.Save(GameSettings.Create(40, 25, false, 100, 3, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, Language.English, null, BattlePosition.Left, true, true, false, true));
-        store.Save(GameSettings.Create(70, 0, false, 100, 0, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, Language.English, null, BattlePosition.Left, true, true, false, true));
+        store.Save(GameSettings.Create(40, 25, false, 100, 3, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, Language.English, null, BattlePosition.Left, true, true, false, true, cycleAllStacks: true));
+        store.Save(GameSettings.Create(70, 0, false, 100, 0, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, Language.English, null, BattlePosition.Left, true, true, false, true, cycleAllStacks: true));
 
-        Assert.That(await store.TryLoadAsync(), Is.EqualTo(GameSettings.Create(70, 0, false, 100, 0, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, Language.English, null, BattlePosition.Left, true, true, false, true)));
+        Assert.That(await store.TryLoadAsync(), Is.EqualTo(GameSettings.Create(70, 0, false, 100, 0, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, Language.English, null, BattlePosition.Left, true, true, false, true, cycleAllStacks: true)));
         Assert.That(sb.GetTree(), Is.EquivalentTo(["config/", "config/settings.json"]));
     }
 
@@ -31,7 +31,7 @@ public sealed class GameSettingsStoreTests
         Assert.That(
             sb.ReadTextFile("settings.json").ReplaceLineEndings("\n"),
             Is.EqualTo(
-                "{\n  \"formatVersion\": 6,\n  \"windowed\": false,\n  \"battleSpeed\": \"Fast\",\n  \"uiSize\": \"Large\",\n  \"lockCursor\": true,\n  \"movementSpeed\": \"Fast\",\n  \"language\": \"English\",\n  \"battlePosition\": \"Left\",\n  \"audioLanguage\": \"German\",\n  \"reachHighlight\": true,\n  \"allowPathBattles\": true,\n  \"mapGrid\": false,\n  \"voiceOver\": true,\n  \"soundVolume2\": 40,\n  \"musicVolume2\": 25,\n  \"renderResolution\": 50,\n  \"autoSaveInterval\": 10,\n  \"autoSaveLimit\": 20\n}"));
+                "{\n  \"formatVersion\": 6,\n  \"windowed\": false,\n  \"battleSpeed\": \"Fast\",\n  \"uiSize\": \"Large\",\n  \"lockCursor\": true,\n  \"movementSpeed\": \"Fast\",\n  \"language\": \"English\",\n  \"battlePosition\": \"Left\",\n  \"audioLanguage\": \"German\",\n  \"reachHighlight\": true,\n  \"allowPathBattles\": true,\n  \"mapGrid\": false,\n  \"voiceOver\": true,\n  \"confirmEndTurn\": true,\n  \"nintendoGamepadLayout\": false,\n  \"cycleAllStacks\": false,\n  \"cursorSpeedPercent\": 100,\n  \"soundVolume2\": 40,\n  \"musicVolume2\": 25,\n  \"renderResolution\": 50,\n  \"autoSaveInterval\": 10,\n  \"autoSaveLimit\": 20\n}"));
     }
 
     [Test]
@@ -319,5 +319,33 @@ public sealed class GameSettingsStoreTests
         GameSettingsStore store = new(sb.RootPath);
 
         Assert.That(await store.TryLoadAsync(), Is.EqualTo(GameSettings.Create(70, 70, true, 75, 3, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, null, null, BattlePosition.Left, true, true, false, true)));
+    }
+
+    [Test]
+    public async Task LoadConfirmEndTurnTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        sb.WriteTextFile(
+            "settings.json",
+            "{\"formatVersion\": 6, \"soundVolume2\": 40, \"musicVolume2\": 25, \"windowed\": true, \"renderResolution\": 75, \"autoSaveInterval\": 3, \"confirmEndTurn\": false}");
+
+        GameSettingsStore store = new(sb.RootPath);
+
+        Assert.That(await store.TryLoadAsync(), Is.EqualTo(GameSettings.Create(40, 25, true, 75, 3, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, null, null, BattlePosition.Left, true, true, false, confirmEndTurn: false)));
+    }
+
+    [Test]
+    public async Task LoadNintendoGamepadLayoutTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        sb.WriteTextFile(
+            "settings.json",
+            "{\"formatVersion\": 6, \"soundVolume2\": 40, \"musicVolume2\": 25, \"windowed\": true, \"renderResolution\": 75, \"autoSaveInterval\": 3, \"nintendoGamepadLayout\": true}");
+
+        GameSettingsStore store = new(sb.RootPath);
+
+        Assert.That(await store.TryLoadAsync(), Is.EqualTo(GameSettings.Create(40, 25, true, 75, 3, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, null, null, BattlePosition.Left, true, true, false, confirmEndTurn: true, nintendoGamepadLayout: true)));
     }
 }

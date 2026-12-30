@@ -6,6 +6,7 @@ namespace Gallean.Client;
 internal sealed class SettingsScreenViewModel : AbstractScreenViewModel
 {
     private readonly GameViewModel gameViewModel;
+    private int cursorSpeedPercent;
     private int soundVolume;
     private int musicVolume;
     private int renderResolution;
@@ -21,11 +22,15 @@ internal sealed class SettingsScreenViewModel : AbstractScreenViewModel
     private bool allowPathBattles;
     private bool mapGrid;
     private bool voiceOver;
+    private bool confirmEndTurn;
+    private bool cycleAllStacks;
+    private bool nintendoGamepadLayout;
 
     public SettingsScreenViewModel(GameViewModel gameViewModel)
     {
         this.gameViewModel = gameViewModel;
 
+        cursorSpeedPercent = gameViewModel.Settings.CursorSpeedPercent;
         soundVolume = gameViewModel.Settings.SoundVolume;
         musicVolume = gameViewModel.Settings.MusicVolume;
         renderResolution = gameViewModel.Settings.RenderResolution;
@@ -41,6 +46,9 @@ internal sealed class SettingsScreenViewModel : AbstractScreenViewModel
         allowPathBattles = gameViewModel.Settings.AllowPathBattles;
         mapGrid = gameViewModel.Settings.MapGrid;
         voiceOver = gameViewModel.Settings.VoiceOver;
+        confirmEndTurn = gameViewModel.Settings.ConfirmEndTurn;
+        cycleAllStacks = gameViewModel.Settings.CycleAllStacks;
+        nintendoGamepadLayout = gameViewModel.Settings.NintendoGamepadLayout;
 
         gameViewModel.PropertyChanged += OnGamePropertyChanged;
     }
@@ -251,6 +259,52 @@ internal sealed class SettingsScreenViewModel : AbstractScreenViewModel
         }
     }
 
+    public bool ConfirmEndTurn
+    {
+        get => confirmEndTurn;
+        set
+        {
+            if (SetProperty(ref confirmEndTurn, value))
+            {
+                Apply();
+            }
+        }
+    }
+
+    public bool CycleAllStacks
+    {
+        get => cycleAllStacks;
+        set
+        {
+            if (SetProperty(ref cycleAllStacks, value))
+            {
+                Apply();
+            }
+        }
+    }
+
+    public int CursorSpeedPercent
+    {
+        get => cursorSpeedPercent;
+        set
+        {
+            if (SetProperty(ref cursorSpeedPercent, Math.Clamp(value, 50, 200)))
+                Apply();
+        }
+    }
+
+    public bool NintendoGamepadLayout
+    {
+        get => nintendoGamepadLayout;
+        set
+        {
+            if (SetProperty(ref nintendoGamepadLayout, value))
+            {
+                Apply();
+            }
+        }
+    }
+
     public bool Windowed
     {
         get => gameViewModel.IsWindowed;
@@ -273,7 +327,7 @@ internal sealed class SettingsScreenViewModel : AbstractScreenViewModel
 
     private void Apply()
     {
-        gameViewModel.UpdateSettings(GameSettings.Create(soundVolume, musicVolume, gameViewModel.IsWindowed, renderResolution, autoSaveInterval, autoSaveLimit, battleSpeed, uiSize, lockCursor, movementSpeed, interfaceLanguage, audioLanguage, gameViewModel.Settings.BattlePosition, reachHighlight, allowPathBattles, mapGrid, voiceOver));
+        gameViewModel.UpdateSettings(GameSettings.Create(soundVolume, musicVolume, gameViewModel.IsWindowed, renderResolution, autoSaveInterval, autoSaveLimit, battleSpeed, uiSize, lockCursor, movementSpeed, interfaceLanguage, audioLanguage, gameViewModel.Settings.BattlePosition, reachHighlight, allowPathBattles, mapGrid, voiceOver, confirmEndTurn, nintendoGamepadLayout, cursorSpeedPercent, cycleAllStacks));
     }
 
     private void OnGamePropertyChanged(object? sender, PropertyChangedEventArgs e)
