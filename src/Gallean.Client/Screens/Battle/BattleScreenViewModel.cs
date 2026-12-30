@@ -27,6 +27,7 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
     private readonly AssetPreloadPlan assetPlan;
     private readonly string? fortificationName;
     private readonly TaskCompletionSource transitionStartCompletionSource = new();
+    private readonly BattleStalemateDetector stalemateDetector = new();
     private LeaderEquipmentSlot? activeItemSlot;
     private TaskCompletionSource<TimeSpan>? animationCompletionSource;
     private BattleUnitId? inspectedUnitId;
@@ -418,6 +419,8 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
     {
         try
         {
+            bool isStalemate = false;
+
             while (true)
             {
                 await UpdateSidesAsync();
@@ -426,10 +429,27 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
                 {
                     break;
                 }
+                else if (IsAutoBattle && stalemateDetector.Observe(State))
+                {
+                    IsAutoBattle = false;
+                    isStalemate = true;
+                }
                 else
                 {
                     await DispatchBattleActionAsync(new BattleAiActionCommand(CanUseItems: battle.IsAiTurn), animate: true);
                 }
+            }
+
+            if (isStalemate && !IsFinished)
+            {
+                Game.OpenScreen(new ConfirmPromptViewModel(
+                    TrSpans("Auto-play"),
+                    TrSpans(
+                        "No unit has lost or regained hit points for {0} rounds, so Auto-play has stopped. Continue Auto-play, or cancel to take control.",
+                        BattleStalemateDetector.StalemateRounds),
+                    Tr("Continue"),
+                    ConfirmPromptType.Primary,
+                    ContinueAutoBattleAsync));
             }
         }
         catch (Exception ex)
@@ -494,6 +514,24 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
     private async Task ToggleAutoBattleAsync()
     {
         IsAutoBattle = !IsAutoBattle;
+
+        if (IsAutoBattle)
+        {
+            stalemateDetector.Reset();
+        }
+
+        await PlayAiTurnAsync();
+    }
+
+    private async Task ContinueAutoBattleAsync()
+    {
+        if (IsFinished || IsAutoBattle)
+        {
+            return;
+        }
+
+        stalemateDetector.Reset();
+        IsAutoBattle = true;
 
         await PlayAiTurnAsync();
     }
