@@ -441,11 +441,14 @@ internal sealed partial class StackTabViewModel
         bagItemIds = [.. bagItems.Select(item => item.Id)];
         IsBagVisible = !bagItems.IsEmpty;
 
+        (bool isInventoryHighlighted, bool isBagHighlighted) = BuildTransferHighlight(stack, dragged);
+
         InventoryTransfer.Update(
             new WorldInventory(stack.Inventory.Items.RemoveRange(bagItems)),
             new WorldInventory(bagItems),
             WorldState.Players[ViewPlayerId].Resources,
-            BuildTransferHighlight(stack, dragged));
+            isInventoryHighlighted,
+            isBagHighlighted);
 
         StackLeaderViewModel leader = StackLeaderViewModel.Create(
             Screen, stack, stackInfo, WorldState.Players[stack.OwnerId], GameModel.Definitions, GameModel.Texts, GameModel.Stats);
@@ -599,7 +602,7 @@ internal sealed partial class StackTabViewModel
         return slots;
     }
 
-    private InventoryTransferDirection? BuildTransferHighlight(WorldStack stack, IDragSourceReference? dragged)
+    private (bool Inventory, bool Bag) BuildTransferHighlight(WorldStack stack, IDragSourceReference? dragged)
     {
         if (dragged is LeaderEquipmentSlotReference equipmentSlot)
         {
@@ -607,15 +610,18 @@ internal sealed partial class StackTabViewModel
 
             if (!commandResult.Failed)
             {
-                return InventoryTransferDirection.FromOther;
+                // An unequipped item can go to the party inventory, or straight to the bag while it is shown
+                return (true, IsBagVisible);
             }
         }
         else if (dragged is InventorySlotReference inventorySlot && IsBagVisible)
         {
-            return InventoryTransfer.GetTransferDirection(inventorySlot);
+            InventoryTransferDirection? direction = InventoryTransfer.GetTransferDirection(inventorySlot);
+
+            return (direction == InventoryTransferDirection.FromOther, direction == InventoryTransferDirection.ToOther);
         }
 
-        return null;
+        return (false, false);
     }
 
     private void UpdateDismissDropZone(WorldStack stack, IDragSourceReference? dragged)
