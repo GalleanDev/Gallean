@@ -87,6 +87,15 @@ internal sealed class LootScreenViewModel : AbstractScreenViewModel
         return new LootScreenViewModel(TrSpans("New spells"), text, null, [.. spells.Select(spellId => CreateSpell(gameModel, spellId))]);
     }
 
+    public static LootScreenViewModel CreateForTurnIncome(WorldResourceSet resources)
+    {
+        return new LootScreenViewModel(
+            TrSpans("Income per turn"),
+            Tr("Income:"),
+            new ResourceSetViewModel(resources, ResourceSetProjection.All),
+            []);
+    }
+
     public static LootScreenViewModel CreateForCapturedResources(WorldResourceSet resources)
     {
         return new LootScreenViewModel(

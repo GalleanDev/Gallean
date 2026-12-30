@@ -314,6 +314,10 @@
                 </Grid>
               </Grid>
 
+              <CheckBox IsChecked="{Binding ShowTurnIncomeSummary}">
+                <TextBlock Text="{local:Text 'Show turn income summary'}" Classes="body" Foreground="{StaticResource ParchmentInkBrush}" />
+              </CheckBox>
+
               <CheckBox IsChecked="{Binding ReachHighlight}" Margin="0,8,0,0" ToolTip.Tip="{local:Text 'Highlight where the selected party can move.'}">
                 <TextBlock Text="{local:Text 'Reach highlight'}" Classes="body" Foreground="{StaticResource ParchmentInkBrush}" />
               </CheckBox>

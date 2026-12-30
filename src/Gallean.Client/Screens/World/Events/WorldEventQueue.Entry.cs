@@ -567,6 +567,14 @@ internal sealed partial class WorldEventQueue
             }
         }
 
+        public sealed record TurnIncome(
+            WorldState State,
+            WorldPlayerId PlayerId,
+            WorldResourceSet Resources) : Entry(State)
+        {
+            public override WorldEventFocus? GetFocus() => null;
+        }
+
         public sealed record ResourcesCapture(
             WorldState State,
             WorldPlayerId PlayerId,

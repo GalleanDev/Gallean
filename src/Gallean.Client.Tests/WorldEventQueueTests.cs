@@ -491,6 +491,10 @@ public sealed class WorldEventQueueTests
 
         queue.Stop();
 
+        Entry.TurnIncome income = Assert.IsOfType<Entry.TurnIncome>(queue.PlayNext());
+        Assert.That(income.PlayerId, Is.EqualTo(player.Id));
+        queue.Stop();
+
         session.World.DispatchCommand(new WorldMoveStackCommand(stack.Id, enemyStack.Position, AvoidBattles: false));
         WorldState stateAfterMove = session.World.State;
 
@@ -554,6 +558,10 @@ public sealed class WorldEventQueueTests
 
         Assert.That(turnStart.PlayerId, Is.EqualTo(player.Id));
 
+        queue.Stop();
+
+        Entry.TurnIncome income = Assert.IsOfType<Entry.TurnIncome>(queue.PlayNext());
+        Assert.That(income.PlayerId, Is.EqualTo(player.Id));
         queue.Stop();
 
         session.World.DispatchCommand(new WorldMoveStackCommand(stack.Id, new WorldPosition(2, 0), AvoidBattles: false));
@@ -621,6 +629,10 @@ public sealed class WorldEventQueueTests
 
         Assert.That(turnStart.PlayerId, Is.EqualTo(player.Id));
 
+        queue.Stop();
+
+        Entry.TurnIncome income = Assert.IsOfType<Entry.TurnIncome>(queue.PlayNext());
+        Assert.That(income.PlayerId, Is.EqualTo(player.Id));
         queue.Stop();
 
         session.World.DispatchCommand(new WorldMoveStackCommand(stack.Id, new WorldPosition(3, 0), AvoidBattles: false));
@@ -2223,6 +2235,36 @@ public sealed class WorldEventQueueTests
         queue.Stop();
 
         Assert.That(queue.IsIdle, Is.True);
+    }
+
+    [TestCase(false, 300)]
+    [TestCase(false, 0)]
+    [TestCase(true, 300)]
+    public void TurnIncomeTest(bool isAi, int gold)
+    {
+        WorldState state = BuildState();
+        WorldPlayerId playerId = new(1);
+        state = state with { Players = state.Players.SetItem(playerId, state.Players[playerId] with { IsAi = isAi }) };
+        WorldResourceSet resources = new(gold, 10, 20, 30, 40, 50);
+        Subject<EngineStep<WorldState, WorldEvent>> events = new();
+        using WorldEventQueue queue = new(GameScenarioProvider.Empty, events);
+
+        events.OnNext(new EngineStep<WorldState, WorldEvent>(state, state,
+            new WorldTurnResourcesGeneratedEvent(playerId, resources)));
+
+        if (isAi)
+        {
+            Assert.That(queue.PlayNext(), Is.Null);
+        }
+        else
+        {
+            Entry entry = Assert.NotNull(queue.PlayNext());
+            Assert.That(entry, Is.EqualTo(new Entry.TurnIncome(state, playerId, resources)));
+            Assert.That(entry.GetFocusPosition(playerId), Is.Null);
+            LootScreenViewModel summary = LootScreenViewModel.CreateForTurnIncome(resources);
+            Assert.That(summary.Resources?.Resources, Is.EqualTo(resources));
+            Assert.That(summary.CanContinue, Is.True);
+        }
     }
 
     [Test]

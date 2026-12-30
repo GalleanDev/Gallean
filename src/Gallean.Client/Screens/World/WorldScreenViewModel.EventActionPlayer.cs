@@ -126,6 +126,7 @@ internal sealed partial class WorldScreenViewModel
                 WorldEventAction.RuinLoot loot => LootScreenViewModel.CreateForRuin(parent.GameModel, loot.Resources, loot.Item),
                 WorldEventAction.ItemsReceive items => LootScreenViewModel.CreateForItems(parent.GameModel, items.Items),
                 WorldEventAction.SpellsReceive spells => LootScreenViewModel.CreateForSpells(parent.GameModel, spells.Spells),
+                WorldEventAction.TurnIncome income => LootScreenViewModel.CreateForTurnIncome(income.Resources),
                 WorldEventAction.ResourcesCapture capture => LootScreenViewModel.CreateForCapturedResources(capture.Resources),
                 WorldEventAction.LeaderUpgrade upgrade => new LeaderUpgradeViewModel(parent.GameModel, parent.Game, upgrade.StackId),
                 WorldEventAction.DiplomacyProposal diplomacy => new DiplomacyProposalViewModel(parent.GameModel, parent.Game, diplomacy.Proposal),

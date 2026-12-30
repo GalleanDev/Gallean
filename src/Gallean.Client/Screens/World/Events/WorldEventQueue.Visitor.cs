@@ -196,6 +196,11 @@ internal sealed partial class WorldEventQueue
 
     Empty IWorldEventVisitor<EngineStep<WorldState, WorldEvent>, Empty>.Visit(WorldTurnResourcesGeneratedEvent ev, EngineStep<WorldState, WorldEvent> step)
     {
+        if (!step.NewState.Players[ev.PlayerId].IsAi)
+        {
+            queue.Add(new Entry.TurnIncome(step.NewState, ev.PlayerId, ev.Resources));
+        }
+
         return Empty.Value;
     }
 
