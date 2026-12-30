@@ -183,9 +183,40 @@ internal sealed partial class LeaderExportScreenViewModel : AbstractGameScreenVi
 
     private IReadOnlyList<LeaderExportItemViewModel> BuildItems()
     {
-        ImmutableArray<WorldItem> exportableItems = ScenarioExporter.GetExportableItems(WorldState, ViewPlayerId);
+        List<WorldItem> remainingItems = [.. ScenarioExporter.GetExportableItems(WorldState, ViewPlayerId)];
+        List<LeaderExportItemViewModel> result = [];
+
+        IEnumerable<WorldStack> stacks = WorldState.Stacks.Values
+            .Where(stack => stack.OwnerId == ViewPlayerId)
+            .OrderByDescending(stack => Leaders.Any(row => row.StackId == stack.Id))
+            .ThenByDescending(stack => stack.BattlesWon);
+
+        foreach (WorldStack stack in stacks)
+        {
+            ImmutableArray<WorldItem> equippedItems = [.. remainingItems.Where(item => stack.Equipment.Items.ContainsValue(item))];
+
+            remainingItems.RemoveAll(equippedItems.Contains);
+            result.AddRange(BuildItemRows(equippedItems, BuildWearer(stack)));
+        }
+
+        result.AddRange(BuildItemRows([.. remainingItems], wearer: null));
+
+        return result;
+    }
+
+    private LeaderExportWearerViewModel BuildWearer(WorldStack stack)
+    {
+        (WorldUnit leader, _, _) = stack.GetLeader(GameModel.Definitions);
+
+        return new LeaderExportWearerViewModel(
+            new AssetSpriteKey.UnitPortrait(leader.DefinitionId) { ModId = GameModel.ModId },
+            UnitNameResolver.Resolve(leader, GameModel.Definitions, GameModel.Texts));
+    }
+
+    private IReadOnlyList<LeaderExportItemViewModel> BuildItemRows(ImmutableArray<WorldItem> items, LeaderExportWearerViewModel? wearer)
+    {
         WorldResourceSet resources = WorldState.Players[ViewPlayerId].Resources;
-        ImmutableArray<ItemGroup> groups = ItemGroup.Build(exportableItems);
+        ImmutableArray<ItemGroup> groups = ItemGroup.Build(items);
         bool limitReached = selectedItems.Count >= scenarioExporter.ItemLimit;
         List<LeaderExportItemViewModel> result = [];
 
@@ -216,6 +247,7 @@ internal sealed partial class LeaderExportScreenViewModel : AbstractGameScreenVi
                 ItemFormatter.FormatName(GameModel.Definitions, GameModel.Texts, group.DefinitionId, group.Charges),
                 new OfferPriceViewModel(definition.Value),
                 selected,
+                wearer,
                 canAdd: selected < group.Items.Length && !limitReached,
                 details));
         }
