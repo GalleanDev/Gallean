@@ -2999,6 +2999,47 @@ public sealed class VisualTests
     }
 
     [AvaloniaTest]
+    public async Task CityEquipmentTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        GameModel scenario = LoadScenario(null);
+
+        WorldState state = scenario.World.State;
+        WorldFortification capital = state.Fortifications[new WorldFortificationId("S107FT0000")];
+        WorldStack hero = state.Stacks[new WorldStackId("S107KC0000")] with
+        {
+            Position = capital.Entrance,
+            Inventory = new WorldInventory([new WorldItem(new WorldItemId("CarriedPotion"), new ItemDefinitionId("G000IG0005"), Charges: null)]),
+            Equipment = LeaderEquipment.Empty
+                .With(LeaderEquipmentSlot.Banner, new WorldItem(new WorldItemId("Banner"), new ItemDefinitionId("G000IG1001"), Charges: null))
+                .With(LeaderEquipmentSlot.Battle1, new WorldItem(new WorldItemId("Potion"), new ItemDefinitionId("G000IG0001"), Charges: null))
+                .With(LeaderEquipmentSlot.Artifact1, new WorldItem(new WorldItemId("Artifact"), new ItemDefinitionId("G000IG2001"), Charges: null))
+        };
+
+        GameModel gameModel = LoadScenario(state with { Stacks = state.Stacks.SetItem(hero.Id, hero) });
+
+        (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
+
+        await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
+
+        ManagementScreenViewModel screen = ManagementScreenViewModel.CreateForFortification(gameModel, gameViewModel, capital.Id);
+        gameViewModel.OpenScreen(screen);
+
+        await CaptureAsync(window, "party");
+
+        CityTabViewModel tab = Assert.IsOfType<CityTabViewModel>(screen.Tab);
+        window.KeyPress(Key.Tab, RawInputModifiers.None, PhysicalKey.Tab, null);
+        Assert.That(tab.IsEquipmentVisible, Is.True);
+
+        await CaptureAsync(window);
+
+        tab.DragDrop.BeginDrag(tab.Equipment.Slots.First(slot => slot.Slot == LeaderEquipmentSlot.Battle1).Reference);
+
+        await CaptureAsync(window, "drag");
+    }
+
+    [AvaloniaTest]
     public async Task CityUpgradeTest()
     {
         using Sandbox sb = Sandbox.Create();

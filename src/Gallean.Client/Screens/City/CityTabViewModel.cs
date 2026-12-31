@@ -36,6 +36,7 @@ internal sealed partial class CityTabViewModel
         unitSelection = new UnitGridSelectionViewModel(gameModel, this);
         StackGrid = new UnitGridViewModel(gameModel, unitSelection, isFacingLeft: false);
         GarrisonGrid = new UnitGridViewModel(gameModel, unitSelection, isFacingLeft: true);
+        Equipment = new LeaderEquipmentViewModel(gameModel);
         InventoryTransfer = new InventoryTransferViewModel(gameModel, this, this);
         DragDrop = new DragDropViewModel(gameModel, this);
         DropZones = [SpellDropZone, DismissDropZone];
@@ -61,6 +62,7 @@ internal sealed partial class CityTabViewModel
     public ManagementScreenViewModel Screen { get; }
     public UnitGridViewModel StackGrid { get; }
     public UnitGridViewModel GarrisonGrid { get; }
+    public LeaderEquipmentViewModel Equipment { get; }
     public InventoryTransferViewModel InventoryTransfer { get; }
     public DragDropViewModel DragDrop { get; }
     public DropZoneViewModel SpellDropZone { get; } = new();
@@ -78,7 +80,11 @@ internal sealed partial class CityTabViewModel
     public partial string GarrisonCapacity { get; private set; } = string.Empty;
 
     [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(ToggleEquipmentCommand))]
     public partial bool HasStack { get; private set; }
+
+    [ObservableProperty]
+    public partial bool IsEquipmentVisible { get; private set; }
 
     [ObservableProperty]
     public partial StackLeaderViewModel? Leader { get; private set; }
@@ -126,14 +132,12 @@ internal sealed partial class CityTabViewModel
 
     async Task<bool> IInventoryTransferProvider.TransferItemAsync(WorldItemId itemId, InventoryTransferDirection direction)
     {
-        WorldTransferInventoryItemCommand? command = BuildTransferCommand(itemId, direction);
-
-        if (command is null)
+        if (visitingStack is null)
         {
             return false;
         }
 
-        return await TryDispatchWorldActionAsync(command);
+        return await TryDispatchWorldActionAsync(BuildTransferCommand(visitingStack, itemId, direction));
     }
 
     async Task IInventoryProvider.ReorderItemsAsync(InventoryViewModel inventory, ImmutableArray<WorldItemId> itemIds)
@@ -181,6 +185,18 @@ internal sealed partial class CityTabViewModel
                 await UseItemAsync(sourceSlot, targetSlot);
                 break;
 
+            case (IItemDragSourceReference itemSource, LeaderEquipmentSlotReference targetSlot) when !itemSource.Equals(targetSlot):
+                await EquipItemAsync(itemSource, targetSlot);
+                break;
+
+            case (LeaderEquipmentSlotReference sourceSlot, InventoryReference targetInventory):
+                await UnequipItemAsync(sourceSlot, targetInventory.Inventory);
+                break;
+
+            case (LeaderEquipmentSlotReference sourceSlot, InventorySlotReference targetSlot):
+                await UnequipItemAsync(sourceSlot, targetSlot.Inventory);
+                break;
+
             case (InventorySlotReference sourceSlot, DropZoneReference zone) when zone.Zone == SpellDropZone:
                 await UseSpellItemAsync(sourceSlot);
                 break;
@@ -212,14 +228,9 @@ internal sealed partial class CityTabViewModel
         }
     }
 
-    private WorldTransferInventoryItemCommand? BuildTransferCommand(WorldItemId itemId, InventoryTransferDirection direction)
+    private WorldTransferInventoryItemCommand BuildTransferCommand(WorldStack stack, WorldItemId itemId, InventoryTransferDirection direction)
     {
-        if (visitingStack is null)
-        {
-            return null;
-        }
-
-        WorldUnitGroup stackTarget = new WorldUnitGroup.Stack(visitingStack.Id);
+        WorldUnitGroup stackTarget = new WorldUnitGroup.Stack(stack.Id);
         WorldUnitGroup fortificationTarget = new WorldUnitGroup.Fortification(fortificationId);
 
         return direction switch
@@ -256,6 +267,75 @@ internal sealed partial class CityTabViewModel
         {
             return null;
         }
+    }
+
+    private WorldItem? GetItemAt(IItemDragSourceReference source)
+    {
+        return source switch
+        {
+            InventorySlotReference inventorySlot => inventorySlot.Inventory.GetItem(inventorySlot.Index),
+            LeaderEquipmentSlotReference equipmentSlot => visitingStack?.Equipment[equipmentSlot.Slot],
+            _ => null
+        };
+    }
+
+    private async Task EquipItemAsync(IItemDragSourceReference source, LeaderEquipmentSlotReference target)
+    {
+        WorldItem? item = GetItemAt(source);
+
+        if (visitingStack is null || item is null)
+        {
+            return;
+        }
+
+        if (source is InventorySlotReference inventorySlot && inventorySlot.Inventory == InventoryTransfer.OtherInventory)
+        {
+            await TransferAndEquipItemAsync(visitingStack, item, target.Slot);
+        }
+        else
+        {
+            await TryDispatchWorldActionAsync(new WorldEquipItemCommand(visitingStack.Id, item.Id, target.Slot));
+        }
+
+        RefreshView();
+    }
+
+    private async Task TransferAndEquipItemAsync(WorldStack stack, WorldItem item, LeaderEquipmentSlot targetSlot)
+    {
+        ICommandResult<WorldCommandError, WorldEvent, WorldGetEquipmentInfoCommand.Result> infoResult =
+            GameModel.World.DryRunCommand(new WorldGetEquipmentInfoCommand(stack.Id, item.DefinitionId));
+
+        if (infoResult.Failed)
+        {
+            Game.ShowError(WorldCommandErrorFormatter.Format(infoResult.Error.Value));
+        }
+        else if (!infoResult.Data.Slots.Contains(targetSlot))
+        {
+            Game.ShowError(WorldCommandErrorFormatter.Format(WorldCommandError.ItemSlotMismatch));
+        }
+        else if (await TryDispatchWorldActionAsync(BuildTransferCommand(stack, item.Id, InventoryTransferDirection.FromOther)))
+        {
+            await TryDispatchWorldActionAsync(new WorldEquipItemCommand(stack.Id, item.Id, targetSlot));
+        }
+    }
+
+    private async Task UnequipItemAsync(LeaderEquipmentSlotReference source, InventoryViewModel target)
+    {
+        WorldStack? stack = visitingStack;
+        WorldItem? item = GetItemAt(source);
+
+        if (stack is null || item is null)
+        {
+            return;
+        }
+
+        if (await TryDispatchWorldActionAsync(new WorldUnequipItemCommand(stack.Id, source.Slot)) &&
+            target == InventoryTransfer.OtherInventory)
+        {
+            await TryDispatchWorldActionAsync(BuildTransferCommand(stack, item.Id, InventoryTransferDirection.ToOther));
+        }
+
+        RefreshView();
     }
 
     private async Task UseItemAsync(InventorySlotReference sourceSlot, UnitGridSlotReference targetSlot)
@@ -409,6 +489,22 @@ internal sealed partial class CityTabViewModel
         IsUiVisible = !IsUiVisible;
     }
 
+    [RelayCommand(CanExecute = nameof(CanToggleEquipment))]
+    private void ToggleEquipment()
+    {
+        if (TargetedAction is not null)
+        {
+            CancelTargeting();
+        }
+
+        IsEquipmentVisible = !IsEquipmentVisible;
+    }
+
+    private bool CanToggleEquipment()
+    {
+        return HasStack;
+    }
+
     [RelayCommand]
     private void Heal()
     {
@@ -485,6 +581,7 @@ internal sealed partial class CityTabViewModel
         else
         {
             TargetedAction = type;
+            IsEquipmentVisible = false;
             RefreshView();
         }
     }
@@ -843,30 +940,108 @@ internal sealed partial class CityTabViewModel
         return positions;
     }
 
+    private IReadOnlySet<LeaderEquipmentSlot> BuildEquipmentHighlight(WorldStack stack, IDragSourceReference? dragged)
+    {
+        return dragged switch
+        {
+            InventorySlotReference source when source.Inventory == InventoryTransfer.OtherInventory => GetCityItemSlots(stack, source),
+            IItemDragSourceReference source => GetStackItemSlots(stack, source),
+            _ => new HashSet<LeaderEquipmentSlot>()
+        };
+    }
+
+    private HashSet<LeaderEquipmentSlot> GetStackItemSlots(WorldStack stack, IItemDragSourceReference source)
+    {
+        HashSet<LeaderEquipmentSlot> result = [];
+        WorldItem? item = GetItemAt(source);
+
+        if (item is null)
+        {
+            return result;
+        }
+
+        foreach (LeaderEquipmentSlot slot in Enum.GetValues<LeaderEquipmentSlot>())
+        {
+            WorldCommandResult commandResult = GameModel.World.DryRunCommand(new WorldEquipItemCommand(stack.Id, item.Id, slot));
+
+            if (!commandResult.Failed)
+            {
+                result.Add(slot);
+            }
+        }
+
+        return result;
+    }
+
+    private HashSet<LeaderEquipmentSlot> GetCityItemSlots(WorldStack stack, InventorySlotReference source)
+    {
+        WorldItem? item = GetItemAt(source);
+
+        if (item is not null && CanTransferItem(source))
+        {
+            ICommandResult<WorldCommandError, WorldEvent, WorldGetEquipmentInfoCommand.Result> infoResult =
+                GameModel.World.DryRunCommand(new WorldGetEquipmentInfoCommand(stack.Id, item.DefinitionId));
+
+            if (!infoResult.Failed)
+            {
+                return [.. infoResult.Data.Slots];
+            }
+        }
+
+        return [];
+    }
+
     private bool CanDropItem(IDragSourceReference? dragged, InventoryViewModel target)
     {
-        if (dragged is not InventorySlotReference source || source.Inventory == target)
+        return dragged switch
         {
-            return false;
-        }
+            InventorySlotReference source when source.Inventory != target => CanTransferItem(source),
+            LeaderEquipmentSlotReference source => CanUnequipItem(source, target),
+            _ => false
+        };
+    }
 
-        WorldItem? item = source.Inventory.GetItem(source.Index);
+    private bool CanTransferItem(InventorySlotReference source)
+    {
+        WorldItem? item = GetItemAt(source);
         InventoryTransferDirection? direction = InventoryTransfer.GetTransferDirection(source);
 
-        if (item is null || direction is null)
+        if (visitingStack is null || item is null || direction is null)
         {
             return false;
         }
 
-        WorldTransferInventoryItemCommand? command = BuildTransferCommand(item.Id, direction.Value);
-        if (command is null)
-        {
-            return false;
-        }
-
-        WorldCommandResult commandResult = GameModel.World.DryRunCommand(command);
+        WorldCommandResult commandResult = GameModel.World.DryRunCommand(BuildTransferCommand(visitingStack, item.Id, direction.Value));
 
         return !commandResult.Failed;
+    }
+
+    private bool CanUnequipItem(LeaderEquipmentSlotReference source, InventoryViewModel target)
+    {
+        WorldItem? item = GetItemAt(source);
+
+        if (visitingStack is null || item is null)
+        {
+            return false;
+        }
+
+        WorldCommandResult unequipResult = GameModel.World.DryRunCommand(new WorldUnequipItemCommand(visitingStack.Id, source.Slot));
+
+        if (unequipResult.Failed)
+        {
+            return false;
+        }
+
+        if (target == InventoryTransfer.OtherInventory)
+        {
+            WorldCommandResult transferResult = GameModel.World.DryRunCommand(BuildTransferCommand(visitingStack, item.Id, InventoryTransferDirection.ToOther));
+
+            return transferResult.Error is WorldCommandError.ItemNotFound;
+        }
+        else
+        {
+            return true;
+        }
     }
 
     private void UpdateDismissDropZone(IDragSourceReference? dragged)
@@ -1010,10 +1185,13 @@ internal sealed partial class CityTabViewModel
         UnitGrid<WorldUnit> garrison = fortification.Garrison;
         UnitGrid<WorldUnit> stackUnits = visitingStack?.Units ?? UnitGrid<WorldUnit>.Empty;
         WorldInventory stackInventory = visitingStack?.Inventory ?? WorldInventory.Empty;
+        WorldPlayer player = WorldState.Players[ViewPlayerId];
         IDragSourceReference? dragged = DragDrop.Dragged;
 
         if (visitingStack is not null)
         {
+            Equipment.Update(visitingStack, player.Resources, BuildEquipmentHighlight(visitingStack, dragged));
+
             StackLeaderViewModel leader = StackLeaderViewModel.Create(
                 Screen, visitingStack, stackInfo, WorldState.Players[visitingStack.OwnerId], GameModel.Definitions, GameModel.Texts, GameModel.Stats);
 
@@ -1026,9 +1204,9 @@ internal sealed partial class CityTabViewModel
             Leader = null;
             StackGridTitle = string.Empty;
             HasStack = false;
+            IsEquipmentVisible = false;
         }
 
-        WorldPlayer player = WorldState.Players[ViewPlayerId];
         InventoryTransfer.Inventory.Update(stackInventory, player.Resources, CanDropItem(dragged, InventoryTransfer.Inventory));
         InventoryTransfer.OtherInventory.Update(fortification.Inventory, player.Resources, CanDropItem(dragged, InventoryTransfer.OtherInventory));
 
