@@ -1561,7 +1561,6 @@
     <GradientStop Offset="0.72" Color="{x:Static local:Theme+Battle+UnitPanel.PortraitOverlayLowerColor}" />
     <GradientStop Offset="1" Color="{x:Static local:Theme+Battle+UnitPanel.PortraitOverlayBottomColor}" />
   </LinearGradientBrush>
-  <SolidColorBrush x:Key="BattleGroundMarkerOverlayBrush" Color="{x:Static local:Theme+Battle+GroundMarker.OverlayColor}" />
   <SolidColorBrush x:Key="BattleGroundMarkerCurrentBrush" Color="{x:Static local:Theme+Battle+GroundMarker.CurrentColor}" />
   <SolidColorBrush x:Key="BattleGroundMarkerEnemyTargetBrush" Color="{x:Static local:Theme+Battle+GroundMarker.EnemyTargetColor}" />
   <SolidColorBrush x:Key="BattleGroundMarkerEnemyReachableBrush" Color="{x:Static local:Theme+Battle+GroundMarker.EnemyReachableColor}" />

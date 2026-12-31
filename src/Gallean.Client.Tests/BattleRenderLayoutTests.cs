@@ -143,6 +143,26 @@ public sealed class BattleRenderLayoutTests
     }
 
     [Test]
+    public void MarkerSpriteBoundsTest()
+    {
+        BattleGridFootprint footprint = new(BattlePosition.Left, GridPosition.FrontCenter, IsLarge: false);
+
+        Assert.That(
+            BattleRenderLayout.GetContentBounds(BattleRenderLayout.GetMarkerPlacement(footprint), new Rect(336, 278, 137, 68)),
+            Is.EqualTo(new Rect(361.533, 292.354, 141.384, 70.176)));
+    }
+
+    [Test]
+    public void ContentTransformTest()
+    {
+        BattleGridFootprint footprint = new(BattlePosition.Left, GridPosition.FrontCenter, IsLarge: false);
+
+        Assert.That(
+            BattleRenderLayout.GetContentTransform(BattleRenderLayout.GetMarkerPlacement(footprint)),
+            Is.EqualTo(new Matrix(1.032, 0.0, 0.0, 1.032, 14.781, 5.458)));
+    }
+
+    [Test]
     public void CorpseBoundsTest()
     {
         BattleGridFootprint footprint = new(BattlePosition.Left, GridPosition.FrontCenter, IsLarge: false);

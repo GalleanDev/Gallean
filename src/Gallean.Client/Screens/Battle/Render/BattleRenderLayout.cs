@@ -28,6 +28,7 @@ internal static class BattleRenderLayout
 
     private static readonly Vector SmallAnimationOffset = new(-365, -410);
     private static readonly Vector LargeAnimationOffset = new(-365, -365);
+    private static readonly Vector MarkerAnimationOffset = new(0, 190);
 
     private static readonly Vector LargeLeftOffset = new(-30, -60);
     private static readonly Vector LargeRightOffset = new(35, -20);
@@ -69,6 +70,11 @@ internal static class BattleRenderLayout
         return GetScaledPlacement(GetAnimationAnchor(footprint), GetFoot(footprint));
     }
 
+    public static AnimationPlacement GetMarkerPlacement(BattleGridFootprint footprint)
+    {
+        return GetScaledPlacement(GetAnimationAnchor(footprint) + MarkerAnimationOffset, GetFoot(footprint));
+    }
+
     public static AnimationPlacement GetGridPlacement(BattlePosition battlePosition)
     {
         BattleGridFootprint front = new(battlePosition, GridPosition.FrontCenter, IsLarge: false);
@@ -97,6 +103,17 @@ internal static class BattleRenderLayout
             Round(origin.Y + (content.Y + anchor.Y - origin.Y) * scale),
             Round(content.Width * scale),
             Round(content.Height * scale));
+    }
+
+    public static Matrix GetContentTransform(AnimationPlacement placement)
+    {
+        Point anchor = placement.Anchor;
+        Point origin = placement.ScaleOrigin;
+        double scale = placement.Scale;
+
+        return Matrix.CreateScale(scale, scale) * Matrix.CreateTranslation(
+            Round(origin.X + (anchor.X - origin.X) * scale),
+            Round(origin.Y + (anchor.Y - origin.Y) * scale));
     }
 
     public static Rect GetFrameBounds(AnimationPlacement placement, Rect content)

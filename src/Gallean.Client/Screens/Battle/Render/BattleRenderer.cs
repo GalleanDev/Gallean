@@ -40,8 +40,6 @@ internal sealed partial class BattleRenderer
 
     private sealed record SceneLight(Point Position, double Radius, Vector3D Radiance, double Power, Point Foot);
 
-    private const double MarkerDiscOpacity = 0.4;
-    private const double MarkerRingOpacity = 0.6;
     private const double ShakeFrequency = 12.0;
     private const double ShakeVerticalFrequencyRatio = 1.37;
     private const double ShakeVerticalRatio = 0.55;
@@ -65,8 +63,22 @@ internal sealed partial class BattleRenderer
     private const double SunExposure = 0.6;
     private const double SunExposurePivot = 1.77;
     private const float FluidHazeResolution = 0.25f;
+    private const double MarkerHaloOpacity = 0.34;
+    private const double MarkerInnerRingOpacity = 0.24;
+    private const double MarkerOuterRingOpacity = 0.58;
+    private const double MarkerSpikeOpacity = 1.0;
+    private const double MarkerDiscInnerOpacity = 0.4;
+    private const double MarkerDiscOuterOpacity = 0.48;
+    private const double MarkerFrontBevelOpacity = 0.55;
+    private const double MarkerSideBevelOpacity = 0.25;
 
     private static readonly TimeSpan TransitionInDelay = TimeSpan.FromSeconds(0.45);
+
+    private static readonly SKShader MarkerHaloGradient = MakeMarkerHaloGradient();
+    private static readonly SKShader MarkerFrameGradient = MakeMarkerFrameGradient();
+    private static readonly SKShader MarkerDiscGradient = MakeMarkerDiscGradient();
+    private static readonly SKShader MarkerFrontBevelGradient = MakeMarkerFrontBevelGradient();
+    private static readonly SKShader MarkerSideBevelGradient = MakeMarkerSideBevelGradient();
 
     [ThreadStatic]
     private static BackgroundCache? backgroundCache;
@@ -280,12 +292,12 @@ internal sealed partial class BattleRenderer
         {
             foreach (Placeholder placeholder in state.Placeholders)
             {
-                DrawGroundMarker(canvas, state.MarkerConfiguration, placeholder.Footprint, placeholder.Marker, loopTime);
+                DrawGroundMarker(canvas, placeholder.Footprint, placeholder.Marker, loopTime);
             }
 
             foreach (UnitFrame frame in frames)
             {
-                DrawGroundMarker(canvas, state.MarkerConfiguration, frame.Unit.Footprint, frame.Unit.Marker, loopTime);
+                DrawGroundMarker(canvas, frame.Unit.Footprint, frame.Unit.Marker, loopTime);
             }
         }
 
@@ -917,27 +929,98 @@ internal sealed partial class BattleRenderer
         }
     }
 
-    private static void DrawGroundMarker(
-        SKCanvas canvas,
-        BattleMarkerConfiguration configuration,
-        BattleGridFootprint footprint,
-        Color? marker,
-        TimeSpan loopTime)
+    private static void DrawGroundMarker(SKCanvas canvas, BattleGridFootprint footprint, Color? marker, TimeSpan loopTime)
     {
         if (marker is not null)
         {
-            SKColor color = marker.Value.ToSKColor();
-            Rect bounds = BattleRenderLayout.GetMarkerBounds(configuration, footprint);
+            bool isLarge = footprint.IsLarge;
+            AnimationPlacement placement = BattleRenderLayout.GetMarkerPlacement(footprint);
+            Matrix content = BattleRenderLayout.GetContentTransform(placement);
+            SKMatrix transform = content.ToSKMatrix();
+            SKMatrix frame = transform.PreConcat(BattleMarkerGeometry.GetFrameMatrix(isLarge, loopTime));
+            SKMatrix disc = transform.PreConcat(BattleMarkerGeometry.GetDiscMatrix(isLarge, loopTime));
+            SKMatrix bevel = transform.PreConcat(BattleMarkerGeometry.GetBevelMatrix(isLarge));
 
-            canvas.Save();
-            canvas.Concat(GetMarkerMatrix(bounds, loopTime));
+            using SKColorFilter tint = SKColorFilter.CreateBlendMode(marker.Value.ToSKColor(), SKBlendMode.SrcIn);
 
-            DrawMarkerOverlay(canvas);
-            DrawMarkerPath(canvas, BattleMarkerGeometry.Disc, WithOpacity(color, MarkerDiscOpacity));
-            DrawMarkerPath(canvas, BattleMarkerGeometry.Ring, WithOpacity(color, MarkerRingOpacity));
-
-            canvas.Restore();
+            DrawMarkerLayer(canvas, bevel, BattleMarkerGeometry.Halo, MarkerHaloGradient, tint);
+            DrawMarkerLayer(canvas, frame, BattleMarkerGeometry.Frame, MarkerFrameGradient, tint);
+            DrawMarkerLayer(canvas, disc, BattleMarkerGeometry.Disc, MarkerDiscGradient, tint);
+            DrawMarkerLayer(canvas, bevel, BattleMarkerGeometry.InnerRing, MarkerFrontBevelGradient, tint);
+            DrawMarkerLayer(canvas, bevel, BattleMarkerGeometry.OuterRing, MarkerSideBevelGradient, tint);
         }
+    }
+
+    private static void DrawMarkerLayer(SKCanvas canvas, SKMatrix matrix, SKPath path, SKShader gradient, SKColorFilter tint)
+    {
+        using SKPaint paint = new()
+        {
+            Style = SKPaintStyle.Fill,
+            IsAntialias = true,
+            BlendMode = SKBlendMode.Plus,
+            Shader = gradient,
+            ColorFilter = tint
+        };
+
+        canvas.Save();
+        canvas.Concat(matrix);
+        canvas.DrawPath(path, paint);
+        canvas.Restore();
+    }
+
+    private static SKShader MakeMarkerHaloGradient()
+    {
+        float radius = (float)BattleMarkerGeometry.HaloOuterRadius;
+        SKColor halo = WithOpacity(SKColors.White, MarkerHaloOpacity);
+        SKColor[] colors = [SKColors.Transparent, halo, halo, SKColors.Transparent];
+        float[] stops =
+        [
+            (float)BattleMarkerGeometry.HaloInnerRadius / radius,
+            (float)BattleMarkerGeometry.InnerRingInnerRadius / radius,
+            (float)BattleMarkerGeometry.OuterRingOuterRadius / radius,
+            1.0f
+        ];
+
+        return SKShader.CreateRadialGradient(SKPoint.Empty, radius, colors, stops, SKShaderTileMode.Clamp);
+    }
+
+    private static SKShader MakeMarkerFrameGradient()
+    {
+        float radius = (float)BattleMarkerGeometry.HaloOuterRadius;
+        float gap = (float)(BattleMarkerGeometry.InnerRingOuterRadius + BattleMarkerGeometry.OuterRingInnerRadius) / 2.0f;
+        SKColor innerRing = WithOpacity(SKColors.White, MarkerInnerRingOpacity);
+        SKColor outerRing = WithOpacity(SKColors.White, MarkerOuterRingOpacity);
+        SKColor spike = WithOpacity(SKColors.White, MarkerSpikeOpacity);
+        SKColor[] colors = [innerRing, innerRing, outerRing, outerRing, spike];
+        float[] stops = [0.0f, gap / radius, gap / radius, (float)BattleMarkerGeometry.OuterRingOuterRadius / radius, 1.0f];
+
+        return SKShader.CreateRadialGradient(SKPoint.Empty, radius, colors, stops, SKShaderTileMode.Clamp);
+    }
+
+    private static SKShader MakeMarkerDiscGradient()
+    {
+        SKColor inner = WithOpacity(SKColors.White, MarkerDiscInnerOpacity);
+        SKColor outer = WithOpacity(SKColors.White, MarkerDiscOuterOpacity);
+
+        return SKShader.CreateRadialGradient(SKPoint.Empty, (float)BattleMarkerGeometry.RuneBandOuterRadius, [inner, outer], SKShaderTileMode.Clamp);
+    }
+
+    private static SKShader MakeMarkerFrontBevelGradient()
+    {
+        SKColor bevel = WithOpacity(SKColors.White, MarkerFrontBevelOpacity);
+        SKColor[] colors = [SKColors.Transparent, bevel, SKColors.Transparent, SKColors.Transparent];
+        float[] stops = [0.0f, 0.25f, 0.5f, 1.0f];
+
+        return SKShader.CreateSweepGradient(SKPoint.Empty, colors, stops);
+    }
+
+    private static SKShader MakeMarkerSideBevelGradient()
+    {
+        SKColor bevel = WithOpacity(SKColors.White, MarkerSideBevelOpacity);
+        SKColor[] colors = [bevel, SKColors.Transparent, bevel, SKColors.Transparent, bevel];
+        float[] stops = [0.0f, 0.25f, 0.5f, 0.75f, 1.0f];
+
+        return SKShader.CreateSweepGradient(SKPoint.Empty, colors, stops);
     }
 
     private static void DrawContactShadows(SKCanvas canvas, BattleRenderState state, IReadOnlyList<UnitFrame> frames)
@@ -1934,45 +2017,6 @@ internal sealed partial class BattleRenderer
             (float)(ConvertSrgbToLinear(color.R) * power),
             (float)(ConvertSrgbToLinear(color.G) * power),
             (float)(ConvertSrgbToLinear(color.B) * power));
-    }
-
-    private static SKMatrix GetMarkerMatrix(Rect bounds, TimeSpan loopTime)
-    {
-        Point center = bounds.Center;
-        float spin = (float)(-loopTime.TotalSeconds * BattleMarkerGeometry.RotationDegreesPerSecond % 360.0);
-
-        SKMatrix result = SKMatrix.CreateScaleTranslation(
-            (float)(bounds.Width / 2.0),
-            (float)(bounds.Height / 2.0),
-            (float)center.X,
-            (float)center.Y);
-
-        return result.PreConcat(SKMatrix.CreateRotationDegrees(spin));
-    }
-
-    private static void DrawMarkerOverlay(SKCanvas canvas)
-    {
-        using SKPaint paint = new()
-        {
-            Style = SKPaintStyle.Fill,
-            IsAntialias = true,
-            Color = Theme.Battle.GroundMarker.OverlayColor.ToSKColor(),
-            BlendMode = SKBlendMode.Modulate
-        };
-
-        canvas.DrawPath(BattleMarkerGeometry.Plate, paint);
-    }
-
-    private static void DrawMarkerPath(SKCanvas canvas, SKPath path, SKColor color)
-    {
-        using SKPaint paint = new()
-        {
-            Style = SKPaintStyle.Fill,
-            IsAntialias = true,
-            Color = color
-        };
-
-        canvas.DrawPath(path, paint);
     }
 
     private static SKColor WithOpacity(SKColor color, double opacity)

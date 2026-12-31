@@ -858,14 +858,13 @@ internal static class Theme
     {
         public static class GroundMarker
         {
-            public static Color OverlayColor { get; } = Color.FromRgb(216, 214, 222);
-            public static Color CurrentColor { get; } = Color.FromRgb(243, 217, 147);
-            public static Color EnemyTargetColor { get; } = Color.FromRgb(212, 71, 71);
-            public static Color EnemyReachableColor { get; } = Color.FromArgb(128, 212, 71, 71);
-            public static Color AllyTargetColor { get; } = Color.FromRgb(116, 176, 255);
-            public static Color AllyReachableColor { get; } = Color.FromArgb(128, 116, 176, 255);
-            public static Color SummonTargetColor { get; } = Color.FromRgb(140, 224, 150);
-            public static Color SummonReachableColor { get; } = Color.FromArgb(128, 140, 224, 150);
+            public static Color CurrentColor { get; } = Color.FromRgb(152, 126, 45);
+            public static Color EnemyTargetColor { get; } = Color.FromRgb(148, 0, 0);
+            public static Color EnemyReachableColor { get; } = Color.FromArgb(128, 148, 0, 0);
+            public static Color AllyTargetColor { get; } = Color.FromRgb(67, 102, 148);
+            public static Color AllyReachableColor { get; } = Color.FromArgb(128, 67, 102, 148);
+            public static Color SummonTargetColor { get; } = Color.FromRgb(23, 132, 38);
+            public static Color SummonReachableColor { get; } = Color.FromArgb(128, 23, 132, 38);
         }
 
         public static class GridMarker
