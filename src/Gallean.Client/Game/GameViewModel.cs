@@ -102,6 +102,9 @@ internal sealed partial class GameViewModel : ObservableObject, IDisposable
     [ObservableProperty]
     public partial bool ShowHints { get; set; }
 
+    [ObservableProperty]
+    public partial bool ShowResources { get; private set; } = true;
+
     public bool IsWindowed
     {
         get => Settings.Windowed;
@@ -315,6 +318,12 @@ internal sealed partial class GameViewModel : ObservableObject, IDisposable
     private void ToggleWindowed()
     {
         IsWindowed = !IsWindowed;
+    }
+
+    [RelayCommand]
+    private void ToggleResources()
+    {
+        ShowResources = !ShowResources;
     }
 
     partial void OnSettingsChanged(GameSettings value)

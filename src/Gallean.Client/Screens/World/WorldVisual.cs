@@ -258,6 +258,7 @@ internal sealed partial class WorldVisual : AbstractAnimatedVisual
             (Key.Enter or Key.G, KeyModifiers.None) => [ViewModel.FastForwardCommand, ViewModel.FinishStackCommand, ViewModel.SelectNextStackCommand],
             (Key.Enter, KeyModifiers.Control) => [ViewModel.EndTurnCommand],
             (Key.E, KeyModifiers.None) => [ViewModel.EndTurnCommand],
+            (Key.F6, KeyModifiers.None) => [ViewModel.Game.ToggleResourcesCommand],
             (Key.C, KeyModifiers.None) => [ViewModel.OpenCapitalCommand],
             (Key.V, KeyModifiers.None) => [ViewModel.OpenBuildingsCommand],
             (Key.B, KeyModifiers.None) => [ViewModel.OpenSpellbookCommand],

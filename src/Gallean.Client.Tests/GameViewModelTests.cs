@@ -3170,4 +3170,20 @@ public sealed class GameViewModelTests
         Assert.That(world.IsOpen, Is.True);
         Assert.That(world.GameModel.ModId, Is.Null);
     }
+
+    [Test]
+    public void ToggleResourcesTest()
+    {
+        using GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
+
+        Assert.That(gameViewModel.ShowResources, Is.True);
+
+        gameViewModel.ToggleResourcesCommand.Execute(null);
+
+        Assert.That(gameViewModel.ShowResources, Is.False);
+
+        gameViewModel.ToggleResourcesCommand.Execute(null);
+
+        Assert.That(gameViewModel.ShowResources, Is.True);
+    }
 }
