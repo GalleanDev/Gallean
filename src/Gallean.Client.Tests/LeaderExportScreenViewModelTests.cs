@@ -25,15 +25,17 @@ public sealed class LeaderExportScreenViewModelTests
 
         foreach (LeaderExportItemViewModel item in items)
         {
-            rows.Add($"{item.Items[0].DefinitionId} {item.Name} | {item.CountText.Text} | {FormatPrice(item.Price)} | selected={item.Selected} add={item.AddCommand.CanExecute(null)} remove={item.RemoveCommand.CanExecute(null)}{FormatWearer(item.Wearer)}");
+            string row = $"{item.Items[0].DefinitionId} {item.Name} | {item.CountText.Text} | {FormatPrice(item.Price)} | selected={item.Selected} add={item.AddCommand.CanExecute(null)} remove={item.RemoveCommand.CanExecute(null)}";
+
+            if (item.LeaderPortraitKey is not null)
+            {
+                row += $" | equipped by {item.LeaderName} {item.LeaderPortraitKey.DefinitionId}";
+            }
+
+            rows.Add(row);
         }
 
         return rows;
-    }
-
-    private static string FormatWearer(LeaderExportWearerViewModel? wearer)
-    {
-        return wearer is not null ? $" | equipped by {wearer.Name} {wearer.PortraitKey.DefinitionId}" : "";
     }
 
     private static string FormatPrice(OfferPriceViewModel price)
@@ -160,7 +162,7 @@ public sealed class LeaderExportScreenViewModelTests
         WorldItem spareBanner = new(new WorldItemId("S107IM9003"), bannerId, Charges: null);
 
         GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null);
-        (GameSession startSession, _) = gameLoader.LoadScenario("S107SC0000", customScenario: null, worldState: null, Language.English);
+        (GameSession startSession, _) = gameLoader.LoadScenario(scenarioModId: null, "S107SC0000", customScenario: null, worldState: null, Language.English);
         WorldState state = startSession.World.State;
         WorldStack stack = state.Stacks[new WorldStackId("S107KC0000")];
         (WorldUnit leader, _, _) = stack.GetLeader(startSession.EngineContext.Definitions);
@@ -184,6 +186,7 @@ public sealed class LeaderExportScreenViewModelTests
         };
 
         (GameSession session, IGameTextProvider texts) = gameLoader.LoadScenario(
+            scenarioModId: null,
             "S107SC0000",
             customScenario: null,
             state with { Stacks = state.Stacks.SetItem(first.Id, first).SetItem(second.Id, second) },

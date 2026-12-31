@@ -193,27 +193,24 @@ internal sealed partial class LeaderExportScreenViewModel : AbstractGameScreenVi
 
         foreach (WorldStack stack in stacks)
         {
+            (WorldUnit leader, _, _) = stack.GetLeader(GameModel.Definitions);
+            AssetSpriteKey.UnitPortrait leaderPortraitKey = new(leader.DefinitionId) { ModId = GameModel.ModId };
+            string leaderName = UnitNameResolver.Resolve(leader, GameModel.Definitions, GameModel.Texts);
             ImmutableArray<WorldItem> equippedItems = [.. remainingItems.Where(item => stack.Equipment.Items.ContainsValue(item))];
 
             remainingItems.RemoveAll(equippedItems.Contains);
-            result.AddRange(BuildItemRows(equippedItems, BuildWearer(stack)));
+            result.AddRange(BuildItemRows(equippedItems, leaderPortraitKey, leaderName));
         }
 
-        result.AddRange(BuildItemRows([.. remainingItems], wearer: null));
+        result.AddRange(BuildItemRows([.. remainingItems], leaderPortraitKey: null, leaderName: null));
 
         return result;
     }
 
-    private LeaderExportWearerViewModel BuildWearer(WorldStack stack)
-    {
-        (WorldUnit leader, _, _) = stack.GetLeader(GameModel.Definitions);
-
-        return new LeaderExportWearerViewModel(
-            new AssetSpriteKey.UnitPortrait(leader.DefinitionId) { ModId = GameModel.ModId },
-            UnitNameResolver.Resolve(leader, GameModel.Definitions, GameModel.Texts));
-    }
-
-    private IReadOnlyList<LeaderExportItemViewModel> BuildItemRows(ImmutableArray<WorldItem> items, LeaderExportWearerViewModel? wearer)
+    private IReadOnlyList<LeaderExportItemViewModel> BuildItemRows(
+        ImmutableArray<WorldItem> items,
+        AssetSpriteKey.UnitPortrait? leaderPortraitKey,
+        string? leaderName)
     {
         WorldResourceSet resources = WorldState.Players[ViewPlayerId].Resources;
         ImmutableArray<ItemGroup> groups = ItemGroup.Build(items);
@@ -247,7 +244,8 @@ internal sealed partial class LeaderExportScreenViewModel : AbstractGameScreenVi
                 ItemFormatter.FormatName(GameModel.Definitions, GameModel.Texts, group.DefinitionId, group.Charges),
                 new OfferPriceViewModel(definition.Value),
                 selected,
-                wearer,
+                leaderPortraitKey,
+                leaderName,
                 canAdd: selected < group.Items.Length && !limitReached,
                 details));
         }

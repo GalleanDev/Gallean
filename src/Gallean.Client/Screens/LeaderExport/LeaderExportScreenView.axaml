@@ -91,12 +91,12 @@
                                Height="32"
                                HorizontalAlignment="Right"
                                VerticalAlignment="Bottom"
-                               ToolTip.Tip="{Binding Wearer.Name}"
-                               IsVisible="{Binding Wearer, Converter={x:Static ObjectConverters.IsNotNull}}">
+                               ToolTip.Tip="{Binding LeaderName}"
+                               IsVisible="{Binding LeaderPortraitKey, Converter={x:Static ObjectConverters.IsNotNull}}">
                           <local:BadgeChrome Color="{DynamicResource AccentColor}"
                                              BackgroundColor="{x:Static local:Theme+Badge.BackgroundColor}"
                                              OuterShadow="{StaticResource BadgeOuterShadowBrush}" />
-                          <local:UnitIcon SpriteKey="{Binding Wearer.PortraitKey}" BorderBrush="Transparent" Margin="2" />
+                          <local:UnitIcon SpriteKey="{Binding LeaderPortraitKey}" BorderBrush="Transparent" Margin="2" />
                         </Panel>
                       </Panel>
                       <StackPanel Grid.Column="1" Margin="12,0,12,0" VerticalAlignment="Center" Spacing="2">
