@@ -26,7 +26,10 @@
                             Statuses="{Binding Details.Statuses}"
                             StatusTemplate="{DynamicResource UnitStatusBadgeTemplate}">
           <Border Classes="rune" IsVisible="{Binding ShowsPurchaseHint}">
-            <Path Data="M 6.6,0 H 9.4 V 6.6 H 16 V 9.4 H 9.4 V 16 H 6.6 V 9.4 H 0 V 6.6 H 6.6 Z" />
+            <Panel>
+              <Image Source="{StaticResource UnitSlotRuneBackdropImage}" />
+              <Path Data="M 6.6,0 H 9.4 V 6.6 H 16 V 9.4 H 9.4 V 16 H 6.6 V 9.4 H 0 V 6.6 H 6.6 Z" />
+            </Panel>
           </Border>
         </local:UnitPortrait>
       </Button>
@@ -116,13 +119,17 @@
 
   <Style Selector="Border.rune">
     <Setter Property="ToolTip.Tip" Value="{local:Text 'Hire a new unit'}" />
-    <Setter Property="Background" Value="{StaticResource UnitSlotBackgroundLightBrush}" />
-    <Setter Property="CornerRadius" Value="18" />
-    <Setter Property="Padding" Value="10" />
+    <Setter Property="Background" Value="Transparent" />
     <Setter Property="HorizontalAlignment" Value="Center" />
     <Setter Property="VerticalAlignment" Value="Center" />
   </Style>
-  <Style Selector="Border.rune > Path">
+  <Style Selector="Border.rune Image">
+    <Setter Property="Width" Value="36" />
+    <Setter Property="Height" Value="36" />
+  </Style>
+  <Style Selector="Border.rune Path">
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="VerticalAlignment" Value="Center" />
     <Setter Property="Opacity" Value="0.7" />
     <Setter Property="Fill" Value="{StaticResource AccentBrush}" />
     <Setter Property="Transitions">
@@ -134,7 +141,7 @@
       <DropShadowEffect OffsetX="0" OffsetY="0" BlurRadius="6" Opacity="1" Color="{x:Static local:Theme+UnitPortrait.GlowColor}" />
     </Setter>
   </Style>
-  <Style Selector="Button.slot.purchase:pointerover Border.rune > Path">
+  <Style Selector="Button.slot.purchase:pointerover Border.rune Path">
     <Setter Property="Opacity" Value="0.95" />
   </Style>
 </Styles>

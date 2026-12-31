@@ -1034,6 +1034,7 @@
     <GradientStop Offset="0" Color="{x:Static local:Theme+UnitSlot.FaceTopColor}" />
     <GradientStop Offset="1" Color="{x:Static local:Theme+UnitSlot.FaceBottomColor}" />
   </LinearGradientBrush>
+  <StreamGeometry x:Key="UnitSlotDiscGeometry">M 56.5,42 A 22,22 0 1 1 12.5,42 A 22,22 0 1 1 56.5,42 Z</StreamGeometry>
   <StreamGeometry x:Key="UnitSlotOrnamentBraceGeometry">M 1.35,1.35 L 14.4,21.2 M 67.65,1.35 L 54.6,21.2 M 1.35,82.65 L 14.4,62.8 M 67.65,82.65 L 54.6,62.8</StreamGeometry>
   <StreamGeometry x:Key="UnitSlotOrnamentFrameGeometry">M 1.35,1.35 H 67.65 V 82.65 H 1.35 Z</StreamGeometry>
   <StreamGeometry x:Key="UnitSlotOrnamentRingGeometry">M 63.25,42 A 28.75,28.75 0 1 1 5.75,42 A 28.75,28.75 0 1 1 63.25,42 Z</StreamGeometry>
@@ -1163,9 +1164,9 @@
           <Pen Brush="{StaticResource IronTextureBrush}" Thickness="3.4" LineJoin="Miter" />
         </GeometryDrawing.Pen>
       </GeometryDrawing>
-      <GeometryDrawing Brush="{StaticResource UnitSlotBackgroundLightBrush}" Geometry="M 56.5,42 A 22,22 0 1 1 12.5,42 A 22,22 0 1 1 56.5,42 Z" />
-      <GeometryDrawing Brush="{StaticResource PanelSlateTextureBrush}" Geometry="M 56.5,42 A 22,22 0 1 1 12.5,42 A 22,22 0 1 1 56.5,42 Z" />
-      <GeometryDrawing Brush="{StaticResource IronPlateTextureBrush}" Geometry="M 56.5,42 A 22,22 0 1 1 12.5,42 A 22,22 0 1 1 56.5,42 Z" />
+      <GeometryDrawing Brush="{StaticResource UnitSlotBackgroundLightBrush}" Geometry="{StaticResource UnitSlotDiscGeometry}" />
+      <GeometryDrawing Brush="{StaticResource PanelSlateTextureBrush}" Geometry="{StaticResource UnitSlotDiscGeometry}" />
+      <GeometryDrawing Brush="{StaticResource IronPlateTextureBrush}" Geometry="{StaticResource UnitSlotDiscGeometry}" />
       <DrawingGroup Opacity="0.85">
         <DrawingGroup.Transform>
           <TranslateTransform X="0.48" Y="0.55" />
@@ -1246,6 +1247,13 @@
           <Pen Brush="{StaticResource IronTextureBrush}" Thickness="1.3" LineJoin="Miter" />
         </GeometryDrawing.Pen>
       </GeometryDrawing>
+    </DrawingGroup>
+  </DrawingImage>
+  <DrawingImage x:Key="UnitSlotRuneBackdropImage" Viewbox="16.5,24,36,36">
+    <DrawingGroup ClipGeometry="M 52.5,42 A 18,18 0 1 1 16.5,42 A 18,18 0 1 1 52.5,42 Z">
+      <GeometryDrawing Brush="{StaticResource UnitSlotBackgroundLightBrush}" Geometry="{StaticResource UnitSlotDiscGeometry}" />
+      <GeometryDrawing Brush="{StaticResource PanelSlateTextureBrush}" Geometry="{StaticResource UnitSlotDiscGeometry}" />
+      <GeometryDrawing Brush="{StaticResource IronPlateTextureBrush}" Geometry="{StaticResource UnitSlotDiscGeometry}" />
     </DrawingGroup>
   </DrawingImage>
   <SolidColorBrush x:Key="EquipmentSlotEdgeDarkBrush" Color="{x:Static local:Theme+EquipmentSlot.EdgeDarkColor}" />
