@@ -149,7 +149,7 @@
   <Style Selector="Panel.drag-image-battle-item > Border > Image">
     <Setter Property="Stretch" Value="Fill" />
     <Setter Property="Source">
-      <CroppedBitmap Source="avares://Gallean.Client/Theme/Assets/IronPanelRight.webp" SourceRect="201,313,216,106" />
+      <CroppedBitmap Source="avares://Gallean.Client/Theme/Assets/IronPanelRight.webp" SourceRect="201,337,216,106" />
     </Setter>
   </Style>
   <Style Selector="Panel.drag-image-battle-item > local|BattleItemVisual">

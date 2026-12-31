@@ -1153,7 +1153,7 @@
   <Style Selector="Panel.iron-panel > Grid > Image[(Grid.Column)=2]">
     <Setter Property="Source" Value="avares://Gallean.Client/Theme/Assets/IronPanelRight.webp" />
     <Setter Property="Width" Value="417.76" />
-    <Setter Property="Height" Value="204.39" />
+    <Setter Property="Height" Value="211.34" />
     <Setter Property="Margin" Value="-2.32,0,0,0" />
   </Style>
   <Style Selector="Panel.iron-panel.undead > Grid > Image[(Grid.Column)=2]">
