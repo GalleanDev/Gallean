@@ -70,15 +70,19 @@
             <Border x:Name="PART_Frame" Classes="unit-portrait-frame" />
             <local:TextureFrameVisual x:Name="PART_TextureFrame" />
             <Panel x:Name="PART_SlotFrame">
+              <Border Classes="unit-slot-edge" />
+              <Border Classes="unit-slot-edge-texture" />
               <Border Classes="unit-slot-outline" />
               <Border Classes="unit-slot-outline-texture" />
-              <Border Classes="unit-slot-edge" />
               <Border Classes="unit-slot-face" />
               <Border Classes="unit-slot-face-texture" />
-              <Border Classes="unit-slot-bevel-light outer" />
-              <Border Classes="unit-slot-bevel-dark outer" />
-              <Border Classes="unit-slot-bevel-light inner" />
-              <Border Classes="unit-slot-bevel-dark inner" />
+              <Border Classes="unit-slot-bevel-dark outline inner" />
+              <Border Classes="unit-slot-bevel-dark face outer" />
+              <Border Classes="unit-slot-bevel-dark face inner" />
+              <Border Classes="unit-slot-bevel-light outline outer" />
+              <Border Classes="unit-slot-bevel-light outline inner" />
+              <Border Classes="unit-slot-bevel-light face outer" />
+              <Border Classes="unit-slot-bevel-light face inner" />
               <Border x:Name="PART_Highlight" Classes="unit-slot-highlight" />
               <Border x:Name="PART_MarkerFrame"
                       Classes="unit-slot-highlight"
@@ -121,25 +125,23 @@
       <Style Selector="^ /template/ Panel#PART_SlotFrame">
         <Setter Property="IsHitTestVisible" Value="False" />
       </Style>
-      <Style Selector="^ /template/ Border.unit-slot-outline, ^ /template/ Border.unit-slot-outline-texture">
-        <Setter Property="BorderThickness" Value="1.3" />
-      </Style>
-      <Style Selector="^ /template/ Border.unit-slot-outline">
-        <Setter Property="BorderBrush" Value="{StaticResource UnitSlotOutlineGradientBrush}" />
+      <Style Selector="^ /template/ Border.unit-slot-edge, ^ /template/ Border.unit-slot-edge-texture">
+        <Setter Property="BorderThickness" Value="5.5" />
       </Style>
       <Style Selector="^ /template/ Border.unit-slot-edge">
-        <Setter Property="Margin" Value="1.3" />
-        <Setter Property="BorderThickness" Value="0.35" />
-        <Setter Property="BorderBrush" Value="{StaticResource UnitSlotEdgeDarkBrush}" />
+        <Setter Property="BorderBrush" Value="{StaticResource UnitSlotEdgeBrush}" />
+      </Style>
+      <Style Selector="^ /template/ Border.unit-slot-outline, ^ /template/ Border.unit-slot-outline-texture">
+        <Setter Property="BorderThickness" Value="1.25" />
       </Style>
       <Style Selector="^ /template/ Border.unit-slot-face, ^ /template/ Border.unit-slot-face-texture">
-        <Setter Property="Margin" Value="1.65" />
-        <Setter Property="BorderThickness" Value="3.85" />
+        <Setter Property="Margin" Value="3.75" />
+        <Setter Property="BorderThickness" Value="1.25" />
       </Style>
-      <Style Selector="^ /template/ Border.unit-slot-face">
+      <Style Selector="^ /template/ Border.unit-slot-outline, ^ /template/ Border.unit-slot-face">
         <Setter Property="BorderBrush" Value="{StaticResource UnitSlotFaceGradientBrush}" />
       </Style>
-      <Style Selector="^ /template/ Border.unit-slot-outline-texture, ^ /template/ Border.unit-slot-face-texture">
+      <Style Selector="^ /template/ Border.unit-slot-edge-texture, ^ /template/ Border.unit-slot-outline-texture, ^ /template/ Border.unit-slot-face-texture">
         <Setter Property="BorderBrush" Value="{StaticResource IronTextureBrush}" />
       </Style>
       <Style Selector="^ /template/ Border.unit-slot-bevel-light">
@@ -148,26 +150,37 @@
       <Style Selector="^ /template/ Border.unit-slot-bevel-dark">
         <Setter Property="BorderBrush" Value="{StaticResource UnitSlotBevelDarkBrush}" />
       </Style>
-      <Style Selector="^ /template/ Border.unit-slot-bevel-light.outer">
-        <Setter Property="Margin" Value="1.65" />
-        <Setter Property="BorderThickness" Value="0.75,0.75,0,0" />
+      <Style Selector="^ /template/ Border.unit-slot-bevel-dark.outline.inner">
+        <Setter Property="Margin" Value="1.25" />
+        <Setter Property="BorderThickness" Value="0.7,0.7,0,0" />
       </Style>
-      <Style Selector="^ /template/ Border.unit-slot-bevel-dark.outer">
-        <Setter Property="Margin" Value="1.65" />
-        <Setter Property="BorderThickness" Value="0,0,0.75,0.75" />
+      <Style Selector="^ /template/ Border.unit-slot-bevel-dark.face.outer">
+        <Setter Property="Margin" Value="3.05" />
+        <Setter Property="BorderThickness" Value="0,0,0.7,0.7" />
       </Style>
-      <Style Selector="^ /template/ Border.unit-slot-bevel-light.inner">
-        <Setter Property="Margin" Value="4.75" />
-        <Setter Property="BorderThickness" Value="0,0,0.75,0.75" />
+      <Style Selector="^ /template/ Border.unit-slot-bevel-dark.face.inner">
+        <Setter Property="Margin" Value="5" />
+        <Setter Property="BorderThickness" Value="0.5,0.5,0,0" />
       </Style>
-      <Style Selector="^ /template/ Border.unit-slot-bevel-dark.inner">
-        <Setter Property="Margin" Value="4.75" />
-        <Setter Property="BorderThickness" Value="0.75,0.75,0,0" />
-        <Setter Property="Opacity" Value="0.6" />
+      <Style Selector="^ /template/ Border.unit-slot-bevel-light.outline.outer">
+        <Setter Property="Margin" Value="0.1" />
+        <Setter Property="BorderThickness" Value="0.45,0.45,0,0" />
+      </Style>
+      <Style Selector="^ /template/ Border.unit-slot-bevel-light.outline.inner">
+        <Setter Property="Margin" Value="0.8" />
+        <Setter Property="BorderThickness" Value="0,0,0.45,0.45" />
+      </Style>
+      <Style Selector="^ /template/ Border.unit-slot-bevel-light.face.outer">
+        <Setter Property="Margin" Value="3.75" />
+        <Setter Property="BorderThickness" Value="0.45,0.45,0,0" />
+      </Style>
+      <Style Selector="^ /template/ Border.unit-slot-bevel-light.face.inner">
+        <Setter Property="Margin" Value="4.55" />
+        <Setter Property="BorderThickness" Value="0,0,0.45,0.45" />
       </Style>
       <Style Selector="^ /template/ Border.unit-slot-highlight">
-        <Setter Property="Margin" Value="1.65" />
-        <Setter Property="BorderThickness" Value="0.75" />
+        <Setter Property="Margin" Value="2.35" />
+        <Setter Property="BorderThickness" Value="1" />
       </Style>
       <Style Selector="^ /template/ Border#PART_Highlight">
         <Setter Property="BorderBrush" Value="{StaticResource UnitSlotHighlightBrush}" />
