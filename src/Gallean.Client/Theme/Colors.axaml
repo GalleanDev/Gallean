@@ -1178,6 +1178,104 @@
       </GeometryDrawing>
     </DrawingGroup>
   </DrawingImage>
+  <StreamGeometry x:Key="EquipmentSlotFrameGeometry">M 0,66 L 56,10 L 112,66 L 56,122 Z</StreamGeometry>
+  <StreamGeometry x:Key="EquipmentSlotBackgroundGeometry">M 6.6,66 L 56,16.6 L 105.4,66 L 56,115.4 Z</StreamGeometry>
+  <StreamGeometry x:Key="EquipmentSlotFrameStudGeometry">M 47.5,10.5 L 56,2 L 64.5,10.5 L 56,19 Z M 47.5,121.5 L 56,113 L 64.5,121.5 L 56,130 Z</StreamGeometry>
+  <StreamGeometry x:Key="EquipmentSlotOrnamentGeometry">M 90.6,66 A 34.6,34.6 0 1 1 21.4,66 A 34.6,34.6 0 1 1 90.6,66 Z M 31.5,41.5 H 80.5 V 90.5 H 31.5 Z M 40,41.5 V 50 H 31.5 M 72,41.5 V 50 H 80.5 M 40,90.5 V 82 H 31.5 M 72,90.5 V 82 H 80.5 M 73,66 A 17,17 0 1 1 39,66 A 17,17 0 1 1 73,66 Z</StreamGeometry>
+  <DrawingImage x:Key="EquipmentSlotImage" Viewbox="0,0,112,132">
+    <DrawingGroup ClipGeometry="M 0,0 H 112 V 132 H 0 Z">
+      <GeometryDrawing Geometry="{StaticResource EquipmentSlotFrameStudGeometry}">
+        <GeometryDrawing.Pen>
+          <Pen Brush="{StaticResource UnitSlotEdgeDarkBrush}" Thickness="3.4" LineJoin="Miter" />
+        </GeometryDrawing.Pen>
+      </GeometryDrawing>
+      <GeometryDrawing Geometry="{StaticResource EquipmentSlotFrameStudGeometry}">
+        <GeometryDrawing.Pen>
+          <Pen Brush="{StaticResource UnitSlotFaceGradientBrush}" Thickness="2.4" LineJoin="Miter" />
+        </GeometryDrawing.Pen>
+      </GeometryDrawing>
+      <GeometryDrawing Geometry="{StaticResource EquipmentSlotFrameStudGeometry}">
+        <GeometryDrawing.Pen>
+          <Pen Brush="{StaticResource IronTextureBrush}" Thickness="2.4" LineJoin="Miter" />
+        </GeometryDrawing.Pen>
+      </GeometryDrawing>
+      <DrawingGroup>
+        <DrawingGroup.Transform>
+          <TranslateTransform X="-0.4" Y="-0.5" />
+        </DrawingGroup.Transform>
+        <GeometryDrawing Geometry="{StaticResource EquipmentSlotFrameStudGeometry}">
+          <GeometryDrawing.Pen>
+            <Pen Brush="{StaticResource UnitSlotBevelLightBrush}" Thickness="0.6" LineJoin="Miter" />
+          </GeometryDrawing.Pen>
+        </GeometryDrawing>
+      </DrawingGroup>
+      <GeometryDrawing Brush="{StaticResource UnitSlotFaceGradientBrush}" Geometry="{StaticResource EquipmentSlotFrameGeometry}" />
+      <GeometryDrawing Brush="{StaticResource IronTextureBrush}" Geometry="{StaticResource EquipmentSlotFrameGeometry}" />
+      <GeometryDrawing Geometry="M 0.5,66 L 56,10.5 L 111.5,66">
+        <GeometryDrawing.Pen>
+          <Pen Brush="{StaticResource UnitSlotBevelLightBrush}" Thickness="0.75" LineJoin="Miter" />
+        </GeometryDrawing.Pen>
+      </GeometryDrawing>
+      <GeometryDrawing Geometry="M 0.5,66 L 56,121.5 L 111.5,66">
+        <GeometryDrawing.Pen>
+          <Pen Brush="{StaticResource UnitSlotBevelDarkBrush}" Thickness="0.75" LineJoin="Miter" />
+        </GeometryDrawing.Pen>
+      </GeometryDrawing>
+      <GeometryDrawing Brush="{StaticResource UnitSlotBackgroundGradientBrush}" Geometry="{StaticResource EquipmentSlotBackgroundGeometry}" />
+      <GeometryDrawing Geometry="M 6.2,66 L 56,16.2 L 105.8,66">
+        <GeometryDrawing.Pen>
+          <Pen Brush="{StaticResource UnitSlotBevelDarkBrush}" Thickness="0.75" LineJoin="Miter" />
+        </GeometryDrawing.Pen>
+      </GeometryDrawing>
+      <GeometryDrawing Geometry="M 6.2,66 L 56,115.8 L 105.8,66">
+        <GeometryDrawing.Pen>
+          <Pen Brush="{StaticResource UnitSlotBevelLightBrush}" Thickness="0.75" LineJoin="Miter" />
+        </GeometryDrawing.Pen>
+      </GeometryDrawing>
+      <DrawingGroup ClipGeometry="{StaticResource EquipmentSlotBackgroundGeometry}">
+        <DrawingGroup Opacity="0.8">
+          <DrawingGroup.Transform>
+            <TranslateTransform X="0.75" Y="0.85" />
+          </DrawingGroup.Transform>
+          <GeometryDrawing Geometry="{StaticResource EquipmentSlotOrnamentGeometry}">
+            <GeometryDrawing.Pen>
+              <Pen Brush="{StaticResource UnitSlotOrnamentShadowBrush}" Thickness="2.6" LineJoin="Miter" />
+            </GeometryDrawing.Pen>
+          </GeometryDrawing>
+        </DrawingGroup>
+        <DrawingGroup>
+          <DrawingGroup.Transform>
+            <TranslateTransform X="0.32" Y="0.36" />
+          </DrawingGroup.Transform>
+          <GeometryDrawing Geometry="{StaticResource EquipmentSlotOrnamentGeometry}">
+            <GeometryDrawing.Pen>
+              <Pen Brush="{StaticResource UnitSlotOrnamentDarkBrush}" Thickness="2.0" LineJoin="Miter" />
+            </GeometryDrawing.Pen>
+          </GeometryDrawing>
+        </DrawingGroup>
+        <DrawingGroup>
+          <DrawingGroup.Transform>
+            <TranslateTransform X="-0.3" Y="-0.32" />
+          </DrawingGroup.Transform>
+          <GeometryDrawing Geometry="{StaticResource EquipmentSlotOrnamentGeometry}">
+            <GeometryDrawing.Pen>
+              <Pen Brush="{StaticResource UnitSlotOrnamentLightBrush}" Thickness="1.6" LineJoin="Miter" />
+            </GeometryDrawing.Pen>
+          </GeometryDrawing>
+        </DrawingGroup>
+        <GeometryDrawing Geometry="{StaticResource EquipmentSlotOrnamentGeometry}">
+          <GeometryDrawing.Pen>
+            <Pen Brush="{StaticResource UnitSlotOrnamentBrush}" Thickness="1.5" LineJoin="Miter" />
+          </GeometryDrawing.Pen>
+        </GeometryDrawing>
+        <GeometryDrawing Geometry="{StaticResource EquipmentSlotOrnamentGeometry}">
+          <GeometryDrawing.Pen>
+            <Pen Brush="{StaticResource IronTextureBrush}" Thickness="1.5" LineJoin="Miter" />
+          </GeometryDrawing.Pen>
+        </GeometryDrawing>
+      </DrawingGroup>
+    </DrawingGroup>
+  </DrawingImage>
   <SolidColorBrush x:Key="InventorySlotHoverFaceTopBrush" Color="{x:Static local:Theme+InventorySlot.HoverFaceTopColor}" />
   <SolidColorBrush x:Key="InventorySlotHoverFaceBottomBrush" Color="{x:Static local:Theme+InventorySlot.HoverFaceBottomColor}" />
   <LinearGradientBrush x:Key="InventorySlotHoverFaceGradientBrush" StartPoint="50%,0%" EndPoint="50%,100%">

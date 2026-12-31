@@ -1,0 +1,81 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:Gallean.Client">
+  <Styles.Resources>
+    <DataTemplate x:Key="EquipmentSlotTemplate" x:DataType="local:LeaderEquipmentSlotViewModel">
+      <Button Classes="equipment-slot"
+              Classes.highlighted="{Binding IsHighlighted}"
+              ToolTip.ServiceEnabled="{Binding ItemId, Converter={x:Static ObjectConverters.IsNull}}">
+        <ToolTip.Tip>
+          <ToolTip Classes="action-caption">
+            <local:OutlinedTextBlock Classes="action-caption" Text="{Binding Label}" />
+          </ToolTip>
+        </ToolTip.Tip>
+        <Panel>
+          <local:SpriteVisual SpriteKey="{Binding SpriteKey}" Stretch="Uniform" IsVisible="{Binding ItemId, Converter={x:Static ObjectConverters.IsNotNull}}" />
+          <local:IconVisual Moniker="{Binding Icon}" IsVisible="{Binding ItemId, Converter={x:Static ObjectConverters.IsNull}}" />
+        </Panel>
+      </Button>
+    </DataTemplate>
+  </Styles.Resources>
+
+  <Style Selector="Button.equipment-slot">
+    <Setter Property="Width" Value="112" />
+    <Setter Property="Height" Value="132" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="ClipToBounds" Value="False" />
+    <Setter Property="FocusAdorner" Value="{x:Null}" />
+    <Setter Property="ToolTip.Placement" Value="Top" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Panel RenderOptions.BitmapInterpolationMode="HighQuality">
+          <Image Source="{StaticResource EquipmentSlotImage}" IsHitTestVisible="False" />
+          <Path Data="{StaticResource EquipmentSlotFrameGeometry}" Fill="Transparent" />
+          <Path x:Name="HoverOverlay" Data="{StaticResource EquipmentSlotBackgroundGeometry}" IsHitTestVisible="False" />
+          <Path x:Name="SlotHighlight" Data="{StaticResource EquipmentSlotBackgroundGeometry}" IsHitTestVisible="False" />
+          <ContentPresenter x:Name="SlotContent"
+                            Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                            Margin="{TemplateBinding Padding}"
+                            HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                            IsHitTestVisible="False" />
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="Button.equipment-slot:pointerover /template/ Path#HoverOverlay">
+    <Setter Property="Fill" Value="{StaticResource InventorySlotHoverFaceGradientBrush}" />
+  </Style>
+  <Style Selector="Button.equipment-slot /template/ Path#SlotHighlight">
+    <Setter Property="Stroke" Value="{StaticResource UnitSlotHighlightBrush}" />
+    <Setter Property="StrokeThickness" Value="2.5" />
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+  <Style Selector="Button.equipment-slot:focus-visible /template/ Path#SlotHighlight">
+    <Setter Property="StrokeThickness" Value="1.5" />
+    <Setter Property="IsVisible" Value="True" />
+  </Style>
+  <Style Selector="Button.equipment-slot.highlighted /template/ Path#SlotHighlight">
+    <Setter Property="StrokeThickness" Value="2.5" />
+    <Setter Property="IsVisible" Value="True" />
+    <Setter Property="Effect">
+      <DropShadowEffect OffsetX="0" OffsetY="0" BlurRadius="10" Opacity="1" Color="{x:Static local:Theme+UnitSlot.HighlightGlowColor}" />
+    </Setter>
+  </Style>
+  <Style Selector="Button.equipment-slot:pressed">
+    <Setter Property="Opacity" Value="0.9" />
+  </Style>
+  <Style Selector="Button.equipment-slot local|SpriteVisual">
+    <Setter Property="Width" Value="78" />
+    <Setter Property="Height" Value="78" />
+  </Style>
+  <Style Selector="Button.equipment-slot local|IconVisual">
+    <Setter Property="Width" Value="26" />
+    <Setter Property="Height" Value="26" />
+    <Setter Property="Opacity" Value="0.5" />
+    <Setter Property="Foreground" Value="{StaticResource SecondaryTextBrush}" />
+  </Style>
+</Styles>

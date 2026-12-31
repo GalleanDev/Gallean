@@ -14,6 +14,7 @@
         <ResourceInclude Source="avares://Gallean.Client/Theme/Colors.axaml" />
         <ResourceInclude Source="avares://Gallean.Client/Theme/Dimensions.axaml" />
         <ResourceInclude Source="avares://Gallean.Client/Theme/Typography.axaml" />
+        <ResourceInclude Source="avares://Gallean.Client/Screens/Common/LeaderEquipment/LeaderFigure.axaml" />
       </ResourceDictionary.MergedDictionaries>
     </ResourceDictionary>
   </Application.Resources>
@@ -25,6 +26,7 @@
     <StyleInclude Source="avares://Gallean.Client/Theme/Parchment.axaml" />
     <StyleInclude Source="avares://Gallean.Client/Screens/Common/Drag/DragDrop.axaml" />
     <StyleInclude Source="avares://Gallean.Client/Screens/Common/Inventory/InventorySlot.axaml" />
+    <StyleInclude Source="avares://Gallean.Client/Screens/Common/LeaderEquipment/EquipmentSlot.axaml" />
     <StyleInclude Source="avares://Gallean.Client/Screens/Common/PriceButton/PriceButton.axaml" />
     <StyleInclude Source="avares://Gallean.Client/Screens/Common/StatRow/StatRow.axaml" />
     <StyleInclude Source="avares://Gallean.Client/Screens/Common/UnitGrid/UnitGrid.axaml" />

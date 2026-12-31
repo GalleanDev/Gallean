@@ -31,45 +31,17 @@
     <KeyBinding Gesture="NumPad9" Command="{Binding InventoryTransfer.Inventory.SelectFilterCommand}" CommandParameter="{x:Static local:InventoryFilterType.Special}" />
   </UserControl.KeyBindings>
 
-  <UserControl.Resources>
-    <DataTemplate x:Key="EquipmentSlotTemplate" x:DataType="local:LeaderEquipmentSlotViewModel">
-      <StackPanel Classes="equipment-cell">
-        <Button Classes="socket iron equipment-slot" Classes.highlighted="{Binding IsHighlighted}">
-          <Panel>
-            <local:SpriteVisual SpriteKey="{Binding SpriteKey}" Stretch="Uniform" IsVisible="{Binding ItemId, Converter={x:Static ObjectConverters.IsNotNull}}" />
-            <local:IconVisual Moniker="{Binding Icon}" IsVisible="{Binding ItemId, Converter={x:Static ObjectConverters.IsNull}}" />
-          </Panel>
-        </Button>
-        <TextBlock Text="{Binding Label}" Classes="caption" />
-      </StackPanel>
-    </DataTemplate>
-  </UserControl.Resources>
-
   <UserControl.Styles>
-    <Style Selector="StackPanel.equipment-cell">
-      <Setter Property="Width" Value="92" />
-      <Setter Property="Margin" Value="4,6" />
-      <Setter Property="Spacing" Value="4" />
+    <Style Selector="Panel.leader-equipment">
+      <Setter Property="Width" Value="312" />
+      <Setter Property="Height" Value="556" />
+      <Setter Property="Margin" Value="-48,-58,-8,-58" />
     </Style>
-    <Style Selector="StackPanel.equipment-cell > TextBlock">
-      <Setter Property="HorizontalAlignment" Value="Center" />
-      <Setter Property="Foreground" Value="{StaticResource SecondaryTextBrush}" />
-      <Setter Property="TextTrimming" Value="CharacterEllipsis" />
-    </Style>
-    <Style Selector="Button.equipment-slot">
-      <Setter Property="HorizontalAlignment" Value="Center" />
-    </Style>
-    <Style Selector="Button.equipment-slot /template/ local|PlateChrome#PlateChrome">
-      <Setter Property="Shape" Value="Square" />
-    </Style>
-    <Style Selector="Button.equipment-slot local|SpriteVisual">
-      <Setter Property="Margin" Value="-15" />
-    </Style>
-    <Style Selector="Button.equipment-slot local|IconVisual">
-      <Setter Property="Width" Value="36" />
-      <Setter Property="Height" Value="36" />
-      <Setter Property="Opacity" Value="0.5" />
-      <Setter Property="Foreground" Value="{StaticResource SecondaryTextBrush}" />
+    <Style Selector="Image.leader-figure">
+      <Setter Property="Width" Value="374" />
+      <Setter Property="Height" Value="556" />
+      <Setter Property="Margin" Value="-31,0" />
+      <Setter Property="IsHitTestVisible" Value="False" />
     </Style>
 
     <Style Selector="local|PagedItemsControl.inventory">
@@ -237,53 +209,23 @@
             </StackPanel>
           </Grid>
 
-          <Grid Grid.Column="1"
-                Grid.Row="2"
-                Classes="cached"
-                Classes.inactive="{Binding TargetedAction, Converter={x:Static ObjectConverters.IsNotNull}}"
-                ColumnDefinitions="Auto,Auto"
-                RowDefinitions="Auto,Auto,Auto,Auto"
-                HorizontalAlignment="Right"
-                VerticalAlignment="Top"
-                Margin="0,-3,-11,0">
-            <ContentControl Grid.Column="0"
-                            Grid.Row="0"
-                            Content="{Binding Equipment.Slots[0]}"
-                            ContentTemplate="{StaticResource EquipmentSlotTemplate}"
-                            ClipToBounds="False" />
-            <ContentControl Grid.Column="1"
-                            Grid.Row="0"
-                            Content="{Binding Equipment.Slots[1]}"
-                            ContentTemplate="{StaticResource EquipmentSlotTemplate}"
-                            ClipToBounds="False" />
-            <ContentControl Grid.Column="0"
-                            Grid.Row="1"
-                            Content="{Binding Equipment.Slots[2]}"
-                            ContentTemplate="{StaticResource EquipmentSlotTemplate}"
-                            ClipToBounds="False" />
-            <ContentControl Grid.Column="1"
-                            Grid.Row="1"
-                            Content="{Binding Equipment.Slots[3]}"
-                            ContentTemplate="{StaticResource EquipmentSlotTemplate}"
-                            ClipToBounds="False" />
-            <ContentControl Grid.Column="0"
-                            Grid.Row="2"
-                            Content="{Binding Equipment.Slots[4]}"
-                            ContentTemplate="{StaticResource EquipmentSlotTemplate}"
-                            ClipToBounds="False" />
-            <ContentControl Grid.Column="1"
-                            Grid.Row="2"
-                            Content="{Binding Equipment.Slots[5]}"
-                            ContentTemplate="{StaticResource EquipmentSlotTemplate}"
-                            ClipToBounds="False" />
-            <ContentControl Grid.Column="0"
-                            Grid.ColumnSpan="2"
-                            Grid.Row="3"
-                            Content="{Binding Equipment.Slots[6]}"
-                            ContentTemplate="{StaticResource EquipmentSlotTemplate}"
-                            ClipToBounds="False"
-                            HorizontalAlignment="Center" />
-          </Grid>
+          <Panel Grid.Column="1"
+                 Grid.Row="2"
+                 Classes="leader-equipment"
+                 Classes.inactive="{Binding TargetedAction, Converter={x:Static ObjectConverters.IsNotNull}}"
+                 HorizontalAlignment="Center"
+                 VerticalAlignment="Top">
+            <Image Classes="leader-figure cached" Source="{StaticResource LeaderFigureImage}" />
+            <Canvas Classes="cached">
+              <ContentControl Canvas.Left="14" Canvas.Top="45" Content="{Binding Equipment.Slots[0]}" ContentTemplate="{StaticResource EquipmentSlotTemplate}" />
+              <ContentControl Canvas.Left="186" Canvas.Top="45" Content="{Binding Equipment.Slots[1]}" ContentTemplate="{StaticResource EquipmentSlotTemplate}" />
+              <ContentControl Canvas.Left="1" Canvas.Top="212" Content="{Binding Equipment.Slots[2]}" ContentTemplate="{StaticResource EquipmentSlotTemplate}" />
+              <ContentControl Canvas.Left="199" Canvas.Top="212" Content="{Binding Equipment.Slots[3]}" ContentTemplate="{StaticResource EquipmentSlotTemplate}" />
+              <ContentControl Canvas.Left="12" Canvas.Top="382" Content="{Binding Equipment.Slots[4]}" ContentTemplate="{StaticResource EquipmentSlotTemplate}" />
+              <ContentControl Canvas.Left="188" Canvas.Top="382" Content="{Binding Equipment.Slots[5]}" ContentTemplate="{StaticResource EquipmentSlotTemplate}" />
+              <ContentControl Canvas.Left="100" Canvas.Top="420" Content="{Binding Equipment.Slots[6]}" ContentTemplate="{StaticResource EquipmentSlotTemplate}" />
+            </Canvas>
+          </Panel>
 
           <Line Grid.Column="2" Grid.RowSpan="4" Classes="party-divider" />
 
