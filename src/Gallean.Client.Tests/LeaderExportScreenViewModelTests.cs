@@ -159,7 +159,7 @@ public sealed class LeaderExportScreenViewModelTests
         WorldItem secondBanner = new(new WorldItemId("S107IM9002"), bannerId, Charges: null);
         WorldItem spareBanner = new(new WorldItemId("S107IM9003"), bannerId, Charges: null);
 
-        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
+        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null);
         (GameSession startSession, _) = gameLoader.LoadScenario("S107SC0000", customScenario: null, worldState: null, Language.English);
         WorldState state = startSession.World.State;
         WorldStack stack = state.Stacks[new WorldStackId("S107KC0000")];
