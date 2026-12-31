@@ -21,6 +21,7 @@ internal sealed class SettingsScreenViewModel : AbstractScreenViewModel
     private bool allowPathBattles;
     private bool mapGrid;
     private bool voiceOver;
+    private bool showTurnIncomeSummary;
 
     public SettingsScreenViewModel(GameViewModel gameViewModel)
     {
@@ -41,6 +42,7 @@ internal sealed class SettingsScreenViewModel : AbstractScreenViewModel
         allowPathBattles = gameViewModel.Settings.AllowPathBattles;
         mapGrid = gameViewModel.Settings.MapGrid;
         voiceOver = gameViewModel.Settings.VoiceOver;
+        showTurnIncomeSummary = gameViewModel.Settings.ShowTurnIncomeSummary;
 
         gameViewModel.PropertyChanged += OnGamePropertyChanged;
     }
@@ -251,6 +253,18 @@ internal sealed class SettingsScreenViewModel : AbstractScreenViewModel
         }
     }
 
+    public bool ShowTurnIncomeSummary
+    {
+        get => showTurnIncomeSummary;
+        set
+        {
+            if (SetProperty(ref showTurnIncomeSummary, value))
+            {
+                Apply();
+            }
+        }
+    }
+
     public bool Windowed
     {
         get => gameViewModel.IsWindowed;
@@ -273,7 +287,7 @@ internal sealed class SettingsScreenViewModel : AbstractScreenViewModel
 
     private void Apply()
     {
-        gameViewModel.UpdateSettings(GameSettings.Create(soundVolume, musicVolume, gameViewModel.IsWindowed, renderResolution, autoSaveInterval, autoSaveLimit, battleSpeed, uiSize, lockCursor, movementSpeed, interfaceLanguage, audioLanguage, gameViewModel.Settings.BattlePosition, reachHighlight, allowPathBattles, mapGrid, voiceOver));
+        gameViewModel.UpdateSettings(GameSettings.Create(soundVolume, musicVolume, gameViewModel.IsWindowed, renderResolution, autoSaveInterval, autoSaveLimit, battleSpeed, uiSize, lockCursor, movementSpeed, interfaceLanguage, audioLanguage, gameViewModel.Settings.BattlePosition, reachHighlight, allowPathBattles, mapGrid, voiceOver, showTurnIncomeSummary));
     }
 
     private void OnGamePropertyChanged(object? sender, PropertyChangedEventArgs e)

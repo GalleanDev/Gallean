@@ -129,7 +129,8 @@ internal sealed partial class GameViewModel : ObservableObject, IDisposable
                     Settings.ReachHighlight,
                     Settings.AllowPathBattles,
                     Settings.MapGrid,
-                    Settings.VoiceOver));
+                    Settings.VoiceOver,
+                    Settings.ShowTurnIncomeSummary));
             }
         }
     }

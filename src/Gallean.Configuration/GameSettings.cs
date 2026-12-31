@@ -21,7 +21,8 @@ public sealed record GameSettings(
     bool ReachHighlight = true,
     bool AllowPathBattles = true,
     bool MapGrid = false,
-    bool VoiceOver = true)
+    bool VoiceOver = true,
+    bool ShowTurnIncomeSummary = true)
 {
     public const int CurrentFormatVersion = 6;
     public const int MinVolume = 0;
@@ -84,7 +85,8 @@ public sealed record GameSettings(
         bool reachHighlight,
         bool allowPathBattles,
         bool mapGrid,
-        bool voiceOver)
+        bool voiceOver,
+        bool showTurnIncomeSummary = true)
     {
         return new GameSettings(
             CurrentFormatVersion,
@@ -104,6 +106,7 @@ public sealed record GameSettings(
             reachHighlight,
             allowPathBattles,
             mapGrid,
-            voiceOver);
+            voiceOver,
+            showTurnIncomeSummary);
     }
 }

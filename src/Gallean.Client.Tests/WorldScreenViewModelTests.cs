@@ -755,14 +755,17 @@ public sealed class WorldScreenViewModelTests
         Assert.That(gameViewModel.TopScreen, Is.SameAs(world));
 
         await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
+        CloseTurnIncome(gameViewModel);
 
         HotseatTurnScreenViewModel hotseatTurn = Assert.IsOfType<HotseatTurnScreenViewModel>(gameViewModel.TopScreen);
 
         hotseatTurn.Close();
+        CloseTurnIncome(gameViewModel);
 
         LeaderUpgradeViewModel upgradeScreen = Assert.IsOfType<LeaderUpgradeViewModel>(gameViewModel.TopScreen);
 
         upgradeScreen.Close();
+        CloseTurnIncome(gameViewModel);
 
         Assert.That(gameViewModel.TopScreen, Is.SameAs(world));
 
@@ -771,6 +774,7 @@ public sealed class WorldScreenViewModelTests
         await world.HandleMapClickAsync(new WorldPosition(2, 0), null, 1);
 
         world.CompleteAnimation();
+        CloseTurnIncome(gameViewModel);
 
         BattleScreenViewModel battle = Assert.IsOfType<BattleScreenViewModel>(gameViewModel.TopScreen);
 
@@ -780,6 +784,7 @@ public sealed class WorldScreenViewModelTests
         ConfirmPromptViewModel autoResolvePrompt = Assert.IsOfType<ConfirmPromptViewModel>(gameViewModel.TopScreen);
         await autoResolvePrompt.ConfirmCommand.ExecuteAsync(null);
         battle.Close();
+        CloseTurnIncome(gameViewModel);
         await battle.CompleteTransitionAsync();
 
         Assert.That(gameViewModel.TopScreen, Is.SameAs(world));
@@ -865,10 +870,12 @@ public sealed class WorldScreenViewModelTests
         world.CompleteGameStart();
 
         await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
+        CloseTurnIncome(gameViewModel);
 
         HotseatTurnScreenViewModel hotseatTurn = Assert.IsOfType<HotseatTurnScreenViewModel>(gameViewModel.TopScreen);
 
         hotseatTurn.Close();
+        CloseTurnIncome(gameViewModel);
 
         Assert.That(gameViewModel.TopScreen, Is.SameAs(world));
         Assert.That(gameModel.World.State.Stacks[stack1.Id].PendingLeaderUpgrades, Is.EqualTo(7));
@@ -908,6 +915,7 @@ public sealed class WorldScreenViewModelTests
         Assert.That(world.IsActive, Is.True);
 
         await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
+        CloseTurnIncome(gameViewModel);
 
         ScenarioEventPopupViewModel popup = Assert.IsOfType<ScenarioEventPopupViewModel>(gameViewModel.TopScreen);
 
@@ -920,6 +928,7 @@ public sealed class WorldScreenViewModelTests
         Assert.That(world.IsActive, Is.False);
 
         gameViewModel.EscapeCommand.Execute(null);
+        CloseTurnIncome(gameViewModel);
 
         Assert.That(gameViewModel.TopScreen, Is.SameAs(world));
         Assert.That(world.IsActive, Is.True);
@@ -972,6 +981,7 @@ public sealed class WorldScreenViewModelTests
         world.CompleteGameStart();
 
         await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
+        CloseTurnIncome(gameViewModel);
 
         ScenarioEventPopupMessage firstMessage = new([new ScenarioTextSpan("First", ScenarioTextSpanType.Text)], Emote: null, "Squire", new AssetSpriteKey.UnitEventPortrait(firstPortraitId) { ModId = null }, IsPortraitLeft: true, Voice: new AssetSoundKey.ScenarioEventVoice(new ScenarioId("test-scenario"), new ScenarioTextId("First")) { ModId = null });
         ScenarioEventPopupMessage secondMessage = new([new ScenarioTextSpan("Second", ScenarioTextSpanType.Text)], Emote: null, "Wizard", new AssetSpriteKey.UnitEventPortrait(secondPortraitId) { ModId = null }, IsPortraitLeft: false, Voice: new AssetSoundKey.ScenarioEventVoice(new ScenarioId("test-scenario"), new ScenarioTextId("Second")) { ModId = null });
@@ -1038,17 +1048,20 @@ public sealed class WorldScreenViewModelTests
         world.CompleteGameStart();
 
         await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
+        CloseTurnIncome(gameViewModel);
         await gameModel.World.DispatchCommandAsync(new WorldMoveStackCommand(stack.Id, zone.Position, AvoidBattles: false));
 
         Assert.That(gameViewModel.TopScreen, Is.SameAs(world));
 
         world.CompleteAnimation();
+        CloseTurnIncome(gameViewModel);
 
         Assert.That(gameViewModel.TopScreen, Is.SameAs(world));
         Assert.That(world.RenderRequest.Animation, Is.EqualTo(new WorldAnimationState.Pause(TimeSpan.FromSeconds(0.25))));
         Assert.That(world.RenderRequest.IsPlayingEvent, Is.True);
 
         world.CompleteAnimation();
+        CloseTurnIncome(gameViewModel);
 
         ScenarioEventPopupViewModel popup = Assert.IsOfType<ScenarioEventPopupViewModel>(gameViewModel.TopScreen);
 
@@ -1106,6 +1119,7 @@ public sealed class WorldScreenViewModelTests
         world.CompleteGameStart();
 
         await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
+        CloseTurnIncome(gameViewModel);
 
         ScenarioEventPopupViewModel popup = Assert.IsOfType<ScenarioEventPopupViewModel>(gameViewModel.TopScreen);
 
@@ -1687,18 +1701,23 @@ public sealed class WorldScreenViewModelTests
         Assert.That(world.CameraFocus, Is.EqualTo(new WorldPosition(4, 4)));
 
         await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
+        CloseTurnIncome(gameViewModel);
 
         HotseatTurnScreenViewModel firstTurn = Assert.IsOfType<HotseatTurnScreenViewModel>(gameViewModel.TopScreen);
 
         firstTurn.Close();
+        CloseTurnIncome(gameViewModel);
         world.CompleteAnimation();
+        CloseTurnIncome(gameViewModel);
         await gameModel.World.DispatchCommandAsync(new WorldEndTurnCommand());
+        CloseTurnIncome(gameViewModel);
 
         HotseatTurnScreenViewModel secondTurn = Assert.IsOfType<HotseatTurnScreenViewModel>(gameViewModel.TopScreen);
 
         Assert.That(world.CameraFocus, Is.EqualTo(new WorldPosition(4, 4)));
 
         secondTurn.Close();
+        CloseTurnIncome(gameViewModel);
 
         Assert.That(world.CameraFocus, Is.EqualTo(new WorldPosition(9, 9)));
     }
@@ -1898,6 +1917,7 @@ public sealed class WorldScreenViewModelTests
         world.CompleteGameStart();
 
         await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
+        CloseTurnIncome(gameViewModel);
 
         List<WorldPosition?> focuses = [];
         world.PropertyChanged += (_, e) =>
@@ -1910,10 +1930,12 @@ public sealed class WorldScreenViewModelTests
             if (e.PropertyName == nameof(WorldScreenViewModel.RenderRequest) && world.RenderRequest.Animation is not null)
             {
                 world.CompleteAnimation();
+                CloseTurnIncome(gameViewModel);
             }
         };
 
         await world.EndTurnCommand.ExecuteAsync(null);
+        CloseTurnIncome(gameViewModel);
 
         Assert.That(focuses, Is.EqualTo([new WorldPosition(1, 0), new WorldPosition(6, 6)]));
     }
@@ -2233,12 +2255,14 @@ public sealed class WorldScreenViewModelTests
         world.CompleteGameStart();
 
         await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
+        CloseTurnIncome(gameViewModel);
 
         Assert.That(world.RenderRequest.Animation, Is.EqualTo(
             new WorldAnimationState.StackDestroy(new WorldPosition(1, 0), leader.Id)));
         Assert.That(world.RenderRequest.State.Stacks, Is.Empty);
 
         world.CompleteAnimation();
+        CloseTurnIncome(gameViewModel);
 
         Assert.That(world.RenderRequest.Animation, Is.Null);
         Assert.That(world.RenderRequest.State, Is.SameAs(gameModel.Snapshot.WorldState));
@@ -2300,6 +2324,7 @@ public sealed class WorldScreenViewModelTests
         world.CompleteGameStart();
 
         await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
+        CloseTurnIncome(gameViewModel);
         await gameModel.World.DispatchCommandAsync(new WorldPurchaseLeaderCommand(capital.Id, leader.Id));
 
         Assert.That(world.RenderRequest.Animation, Is.Null);
@@ -2363,6 +2388,7 @@ public sealed class WorldScreenViewModelTests
         world.CompleteGameStart();
 
         await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
+        CloseTurnIncome(gameViewModel);
 
         world.OpenCapitalCommand.Execute(null);
         ManagementScreenViewModel management = Assert.IsOfType<ManagementScreenViewModel>(gameViewModel.TopScreen);
@@ -2439,6 +2465,7 @@ public sealed class WorldScreenViewModelTests
         world.CompleteGameStart();
 
         await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
+        CloseTurnIncome(gameViewModel);
 
         ManagementScreenViewModel management = ManagementScreenViewModel.CreateForFortification(gameModel, gameViewModel, city.Id);
         gameViewModel.OpenScreen(management);
@@ -2498,6 +2525,7 @@ public sealed class WorldScreenViewModelTests
         world.CompleteGameStart();
 
         await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
+        CloseTurnIncome(gameViewModel);
 
         List<WorldAnimationState> animations = [];
         world.PropertyChanged += (_, e) =>
@@ -2506,10 +2534,12 @@ public sealed class WorldScreenViewModelTests
             {
                 animations.Add(current);
                 world.CompleteAnimation();
+                CloseTurnIncome(gameViewModel);
             }
         };
 
         await world.EndTurnCommand.ExecuteAsync(null);
+        CloseTurnIncome(gameViewModel);
 
         Assert.That(animations, Is.EqualTo([
             new WorldAnimationState.StackMove(
@@ -2576,6 +2606,7 @@ public sealed class WorldScreenViewModelTests
         world.CompleteGameStart();
 
         await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
+        CloseTurnIncome(gameViewModel);
 
         List<WorldAnimationState> animations = [];
         world.PropertyChanged += (_, e) =>
@@ -2584,10 +2615,12 @@ public sealed class WorldScreenViewModelTests
             {
                 animations.Add(current);
                 world.CompleteAnimation();
+                CloseTurnIncome(gameViewModel);
             }
         };
 
         await world.EndTurnCommand.ExecuteAsync(null);
+        CloseTurnIncome(gameViewModel);
 
         Assert.That(animations, Is.Empty);
         Assert.That(gameModel.Snapshot.WorldState.Stacks[mover.Id].Position, Is.EqualTo(new WorldPosition(2, 0)));
@@ -2658,6 +2691,7 @@ public sealed class WorldScreenViewModelTests
         world.CompleteGameStart();
 
         await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
+        CloseTurnIncome(gameViewModel);
 
         Assert.That(world.EndTurnCommand.CanExecute(null), Is.True);
         Assert.That(world.SelectStackItemCommand.CanExecute(otherHumanStack.Id), Is.True);
@@ -2665,6 +2699,7 @@ public sealed class WorldScreenViewModelTests
 
         await world.HandleMapClickAsync(new WorldPosition(0, 0), null, 1);
         await gameModel.World.DispatchCommandAsync(new WorldEndTurnCommand());
+        CloseTurnIncome(gameViewModel);
 
         Assert.That(world.EndTurnCommand.CanExecute(null), Is.False);
         Assert.That(world.SelectStackItemCommand.CanExecute(otherHumanStack.Id), Is.False);
@@ -2697,11 +2732,13 @@ public sealed class WorldScreenViewModelTests
         Assert.That(world.IsFastForward, Is.True);
 
         world.CompleteAnimation();
+        CloseTurnIncome(gameViewModel);
 
         Assert.That(world.RenderRequest.Animation, Is.Null);
         Assert.That(world.IsFastForward, Is.True);
 
         await gameModel.World.DispatchCommandAsync(new WorldEndTurnCommand());
+        CloseTurnIncome(gameViewModel);
 
         Assert.That(gameModel.Snapshot.WorldState.TurnInfo.CurrentPlayerId, Is.EqualTo(human.Id));
         Assert.That(world.IsFastForward, Is.False);
@@ -2857,10 +2894,12 @@ public sealed class WorldScreenViewModelTests
         world.CompleteGameStart();
 
         await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
+        CloseTurnIncome(gameViewModel);
 
         await world.HandleMapClickAsync(new WorldPosition(0, 0), null, 1);
 
         await world.EndTurnCommand.ExecuteAsync(null);
+        CloseTurnIncome(gameViewModel);
 
         WorldRenderState renderState = BuildWorldState(world);
 
@@ -2880,8 +2919,11 @@ public sealed class WorldScreenViewModelTests
         await world.HandleMapClickAsync(new WorldPosition(3, 0), null, 1);
         await world.HandleMapClickAsync(new WorldPosition(3, 0), null, 1);
         world.CompleteAnimation();
+        CloseTurnIncome(gameViewModel);
         world.CompleteAnimation();
+        CloseTurnIncome(gameViewModel);
         world.CompleteAnimation();
+        CloseTurnIncome(gameViewModel);
 
         renderState = BuildWorldState(world);
 
@@ -2950,10 +2992,12 @@ public sealed class WorldScreenViewModelTests
         world.CompleteGameStart();
 
         await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
+        CloseTurnIncome(gameViewModel);
 
         await world.HandleMapClickAsync(new WorldPosition(0, 0), null, 1);
 
         await world.EndTurnCommand.ExecuteAsync(null);
+        CloseTurnIncome(gameViewModel);
 
         world.UpdateHover(new WorldPosition(3, 0), null);
         await world.HandleMapClickAsync(new WorldPosition(3, 0), null, 1);
@@ -3970,18 +4014,21 @@ public sealed class WorldScreenViewModelTests
         Assert.That(world.CameraFocus, Is.EqualTo(new WorldPosition(4, 4)));
 
         await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
+        CloseTurnIncome(gameViewModel);
         await gameModel.World.DispatchCommandAsync(new WorldMoveStackCommand(stack.Id, zone.Position, AvoidBattles: false));
 
         Assert.That(gameViewModel.TopScreen, Is.SameAs(world));
         Assert.That(world.CameraFocus, Is.EqualTo(new WorldPosition(7, 7)));
 
         world.CompleteAnimation();
+        CloseTurnIncome(gameViewModel);
 
         Assert.That(gameViewModel.TopScreen, Is.SameAs(world));
         Assert.That(world.RenderRequest.Animation, Is.EqualTo(new WorldAnimationState.Pause(TimeSpan.FromSeconds(0.25))));
         Assert.That(world.CameraFocus, Is.EqualTo(new WorldPosition(6, 6)));
 
         world.CompleteAnimation();
+        CloseTurnIncome(gameViewModel);
 
         Assert.That(gameViewModel.TopScreen, Is.InstanceOf<ScenarioEventPopupViewModel>());
         Assert.That(world.CameraFocus, Is.EqualTo(new WorldPosition(6, 6)));
@@ -4067,24 +4114,29 @@ public sealed class WorldScreenViewModelTests
         world.CompleteGameStart();
 
         await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
+        CloseTurnIncome(gameViewModel);
         await gameModel.World.DispatchCommandAsync(new WorldMoveStackCommand(stack.Id, zone.Position, AvoidBattles: false));
 
         world.CompleteAnimation();
+        CloseTurnIncome(gameViewModel);
 
         Assert.That(world.RenderRequest.Animation, Is.EqualTo(new WorldAnimationState.Pause(TimeSpan.FromSeconds(0.75))));
         Assert.That(world.CameraFocus, Is.EqualTo(new WorldPosition(1, 2)));
 
         world.CompleteAnimation();
+        CloseTurnIncome(gameViewModel);
 
         Assert.That(world.RenderRequest.Animation, Is.EqualTo(new WorldAnimationState.Pause(TimeSpan.FromSeconds(0.25))));
         Assert.That(world.CameraFocus, Is.EqualTo(new WorldPosition(6, 6)));
 
         world.CompleteAnimation();
+        CloseTurnIncome(gameViewModel);
 
         Assert.That(gameViewModel.TopScreen, Is.InstanceOf<ScenarioEventPopupViewModel>());
         Assert.That(world.CameraFocus, Is.EqualTo(new WorldPosition(6, 6)));
 
         gameViewModel.EscapeCommand.Execute(null);
+        CloseTurnIncome(gameViewModel);
 
         Assert.That(gameViewModel.TopScreen, Is.SameAs(world));
         Assert.That(world.RenderRequest.Animation, Is.Null);
@@ -4749,6 +4801,7 @@ public sealed class WorldScreenViewModelTests
         WorldScreenViewModel world = new(gameModel, gameViewModel, new RandomProvider(0));
 
         await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
+        CloseTurnIncome(gameViewModel);
 
         Assert.That(gameViewModel.TopScreen, Is.Null);
 
@@ -4761,6 +4814,7 @@ public sealed class WorldScreenViewModelTests
         Assert.That(loading.CursorType, Is.EqualTo(AssetAnimationKey.CursorType.Wait));
 
         world.CompleteGameStart();
+        CloseTurnIncome(gameViewModel);
 
         ScenarioEventPopupViewModel popup = Assert.IsOfType<ScenarioEventPopupViewModel>(gameViewModel.TopScreen);
 
@@ -5494,16 +5548,19 @@ public sealed class WorldScreenViewModelTests
         world.CompleteGameStart();
 
         await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
+        CloseTurnIncome(gameViewModel);
 
         HotseatTurnScreenViewModel hotseatTurn = Assert.IsOfType<HotseatTurnScreenViewModel>(gameViewModel.TopScreen);
 
         hotseatTurn.Close();
+        CloseTurnIncome(gameViewModel);
 
         await world.HandleMapClickAsync(new WorldPosition(0, 0), null, 1);
         await world.HandleMapClickAsync(new WorldPosition(2, 0), null, 1);
         await world.HandleMapClickAsync(new WorldPosition(2, 0), null, 1);
 
         world.CompleteAnimation();
+        CloseTurnIncome(gameViewModel);
 
         BattleScreenViewModel battle = Assert.IsOfType<BattleScreenViewModel>(gameViewModel.TopScreen);
 
@@ -5515,17 +5572,21 @@ public sealed class WorldScreenViewModelTests
         ConfirmPromptViewModel autoResolvePrompt = Assert.IsOfType<ConfirmPromptViewModel>(gameViewModel.TopScreen);
         await autoResolvePrompt.ConfirmCommand.ExecuteAsync(null);
         battle.Close();
+        CloseTurnIncome(gameViewModel);
         await battle.CompleteTransitionAsync();
 
         Assert.That(gameViewModel.TopScreen, Is.SameAs(world));
 
         world.CompleteAnimation();
+        CloseTurnIncome(gameViewModel);
         world.CompleteAnimation();
+        CloseTurnIncome(gameViewModel);
 
         Assert.That(gameViewModel.TopScreen, Is.SameAs(world));
         Assert.That(world.RenderRequest.Animation, Is.EqualTo(new WorldAnimationState.Pause(TimeSpan.FromSeconds(0.25))));
 
         world.CompleteAnimation();
+        CloseTurnIncome(gameViewModel);
 
         ScenarioEventPopupViewModel popup = Assert.IsOfType<ScenarioEventPopupViewModel>(gameViewModel.TopScreen);
         Assert.That(popup.Messages, Is.EqualTo([
@@ -5571,14 +5632,17 @@ public sealed class WorldScreenViewModelTests
         audioPlayer.Actions.Clear();
 
         await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
+        CloseTurnIncome(gameViewModel);
 
         Assert.That(audioPlayer.Actions, Is.EqualTo(["Sound:turn-start"]));
 
         await gameModel.World.DispatchCommandAsync(new WorldEndTurnCommand());
+        CloseTurnIncome(gameViewModel);
 
         Assert.That(audioPlayer.Actions, Is.EqualTo(["Sound:turn-start"]));
 
         await gameModel.World.DispatchCommandAsync(new WorldEndTurnCommand());
+        CloseTurnIncome(gameViewModel);
 
         Assert.That(audioPlayer.Actions, Is.EqualTo(["Sound:turn-start", "Sound:turn-start"]));
     }
@@ -6913,6 +6977,7 @@ public sealed class WorldScreenViewModelTests
         world.CompleteGameStart();
 
         await gameModel.World.DispatchCommandAsync(new WorldEndTurnCommand());
+        CloseTurnIncome(gameViewModel);
 
         ThiefActionResultScreenViewModel result = Assert.IsOfType<ThiefActionResultScreenViewModel>(gameViewModel.TopScreen);
 
@@ -6923,6 +6988,7 @@ public sealed class WorldScreenViewModelTests
         Assert.That(result.IsSuccess, Is.False);
 
         gameViewModel.EscapeCommand.Execute(null);
+        CloseTurnIncome(gameViewModel);
 
         Assert.That(gameViewModel.TopScreen, Is.SameAs(world));
     }
@@ -8516,6 +8582,7 @@ public sealed class WorldScreenViewModelTests
         world.CompleteGameStart();
 
         await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
+        CloseTurnIncome(gameViewModel);
 
         HotseatTurnScreenViewModel firstTurn = Assert.IsOfType<HotseatTurnScreenViewModel>(gameViewModel.TopScreen);
 
@@ -8524,10 +8591,12 @@ public sealed class WorldScreenViewModelTests
         Assert.That(firstTurn.PortraitKey, Is.EqualTo(new AssetSpriteKey.LordFace(WorldRace.Human, 0, IsLarge: true) { ModId = null }));
 
         gameViewModel.EscapeCommand.Execute(null);
+        CloseTurnIncome(gameViewModel);
 
         Assert.That(gameViewModel.TopScreen, Is.SameAs(world));
 
         await gameModel.World.DispatchCommandAsync(new WorldEndTurnCommand());
+        CloseTurnIncome(gameViewModel);
 
         HotseatTurnScreenViewModel secondTurn = Assert.IsOfType<HotseatTurnScreenViewModel>(gameViewModel.TopScreen);
 
@@ -8536,6 +8605,7 @@ public sealed class WorldScreenViewModelTests
         Assert.That(secondTurn.PortraitKey, Is.EqualTo(new AssetSpriteKey.LordFace(WorldRace.Undead, 0, IsLarge: true) { ModId = null }));
 
         gameViewModel.EscapeCommand.Execute(null);
+        CloseTurnIncome(gameViewModel);
 
         Assert.That(gameViewModel.TopScreen, Is.SameAs(world));
     }
@@ -8798,6 +8868,7 @@ public sealed class WorldScreenViewModelTests
         world.CompleteGameStart();
 
         await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
+        CloseTurnIncome(gameViewModel);
 
         LootScreenViewModel loot = Assert.IsOfType<LootScreenViewModel>(gameViewModel.TopScreen);
 
@@ -8812,6 +8883,7 @@ public sealed class WorldScreenViewModelTests
             }));
 
         loot.Close();
+        CloseTurnIncome(gameViewModel);
 
         Assert.That(gameViewModel.TopScreen, Is.SameAs(world));
         Assert.That(world.IsActive, Is.True);
@@ -8854,6 +8926,7 @@ public sealed class WorldScreenViewModelTests
         world.CompleteGameStart();
 
         await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
+        CloseTurnIncome(gameViewModel);
 
         LootScreenViewModel loot = Assert.IsOfType<LootScreenViewModel>(gameViewModel.TopScreen);
 
@@ -8868,6 +8941,7 @@ public sealed class WorldScreenViewModelTests
             }));
 
         loot.Close();
+        CloseTurnIncome(gameViewModel);
 
         Assert.That(gameViewModel.TopScreen, Is.SameAs(world));
         Assert.That(world.IsActive, Is.True);
@@ -9070,12 +9144,15 @@ public sealed class WorldScreenViewModelTests
         world.CompleteGameStart();
 
         await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
+        CloseTurnIncome(gameViewModel);
         await world.HandleMapClickAsync(new WorldPosition(0, 0), null, 1);
         await world.HandleMapClickAsync(new WorldPosition(3, 0), null, 1);
         await world.HandleMapClickAsync(new WorldPosition(3, 0), null, 1);
 
         world.CompleteAnimation();
+        CloseTurnIncome(gameViewModel);
         world.CompleteAnimation();
+        CloseTurnIncome(gameViewModel);
 
         ScenarioEventPopupViewModel popup = Assert.IsOfType<ScenarioEventPopupViewModel>(gameViewModel.TopScreen);
 
@@ -9138,9 +9215,11 @@ public sealed class WorldScreenViewModelTests
         world.CompleteGameStart();
 
         await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
+        CloseTurnIncome(gameViewModel);
         await gameModel.World.DispatchCommandAsync(new WorldMoveStackCommand(stack.Id, capital.Entrance, AvoidBattles: false));
 
         world.CompleteAnimation();
+        CloseTurnIncome(gameViewModel);
 
         LootScreenViewModel loot = Assert.IsOfType<LootScreenViewModel>(gameViewModel.TopScreen);
 
@@ -9150,6 +9229,7 @@ public sealed class WorldScreenViewModelTests
         Assert.That(loot.Items, Is.Empty);
 
         loot.Close();
+        CloseTurnIncome(gameViewModel);
 
         Assert.That(gameViewModel.TopScreen, Is.SameAs(world));
         Assert.That(world.IsActive, Is.True);
@@ -9232,11 +9312,13 @@ public sealed class WorldScreenViewModelTests
         world.CompleteGameStart();
 
         await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
+        CloseTurnIncome(gameViewModel);
 
         Assert.That(world.IsViewPlayerTurn, Is.True);
         Assert.That(world.CurrentPlayerPortraitKey, Is.EqualTo(new AssetSpriteKey.LordFace(WorldRace.Undead, 0, IsLarge: true) { ModId = null }));
 
         await world.EndTurnCommand.ExecuteAsync(null);
+        CloseTurnIncome(gameViewModel);
 
         Assert.That(gameModel.Snapshot.WorldState.TurnInfo.CurrentPlayerId, Is.EqualTo(human.Id));
         Assert.That(world.RenderRequest.Animation, Is.EqualTo(new WorldAnimationState.StackMove(
@@ -9250,6 +9332,7 @@ public sealed class WorldScreenViewModelTests
         Assert.That(world.CurrentPlayerPortraitKey, Is.EqualTo(new AssetSpriteKey.LordFace(WorldRace.Heretic, 2, IsLarge: true) { ModId = null }));
 
         world.CompleteAnimation();
+        CloseTurnIncome(gameViewModel);
 
         Assert.That(world.RenderRequest.Animation, Is.Null);
         Assert.That(world.IsViewPlayerTurn, Is.True);
@@ -9628,9 +9711,12 @@ public sealed class WorldScreenViewModelTests
         world.CompleteGameStart();
 
         await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
+        CloseTurnIncome(gameViewModel);
 
         world.CompleteAnimation();
+        CloseTurnIncome(gameViewModel);
         world.CompleteAnimation();
+        CloseTurnIncome(gameViewModel);
 
         Assert.That(world.EndTurnCommand.CanExecute(null), Is.True);
         Assert.That(gameModel.Snapshot.WorldState.Stacks[stack.Id], Is.EqualTo(stack with
@@ -9742,8 +9828,10 @@ public sealed class WorldScreenViewModelTests
         audioPlayer.Actions.Clear();
 
         await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
+        CloseTurnIncome(gameViewModel);
 
         world.CompleteAnimation();
+        CloseTurnIncome(gameViewModel);
 
         Assert.That(world.EndTurnCommand.CanExecute(null), Is.True);
         Assert.That(gameModel.Snapshot.WorldState.Stacks[otherStack.Id], Is.EqualTo(otherStack with
@@ -11398,12 +11486,14 @@ public sealed class WorldScreenViewModelTests
         world.CompleteGameStart();
 
         await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
+        CloseTurnIncome(gameViewModel);
 
         ObjectiveChangeScreenViewModel objectiveChange = Assert.IsOfType<ObjectiveChangeScreenViewModel>(gameViewModel.TopScreen);
 
         Assert.That(objectiveChange.Objective, Is.EqualTo("Capture the city."));
 
         gameViewModel.EscapeCommand.Execute(null);
+        CloseTurnIncome(gameViewModel);
 
         ScenarioEventPopupViewModel popup = Assert.IsOfType<ScenarioEventPopupViewModel>(gameViewModel.TopScreen);
 
@@ -11415,6 +11505,7 @@ public sealed class WorldScreenViewModelTests
             }));
 
         gameViewModel.EscapeCommand.Execute(null);
+        CloseTurnIncome(gameViewModel);
 
         Assert.That(gameViewModel.TopScreen, Is.SameAs(world));
     }
@@ -11554,12 +11645,14 @@ public sealed class WorldScreenViewModelTests
         world.CompleteGameStart();
 
         await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
+        CloseTurnIncome(gameViewModel);
 
         WorldAnimationState? first = world.RenderRequest.Animation;
 
         Assert.That(first, Is.EqualTo(new WorldAnimationState.SpellCast(restoreId, new WorldPosition(1, 0), SummonedStackId: null, AnimationRate.Sprites)));
 
         world.CompleteAnimation();
+        CloseTurnIncome(gameViewModel);
 
         WorldAnimationState? second = world.RenderRequest.Animation;
 
@@ -11567,6 +11660,7 @@ public sealed class WorldScreenViewModelTests
         Assert.That(second, Is.Not.SameAs(first));
 
         world.CompleteAnimation();
+        CloseTurnIncome(gameViewModel);
 
         Assert.That(world.RenderRequest.Animation, Is.Null);
         Assert.That(world.EndTurnCommand.CanExecute(null), Is.True);
@@ -11703,5 +11797,59 @@ public sealed class WorldScreenViewModelTests
             "Not enough resources",
             Details: null)));
         Assert.That(world.HasSelectedAction, Is.False);
+    }
+    [Test]
+    public async Task TurnIncomeSummaryTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(2, 1);
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
+        (GameSession session, _) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .BuildSession();
+        GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
+        GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
+        WorldScreenViewModel world = new(gameModel, gameViewModel, new RandomProvider(0));
+        gameViewModel.ShowScreen(world);
+        world.CompleteGameStart();
+
+        await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
+
+        LootScreenViewModel first = Assert.IsOfType<LootScreenViewModel>(gameViewModel.TopScreen);
+        Assert.That(first.Title.Text, Is.EqualTo("Income per turn"));
+        Assert.That(first.Resources?.Resources, Is.EqualTo(new WorldResourceSet(100, 0, 0, 25, 0, 0)));
+        Assert.That(world.EndTurnCommand.CanExecute(null), Is.False);
+        first.Close();
+        Assert.That(gameViewModel.TopScreen, Is.SameAs(world));
+        Assert.That(world.EndTurnCommand.CanExecute(null), Is.True);
+
+        await world.EndTurnCommand.ExecuteAsync(null);
+
+        LootScreenViewModel second = Assert.IsOfType<LootScreenViewModel>(gameViewModel.TopScreen);
+        Assert.That(second.Title.Text, Is.EqualTo("Income per turn"));
+        Assert.That(second, Is.Not.SameAs(first));
+        second.Close();
+        Assert.That(gameViewModel.TopScreen, Is.SameAs(world));
+
+        using SettingsScreenViewModel settings = new(gameViewModel);
+        settings.ShowTurnIncomeSummary = false;
+        await world.EndTurnCommand.ExecuteAsync(null);
+        Assert.That(gameViewModel.TopScreen, Is.SameAs(world));
+        Assert.That(world.EndTurnCommand.CanExecute(null), Is.True);
+
+        settings.ShowTurnIncomeSummary = true;
+        await world.EndTurnCommand.ExecuteAsync(null);
+        LootScreenViewModel enabled = Assert.IsOfType<LootScreenViewModel>(gameViewModel.TopScreen);
+        Assert.That(enabled.Title.Text, Is.EqualTo("Income per turn"));
+        enabled.Close();
+    }
+
+    private static void CloseTurnIncome(GameViewModel gameViewModel)
+    {
+        if (gameViewModel.TopScreen is LootScreenViewModel { Title.Text: "Income per turn" } income)
+        {
+            income.Close();
+        }
     }
 }

@@ -43,6 +43,9 @@ internal sealed class WorldEventActionBuilder(
             Entry.BagPickUp data => BuildBagPickUp(data),
             Entry.ItemsReceive data => BuildItemsReceive(data),
             Entry.SpellsReceive data => BuildSpellsReceive(data),
+            Entry.TurnIncome data => settings.ShowTurnIncomeSummary && data.PlayerId == ViewPlayerId
+                ? new WorldEventAction.TurnIncome(data.Resources)
+                : WorldEventAction.None,
             Entry.ResourcesCapture data => BuildResourcesCapture(data),
             Entry.LeaderUpgrade data => BuildLeaderUpgrade(data),
             Entry.DiplomacyProposal data => BuildDiplomacyProposal(data),

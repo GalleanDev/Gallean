@@ -43,6 +43,28 @@ public sealed class SettingsScreenViewModelTests
             .Build();
     }
 
+    [TestCase(false)]
+    [TestCase(true)]
+    public async Task ChangeTurnIncomeSummaryTest(bool enabled)
+    {
+        using Sandbox sb = Sandbox.Create();
+        using GameViewModel gameViewModel = await CreateGameAsync(new TestAudioPlayer(), sb);
+        gameViewModel.OpenSettingsCommand.Execute(null);
+        SettingsScreenViewModel screen = Assert.IsOfType<SettingsScreenViewModel>(gameViewModel.TopScreen);
+        Assert.That(screen.ShowTurnIncomeSummary, Is.True);
+
+        screen.ShowTurnIncomeSummary = enabled;
+        screen.SoundVolume = 30;
+        gameViewModel.ToggleWindowedCommand.Execute(null);
+
+        Assert.That(gameViewModel.Settings.ShowTurnIncomeSummary, Is.EqualTo(enabled));
+        GameSettings saved = Assert.NotNull(await new GameSettingsStore(sb.GetPath("config")).TryLoadAsync());
+        Assert.That(saved.ShowTurnIncomeSummary, Is.EqualTo(enabled));
+        using GameViewModel reloaded = await CreateGameAsync(new TestAudioPlayer(), sb);
+        using SettingsScreenViewModel reopened = new(reloaded);
+        Assert.That(reopened.ShowTurnIncomeSummary, Is.EqualTo(enabled));
+    }
+
     [Test]
     public async Task DefaultSettingsTest()
     {
