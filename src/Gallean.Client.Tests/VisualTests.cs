@@ -4473,6 +4473,52 @@ public sealed class VisualTests
     }
 
     [AvaloniaTest]
+    public async Task ExchangeEquipmentTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        GameModel scenario = LoadScenario(null);
+
+        WorldState state = scenario.World.State;
+        WorldStack hero = state.Stacks[new WorldStackId("S107KC0000")] with
+        {
+            Position = new WorldPosition(13, 18),
+            Inventory = new WorldInventory([new WorldItem(new WorldItemId("CarriedPotion"), new ItemDefinitionId("G000IG0005"), Charges: null)]),
+            Equipment = LeaderEquipment.Empty
+                .With(LeaderEquipmentSlot.Banner, new WorldItem(new WorldItemId("Banner"), new ItemDefinitionId("G000IG1001"), Charges: null))
+                .With(LeaderEquipmentSlot.Battle1, new WorldItem(new WorldItemId("Potion"), new ItemDefinitionId("G000IG0001"), Charges: null))
+                .With(LeaderEquipmentSlot.Artifact1, new WorldItem(new WorldItemId("Artifact"), new ItemDefinitionId("G000IG2001"), Charges: null))
+        };
+        WorldStack escort = hero with
+        {
+            Id = new WorldStackId("Escort"),
+            Position = new WorldPosition(14, 18),
+            Inventory = WorldInventory.Empty,
+            Equipment = LeaderEquipment.Empty
+                .With(LeaderEquipmentSlot.Battle2, new WorldItem(new WorldItemId("OtherPotion"), new ItemDefinitionId("G000IG0002"), Charges: null))
+        };
+
+        GameModel gameModel = LoadScenario(state with { Stacks = state.Stacks.SetItem(hero.Id, hero).Add(escort.Id, escort) });
+
+        (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
+
+        await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
+
+        ManagementScreenViewModel screen = ManagementScreenViewModel.CreateForExchange(gameModel, gameViewModel, hero.Id, escort.Id);
+        gameViewModel.OpenScreen(screen);
+
+        ExchangeTabViewModel tab = Assert.IsOfType<ExchangeTabViewModel>(screen.Tab);
+        window.KeyPress(Key.Tab, RawInputModifiers.None, PhysicalKey.Tab, null);
+        Assert.That(tab.IsEquipmentVisible, Is.True);
+
+        await CaptureAsync(window);
+
+        tab.DragDrop.BeginDrag(tab.Equipment.Slots.First(slot => slot.Slot == LeaderEquipmentSlot.Battle1).Reference);
+
+        await CaptureAsync(window, "drag");
+    }
+
+    [AvaloniaTest]
     public async Task ExchangeInventoryOverflowTest()
     {
         using Sandbox sb = Sandbox.Create();

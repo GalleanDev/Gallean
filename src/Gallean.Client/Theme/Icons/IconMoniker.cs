@@ -57,6 +57,7 @@ internal enum IconMoniker
     Frostbite,
     Gold,
     Heal,
+    Helmet,
     HighLevel,
     Hitpoint,
     Home,

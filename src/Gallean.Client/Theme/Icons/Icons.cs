@@ -86,6 +86,7 @@ internal static partial class Icons
             IconMoniker.Frostbite => FrostbiteIcon,
             IconMoniker.Gold => GoldIcon,
             IconMoniker.Heal => HealIcon,
+            IconMoniker.Helmet => HelmetIcon,
             IconMoniker.HighLevel => HighLevelIcon,
             IconMoniker.Hitpoint => HitpointIcon,
             IconMoniker.Home => HomeIcon,

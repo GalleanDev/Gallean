@@ -27,6 +27,8 @@ internal sealed partial class ExchangeTabViewModel
         unitSelection = new UnitGridSelectionViewModel(gameModel, this);
         StackGrid = new UnitGridViewModel(gameModel, unitSelection, isFacingLeft: false);
         OtherStackGrid = new UnitGridViewModel(gameModel, unitSelection, isFacingLeft: true);
+        Equipment = new LeaderEquipmentViewModel(gameModel);
+        OtherEquipment = new LeaderEquipmentViewModel(gameModel);
         InventoryTransfer = new InventoryTransferViewModel(gameModel, this, this);
         DragDrop = new DragDropViewModel(gameModel, this);
         DropZones = [DismissDropZone];
@@ -46,10 +48,15 @@ internal sealed partial class ExchangeTabViewModel
 
     public UnitGridViewModel StackGrid { get; }
     public UnitGridViewModel OtherStackGrid { get; }
+    public LeaderEquipmentViewModel Equipment { get; }
+    public LeaderEquipmentViewModel OtherEquipment { get; }
     public InventoryTransferViewModel InventoryTransfer { get; }
     public DragDropViewModel DragDrop { get; }
     public DropZoneViewModel DismissDropZone { get; } = new();
     public IReadOnlyList<DropZoneViewModel> DropZones { get; }
+
+    [ObservableProperty]
+    public partial bool IsEquipmentVisible { get; private set; }
 
     [ObservableProperty]
     public partial StackLeaderViewModel? Leader { get; private set; }
@@ -107,6 +114,18 @@ internal sealed partial class ExchangeTabViewModel
 
             case (InventorySlotReference sourceSlot, UnitGridSlotReference targetSlot):
                 await UseItemAsync(sourceSlot, targetSlot);
+                break;
+
+            case (IItemDragSourceReference itemSource, LeaderEquipmentSlotReference targetSlot) when !itemSource.Equals(targetSlot):
+                await EquipItemAsync(itemSource, targetSlot);
+                break;
+
+            case (LeaderEquipmentSlotReference sourceSlot, InventoryReference targetInventory):
+                await UnequipItemAsync(sourceSlot, targetInventory.Inventory);
+                break;
+
+            case (LeaderEquipmentSlotReference sourceSlot, InventorySlotReference targetSlot):
+                await UnequipItemAsync(sourceSlot, targetSlot.Inventory);
                 break;
 
             case (UnitGridSlotReference sourceSlot, DropZoneReference zone) when zone.Zone == DismissDropZone:
@@ -198,6 +217,87 @@ internal sealed partial class ExchangeTabViewModel
         }
     }
 
+    private async Task EquipItemAsync(IItemDragSourceReference source, LeaderEquipmentSlotReference target)
+    {
+        WorldStack? sourceStack = ResolveStack(source);
+        WorldStack? targetStack = ResolveStack(target.Equipment);
+        WorldItem? item = GetItemAt(source);
+
+        if (sourceStack is null || targetStack is null || item is null)
+        {
+            return;
+        }
+
+        if (sourceStack.Id == targetStack.Id)
+        {
+            await TryDispatchWorldActionAsync(new WorldEquipItemCommand(targetStack.Id, item.Id, target.Slot));
+        }
+        else
+        {
+            await TransferAndEquipItemAsync(source, sourceStack, targetStack, item, target.Slot);
+        }
+
+        RefreshView();
+    }
+
+    private async Task TransferAndEquipItemAsync(
+        IItemDragSourceReference source,
+        WorldStack sourceStack,
+        WorldStack targetStack,
+        WorldItem item,
+        LeaderEquipmentSlot targetSlot)
+    {
+        ICommandResult<WorldCommandError, WorldEvent, WorldGetEquipmentInfoCommand.Result> infoResult =
+            GameModel.World.DryRunCommand(new WorldGetEquipmentInfoCommand(targetStack.Id, item.DefinitionId));
+
+        if (infoResult.Failed)
+        {
+            Game.ShowError(WorldCommandErrorFormatter.Format(infoResult.Error.Value));
+        }
+        else if (!infoResult.Data.Slots.Contains(targetSlot))
+        {
+            Game.ShowError(WorldCommandErrorFormatter.Format(WorldCommandError.ItemSlotMismatch));
+        }
+        else if (await TryTransferItemAsync(source, sourceStack, targetStack, item))
+        {
+            await TryDispatchWorldActionAsync(new WorldEquipItemCommand(targetStack.Id, item.Id, targetSlot));
+        }
+    }
+
+    private async Task UnequipItemAsync(LeaderEquipmentSlotReference source, InventoryViewModel target)
+    {
+        WorldStack? sourceStack = ResolveStack(source.Equipment);
+        WorldStack? targetStack = ResolveStack(target);
+        WorldItem? item = GetItemAt(source);
+
+        if (sourceStack is null || targetStack is null || item is null)
+        {
+            return;
+        }
+
+        if (sourceStack.Id == targetStack.Id)
+        {
+            await TryDispatchWorldActionAsync(new WorldUnequipItemCommand(sourceStack.Id, source.Slot));
+        }
+        else
+        {
+            await TryTransferItemAsync(source, sourceStack, targetStack, item);
+        }
+
+        RefreshView();
+    }
+
+    private async Task<bool> TryTransferItemAsync(IItemDragSourceReference source, WorldStack sourceStack, WorldStack targetStack, WorldItem item)
+    {
+        if (source is LeaderEquipmentSlotReference equipmentSlot &&
+            !await TryDispatchWorldActionAsync(new WorldUnequipItemCommand(sourceStack.Id, equipmentSlot.Slot)))
+        {
+            return false;
+        }
+
+        return await TryDispatchWorldActionAsync(BuildTransferCommand(sourceStack, targetStack, item));
+    }
+
     private async Task DisbandConfirmedAsync(WorldDisbandUnitCommand command)
     {
         if (await TryDispatchWorldActionAsync(command))
@@ -219,6 +319,12 @@ internal sealed partial class ExchangeTabViewModel
         WorldCommandResult commandResult = GameModel.World.DryRunCommand(BuildTransferAllCommand(direction));
 
         return !commandResult.Failed;
+    }
+
+    [RelayCommand]
+    private void ToggleEquipment()
+    {
+        IsEquipmentVisible = !IsEquipmentVisible;
     }
 
     [RelayCommand]
@@ -295,6 +401,14 @@ internal sealed partial class ExchangeTabViewModel
             InventoryTransferDirection.ToOther => new WorldTransferInventoryItemCommand(stackTarget, otherStackTarget, itemId),
             InventoryTransferDirection.FromOther => new WorldTransferInventoryItemCommand(otherStackTarget, stackTarget, itemId)
         };
+    }
+
+    private static WorldTransferInventoryItemCommand BuildTransferCommand(WorldStack sourceStack, WorldStack targetStack, WorldItem item)
+    {
+        return new WorldTransferInventoryItemCommand(
+            new WorldUnitGroup.Stack(sourceStack.Id),
+            new WorldUnitGroup.Stack(targetStack.Id),
+            item.Id);
     }
 
     private WorldTransferInventoryCommand BuildTransferAllCommand(InventoryTransferDirection direction)
@@ -393,28 +507,133 @@ internal sealed partial class ExchangeTabViewModel
         }
     }
 
-    private InventoryTransferDirection? BuildTransferHighlight(IDragSourceReference? dragged)
+    private IReadOnlySet<LeaderEquipmentSlot> BuildEquipmentHighlight(LeaderEquipmentViewModel equipment, IDragSourceReference? dragged)
     {
-        if (dragged is not InventorySlotReference source)
+        if (dragged is not IItemDragSourceReference source)
         {
-            return null;
+            return new HashSet<LeaderEquipmentSlot>();
         }
 
-        WorldItem? item = source.Inventory.GetItem(source.Index);
-        InventoryTransferDirection? direction = InventoryTransfer.GetTransferDirection(source);
+        WorldStack? sourceStack = ResolveStack(source);
+        WorldStack? targetStack = ResolveStack(equipment);
+        WorldItem? item = GetItemAt(source);
 
-        if (item is not null && direction is not null)
+        if (sourceStack is null || targetStack is null || item is null)
         {
-            WorldTransferInventoryItemCommand command = BuildTransferCommand(item.Id, direction.Value);
-            WorldCommandResult commandResult = GameModel.World.DryRunCommand(command);
+            return new HashSet<LeaderEquipmentSlot>();
+        }
+
+        if (sourceStack.Id == targetStack.Id)
+        {
+            return GetOwnEquipmentSlots(targetStack, item);
+        }
+        else
+        {
+            return GetOtherEquipmentSlots(source, sourceStack, targetStack, item);
+        }
+    }
+
+    private HashSet<LeaderEquipmentSlot> GetOwnEquipmentSlots(WorldStack ownStack, WorldItem item)
+    {
+        HashSet<LeaderEquipmentSlot> result = [];
+
+        foreach (LeaderEquipmentSlot slot in Enum.GetValues<LeaderEquipmentSlot>())
+        {
+            WorldCommandResult commandResult = GameModel.World.DryRunCommand(new WorldEquipItemCommand(ownStack.Id, item.Id, slot));
 
             if (!commandResult.Failed)
             {
-                return direction;
+                result.Add(slot);
             }
         }
 
-        return null;
+        return result;
+    }
+
+    private HashSet<LeaderEquipmentSlot> GetOtherEquipmentSlots(
+        IItemDragSourceReference source,
+        WorldStack sourceStack,
+        WorldStack targetStack,
+        WorldItem item)
+    {
+        if (CanDropItem(source, sourceStack, targetStack, item))
+        {
+            ICommandResult<WorldCommandError, WorldEvent, WorldGetEquipmentInfoCommand.Result> infoResult =
+                GameModel.World.DryRunCommand(new WorldGetEquipmentInfoCommand(targetStack.Id, item.DefinitionId));
+
+            if (!infoResult.Failed)
+            {
+                return [.. infoResult.Data.Slots];
+            }
+        }
+
+        return [];
+    }
+
+    private bool CanDropItem(IDragSourceReference? dragged, InventoryViewModel target)
+    {
+        if (dragged is not IItemDragSourceReference source)
+        {
+            return false;
+        }
+
+        WorldStack? sourceStack = ResolveStack(source);
+        WorldStack? targetStack = ResolveStack(target);
+        WorldItem? item = GetItemAt(source);
+
+        if (sourceStack is null || targetStack is null || item is null)
+        {
+            return false;
+        }
+
+        return CanDropItem(source, sourceStack, targetStack, item);
+    }
+
+    private bool CanDropItem(IItemDragSourceReference source, WorldStack sourceStack, WorldStack targetStack, WorldItem item)
+    {
+        if (source is LeaderEquipmentSlotReference equipmentSlot)
+        {
+            return CanUnequipItem(equipmentSlot, sourceStack, targetStack, item);
+        }
+        else
+        {
+            return CanTransferItem(sourceStack, targetStack, item);
+        }
+    }
+
+    private bool CanTransferItem(WorldStack sourceStack, WorldStack targetStack, WorldItem item)
+    {
+        if (sourceStack.Id != targetStack.Id)
+        {
+            WorldCommandResult commandResult = GameModel.World.DryRunCommand(BuildTransferCommand(sourceStack, targetStack, item));
+
+            return !commandResult.Failed;
+        }
+        else
+        {
+            return false;
+        }
+    }
+
+    private bool CanUnequipItem(LeaderEquipmentSlotReference source, WorldStack sourceStack, WorldStack targetStack, WorldItem item)
+    {
+        WorldCommandResult unequipResult = GameModel.World.DryRunCommand(new WorldUnequipItemCommand(sourceStack.Id, source.Slot));
+
+        if (unequipResult.Failed)
+        {
+            return false;
+        }
+
+        if (sourceStack.Id != targetStack.Id)
+        {
+            WorldCommandResult transferResult = GameModel.World.DryRunCommand(BuildTransferCommand(sourceStack, targetStack, item));
+
+            return transferResult.Error is WorldCommandError.ItemNotFound;
+        }
+        else
+        {
+            return true;
+        }
     }
 
     private void RefreshView()
@@ -436,7 +655,13 @@ internal sealed partial class ExchangeTabViewModel
 
         StackGrid.Update(stack.Units, showsPurchaseHints: false, BuildUnitHighlight(StackGrid, dragged));
         OtherStackGrid.Update(otherStack.Units, showsPurchaseHints: false, BuildUnitHighlight(OtherStackGrid, dragged));
-        InventoryTransfer.Update(stack.Inventory, otherStack.Inventory, WorldState.Players[ViewPlayerId].Resources, BuildTransferHighlight(dragged));
+
+        WorldResourceSet resources = WorldState.Players[ViewPlayerId].Resources;
+
+        Equipment.Update(stack, resources, BuildEquipmentHighlight(Equipment, dragged));
+        OtherEquipment.Update(otherStack, resources, BuildEquipmentHighlight(OtherEquipment, dragged));
+        InventoryTransfer.Inventory.Update(stack.Inventory, resources, CanDropItem(dragged, InventoryTransfer.Inventory));
+        InventoryTransfer.OtherInventory.Update(otherStack.Inventory, resources, CanDropItem(dragged, InventoryTransfer.OtherInventory));
 
         TransferAllCommand.NotifyCanExecuteChanged();
 
@@ -498,6 +723,38 @@ internal sealed partial class ExchangeTabViewModel
         {
             return otherStack;
         }
+    }
+
+    private WorldStack? ResolveStack(LeaderEquipmentViewModel equipment)
+    {
+        if (equipment == Equipment)
+        {
+            return stack;
+        }
+        else
+        {
+            return otherStack;
+        }
+    }
+
+    private WorldStack? ResolveStack(IItemDragSourceReference source)
+    {
+        return source switch
+        {
+            InventorySlotReference inventorySlot => ResolveStack(inventorySlot.Inventory),
+            LeaderEquipmentSlotReference equipmentSlot => ResolveStack(equipmentSlot.Equipment),
+            _ => null
+        };
+    }
+
+    private WorldItem? GetItemAt(IItemDragSourceReference source)
+    {
+        return source switch
+        {
+            InventorySlotReference inventorySlot => inventorySlot.Inventory.GetItem(inventorySlot.Index),
+            LeaderEquipmentSlotReference equipmentSlot => ResolveStack(equipmentSlot.Equipment)?.Equipment[equipmentSlot.Slot],
+            _ => null
+        };
     }
 
     private WorldGetStackInfoCommand.Result ResolveStackInfo(UnitGridViewModel grid)

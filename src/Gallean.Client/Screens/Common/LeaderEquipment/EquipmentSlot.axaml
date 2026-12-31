@@ -17,7 +17,33 @@
         </Panel>
       </Button>
     </DataTemplate>
+
+    <DataTemplate x:Key="LeaderEquipmentTemplate" x:DataType="local:LeaderEquipmentViewModel">
+      <Panel Classes="leader-equipment">
+        <Image Classes="leader-figure cached" Source="{StaticResource LeaderFigureImage}" />
+        <Canvas Classes="cached">
+          <ContentControl Canvas.Left="14" Canvas.Top="45" Content="{Binding Slots[0]}" ContentTemplate="{StaticResource EquipmentSlotTemplate}" />
+          <ContentControl Canvas.Left="186" Canvas.Top="45" Content="{Binding Slots[1]}" ContentTemplate="{StaticResource EquipmentSlotTemplate}" />
+          <ContentControl Canvas.Left="1" Canvas.Top="212" Content="{Binding Slots[2]}" ContentTemplate="{StaticResource EquipmentSlotTemplate}" />
+          <ContentControl Canvas.Left="199" Canvas.Top="212" Content="{Binding Slots[3]}" ContentTemplate="{StaticResource EquipmentSlotTemplate}" />
+          <ContentControl Canvas.Left="12" Canvas.Top="382" Content="{Binding Slots[4]}" ContentTemplate="{StaticResource EquipmentSlotTemplate}" />
+          <ContentControl Canvas.Left="188" Canvas.Top="382" Content="{Binding Slots[5]}" ContentTemplate="{StaticResource EquipmentSlotTemplate}" />
+          <ContentControl Canvas.Left="100" Canvas.Top="420" Content="{Binding Slots[6]}" ContentTemplate="{StaticResource EquipmentSlotTemplate}" />
+        </Canvas>
+      </Panel>
+    </DataTemplate>
   </Styles.Resources>
+
+  <Style Selector="Panel.leader-equipment">
+    <Setter Property="Width" Value="312" />
+    <Setter Property="Height" Value="556" />
+  </Style>
+  <Style Selector="Image.leader-figure">
+    <Setter Property="Width" Value="374" />
+    <Setter Property="Height" Value="556" />
+    <Setter Property="Margin" Value="-31,0" />
+    <Setter Property="IsHitTestVisible" Value="False" />
+  </Style>
 
   <Style Selector="Button.equipment-slot">
     <Setter Property="Width" Value="112" />

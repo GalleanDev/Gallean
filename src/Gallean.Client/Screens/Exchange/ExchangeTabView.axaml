@@ -4,6 +4,10 @@
              x:Class="Gallean.Client.ExchangeTabView"
              x:DataType="local:ExchangeTabViewModel">
 
+  <UserControl.KeyBindings>
+    <KeyBinding Gesture="Tab" Command="{Binding ToggleEquipmentCommand}" />
+  </UserControl.KeyBindings>
+
   <UserControl.Styles>
     <Style Selector="local|PagedItemsControl.inventory">
       <Setter Property="MinWidth" Value="292" />
@@ -46,6 +50,28 @@
     <Style Selector="Viewbox.unit-grid-container">
       <Setter Property="MaxHeight" Value="370" />
     </Style>
+
+    <Style Selector="Viewbox.leader-equipment-container">
+      <Setter Property="Height" Value="450" />
+      <Setter Property="Margin" Value="-12,-6" />
+      <Setter Property="ClipToBounds" Value="False" />
+    </Style>
+
+    <Style Selector="Panel.equipment-toggle">
+      <Setter Property="Margin" Value="0,-22,0,0" />
+      <Setter Property="HorizontalAlignment" Value="Center" />
+      <Setter Property="VerticalAlignment" Value="Top" />
+    </Style>
+    <Style Selector="Panel.equipment-toggle Button.iron-socket">
+      <Setter Property="ToolTip.Placement" Value="Top" />
+      <Setter Property="ToolTip.VerticalOffset" Value="-8" />
+      <Setter Property="ToolTip.ShowDelay" Value="0" />
+    </Style>
+    <Style Selector="Panel.equipment-toggle local|HotkeyHint /template/ Panel#PART_Hint">
+      <Setter Property="Margin" Value="0,-12,0,0" />
+      <Setter Property="HorizontalAlignment" Value="Center" />
+      <Setter Property="VerticalAlignment" Value="Top" />
+    </Style>
   </UserControl.Styles>
 
   <Grid Background="Transparent" local:Backdrop.CloseCommand="{Binding Screen.CloseCommand}">
@@ -60,36 +86,42 @@
           <Grid Grid.Row="0" ColumnDefinitions="*,*">
             <ContentControl Grid.Column="0" Classes="ornament-panel" Margin="0,0,8,0">
               <Grid RowDefinitions="Auto,*" Margin="6,2">
-                <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Height="40">
+                <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Height="40" IsVisible="{Binding !IsEquipmentVisible}">
                   <local:OutlinedTextBlock Grid.Column="0" Text="{Binding StackGridTitle}" Classes="panel-title" />
                   <StackPanel Grid.Column="1" Classes="leadership" ToolTip.Tip="{local:Text 'Leadership'}">
                     <local:OutlinedTextBlock Text="{Binding StackLeadership}" Classes="panel-title" />
                     <local:IconVisual Moniker="Leadership" />
                   </StackPanel>
                 </Grid>
-                <Viewbox Grid.Row="1" Classes="unit-grid-container cached" Margin="0,8,0,20">
+                <Viewbox Grid.Row="1" Classes="unit-grid-container cached" Margin="0,8,0,20" IsVisible="{Binding !IsEquipmentVisible}">
                   <ItemsControl Classes="unit-grid focus-group"
                                 ItemsSource="{Binding StackGrid.Slots}"
                                 ItemTemplate="{StaticResource UnitGridSlotTemplate}"
                                 ItemContainerTheme="{StaticResource UnitGridSlotContainerTheme}" />
+                </Viewbox>
+                <Viewbox Grid.RowSpan="2" Classes="leader-equipment-container" IsVisible="{Binding IsEquipmentVisible}">
+                  <ContentControl Classes="focus-group" Content="{Binding Equipment}" ContentTemplate="{StaticResource LeaderEquipmentTemplate}" ClipToBounds="False" />
                 </Viewbox>
               </Grid>
             </ContentControl>
 
             <ContentControl Grid.Column="1" Classes="ornament-panel" Margin="8,0,0,0">
               <Grid RowDefinitions="Auto,*" Margin="6,2">
-                <Grid Grid.Row="0" ColumnDefinitions="Auto,*" Height="40">
+                <Grid Grid.Row="0" ColumnDefinitions="Auto,*" Height="40" IsVisible="{Binding !IsEquipmentVisible}">
                   <StackPanel Grid.Column="0" Classes="leadership" Margin="0,0,12,0" ToolTip.Tip="{local:Text 'Leadership'}">
                     <local:OutlinedTextBlock Text="{Binding OtherStackLeadership}" Classes="panel-title" />
                     <local:IconVisual Moniker="Leadership" />
                   </StackPanel>
                   <local:OutlinedTextBlock Grid.Column="1" Text="{Binding OtherStackGridTitle}" Classes="panel-title" HorizontalAlignment="Right" />
                 </Grid>
-                <Viewbox Grid.Row="1" Classes="unit-grid-container cached" Margin="0,8,0,20">
+                <Viewbox Grid.Row="1" Classes="unit-grid-container cached" Margin="0,8,0,20" IsVisible="{Binding !IsEquipmentVisible}">
                   <ItemsControl Classes="unit-grid focus-group"
                                 ItemsSource="{Binding OtherStackGrid.Slots}"
                                 ItemTemplate="{StaticResource UnitGridSlotTemplate}"
                                 ItemContainerTheme="{StaticResource UnitGridSlotContainerTheme}" />
+                </Viewbox>
+                <Viewbox Grid.RowSpan="2" Classes="leader-equipment-container" IsVisible="{Binding IsEquipmentVisible}">
+                  <ContentControl Classes="focus-group" Content="{Binding OtherEquipment}" ContentTemplate="{StaticResource LeaderEquipmentTemplate}" ClipToBounds="False" />
                 </Viewbox>
               </Grid>
             </ContentControl>
@@ -136,6 +168,39 @@
               </Grid>
             </ContentControl>
           </Grid>
+
+          <Panel Grid.Row="1" Classes="equipment-toggle">
+            <local:HotkeyHint Text="{local:Text 'Tab'}" IsVisible="{Binding !IsEquipmentVisible}">
+              <Button Classes="iron-socket" Background="{StaticResource IronSocketNeutralBackgroundBrush}" Command="{Binding ToggleEquipmentCommand}">
+                <ToolTip.Tip>
+                  <ToolTip Classes="action-caption">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                      <local:OutlinedTextBlock Classes="action-caption" Text="{local:Text 'Show equipment'}" />
+                      <Border Classes="keycap">
+                        <TextBlock Text="{local:Text 'Tab'}" />
+                      </Border>
+                    </StackPanel>
+                  </ToolTip>
+                </ToolTip.Tip>
+                <local:IconVisual Moniker="Helmet" />
+              </Button>
+            </local:HotkeyHint>
+            <local:HotkeyHint Text="{local:Text 'Tab'}" IsVisible="{Binding IsEquipmentVisible}">
+              <Button Classes="iron-socket" Background="{StaticResource IronSocketNeutralBackgroundBrush}" Command="{Binding ToggleEquipmentCommand}">
+                <ToolTip.Tip>
+                  <ToolTip Classes="action-caption">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                      <local:OutlinedTextBlock Classes="action-caption" Text="{local:Text 'Show parties'}" />
+                      <Border Classes="keycap">
+                        <TextBlock Text="{local:Text 'Tab'}" />
+                      </Border>
+                    </StackPanel>
+                  </ToolTip>
+                </ToolTip.Tip>
+                <local:IconVisual Moniker="Stack" />
+              </Button>
+            </local:HotkeyHint>
+          </Panel>
         </Grid>
 
         <ContentControl Grid.Column="2" Classes="ornament-panel" VerticalAlignment="Top">
