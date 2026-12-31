@@ -6,11 +6,14 @@ internal partial class WorldEngine
     {
         public override EventRuleResult<WorldEvent> Visit(WorldTurnStartingEvent ev, WorldState state)
         {
+            WorldPlan plan = WorldPlan.For(state);
+
             List<WorldEvent> events = [];
 
             foreach (WorldPlayerId targetPlayerId in state.Players[ev.PlayerId].SpiedPlayers)
             {
                 if (DiplomacyCalculator.IsHostile(state, ev.PlayerId, targetPlayerId) &&
+                    !plan.IsPlayerDefeated(targetPlayerId) &&
                     SpyCalculator.RollSpyDiscover(Context.Random, Context.Globals))
                 {
                     events.Add(new WorldSpyDiscoveredEvent(ev.PlayerId, targetPlayerId));

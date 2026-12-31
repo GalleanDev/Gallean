@@ -731,6 +731,8 @@ public sealed class WorldEngineScenarioEventCityTests
             new WorldFortificationEnteredEvent(new WorldStackId("Stack1"), new WorldFortificationId("Capital1")),
             new WorldFortificationCapturingEvent(capital.Id, defender.Id, attacker.Id, stack.Id),
             new WorldPlayerDefeatedEvent(defender.Id),
+            new WorldSpyAddedEvent(attacker.Id, defender.Id),
+            new WorldSpyAddedEvent(otherPlayer.Id, defender.Id),
             new WorldFortificationCapturedEvent(capital.Id, defender.Id, attacker.Id, stack.Id),
             new WorldScenarioEventTriggeringEvent(
                 scenarioEvent.Id,
@@ -1049,6 +1051,8 @@ public sealed class WorldEngineScenarioEventCityTests
             new WorldPlayerDefeatedEvent(defender.Id),
             new WorldStackOrderChangedEvent(defenderStack.Id, WorldStackOrder.Berserk.Instance),
             new WorldStackOrderChangedEvent(otherDefenderStack.Id, WorldStackOrder.Berserk.Instance),
+            new WorldSpyAddedEvent(attacker.Id, defender.Id),
+            new WorldSpyAddedEvent(otherPlayer.Id, defender.Id),
             new WorldFortificationCapturedEvent(capital.Id, defender.Id, attacker.Id, stack.Id),
             new WorldScenarioEventTriggeringEvent(scenarioEvent.Id, attacker.Id, new ScenarioEventFortificationCapturedTrigger(capital.Id, stack.Id)),
             new WorldScenarioPopupEvent(scenarioEvent.Id, new ScenarioTextId("The capital is ours!"), PortraitId: null, PortraitName: null, IsPortraitLeft: true, attacker.Id, TriggererPosition: capital.Entrance, [attacker.Id]),

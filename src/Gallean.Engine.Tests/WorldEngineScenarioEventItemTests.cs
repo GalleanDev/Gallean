@@ -1881,6 +1881,8 @@ public sealed class WorldEngineScenarioEventItemTests
             new WorldFortificationEnteredEvent(new WorldStackId("Stack1"), new WorldFortificationId("Capital1")),
             new WorldFortificationCapturingEvent(capital.Id, defender.Id, attacker.Id, stack.Id),
             new WorldPlayerDefeatedEvent(defender.Id),
+            new WorldSpyAddedEvent(attacker.Id, defender.Id),
+            new WorldSpyAddedEvent(otherPlayer.Id, defender.Id),
             new WorldFortificationCapturedEvent(capital.Id, defender.Id, attacker.Id, stack.Id),
             new WorldScenarioEventTriggeringEvent(
                 scenarioEvent.Id,

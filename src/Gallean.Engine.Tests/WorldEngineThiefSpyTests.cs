@@ -691,4 +691,78 @@ public sealed class WorldEngineThiefSpyTests
                 })
             }));
     }
+
+    [Test]
+    public void DefeatedPlayerAtTurnStartTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(8, 8);
+
+        UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 40, damage: 5),
+            movementPoints: 6, leadership: 6);
+
+        WorldPlayer player1 = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map) with
+        {
+            SpiedPlayers = [new WorldPlayerId(2), new WorldPlayerId(3)],
+            SpiedRuins = []
+        };
+        WorldPlayer defeatedPlayer = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Heretic, map);
+        WorldPlayer player3 = TestHelpers.SimplePlayer(new WorldPlayerId(3), WorldRace.Human, map);
+
+        WorldStack stack1 = TestHelpers.SimpleStack(
+            new WorldStackId("stack1"),
+            player1.Id,
+            new WorldPosition(6, 6),
+            TestHelpers.SingleUnitGrid(new WorldUnitId("leader"), leader),
+            movementPoints: 6);
+
+        WorldCapital capital = TestHelpers.SimpleCapital(
+            new WorldFortificationId("capital"),
+            defeatedPlayer.Id,
+            new WorldPosition(4, 4),
+            UnitGrid<WorldUnit>.Empty) with
+        {
+            CapturedById = player1.Id
+        };
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithRandom(new TestSequenceRandomProvider(0))
+            .WithTurnInfo(new WorldTurnInfo(1, player3.Id))
+            .WithDefinition(leader)
+            .WithDefinition(TestHelpers.SimpleLord(player1.LordId, player1.Race, LordCategory.Warrior))
+            .WithPlayer(player1)
+            .WithDefinition(TestHelpers.SimpleLord(defeatedPlayer.LordId, defeatedPlayer.Race, LordCategory.Warrior))
+            .WithPlayer(defeatedPlayer)
+            .WithDefinition(TestHelpers.SimpleLord(player3.LordId, player3.Race, LordCategory.Warrior))
+            .WithPlayer(player3)
+            .WithStack(stack1)
+            .WithCapital(capital)
+            .Build();
+
+        engine.CheckCommand(new WorldEndTurnCommand(), [
+            new WorldTurnEndedEvent(player3.Id),
+            new WorldRoundEndedEvent(),
+            new WorldRoundStartedEvent(),
+            new WorldTurnStartingEvent(player1.Id),
+            new WorldSpyDiscoveredEvent(player1.Id, player3.Id),
+            new WorldSpyRemovedEvent(player1.Id, player3.Id),
+            new WorldTurnStartedEvent(player1.Id),
+            new WorldStackMovementRestoredEvent(stack1.Id, 6),
+            new WorldTurnResourcesGeneratedEvent(player1.Id, new WorldResourceSet(100, 25, 0, 0, 0, 0))
+        ]);
+
+        Assert.That(engine.State, Is.EqualTo(
+            engine.State with
+            {
+                Players = engine.State.Players
+                    .SetItem(player1.Id, player1 with
+                    {
+                        Resources = new WorldResourceSet(100, 25, 0, 0, 0, 0),
+                        SpiedPlayers = [defeatedPlayer.Id]
+                    })
+                    .SetItem(defeatedPlayer.Id, defeatedPlayer)
+                    .SetItem(player3.Id, player3)
+            }));
+    }
 }

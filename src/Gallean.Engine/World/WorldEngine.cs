@@ -20,6 +20,7 @@ internal sealed partial class WorldEngine(IEngineContext context, WorldState ini
             new FortificationCapturingDefeatRule(context),
             new PlayerDefeatedChangeOrderRule(context),
             new PlayerDefeatedDestroyRodsRule(context),
+            new PlayerDefeatedAddSpiesRule(context),
             new PlayerDefeatedEndScenarioRule(context),
             new FogConcealedRevealVisionRule(context),
             new StackMovingRevealFogRule(context),

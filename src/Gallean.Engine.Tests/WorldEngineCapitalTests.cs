@@ -338,6 +338,7 @@ public sealed class WorldEngineCapitalTests
                 new WorldFortificationBattleEndedEvent(stack.Id, capital.Id, BattleSide.Attacker),
                 new WorldFortificationCapturingEvent(capital.Id, defender.Id, attacker.Id, stack.Id),
                 new WorldPlayerDefeatedEvent(defender.Id),
+                new WorldSpyAddedEvent(attacker.Id, defender.Id),
                 new WorldScenarioEndedEvent(attacker.Id),
                 new WorldFortificationCapturedEvent(capital.Id, defender.Id, attacker.Id, stack.Id)
             ]
@@ -493,6 +494,7 @@ public sealed class WorldEngineCapitalTests
             new WorldFortificationEnteredEvent(new WorldStackId("stack"), new WorldFortificationId("capital")),
             new WorldFortificationCapturingEvent(capital.Id, defender.Id, attacker.Id, stack.Id),
             new WorldPlayerDefeatedEvent(defender.Id),
+            new WorldSpyAddedEvent(attacker.Id, defender.Id),
             new WorldScenarioEndedEvent(attacker.Id),
             new WorldFortificationCapturedEvent(capital.Id, defender.Id, attacker.Id, stack.Id),
             new WorldStackMovedEvent(stack.Id, new WorldPosition(5, 4), capital.Entrance, WorldStackDirection.NorthWest, 2, [], null)
@@ -638,6 +640,7 @@ public sealed class WorldEngineCapitalTests
             new WorldFortificationCapturingEvent(capital.Id, defender.Id, attacker.Id, stack.Id),
             new WorldSpellsReceivedEvent(attacker.Id, [new WorldSpellDefinitionId("fire"), new WorldSpellDefinitionId("frost")]),
             new WorldPlayerDefeatedEvent(defender.Id),
+            new WorldSpyAddedEvent(attacker.Id, defender.Id),
             new WorldScenarioEndedEvent(attacker.Id),
             new WorldFortificationCapturedEvent(capital.Id, defender.Id, attacker.Id, stack.Id),
             new WorldStackMovedEvent(stack.Id, new WorldPosition(5, 4), capital.Entrance, WorldStackDirection.NorthWest, 2, [], null)
@@ -648,6 +651,7 @@ public sealed class WorldEngineCapitalTests
             Players = engine.State.Players.SetItem(attacker.Id, attacker with
             {
                 Resources = new WorldResourceSet(100, 25, 0, 0, 0, 0),
+                SpiedPlayers = [defender.Id],
                 Spellbook = new WorldPlayerSpellbook([], [new WorldSpellDefinitionId("fire"), new WorldSpellDefinitionId("frost")])
             }),
             Stacks = engine.State.Stacks.SetItem(stack.Id, stack with
@@ -710,6 +714,7 @@ public sealed class WorldEngineCapitalTests
             new WorldFortificationEnteredEvent(new WorldStackId("stack"), new WorldFortificationId("capital")),
             new WorldFortificationCapturingEvent(capital.Id, defender.Id, attacker.Id, stack.Id),
             new WorldPlayerDefeatedEvent(defender.Id),
+            new WorldSpyAddedEvent(attacker.Id, defender.Id),
             new WorldScenarioEndedEvent(attacker.Id),
             new WorldFortificationCapturedEvent(capital.Id, defender.Id, attacker.Id, stack.Id),
             new WorldStackMovedEvent(stack.Id, new WorldPosition(5, 4), capital.Entrance, WorldStackDirection.NorthWest, 2, [], null)
@@ -719,7 +724,8 @@ public sealed class WorldEngineCapitalTests
         {
             Players = engine.State.Players.SetItem(attacker.Id, attacker with
             {
-                Resources = new WorldResourceSet(100, 25, 0, 0, 0, 0)
+                Resources = new WorldResourceSet(100, 25, 0, 0, 0, 0),
+                SpiedPlayers = [defender.Id]
             }),
             Stacks = engine.State.Stacks.SetItem(stack.Id, stack with
             {
@@ -850,6 +856,7 @@ public sealed class WorldEngineCapitalTests
             new WorldFortificationEnteredEvent(new WorldStackId("stack"), new WorldFortificationId("capital")),
             new WorldFortificationCapturingEvent(capital.Id, defender.Id, attacker.Id, stack.Id),
             new WorldPlayerDefeatedEvent(defender.Id),
+            new WorldSpyAddedEvent(attacker.Id, defender.Id),
             new WorldScenarioEndedEvent(attacker.Id),
             new WorldFortificationCapturedEvent(capital.Id, defender.Id, attacker.Id, stack.Id),
             new WorldStackMovedEvent(stack.Id, new WorldPosition(5, 4), capital.Entrance, WorldStackDirection.NorthWest, 2, [], null)
@@ -926,6 +933,7 @@ public sealed class WorldEngineCapitalTests
             new WorldFortificationCapturingEvent(capital.Id, defender.Id, attacker.Id, stack.Id),
             new WorldResourcesCapturedEvent(attacker.Id, defender.Id, new WorldResourceSet(300, 0, 0, 0, 50, 0)),
             new WorldPlayerDefeatedEvent(defender.Id),
+            new WorldSpyAddedEvent(attacker.Id, defender.Id),
             new WorldScenarioEndedEvent(attacker.Id),
             new WorldFortificationCapturedEvent(capital.Id, defender.Id, attacker.Id, stack.Id),
             new WorldStackMovedEvent(stack.Id, new WorldPosition(5, 4), capital.Entrance, WorldStackDirection.NorthWest, 2, [], null)
@@ -934,7 +942,7 @@ public sealed class WorldEngineCapitalTests
         Assert.That(engine.State, Is.EqualTo(engine.State with
         {
             Players = engine.State.Players
-                .SetItem(attacker.Id, attacker with { Resources = new WorldResourceSet(400, 25, 0, 0, 50, 0) })
+                .SetItem(attacker.Id, attacker with { Resources = new WorldResourceSet(400, 25, 0, 0, 50, 0), SpiedPlayers = [defender.Id] })
                 .SetItem(defender.Id, defender with { Resources = WorldResourceSet.Empty }),
             Stacks = engine.State.Stacks.SetItem(stack.Id, stack with
             {
