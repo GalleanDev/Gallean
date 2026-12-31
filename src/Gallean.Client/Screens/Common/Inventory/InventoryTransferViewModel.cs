@@ -64,29 +64,4 @@ internal sealed class InventoryTransferViewModel(
             provider.OnItemTransferred();
         }
     }
-
-    public void Update(
-        WorldInventory inventory,
-        WorldInventory otherInventory,
-        WorldResourceSet resources,
-        InventoryTransferDirection? highlight)
-    {
-        Update(
-            inventory,
-            otherInventory,
-            resources,
-            isInventoryHighlighted: highlight == InventoryTransferDirection.FromOther,
-            isOtherInventoryHighlighted: highlight == InventoryTransferDirection.ToOther);
-    }
-
-    public void Update(
-        WorldInventory inventory,
-        WorldInventory otherInventory,
-        WorldResourceSet resources,
-        bool isInventoryHighlighted,
-        bool isOtherInventoryHighlighted)
-    {
-        Inventory.Update(inventory, resources, isInventoryHighlighted);
-        OtherInventory.Update(otherInventory, resources, isOtherInventoryHighlighted);
-    }
 }

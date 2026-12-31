@@ -441,14 +441,16 @@ internal sealed partial class StackTabViewModel
         bagItemIds = [.. bagItems.Select(item => item.Id)];
         IsBagVisible = !bagItems.IsEmpty;
 
-        (bool isInventoryHighlighted, bool isBagHighlighted) = BuildTransferHighlight(stack, dragged);
+        WorldResourceSet resources = WorldState.Players[ViewPlayerId].Resources;
 
-        InventoryTransfer.Update(
+        InventoryTransfer.Inventory.Update(
             new WorldInventory(stack.Inventory.Items.RemoveRange(bagItems)),
+            resources,
+            CanDropItem(stack, dragged, InventoryTransfer.Inventory));
+        InventoryTransfer.OtherInventory.Update(
             new WorldInventory(bagItems),
-            WorldState.Players[ViewPlayerId].Resources,
-            isInventoryHighlighted,
-            isBagHighlighted);
+            resources,
+            IsBagVisible && CanDropItem(stack, dragged, InventoryTransfer.OtherInventory));
 
         StackLeaderViewModel leader = StackLeaderViewModel.Create(
             Screen, stack, stackInfo, WorldState.Players[stack.OwnerId], GameModel.Definitions, GameModel.Texts, GameModel.Stats);
@@ -457,7 +459,7 @@ internal sealed partial class StackTabViewModel
         StackGridTitle = Tr("{0}'s party", leader.Title);
         StackLeadership = FormatStackLeadership(stackInfo);
 
-        Equipment.Update(stack, WorldState.Players[ViewPlayerId].Resources, BuildEquipmentHighlight(stack, dragged));
+        Equipment.Update(stack, resources, BuildEquipmentHighlight(stack, dragged));
 
         UpdateDropZones(stack, dragged);
         UpdateDismissDropZone(stack, dragged);
@@ -602,26 +604,22 @@ internal sealed partial class StackTabViewModel
         return slots;
     }
 
-    private (bool Inventory, bool Bag) BuildTransferHighlight(WorldStack stack, IDragSourceReference? dragged)
+    private bool CanDropItem(WorldStack stack, IDragSourceReference? dragged, InventoryViewModel target)
     {
         if (dragged is LeaderEquipmentSlotReference equipmentSlot)
         {
             WorldCommandResult commandResult = GameModel.World.DryRunCommand(new WorldUnequipItemCommand(stack.Id, equipmentSlot.Slot));
 
-            if (!commandResult.Failed)
-            {
-                // An unequipped item can go to the party inventory, or straight to the bag while it is shown
-                return (true, IsBagVisible);
-            }
+            return !commandResult.Failed;
         }
         else if (dragged is InventorySlotReference inventorySlot && IsBagVisible)
         {
-            InventoryTransferDirection? direction = InventoryTransfer.GetTransferDirection(inventorySlot);
-
-            return (direction == InventoryTransferDirection.FromOther, direction == InventoryTransferDirection.ToOther);
+            return inventorySlot.Inventory != target;
         }
-
-        return (false, false);
+        else
+        {
+            return false;
+        }
     }
 
     private void UpdateDismissDropZone(WorldStack stack, IDragSourceReference? dragged)

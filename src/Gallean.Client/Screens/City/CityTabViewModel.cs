@@ -843,11 +843,11 @@ internal sealed partial class CityTabViewModel
         return positions;
     }
 
-    private InventoryTransferDirection? BuildTransferHighlight(IDragSourceReference? dragged)
+    private bool CanDropItem(IDragSourceReference? dragged, InventoryViewModel target)
     {
-        if (dragged is not InventorySlotReference source)
+        if (dragged is not InventorySlotReference source || source.Inventory == target)
         {
-            return null;
+            return false;
         }
 
         WorldItem? item = source.Inventory.GetItem(source.Index);
@@ -855,24 +855,18 @@ internal sealed partial class CityTabViewModel
 
         if (item is null || direction is null)
         {
-            return null;
+            return false;
         }
 
         WorldTransferInventoryItemCommand? command = BuildTransferCommand(item.Id, direction.Value);
         if (command is null)
         {
-            return null;
+            return false;
         }
 
         WorldCommandResult commandResult = GameModel.World.DryRunCommand(command);
-        if (commandResult.Failed)
-        {
-            return null;
-        }
-        else
-        {
-            return direction;
-        }
+
+        return !commandResult.Failed;
     }
 
     private void UpdateDismissDropZone(IDragSourceReference? dragged)
@@ -1035,7 +1029,8 @@ internal sealed partial class CityTabViewModel
         }
 
         WorldPlayer player = WorldState.Players[ViewPlayerId];
-        InventoryTransfer.Update(stackInventory, fortification.Inventory, player.Resources, BuildTransferHighlight(dragged));
+        InventoryTransfer.Inventory.Update(stackInventory, player.Resources, CanDropItem(dragged, InventoryTransfer.Inventory));
+        InventoryTransfer.OtherInventory.Update(fortification.Inventory, player.Resources, CanDropItem(dragged, InventoryTransfer.OtherInventory));
 
         StackLeadership = FormatStackLeadership(stackInfo);
         GarrisonCapacity = FormatGarrisonCapacity(garrisonInfo);
