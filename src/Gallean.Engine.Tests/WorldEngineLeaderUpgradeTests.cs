@@ -131,6 +131,106 @@ public sealed class WorldEngineLeaderUpgradeTests
     }
 
     [Test]
+    public void NotGrantedToRemovedStackTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(3, 1);
+
+        UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(
+                TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+                movementPoints: 4, leadership: 6) with
+            {
+                ExperienceNextLevel = 10
+            };
+        UnitDefinition defenderDefinition = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("defender", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 4, leadership: 6);
+
+        WorldPlayer player1 = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+        WorldPlayer player2 = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Heretic, map);
+
+        WorldStack stack1 = TestHelpers.SimpleStack(
+            new WorldStackId("Stack1"),
+            player1.Id,
+            new WorldPosition(0, 0),
+            TestHelpers.SingleUnitGrid(new WorldUnitId("leader"), leaderDefinition),
+            movementPoints: 4);
+        WorldStack stack2 = TestHelpers.SimpleStack(
+            new WorldStackId("Stack2"),
+            player2.Id,
+            new WorldPosition(2, 0),
+            TestHelpers.SingleUnitGrid(new WorldUnitId("defender"), defenderDefinition),
+            movementPoints: 4);
+
+        ScenarioEventDefinition removeEvent = new(
+            new ScenarioEventId("Event1"),
+            [WorldRace.Undead],
+            [WorldRace.Undead],
+            [new ScenarioEventDestroyingStackCondition(new ScenarioStackReference.Stack(stack2.Id))],
+            [new ScenarioEventRemoveStackEffect(new ScenarioStackReference.Stack(stack1.Id), FirstOnly: false)],
+            Enabled: true,
+            OccurOnce: true,
+            Chance: 100,
+            Order: 0);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leaderDefinition)
+            .WithUnitDynamicUpgrade(new UnitDynamicUpgradeDefinition(
+                leaderDefinition.Id,
+                UpgradeChangeLevel: 3,
+                UnitDynamicUpgrade.Empty,
+                UnitDynamicUpgrade.Empty))
+            .WithDefinition(defenderDefinition)
+            .WithDefinition(TestHelpers.SimpleLord(player1.LordId, player1.Race, LordCategory.Warrior))
+            .WithPlayer(player1)
+            .WithDefinition(TestHelpers.SimpleLord(player2.LordId, player2.Race, LordCategory.Warrior))
+            .WithPlayer(player2)
+            .WithStack(stack1)
+            .WithStack(stack2)
+            .WithScenarioEvent(removeEvent)
+            .Build();
+
+        BattleUnit upgradedLeader = TestHelpers.SimpleBattleUnit(
+                new BattleUnitId(0), new WorldUnitId("leader"), leaderDefinition.Id, BattleSide.Attacker, hitpoints: 110) with
+            {
+                Level = 2
+            };
+        BattleUnit deadDefender = TestHelpers.SimpleBattleUnit(
+            new BattleUnitId(1), new WorldUnitId("defender"), defenderDefinition.Id, BattleSide.Defender, hitpoints: 0);
+
+        BattleState finalBattleState = new(
+            AttackerGrid: new UnitGrid<BattleUnit>.Builder().Place(upgradedLeader, GridPosition.FrontBottom, false).Build(),
+            DefenderGrid: new UnitGrid<BattleUnit>.Builder().Place(deadDefender, GridPosition.FrontBottom, false).Build(),
+            CurrentUnitTurn: new BattleUnitTurn(new BattleUnitId(0), BattleUnitTurnType.Normal),
+            TurnQueue: [],
+            WaitingQueue: [],
+            Items: [],
+            CurrentRound: BattleRound.Normal(1),
+            Outcome: new BattleOutcome(BattleSide.Attacker),
+            Modifiers: BattleModifiers.None,
+            Info: TestHelpers.SimpleBattleInfo());
+
+        UnitGrid<WorldUnit> survivingAttackerGrid = new UnitGrid<WorldUnit>.Builder()
+            .Place(TestHelpers.SimpleUnit(new WorldUnitId("leader"), leaderDefinition) with { Hitpoints = 110, Level = 2 }, GridPosition.FrontBottom, false)
+            .Build();
+        UnitGrid<WorldUnit> survivingDefenderGrid = new UnitGrid<WorldUnit>.Builder()
+            .Place(TestHelpers.SimpleUnit(new WorldUnitId("defender"), defenderDefinition) with { Hitpoints = 0 }, GridPosition.FrontBottom, false)
+            .Build();
+        ScenarioEventStackDestroyedTrigger trigger = new(new WorldUnitGroup.Stack(stack1.Id));
+
+        engine.CheckCommand(new WorldResolveStackBattleCommand(stack1.Id, stack2.Id, finalBattleState, IsDuel: false), [
+            new WorldStackBattleEndingEvent(stack1.Id, stack2.Id, new WorldPosition(2, 0), BattleSide.Attacker, survivingAttackerGrid, survivingDefenderGrid),
+            new WorldStackDestroyedEvent(stack2.Id, new WorldUnitGroup.Stack(stack1.Id), stack1.OwnerId),
+            new WorldScenarioEventTriggeringEvent(removeEvent.Id, player1.Id, trigger),
+            new WorldStackRemovedEvent(stack1.Id),
+            new WorldScenarioEventTriggeredEvent(removeEvent.Id, player1.Id, trigger),
+            new WorldStackBattleEndedEvent(stack1.Id, stack2.Id, new WorldPosition(2, 0), BattleSide.Attacker)
+        ]);
+
+        Assert.That(engine.State.Stacks, Is.Empty);
+    }
+
+    [Test]
     public void SelectUpgradeTest()
     {
         WorldMap map = TestHelpers.SimpleMap(3, 1);
