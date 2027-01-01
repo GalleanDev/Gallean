@@ -14,6 +14,7 @@ internal sealed partial class WorldEngine(IEngineContext context, WorldState ini
             new BattleEndingRetreatStackRule(context),
             new UnitDamagedDestroyStackRule(context),
             new BattleEndedCaptureFortificationRule(context),
+            new LeaderUpgradeGrantedRemovedStackRule(context),
             new FortificationCapturingCaptureResourcesRule(context),
             new FortificationCapturingReceiveSpellsRule(context),
             new FortificationCapturingRiotRule(context),

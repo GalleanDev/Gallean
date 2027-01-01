@@ -4,7 +4,11 @@ internal partial class WorldEngine
 {
     WorldState IWorldEventVisitor<WorldState, WorldState>.Visit(WorldLeaderUpgradeGrantedEvent ev, WorldState state)
     {
-        WorldStack stack = state.Stacks[ev.StackId];
+        // The scenario may have removed the stack right after its battle, see LeaderUpgradeGrantedRemovedStackRule.
+        if (!state.Stacks.TryGetValue(ev.StackId, out WorldStack? stack))
+        {
+            return state;
+        }
 
         return state with
         {
